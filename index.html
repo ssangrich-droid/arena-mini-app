@@ -250,6 +250,22 @@
   .coins b { font-family: ui-monospace, Consolas, monospace; font-size: 26px; color: var(--gold); }
   .coins span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
 
+  .rank-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); margin-bottom: 6px;
+  }
+  .rank-row.me { border-color: rgba(127, 224, 255, .4); background: rgba(127, 224, 255, .06); }
+  .rank-place {
+    flex: none; width: 24px; height: 24px; border-radius: 6px;
+    display: grid; place-items: center;
+    font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 700;
+    color: var(--accent); background: rgba(127, 224, 255, .08);
+    border: 1px solid rgba(127, 224, 255, .3);
+  }
+  .rank-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+  .rank-coins { font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 700; color: var(--gold); }
+
   .bet-row {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
@@ -265,7 +281,7 @@
 
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
     background: rgba(6, 8, 12, .96); border-top: 1px solid var(--line);
     backdrop-filter: blur(12px);
@@ -372,12 +388,24 @@
     <button class="back-btn" type="button" id="btnBackToLeague">← Лига</button>
     <div id="matchDetail"></div>
   </section>
+
+  <section class="screen" id="screenRanking" role="tabpanel" aria-labelledby="tabRanking" hidden>
+    <div class="hero">
+      <h1>Рейтинг</h1>
+      <p>Топ игроков по количеству EPL COINS — у кого больше, тот выше.</p>
+    </div>
+    <div id="rankingContent"></div>
+  </section>
 </main>
 
 <nav class="tabbar" role="tablist" aria-label="Разделы">
   <button class="tab" type="button" id="tabLeague" role="tab" aria-selected="true" aria-controls="screenLeague">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V7l8-4 8 4v12"/><path d="M4 19h16M8 19v-6h8v6"/></svg>
     Лига
+  </button>
+  <button class="tab" type="button" id="tabRanking" role="tab" aria-selected="false" aria-controls="screenRanking">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    Рейтинг
   </button>
   <button class="tab" type="button" id="tabMe" role="tab" aria-selected="false" aria-controls="screenMe">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
@@ -716,6 +744,27 @@
     '<section class="panel"><h2>Ставки</h2><div style="margin-top:12px;">' + history + "</div></section>";
   }
 
+  function renderRanking() {
+    var profile = loadProfile();
+    var box = el("rankingContent");
+    if (!profile) {
+      box.innerHTML = '<div class="empty"><strong>Рейтинг пуст</strong>Зарегистрируйтесь во вкладке Me, чтобы попасть в топ.</div>';
+      return;
+    }
+    var rows = [{ nick: profile.nick, coins: profile.balance }];
+    rows.sort(function (a, b) { return b.coins - a.coins; });
+    box.innerHTML = '<section class="panel"><h2>Топ по EPL COINS</h2>' +
+      '<div style="margin-top:12px;">' + rows.map(function (row, index) {
+        return '<div class="rank-row' + (row.nick === profile.nick ? " me" : "") + '">' +
+          '<span class="rank-place">' + (index + 1) + '</span>' +
+          '<span class="rank-name">' + esc(row.nick) + '</span>' +
+          '<span class="rank-coins">' + row.coins + ' EPL</span>' +
+        '</div>';
+      }).join("") + '</div>' +
+      '<p class="hint">Рейтинг считается по балансу на этом устройстве. Общий топ всех игроков требует серверного хранения балансов.</p>' +
+    '</section>';
+  }
+
   function renderAll() {
     var profile = loadProfile();
     if (profile) {
@@ -731,6 +780,7 @@
     }
     renderMatches();
     renderMe();
+    renderRanking();
     if (currentMatchId) { renderMatch(); }
   }
 
@@ -738,14 +788,18 @@
     el("screenLeague").hidden = name !== "league";
     el("screenMe").hidden = name !== "me";
     el("screenMatch").hidden = name !== "match";
+    el("screenRanking").hidden = name !== "ranking";
     el("tabLeague").setAttribute("aria-selected", (name === "league" || name === "match") ? "true" : "false");
+    el("tabRanking").setAttribute("aria-selected", name === "ranking" ? "true" : "false");
     el("tabMe").setAttribute("aria-selected", name === "me" ? "true" : "false");
     if (name === "me") { renderMe(); }
     if (name === "league") { renderMatches(); }
     if (name === "match") { renderMatch(); }
+    if (name === "ranking") { renderRanking(); }
   }
 
   el("tabLeague").addEventListener("click", function () { switchTab("league"); });
+  el("tabRanking").addEventListener("click", function () { switchTab("ranking"); });
   el("tabMe").addEventListener("click", function () { switchTab("me"); });
 
   el("matchList").addEventListener("click", function (event) {
