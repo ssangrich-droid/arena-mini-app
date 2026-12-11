@@ -136,6 +136,31 @@
     text-transform: uppercase; letter-spacing: .14em;
   }
 
+  .main-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid rgba(127, 224, 255, .35);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(127, 224, 255, .12), rgba(20, 40, 60, .2));
+    color: var(--text);
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .main-banner:hover { border-color: rgba(127, 224, 255, .65); }
+  .banner-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex: none;
+  }
+  .banner-content { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .banner-text { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+  .banner-cta { font-size: 11px; color: var(--accent); letter-spacing: .04em; }
+
   .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
   .field-search, .select {
     width: 100%;
@@ -678,11 +703,7 @@
       <p class="updated" id="updatedAt"></p>
     </div>
 
-    <div class="stats">
-      <div class="stat"><span class="stat-value" id="statTournaments">0</span><span class="stat-label">турниров</span></div>
-      <div class="stat"><span class="stat-value" id="statPlayers">0</span><span class="stat-label">игроков</span></div>
-      <div class="stat"><span class="stat-value" id="statNext">—</span><span class="stat-label">ближайший</span></div>
-    </div>
+    <div id="mainBannerWrap"></div>
 
     <div class="toolbar">
       <input class="field-search" id="searchTournaments" type="search" placeholder="Поиск по названию, игре или формату" aria-label="Поиск турниров">
@@ -867,20 +888,23 @@
     var empty = el("tournamentEmpty");
     empty.hidden = items.length > 0;
     empty.querySelector("strong").textContent = tournaments.length ? "Ничего не найдено" : "Расписание пока не опубликовано";
-    el("statTournaments").textContent = String(tournaments.length);
-    el("statPlayers").textContent = String(players.length);
-    updateNextStat();
   }
 
-  function updateNextStat() {
-    var upcoming = tournaments
-      .filter(function (item) { return item.status !== "done" && item.date; })
-      .sort(function (a, b) { return parseStamp(a) - parseStamp(b); });
-    var node = el("statNext");
-    if (!upcoming.length) { node.textContent = "—"; node.title = ""; return; }
-    var parts = dayParts(upcoming[0]);
-    node.textContent = parts.day + " " + parts.mon;
-    node.title = upcoming[0].title + " — " + upcoming[0].date;
+  function renderBanner() {
+    var wrap = el("mainBannerWrap");
+    if (!wrap) { return; }
+    var banner = data && data.banner ? data.banner : null;
+    if (!banner || !banner.url) { wrap.innerHTML = ""; return; }
+    var image = banner.image
+      ? '<img class="banner-img" src="' + esc(banner.image) + '" alt="">'
+      : "";
+    wrap.innerHTML = '<a class="main-banner" href="' + esc(banner.url) + '" target="_blank" rel="noopener">' +
+      image +
+      '<span class="banner-content">' +
+        '<span class="banner-text">' + esc(banner.text || "Официальный канал лиги") + '</span>' +
+        '<span class="banner-cta">Открыть Telegram-канал →</span>' +
+      '</span>' +
+    '</a>';
   }
 
   function renderPlayers() {
@@ -1284,6 +1308,7 @@
   }
 
   showUpdated();
+  renderBanner();
   renderTournaments();
   renderPlayers();
   renderTeams();
