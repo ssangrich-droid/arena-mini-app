@@ -460,7 +460,7 @@
 
   var PROFILE_KEY = "epl-profile-v1";
   var START_BALANCE = 1000;
-  var ADVENT_PRIZES = [200, 500, 700, 200, 800, 900, 1000, 200, 200, 1100, 1200, 1300, 2000, 5000];
+  var ADVENT_PRIZES = [200, 500, 700, 200, 800, 900, 1000, 1000, 1000, 1100, 1200, 1300, 2000, 5000];
   var DAY_MS = 24 * 60 * 60 * 1000;
   var MONTHS = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
 
@@ -1131,16 +1131,18 @@
       var opened = index < st.opened.length;
       var isNext = index === st.opened.length && !state.finished;
       var cls = opened ? "opened" : (isNext ? "next" : "locked");
-      var inner = '<span class="day">День ' + day + "</span>" +
-        '<span class="prize">+' + amount + " EPL</span>";
+      var inner = '<span class="day">День ' + day + "</span>";
       if (opened) {
-        inner += '<span class="hint" style="margin:0;">Открыто</span>';
+        inner += '<span class="prize">+' + amount + " EPL</span>" +
+          '<span class="hint" style="margin:0;">Открыто</span>';
       } else if (isNext) {
-        inner += state.ready
-          ? '<button class="btn btn-primary" type="button" id="btnOpenAdvent" style="padding:6px 10px;font-size:12px;">Открыть</button>'
-          : '<span class="cell-timer advent-timer">' + formatLeft(state.left) + "</span>";
+        inner += '<span class="prize">Сюрприз</span>' +
+          (state.ready
+            ? '<button class="btn btn-primary" type="button" id="btnOpenAdvent" style="padding:6px 10px;font-size:12px;">Открыть</button>'
+            : '<span class="cell-timer advent-timer">' + formatLeft(state.left) + "</span>");
       } else {
-        inner += '<span class="hint" style="margin:0;">Закрыто</span>';
+        inner += '<span class="prize">Сюрприз</span>' +
+          '<span class="hint" style="margin:0;">Закрыто</span>';
       }
       return '<div class="cell ' + cls + '">' + inner + "</div>";
     }).join("");
