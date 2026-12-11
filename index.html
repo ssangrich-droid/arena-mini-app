@@ -167,6 +167,48 @@
   }
   .empty strong { display: block; color: var(--text); font-size: 16px; font-weight: 800; margin-bottom: 4px; }
 
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: 1px solid var(--line); border-radius: 6px;
+    padding: 7px 11px; color: var(--muted);
+    font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+    margin-bottom: 14px;
+  }
+  .back-btn:hover { color: var(--text); border-color: rgba(127, 224, 255, .4); }
+
+  .match { width: 100%; text-align: left; color: inherit; cursor: pointer; }
+  .match-hero {
+    padding: 16px; border: 1px solid var(--line); border-radius: 14px;
+    background: radial-gradient(300px 160px at 10% 0%, rgba(127, 224, 255, .12), transparent 70%),
+                linear-gradient(160deg, #0d121b, #090c12);
+    margin-bottom: 14px;
+  }
+  .match-hero h1 { font-size: 20px; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; overflow-wrap: anywhere; }
+  .match-hero .match-date { display: block; margin-top: 8px; }
+  .outcomes { display: flex; flex-direction: column; gap: 8px; }
+  .outcome {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px; border-radius: 10px;
+    border: 1px solid rgba(127, 224, 255, .28);
+    background: rgba(127, 224, 255, .05);
+    color: var(--text); font-weight: 700;
+  }
+  .outcome b { font-family: ui-monospace, Consolas, monospace; color: var(--accent); }
+  .outcome[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: rgba(127, 224, 255, .16);
+    box-shadow: 0 0 0 2px rgba(127, 224, 255, .18);
+  }
+  .outcome[disabled] { opacity: .5; cursor: default; }
+  .stake-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .stake-row label { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  .place-btn {
+    width: 100%; margin-top: 12px; padding: 13px; border-radius: 10px;
+    border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: 15px;
+  }
+  .place-btn[disabled] { opacity: .5; cursor: default; }
+
   .panel {
     background: var(--surface); border: 1px solid var(--line);
     border-radius: 14px; padding: 18px; margin-bottom: 12px;
@@ -310,15 +352,6 @@
 
     <div id="mainBannerWrap"></div>
 
-    <div class="stake-bar">
-      <label for="stakeAmount">Ставка</label>
-      <input class="stake-input" id="stakeAmount" type="number" min="10" step="10" value="50" inputmode="numeric" aria-label="Сумма ставки">
-      <button class="chip" type="button" data-stake="10">10</button>
-      <button class="chip" type="button" data-stake="50">50</button>
-      <button class="chip" type="button" data-stake="100">100</button>
-      <span class="hint" style="margin:0 0 0 auto;">1 EPL = 1 ставка</span>
-    </div>
-
     <div class="list" id="matchList"></div>
     <div class="empty" id="matchEmpty" hidden>
       <strong>Матчей пока нет</strong>
@@ -333,6 +366,11 @@
     </div>
 
     <div id="meContent"></div>
+  </section>
+
+  <section class="screen" id="screenMatch" role="region" aria-labelledby="tabLeague" hidden>
+    <button class="back-btn" type="button" id="btnBackToLeague">← Лига</button>
+    <div id="matchDetail"></div>
   </section>
 </main>
 
@@ -361,6 +399,8 @@
   var data = window.ARENA_DATA && typeof window.ARENA_DATA === "object" ? window.ARENA_DATA : null;
   var matches = data && Array.isArray(data.matches) ? data.matches : [];
   var banner = data && data.banner ? data.banner : null;
+  var currentMatchId = null;
+  var selectedSide = null;
 
   var el = function (id) { return document.getElementById(id); };
   var esc = function (value) {
@@ -463,27 +503,30 @@
     return [date, match.time].filter(Boolean).join(" · ");
   }
 
-  function stakeValue() {
-    var value = parseInt(el("stakeAmount").value, 10);
+  function matchStakeValue() {
+    var input = el("matchStake");
+    if (!input) { return 0; }
+    var value = parseInt(input.value, 10);
     return isFinite(value) && value > 0 ? value : 0;
   }
 
-  function placeBet(matchId, side) {
+  function placeBet() {
     var profile = loadProfile();
     if (!profile) { toast("Сначала зарегистрируйтесь во вкладке Me"); switchTab("me"); return; }
-    var match = matchById(matchId);
+    var match = matchById(currentMatchId);
     if (!match || match.status !== "open") { toast("Ставки на этот матч закрыты"); return; }
-    if (betFor(profile, matchId)) { toast("Вы уже поставили на этот матч"); return; }
-    var stake = stakeValue();
+    if (betFor(profile, match.id)) { toast("Вы уже поставили на этот матч"); return; }
+    if (!selectedSide) { toast("Выберите исход"); return; }
+    var stake = matchStakeValue();
     if (!stake) { toast("Укажите сумму ставки"); return; }
-    if (stake > profile.balance) { toast("Недостаточно EPL COINS"); return; }
     if (stake < 10) { toast("Минимальная ставка — 10 EPL"); return; }
+    if (stake > profile.balance) { toast("Недостаточно EPL COINS"); return; }
 
-    var coef = Number(side === "a" ? match.coefA : match.coefB) || 2;
+    var coef = Number(selectedSide === "a" ? match.coefA : match.coefB) || 2;
     profile.balance -= stake;
     profile.bets.push({
-      matchId: matchId,
-      pick: side,
+      matchId: match.id,
+      pick: selectedSide,
       stake: stake,
       coef: coef,
       settled: false,
@@ -492,6 +535,7 @@
       createdAt: new Date().toISOString()
     });
     saveProfile(profile);
+    selectedSide = null;
     renderAll();
     toast("Ставка " + stake + " EPL принята");
   }
@@ -531,27 +575,15 @@
     el("matchList").innerHTML = sorted.map(function (match) {
       var finished = match.status === "finished";
       var bet = betFor(profile, match.id);
-      var coefA = Number(match.coefA) || 2;
-      var coefB = Number(match.coefB) || 2;
-      var odds = finished
-        ? '<p class="match-result ' + (bet ? (bet.won ? "win" : "lose") : "") + '">' +
-            "Результат: " + esc(match.result === "a" ? match.teamA : match.teamB) +
-            (bet ? (bet.won ? " · ваш прогноз сыграл +" + bet.payout + " EPL" : " · ставка не сыграла") : "") +
-          "</p>"
-        : '<div class="odds">' +
-            '<button class="odd" type="button" data-bet="' + esc(match.id) + '" data-side="a"' + (bet ? " disabled" : "") + '>' +
-              "<span>" + esc(match.teamA) + "</span><b>×" + coefA.toFixed(2) + "</b>" +
-            "</button>" +
-            '<button class="odd" type="button" data-bet="' + esc(match.id) + '" data-side="b"' + (bet ? " disabled" : "") + '>' +
-              "<span>" + esc(match.teamB) + "</span><b>×" + coefB.toFixed(2) + "</b>" +
-            "</button>" +
-          "</div>" +
-          (bet
-            ? '<p class="my-bet">Ваша ставка: <b>' + bet.stake + " EPL на " +
-              esc(bet.pick === "a" ? match.teamA : match.teamB) + "</b> · коэффициент " + Number(bet.coef).toFixed(2) + "</p>"
-            : '<p class="my-bet">Ставка принимается до начала матча.</p>');
-
-      return '<article class="match">' +
+      var summary;
+      if (finished) {
+        summary = "Результат: " + (match.result === "a" ? match.teamA : match.teamB);
+      } else if (bet) {
+        summary = "Ваша ставка: " + bet.stake + " EPL";
+      } else {
+        summary = "Открыть исходы и коэффициенты";
+      }
+      return '<button class="match" type="button" data-match="' + esc(match.id) + '">' +
         '<div class="match-head">' +
           '<span class="match-date">' + esc(formatDate(match)) + "</span>" +
           '<span class="pill ' + (finished ? "finished" : "open") + '">' + (finished ? "Завершён" : "Приём ставок") + "</span>" +
@@ -561,11 +593,74 @@
           '<span class="match-vs">VS</span>' +
           '<span class="match-team">' + esc(match.teamB) + "</span>" +
         "</div>" +
-        odds +
-      "</article>";
+        '<p class="my-bet">' + esc(summary) + "</p>" +
+      "</button>";
     }).join("");
 
     el("matchEmpty").hidden = sorted.length > 0;
+  }
+
+  function openMatch(id) {
+    currentMatchId = id;
+    selectedSide = null;
+    renderMatch();
+    switchTab("match");
+  }
+
+  function renderMatch() {
+    var match = matchById(currentMatchId);
+    if (!match) { switchTab("league"); return; }
+    var profile = loadProfile();
+    var bet = betFor(profile, match.id);
+    var finished = match.status === "finished";
+    var coefA = Number(match.coefA) || 2;
+    var coefB = Number(match.coefB) || 2;
+    var box = el("matchDetail");
+
+    var hero = '<div class="match-hero">' +
+      '<h1>' + esc(match.teamA) + " — " + esc(match.teamB) + "</h1>" +
+      '<span class="match-date">' + esc(formatDate(match)) + "</span>" +
+      '<div class="match-teams" style="margin-top:12px;">' +
+        '<span class="match-team">' + esc(match.teamA) + "</span>" +
+        '<span class="match-vs">VS</span>' +
+        '<span class="match-team">' + esc(match.teamB) + "</span>" +
+      "</div>" +
+    "</div>";
+
+    if (finished) {
+      var outcome = bet ? (bet.won ? " · ваш прогноз сыграл +" + bet.payout + " EPL" : " · ставка не сыграла") : "";
+      box.innerHTML = hero +
+        '<p class="match-result ' + (bet ? (bet.won ? "win" : "lose") : "") + '">' +
+          "Результат: " + esc(match.result === "a" ? match.teamA : match.teamB) + outcome +
+        "</p>";
+      return;
+    }
+
+    if (bet) {
+      box.innerHTML = hero +
+        '<p class="my-bet">Ваша ставка: <b>' + bet.stake + " EPL на " +
+        esc(bet.pick === "a" ? match.teamA : match.teamB) + "</b> · коэффициент " + Number(bet.coef).toFixed(2) + "</p>";
+      return;
+    }
+
+    box.innerHTML = hero +
+      '<div class="outcomes">' +
+        '<button class="outcome" type="button" data-side="a"' + (selectedSide === "a" ? ' aria-pressed="true"' : "") + '>' +
+          "<span>" + esc(match.teamA) + "</span><b>×" + coefA.toFixed(2) + "</b>" +
+        "</button>" +
+        '<button class="outcome" type="button" data-side="b"' + (selectedSide === "b" ? ' aria-pressed="true"' : "") + '>' +
+          "<span>" + esc(match.teamB) + "</span><b>×" + coefB.toFixed(2) + "</b>" +
+        "</button>" +
+      "</div>" +
+      '<div class="stake-row">' +
+        '<label for="matchStake">Ставка</label>' +
+        '<input class="stake-input" id="matchStake" type="number" min="10" step="10" value="50" inputmode="numeric" aria-label="Сумма ставки">' +
+        '<button class="chip" type="button" data-stake="10">10</button>' +
+        '<button class="chip" type="button" data-stake="50">50</button>' +
+        '<button class="chip" type="button" data-stake="100">100</button>' +
+      "</div>" +
+      '<button class="place-btn" type="button" id="btnPlaceBet">Поставить</button>' +
+      '<p class="hint">Коэффициент фиксируется в момент ставки. Минимум 10 EPL.</p>';
   }
 
   function renderMe() {
@@ -636,25 +731,45 @@
     }
     renderMatches();
     renderMe();
+    if (currentMatchId) { renderMatch(); }
   }
 
   function switchTab(name) {
     el("screenLeague").hidden = name !== "league";
     el("screenMe").hidden = name !== "me";
-    el("tabLeague").setAttribute("aria-selected", name === "league" ? "true" : "false");
+    el("screenMatch").hidden = name !== "match";
+    el("tabLeague").setAttribute("aria-selected", (name === "league" || name === "match") ? "true" : "false");
     el("tabMe").setAttribute("aria-selected", name === "me" ? "true" : "false");
     if (name === "me") { renderMe(); }
     if (name === "league") { renderMatches(); }
+    if (name === "match") { renderMatch(); }
   }
 
   el("tabLeague").addEventListener("click", function () { switchTab("league"); });
   el("tabMe").addEventListener("click", function () { switchTab("me"); });
 
   el("matchList").addEventListener("click", function (event) {
-    var button = event.target.closest("[data-bet]");
-    if (!button) { return; }
-    placeBet(button.getAttribute("data-bet"), button.getAttribute("data-side"));
+    var card = event.target.closest("[data-match]");
+    if (card) { openMatch(card.getAttribute("data-match")); }
   });
+
+  el("matchDetail").addEventListener("click", function (event) {
+    var outcome = event.target.closest("[data-side]");
+    if (outcome) {
+      selectedSide = outcome.getAttribute("data-side");
+      renderMatch();
+      return;
+    }
+    var chip = event.target.closest("[data-stake]");
+    if (chip) {
+      var input = el("matchStake");
+      if (input) { input.value = chip.getAttribute("data-stake"); }
+      return;
+    }
+    if (event.target.id === "btnPlaceBet") { placeBet(); }
+  });
+
+  el("btnBackToLeague").addEventListener("click", function () { switchTab("league"); });
 
   el("meContent").addEventListener("click", function (event) {
     if (event.target.id === "btnTgRegister") {
@@ -673,12 +788,6 @@
       renderAll();
       toast("Вы вышли из профиля");
     }
-  });
-
-  document.querySelectorAll("[data-stake]").forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      el("stakeAmount").value = chip.getAttribute("data-stake");
-    });
   });
 
   (function makeSnow() {
