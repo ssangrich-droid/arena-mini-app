@@ -38,5 +38,30 @@ window.ARENA_DATA = {
     { "id": "p3", "nick": "kadr", "team": "Night Owls", "role": "Entry", "game": "CS2", "contact": "@kadr" },
     { "id": "p4", "nick": "vetra", "team": "Night Owls", "role": "AWPer", "game": "CS2", "contact": "@vetra" },
     { "id": "p5", "nick": "linza", "team": "Solstice", "role": "Controller", "game": "Valorant", "contact": "@linza" }
+  ],
+  "teams": [
+    {
+      "id": "tm1",
+      "name": "Arctic Five",
+      "description": "Основной состав по Dota 2.",
+      "avatar": "",
+      "trophies": [
+        { "id": "tr1", "title": "Зимний кубок Арены 2025", "photo": "" }
+      ]
+    },
+    {
+      "id": "tm2",
+      "name": "Night Owls",
+      "description": "Состав по CS2.",
+      "avatar": "",
+      "trophies": []
+    },
+    {
+      "id": "tm3",
+      "name": "Solstice",
+      "description": "Состав по Valorant.",
+      "avatar": "",
+      "trophies": []
+    }
   ]
 };
