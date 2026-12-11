@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1220">
+<title>Арена — расписание турниров</title>
+<style>
+  :root {
+    --bg: #0d1220;
+    --surface: #151d2f;
+    --surface-2: #1b2539;
+    --line: #2a3549;
+    --text: #eef2f8;
+    --muted: #93a0b8;
+    --accent: #f2b45a;
+    --accent-ink: #24180a;
+    --live: #ff8a7a;
+    --idle: #7fb2ff;
+    --radius: 16px;
+  }
+  html[data-theme="light"] {
+    --bg: #f4f1ea;
+    --surface: #ffffff;
+    --surface-2: #f0ece2;
+    --line: #ddd6c7;
+    --text: #191d27;
+    --muted: #5f6879;
+    --accent: #b87514;
+    --accent-ink: #ffffff;
+    --live: #b63624;
+    --idle: #2f5ea8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 88px;
+  }
+  h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    margin: 0;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  .app-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px calc(14px + env(safe-area-inset-top, 0px));
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 34px; height: 34px; flex: none;
+    border-radius: 10px;
+    background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #7a3b00));
+    color: var(--accent-ink);
+    display: grid; place-items: center;
+    font-family: Georgia, serif; font-weight: 700; font-size: 18px;
+  }
+  .brand-name { font-family: Georgia, serif; font-size: 17px; line-height: 1.1; }
+  .brand-sub {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .read-badge {
+    flex: none;
+    font-size: 10px;
+    font-family: ui-monospace, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    padding: 6px 9px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+    border-radius: 999px;
+    color: var(--accent);
+    background: var(--surface);
+  }
+
+  main { max-width: 760px; margin: 0 auto; padding: 18px 16px 32px; }
+  .screen[hidden] { display: none; }
+
+  .hero h1 { font-size: 26px; line-height: 1.15; }
+  .hero p { margin: 6px 0 0; color: var(--muted); max-width: 60ch; }
+  .updated {
+    margin: 10px 0 0;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 16px 0 20px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .stat-value {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 22px; font-weight: 600;
+    display: block; line-height: 1.1;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+  .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .field-search, .select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 13px;
+    color: var(--text);
+    outline: none;
+  }
+  .field-search:focus-visible, .select:focus-visible {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .card {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .date-stub {
+    flex: none;
+    width: 76px;
+    padding: 12px 8px;
+    text-align: center;
+    background: var(--surface-2);
+    border-right: 1px dashed var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    font-family: ui-monospace, Consolas, monospace;
+  }
+  .date-stub .day { font-size: 24px; font-weight: 600; line-height: 1; }
+  .date-stub .mon { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
+  .date-stub .time { margin-top: 5px; font-size: 12px; color: var(--accent); }
+  .card-body { flex: 1; min-width: 0; padding: 12px 14px; }
+  .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .card-title { font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
+  .pill {
+    flex: none;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+  .pill.planned { color: var(--idle); }
+  .pill.live { color: var(--live); }
+  .pill.done { color: var(--muted); }
+  .card-meta { margin: 5px 0 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+  .card-note { margin: 6px 0 0; font-size: 13px; color: color-mix(in srgb, var(--text) 78%, var(--muted)); overflow-wrap: anywhere; }
+
+  .player-card { align-items: center; gap: 12px; padding: 12px 14px; }
+  .avatar {
+    flex: none;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 20%, var(--surface-2));
+    color: var(--accent);
+    display: grid; place-items: center;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  }
+  .player-main { flex: 1; min-width: 0; }
+  .player-nick { font-size: 16px; overflow-wrap: anywhere; }
+  .player-meta { margin: 3px 0 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+  .player-team {
+    display: inline-block;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 3px 6px;
+    margin-bottom: 3px;
+  }
+  .empty {
+    text-align: center;
+    padding: 36px 20px;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    color: var(--muted);
+  }
+  .empty strong { display: block; color: var(--text); font-family: Georgia, serif; font-size: 17px; margin-bottom: 4px; }
+  .empty[hidden] { display: none; }
+
+  .tabbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--surface) 96%, transparent);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+  }
+  .tab {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    background: none; border: 0;
+    border-radius: 10px;
+    padding: 7px 4px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .tab[aria-selected="true"] {
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .tab svg { width: 20px; height: 20px; }
+  .tab[aria-selected="true"] svg { color: var(--accent); }
+
+  .footer-note {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 16px 24px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (min-width: 720px) {
+    body { padding-bottom: 40px; }
+    .tabbar {
+      position: sticky;
+      bottom: 0;
+      max-width: 760px;
+      margin: 0 auto 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-bar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">А</div>
+    <div>
+      <div class="brand-name">Арена</div>
+      <div class="brand-sub">турниры · игроки</div>
+    </div>
+  </div>
+  <span class="read-badge">Только просмотр</span>
+</header>
+
+<main>
+  <section class="screen" id="screenTournaments" role="tabpanel" aria-labelledby="tabTournaments">
+    <div class="hero">
+      <h1>Расписание турниров</h1>
+      <p>Актуальная сетка от организаторов. Данные обновляет только владелец — здесь они доступны для просмотра.</p>
+      <p class="updated" id="updatedAt"></p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-value" id="statTournaments">0</span><span class="stat-label">турниров</span></div>
+      <div class="stat"><span class="stat-value" id="statPlayers">0</span><span class="stat-label">игроков</span></div>
+      <div class="stat"><span class="stat-value" id="statNext">—</span><span class="stat-label">ближайший</span></div>
+    </div>
+
+    <div class="toolbar">
+      <input class="field-search" id="searchTournaments" type="search" placeholder="Поиск по названию, игре или формату" aria-label="Поиск турниров">
+      <div class="chips" role="group" aria-label="Фильтр по статусу">
+        <button class="chip" type="button" data-status="all" aria-pressed="true">Все</button>
+        <button class="chip" type="button" data-status="planned" aria-pressed="false">Запланированы</button>
+        <button class="chip" type="button" data-status="live" aria-pressed="false">Идут</button>
+        <button class="chip" type="button" data-status="done" aria-pressed="false">Завершены</button>
+      </div>
+    </div>
+
+    <div class="list" id="tournamentList"></div>
+    <div class="empty" id="tournamentEmpty" hidden>
+      <strong>Расписание пока не опубликовано</strong>
+      Загляните позже — организаторы обновят сетку.
+    </div>
+  </section>
+
+  <section class="screen" id="screenPlayers" role="tabpanel" aria-labelledby="tabPlayers" hidden>
+    <div class="hero">
+      <h1>Список игроков</h1>
+      <p>Заявленные участники турниров: ник, команда и роль.</p>
+    </div>
+
+    <div class="toolbar">
+      <input class="field-search" id="searchPlayers" type="search" placeholder="Поиск по нику, команде или роли" aria-label="Поиск игроков">
+      <select class="select" id="filterTeam" aria-label="Фильтр по команде">
+        <option value="all">Все команды</option>
+      </select>
+    </div>
+
+    <div class="list" id="playerList"></div>
+    <div class="empty" id="playerEmpty" hidden>
+      <strong>Список игроков пуст</strong>
+      Участники появятся здесь после публикации заявок.
+    </div>
+  </section>
+</main>
+
+<p class="footer-note" id="footerNote">Данные доступны только для чтения. Изменения вносит организатор турнира.</p>
+
+<nav class="tabbar" role="tablist" aria-label="Разделы">
+  <button class="tab" type="button" id="tabTournaments" role="tab" aria-selected="true" aria-controls="screenTournaments">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    Турниры
+  </button>
+  <button class="tab" type="button" id="tabPlayers" role="tab" aria-selected="false" aria-controls="screenPlayers">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.4A5 5 0 0 1 21 19.6"/></svg>
+    Игроки
+  </button>
+</nav>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var MONTHS = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+  var MONTHS_FULL = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  var STATUS_LABEL = { planned: "Запланирован", live: "Идёт", done: "Завершён" };
+
+  var data = window.ARENA_DATA && typeof window.ARENA_DATA === "object" ? window.ARENA_DATA : null;
+  var tournaments = data && Array.isArray(data.tournaments) ? data.tournaments : [];
+  var players = data && Array.isArray(data.players) ? data.players : [];
+  var tournamentFilter = "all";
+
+  var el = function (id) { return document.getElementById(id); };
+  var esc = function (value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  };
+  var norm = function (value) { return String(value == null ? "" : value).toLowerCase().trim(); };
+
+  function parseStamp(item) {
+    var date = item.date || "";
+    var time = item.time || "00:00";
+    var stamp = Date.parse(date + "T" + (time.length === 5 ? time : "00:00"));
+    return isNaN(stamp) ? Number.MAX_SAFE_INTEGER : stamp;
+  }
+
+  function dayParts(item) {
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(item.date || "");
+    if (!match) { return { day: "—", mon: "" }; }
+    var monthIndex = Math.min(11, Math.max(0, parseInt(match[2], 10) - 1));
+    return { day: String(parseInt(match[3], 10)), mon: MONTHS[monthIndex] };
+  }
+
+  function showUpdated() {
+    var node = el("updatedAt");
+    if (!data || !data.updatedAt) {
+      node.textContent = "Дата обновления не указана";
+      return;
+    }
+    var date = new Date(data.updatedAt);
+    if (isNaN(date.getTime())) {
+      node.textContent = "Обновлено: " + data.updatedAt;
+      return;
+    }
+    node.textContent = "Обновлено " + date.getDate() + " " + MONTHS_FULL[date.getMonth()] + " " + date.getFullYear();
+  }
+
+  function renderTournaments() {
+    var search = norm(el("searchTournaments").value);
+    var items = tournaments.filter(function (item) {
+      if (tournamentFilter !== "all" && item.status !== tournamentFilter) { return false; }
+      if (!search) { return true; }
+      return (norm(item.title) + " " + norm(item.game) + " " + norm(item.format) + " " + norm(item.note)).indexOf(search) !== -1;
+    });
+
+    items.sort(function (a, b) {
+      var aDone = a.status === "done" ? 1 : 0;
+      var bDone = b.status === "done" ? 1 : 0;
+      if (aDone !== bDone) { return aDone - bDone; }
+      if (aDone && bDone) { return parseStamp(b) - parseStamp(a); }
+      return parseStamp(a) - parseStamp(b);
+    });
+
+    el("tournamentList").innerHTML = items.map(function (item) {
+      var parts = dayParts(item);
+      var status = STATUS_LABEL[item.status] ? item.status : "planned";
+      var meta = [item.game, item.format].filter(Boolean).map(esc).join(" · ");
+      return '' +
+        '<article class="card">' +
+          '<div class="date-stub">' +
+            '<span class="day">' + esc(parts.day) + '</span>' +
+            '<span class="mon">' + esc(parts.mon) + '</span>' +
+            (item.time ? '<span class="time">' + esc(item.time) + '</span>' : '') +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-head">' +
+              '<h3 class="card-title">' + esc(item.title) + '</h3>' +
+              '<span class="pill ' + status + '">' + STATUS_LABEL[status] + '</span>' +
+            '</div>' +
+            (meta ? '<p class="card-meta">' + meta + '</p>' : '') +
+            (item.note ? '<p class="card-note">' + esc(item.note) + '</p>' : '') +
+          '</div>' +
+        '</article>';
+    }).join("");
+
+    var empty = el("tournamentEmpty");
+    empty.hidden = items.length > 0;
+    empty.querySelector("strong").textContent = tournaments.length ? "Ничего не найдено" : "Расписание пока не опубликовано";
+    el("statTournaments").textContent = String(tournaments.length);
+    el("statPlayers").textContent = String(players.length);
+    updateNextStat();
+  }
+
+  function updateNextStat() {
+    var upcoming = tournaments
+      .filter(function (item) { return item.status !== "done" && item.date; })
+      .sort(function (a, b) { return parseStamp(a) - parseStamp(b); });
+    var node = el("statNext");
+    if (!upcoming.length) { node.textContent = "—"; node.title = ""; return; }
+    var parts = dayParts(upcoming[0]);
+    node.textContent = parts.day + " " + parts.mon;
+    node.title = upcoming[0].title + " — " + upcoming[0].date;
+  }
+
+  function renderPlayers() {
+    var select = el("filterTeam");
+    var teams = [];
+    players.forEach(function (player) {
+      var team = (player.team || "").trim();
+      if (team && teams.indexOf(team) === -1) { teams.push(team); }
+    });
+    teams.sort(function (a, b) { return a.localeCompare(b, "ru"); });
+    var previous = select.value;
+    select.innerHTML = '<option value="all">Все команды</option>' + teams.map(function (name) {
+      return '<option value="' + esc(name) + '">' + esc(name) + '</option>';
+    }).join("");
+    select.value = previous === "all" || teams.indexOf(previous) !== -1 ? previous : "all";
+
+    var search = norm(el("searchPlayers").value);
+    var team = select.value;
+    var items = players.filter(function (player) {
+      if (team !== "all" && (player.team || "").trim() !== team) { return false; }
+      if (!search) { return true; }
+      return (norm(player.nick) + " " + norm(player.team) + " " + norm(player.role)).indexOf(search) !== -1;
+    });
+    items.sort(function (a, b) { return String(a.nick || "").localeCompare(String(b.nick || ""), "ru"); });
+
+    el("playerList").innerHTML = items.map(function (player) {
+      var initial = (player.nick || "?").trim().charAt(0).toUpperCase() || "?";
+      var meta = [player.role, player.game].filter(Boolean).map(esc).join(" · ");
+      return '' +
+        '<article class="card player-card">' +
+          '<div class="avatar" aria-hidden="true">' + esc(initial) + '</div>' +
+          '<div class="player-main">' +
+            (player.team ? '<span class="player-team">' + esc(player.team) + '</span>' : '') +
+            '<h3 class="player-nick">' + esc(player.nick) + '</h3>' +
+            (meta ? '<p class="player-meta">' + meta + '</p>' : '') +
+          '</div>' +
+        '</article>';
+    }).join("");
+
+    var empty = el("playerEmpty");
+    empty.hidden = items.length > 0;
+    empty.querySelector("strong").textContent = players.length ? "Ничего не найдено" : "Список игроков пуст";
+  }
+
+  function switchTab(name) {
+    el("screenTournaments").hidden = name !== "tournaments";
+    el("screenPlayers").hidden = name !== "players";
+    el("tabTournaments").setAttribute("aria-selected", name === "tournaments" ? "true" : "false");
+    el("tabPlayers").setAttribute("aria-selected", name === "players" ? "true" : "false");
+    if (name === "players") { renderPlayers(); }
+  }
+
+  function applyTelegramTheme() {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (!tg) { return; }
+    try {
+      if (tg.ready) { tg.ready(); }
+      if (tg.expand) { tg.expand(); }
+      if (tg.colorScheme === "light") { document.documentElement.setAttribute("data-theme", "light"); }
+    } catch (error) { /* вне Telegram тема остаётся тёмной */ }
+  }
+
+  el("tabTournaments").addEventListener("click", function () { switchTab("tournaments"); });
+  el("tabPlayers").addEventListener("click", function () { switchTab("players"); });
+  el("searchTournaments").addEventListener("input", renderTournaments);
+  document.querySelectorAll(".chip[data-status]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      tournamentFilter = chip.getAttribute("data-status");
+      document.querySelectorAll(".chip[data-status]").forEach(function (other) {
+        other.setAttribute("aria-pressed", other === chip ? "true" : "false");
+      });
+      renderTournaments();
+    });
+  });
+  el("searchPlayers").addEventListener("input", renderPlayers);
+  el("filterTeam").addEventListener("change", renderPlayers);
+
+  if (!data) {
+    el("footerNote").textContent = "Файл data.js не найден рядом со страницей. Опубликуйте его вместе с index.html.";
+  }
+
+  applyTelegramTheme();
+  showUpdated();
+  renderTournaments();
+  renderPlayers();
+})();
+</script>
+</body>
+</html>
