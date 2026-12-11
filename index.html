@@ -586,10 +586,11 @@
     backdrop-filter: blur(12px);
   }
   .tab {
+    position: relative;
     display: flex; flex-direction: column; align-items: center; gap: 3px;
     background: none; border: 1px solid transparent;
     border-radius: 8px;
-    padding: 7px 4px;
+    padding: 12px 4px 7px;
     color: var(--muted);
     font-size: 10px;
     font-weight: 700;
@@ -603,6 +604,22 @@
   }
   .tab svg { width: 19px; height: 19px; }
   .tab[aria-selected="true"] svg { color: var(--accent); }
+
+  .tab-garland {
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    top: 2px;
+    height: 6px;
+    pointer-events: none;
+  }
+  .tab-garland .bulb {
+    top: 0;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    box-shadow: 0 0 6px 1px var(--bulb, #ffe9b3), 0 0 12px 2px var(--bulb, #ffe9b3);
+  }
 
   .footer-note {
     max-width: 760px;
@@ -1232,6 +1249,25 @@
         bulb.style.animationDuration = (2.2 + Math.random() * 1.8).toFixed(2) + "s";
         layer.appendChild(bulb);
       }
+    });
+  })();
+
+  (function makeTabGarlands() {
+    var colors = ["#ffd88a", "#8fe6ff", "#ff8fa3", "#a9ffd6", "#d6c4ff"];
+    document.querySelectorAll(".tab").forEach(function (tab, tabIndex) {
+      var strip = document.createElement("span");
+      strip.className = "tab-garland";
+      strip.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < 5; i++) {
+        var bulb = document.createElement("span");
+        bulb.className = "bulb";
+        bulb.style.left = (((i + 0.5) / 5) * 100).toFixed(2) + "%";
+        bulb.style.setProperty("--bulb", colors[(i + tabIndex) % colors.length]);
+        bulb.style.animationDelay = "-" + (Math.random() * 2.6).toFixed(2) + "s";
+        bulb.style.animationDuration = (2.2 + Math.random() * 1.4).toFixed(2) + "s";
+        strip.appendChild(bulb);
+      }
+      tab.appendChild(strip);
     });
   })();
 
