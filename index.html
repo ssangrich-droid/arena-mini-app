@@ -496,13 +496,20 @@
     return data && data.ranking && data.ranking.url ? String(data.ranking.url) : "";
   }
 
+  function parseProfiles(payload) {
+    if (Array.isArray(payload)) { return payload; }
+    if (payload && payload.data && Array.isArray(payload.data.profiles)) { return payload.data.profiles; }
+    if (payload && Array.isArray(payload.profiles)) { return payload.profiles; }
+    return [];
+  }
+
   function syncProfile(profile) {
     var url = rankingUrl();
     if (!url || !profile) { return; }
     fetch(url, { cache: "no-store" })
       .then(function (response) { return response.ok ? response.json() : { profiles: [] }; })
       .then(function (payload) {
-        var list = Array.isArray(payload) ? payload : (Array.isArray(payload.profiles) ? payload.profiles : []);
+        var list = parseProfiles(payload);
         var entry = { id: profile.id || "", nick: profile.nick, coins: profile.balance };
         var found = false;
         var next = list.map(function (item) {
@@ -513,7 +520,7 @@
         return fetch(url, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ profiles: next })
+          body: JSON.stringify({ name: "epl-ranking", data: { profiles: next } })
         });
       })
       .catch(function () { /* нет сети — рейтинг останется локальным */ });
@@ -609,6 +616,7 @@
       createdAt: new Date().toISOString()
     });
     saveProfile(profile);
+    syncProfile(profile);
     selectedSide = null;
     renderAll();
     toast("Ставка " + stake + " EPL принята");
@@ -860,6 +868,8 @@
       return;
     }
 
+    if (url && el("screenRanking").hidden) { return; }
+
     box.innerHTML = '<div class="empty"><strong>Загружаю рейтинг…</strong></div>';
     fetch(url, { cache: "no-store" })
       .then(function (response) {
@@ -867,7 +877,7 @@
         return response.json();
       })
       .then(function (payload) {
-        var list = Array.isArray(payload) ? payload : (Array.isArray(payload.profiles) ? payload.profiles : []);
+        var list = parseProfiles(payload);
         if (profile) {
           var found = false;
           list = list.map(function (row) {
@@ -887,8 +897,9 @@
   function renderAll() {
     var profile = loadProfile();
     if (profile) {
-      settleBets(profile);
+      var gained = settleBets(profile);
       profile = loadProfile();
+      if (gained > 0) { syncProfile(profile); }
     }
     var chip = el("balanceChip");
     if (profile) {
