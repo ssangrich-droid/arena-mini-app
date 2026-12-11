@@ -297,6 +297,16 @@
   .tab[aria-selected="true"] { color: var(--text); background: rgba(127, 224, 255, .09); border-color: rgba(127, 224, 255, .28); }
   .tab svg { width: 19px; height: 19px; }
   .tab[aria-selected="true"] svg { color: var(--accent); }
+  .garland { position: absolute; left: 0; right: 0; height: 14px; pointer-events: none; }
+  .garland-header { bottom: -7px; }
+  .garland::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 1px;
+    background: linear-gradient(90deg, rgba(217, 243, 255, .04), rgba(217, 243, 255, .3), rgba(217, 243, 255, .04));
+  }
+  .garland .bulb {
+    top: 2px; width: 7px; height: 7px; margin-left: -3.5px;
+    box-shadow: 0 0 8px 2px var(--bulb, #ffe9b3), 0 0 20px 4px var(--bulb, #ffe9b3);
+  }
   .tab-garland { position: absolute; left: 9px; right: 9px; top: 2px; height: 6px; pointer-events: none; }
   .tab-garland::before {
     content: ""; position: absolute; left: -3px; right: -3px; top: 2px; height: 1px;
@@ -357,6 +367,7 @@
     </div>
   </div>
   <span class="balance-chip" id="balanceChip" hidden><span id="balanceChipValue">0</span> EPL</span>
+  <div class="garland garland-header" id="garlandHeader" aria-hidden="true"></div>
 </header>
 
 <main>
@@ -385,7 +396,7 @@
   </section>
 
   <section class="screen" id="screenMatch" role="region" aria-labelledby="tabLeague" hidden>
-    <button class="back-btn" type="button" id="btnBackToLeague">← Лига</button>
+    <button class="back-btn" type="button" id="btnBackToLeague">← Ставки</button>
     <div id="matchDetail"></div>
   </section>
 
@@ -401,7 +412,7 @@
 <nav class="tabbar" role="tablist" aria-label="Разделы">
   <button class="tab" type="button" id="tabLeague" role="tab" aria-selected="true" aria-controls="screenLeague">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V7l8-4 8 4v12"/><path d="M4 19h16M8 19v-6h8v6"/></svg>
-    Лига
+    Ставки
   </button>
   <button class="tab" type="button" id="tabRanking" role="tab" aria-selected="false" aria-controls="screenRanking">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
@@ -783,7 +794,7 @@
             '<span class="bet-sum ' + cls + '">' + esc(status) + "</span>" +
           "</div>";
         }).join("")
-      : '<div class="empty"><strong>Ставок пока нет</strong>Выберите матч во вкладке «Лига».</div>';
+      : '<div class="empty"><strong>Ставок пока нет</strong>Выберите матч во вкладке «Ставки».</div>';
 
     box.innerHTML = '<section class="panel">' +
       '<div class="profile-head">' +
@@ -979,18 +990,33 @@
     var layer = el("snow");
     if (!layer) { return; }
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
-    for (var i = 0; i < 26; i++) {
+    for (var i = 0; i < 60; i++) {
       var flake = document.createElement("span");
-      var size = 2 + Math.random() * 3.4;
+      var size = 1.6 + Math.random() * 4.6;
       flake.className = "snowflake";
       flake.style.left = (Math.random() * 100).toFixed(1) + "%";
       flake.style.width = size.toFixed(1) + "px";
       flake.style.height = size.toFixed(1) + "px";
       flake.style.setProperty("--op", (0.25 + Math.random() * 0.45).toFixed(2));
       flake.style.setProperty("--drift", (Math.random() * 120 - 60).toFixed(0) + "px");
-      flake.style.animationDuration = (9 + Math.random() * 14).toFixed(1) + "s";
-      flake.style.animationDelay = "-" + (Math.random() * 20).toFixed(1) + "s";
+      flake.style.animationDuration = (8 + Math.random() * 16).toFixed(1) + "s";
+      flake.style.animationDelay = "-" + (Math.random() * 24).toFixed(1) + "s";
       layer.appendChild(flake);
+    }
+  })();
+
+  (function makeHeaderGarland() {
+    var layer = el("garlandHeader");
+    if (!layer) { return; }
+    var colors = ["#ffd88a", "#8fe6ff", "#ff8fa3", "#a9ffd6", "#d6c4ff"];
+    for (var i = 0; i < 26; i++) {
+      var bulb = document.createElement("span");
+      bulb.className = "bulb";
+      bulb.style.left = (((i + 0.5) / 26) * 100).toFixed(2) + "%";
+      bulb.style.setProperty("--bulb", colors[i % colors.length]);
+      bulb.style.animationDelay = "-" + (Math.random() * 2.6).toFixed(2) + "s";
+      bulb.style.animationDuration = (2.2 + Math.random() * 1.6).toFixed(2) + "s";
+      layer.appendChild(bulb);
     }
   })();
 
