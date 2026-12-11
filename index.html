@@ -148,6 +148,10 @@
     color: var(--text);
     text-decoration: none;
     overflow: hidden;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    user-select: none;
+    cursor: pointer;
   }
   .main-banner:hover { border-color: rgba(127, 224, 255, .65); }
   .banner-img {
@@ -452,6 +456,10 @@
     font-weight: 700;
     color: var(--accent);
   }
+  .rating-value.low { color: #ff6b6b; }
+  .rating-value.mid { color: #57e08f; }
+  .rating-value.high { color: #ffd166; text-shadow: 0 0 12px rgba(255, 209, 102, .22); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
 
   .frost-mark {
     margin-left: auto;
@@ -729,10 +737,7 @@
     </div>
 
     <div class="toolbar">
-      <input class="field-search" id="searchPlayers" type="search" placeholder="Поиск по нику, команде или роли" aria-label="Поиск игроков">
-      <select class="select" id="filterTeam" aria-label="Фильтр по команде">
-        <option value="all">Все команды</option>
-      </select>
+      <input class="field-search" id="searchPlayers" type="search" placeholder="Поиск по нику" aria-label="Поиск игроков">
     </div>
 
     <div class="list" id="playerList"></div>
@@ -898,33 +903,31 @@
     var image = banner.image
       ? '<img class="banner-img" src="' + esc(banner.image) + '" alt="">'
       : "";
-    wrap.innerHTML = '<a class="main-banner" href="' + esc(banner.url) + '" target="_blank" rel="noopener">' +
+    wrap.innerHTML = '<a class="main-banner" id="mainBannerLink" href="' + esc(banner.url) + '" target="_blank" rel="noopener">' +
       image +
       '<span class="banner-content">' +
         '<span class="banner-text">' + esc(banner.text || "Официальный канал лиги") + '</span>' +
         '<span class="banner-cta">Открыть Telegram-канал →</span>' +
       '</span>' +
     '</a>';
+
+    var link = el("mainBannerLink");
+    if (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        var tg = window.Telegram && window.Telegram.WebApp;
+        if (tg && typeof tg.openLink === "function") {
+          tg.openLink(banner.url);
+          return;
+        }
+        window.open(banner.url, "_blank", "noopener");
+      });
+    }
   }
 
   function renderPlayers() {
-    var select = el("filterTeam");
-    var teamNames = [];
-    players.forEach(function (player) {
-      var team = (player.team || "").trim();
-      if (team && teamNames.indexOf(team) === -1) { teamNames.push(team); }
-    });
-    teamNames.sort(function (a, b) { return a.localeCompare(b, "ru"); });
-    var previous = select.value;
-    select.innerHTML = '<option value="all">Все команды</option>' + teamNames.map(function (name) {
-      return '<option value="' + esc(name) + '">' + esc(name) + '</option>';
-    }).join("");
-    select.value = previous === "all" || teamNames.indexOf(previous) !== -1 ? previous : "all";
-
     var search = norm(el("searchPlayers").value);
-    var team = select.value;
     var items = players.filter(function (player) {
-      if (team !== "all" && (player.team || "").trim() !== team) { return false; }
       if (!search) { return true; }
       return (norm(player.nick) + " " + norm(player.team) + " " + norm(player.role)).indexOf(search) !== -1;
     });
@@ -932,15 +935,13 @@
 
     el("playerList").innerHTML = items.map(function (player) {
       var initial = (player.nick || "?").trim().charAt(0).toUpperCase() || "?";
-      var meta = [player.role, player.game].filter(Boolean).map(esc).join(" · ");
+      var avatar = player.avatar
+        ? '<img src="' + esc(player.avatar) + '" alt="">'
+        : esc(initial);
       return '' +
         '<article class="card player-card clickable" data-player="' + esc(player.id) + '" role="button" tabindex="0">' +
-          '<div class="avatar" aria-hidden="true">' + esc(initial) + '</div>' +
-          '<div class="player-main">' +
-            (player.team ? '<span class="player-team">' + esc(player.team) + '</span>' : '') +
-            '<h3 class="player-nick">' + esc(player.nick) + '</h3>' +
-            (meta ? '<p class="player-meta">' + meta + '</p>' : '') +
-          '</div>' +
+          '<div class="avatar" aria-hidden="true">' + avatar + '</div>' +
+          '<div class="player-main"><h3 class="player-nick">' + esc(player.nick) + '</h3></div>' +
         '</article>';
     }).join("");
 
@@ -957,6 +958,26 @@
   function formatVrs(team) {
     var value = teamVrs(team);
     return Number.isInteger(value) ? String(value) : value.toFixed(2);
+  }
+
+  function ratingClass(value) {
+    var num = Number(value);
+    if (!isFinite(num) || String(value).trim() === "") { return ""; }
+    if (num < 1) { return " low"; }
+    if (num < 1.5) { return " mid"; }
+    return " high";
+  }
+
+  function averageRating(values) {
+    var nums = [];
+    (values || []).forEach(function (value) {
+      var num = Number(value);
+      if (isFinite(num) && String(value).trim() !== "") { nums.push(num); }
+    });
+    if (!nums.length) { return null; }
+    var sum = 0;
+    for (var i = 0; i < nums.length; i++) { sum += nums[i]; }
+    return sum / nums.length;
   }
 
   function renderTeams() {
@@ -987,6 +1008,9 @@
   function renderTeamDetail(team) {
     var trophies = Array.isArray(team.trophies) ? team.trophies : [];
     var ratings = Array.isArray(team.ratings) ? team.ratings : [];
+    var overall = averageRating(ratings.map(function (row) { return row.rating; }));
+    var overallShown = overall === null ? "—" : overall.toFixed(2);
+    var overallCls = overall === null ? "" : ratingClass(overall);
     var logo = team.avatar
       ? '<img src="' + esc(team.avatar) + '" alt="">'
       : esc(initials(team.name));
@@ -1009,7 +1033,7 @@
           var shown = isFinite(value) ? value.toFixed(2) : "—";
           return '<div class="rating-row">' +
             '<span class="rating-tour">' + esc(item.tournament) + '</span>' +
-            '<span class="rating-value">' + shown + '</span>' +
+            '<span class="rating-value' + ratingClass(item.rating) + '">' + shown + '</span>' +
           '</div>';
         }).join("") + '</div>'
       : '<div class="trophy-empty">Рейтинг пока не добавлен.</div>';
@@ -1018,7 +1042,10 @@
       '<div class="team-hero">' +
         '<span class="team-logo big" aria-hidden="true">' + logo + '</span>' +
         '<h1>' + esc(team.name) + '</h1>' +
-        '<div class="team-facts"><span>VRS <b>' + esc(formatVrs(team)) + '</b></span></div>' +
+        '<div class="team-facts">' +
+          '<span>VRS <b>' + esc(formatVrs(team)) + '</b></span>' +
+          '<span>Общий рейтинг <b class="rating-value' + overallCls + '">' + overallShown + '</b></span>' +
+        '</div>' +
       '</div>' +
       '<div class="trophy-plate">Trophy</div>' +
       trophiesHtml +
@@ -1066,7 +1093,7 @@
           return '<div class="rating-row">' +
             '<span class="place">' + (index + 1) + '</span>' +
             '<span class="rating-tour">' + esc(nick || "—") + '</span>' +
-            '<span class="rating-value">' + shown + '</span>' +
+            '<span class="rating-value' + ratingClass(row.rating) + '">' + shown + '</span>' +
           '</div>';
         }).join("") + '</div>'
       : '<div class="trophy-empty">Топ игроков пока не заполнен.</div>';
@@ -1124,12 +1151,15 @@
       : '<div class="trophy-empty">Трофеев пока нет.</div>';
 
     var rows = playerTournaments(player);
+    var overall = averageRating(rows.map(function (row) { return row.rating; }));
+    var overallShown = overall === null ? "—" : overall.toFixed(2);
+    var overallCls = overall === null ? "" : ratingClass(overall);
     var ratingHtml = rows.length
       ? '<div class="rating-list">' + rows.map(function (row) {
           var value = Number(row.rating);
           return '<div class="rating-row">' +
             '<span class="rating-tour">' + esc(row.tournament) + '</span>' +
-            '<span class="rating-value">' + (isFinite(value) ? value.toFixed(2) : "—") + '</span>' +
+            '<span class="rating-value' + ratingClass(row.rating) + '">' + (isFinite(value) ? value.toFixed(2) : "—") + '</span>' +
           '</div>';
         }).join("") + '</div>'
       : '<div class="trophy-empty">Пока нет турниров с рейтингом.</div>';
@@ -1138,10 +1168,7 @@
       '<div class="team-hero">' +
         '<span class="team-logo big" aria-hidden="true">' + logo + '</span>' +
         '<h1>' + esc(player.nick) + '</h1>' +
-        '<div class="team-facts">' +
-          (player.team ? '<span>' + esc(player.team) + '</span>' : '') +
-          (player.role ? '<span>' + esc(player.role) + '</span>' : '') +
-        '</div>' +
+        '<div class="team-facts"><span>Общий рейтинг <b class="rating-value' + overallCls + '">' + overallShown + '</b></span></div>' +
       '</div>' +
       '<div class="trophy-plate">Trophy</div>' +
       trophiesHtml +
@@ -1235,7 +1262,6 @@
     });
   });
   el("searchPlayers").addEventListener("input", renderPlayers);
-  el("filterTeam").addEventListener("change", renderPlayers);
 
   (function applyTelegram() {
     var tg = window.Telegram && window.Telegram.WebApp;
