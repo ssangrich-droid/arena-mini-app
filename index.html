@@ -7,17 +7,18 @@
 <title>EPL LEAGUE — расписание турниров</title>
 <style>
   :root {
-    --bg: #050609;
-    --surface: #0b0e15;
-    --surface-2: #0f141d;
-    --line: #1b2230;
-    --text: #e9eef7;
-    --muted: #8993a5;
-    --accent: #39d3ff;
-    --accent-ink: #04121a;
+    --bg: #04070e;
+    --surface: #0a1019;
+    --surface-2: #0e1622;
+    --line: #1c2a3d;
+    --text: #eaf4ff;
+    --muted: #8ea3b8;
+    --accent: #7fe0ff;
+    --accent-ink: #03141c;
     --ok: #3ddc97;
-    --live: #ff4d5e;
-    --idle: #7aa2ff;
+    --live: #ff5c7a;
+    --idle: #8fb3ff;
+    --ice: #d9f3ff;
     --radius: 12px;
   }
   * { box-sizing: border-box; }
@@ -25,7 +26,9 @@
   body {
     background-color: var(--bg);
     background-image:
-      radial-gradient(900px 420px at 50% -12%, rgba(57, 211, 255, .10), transparent 65%),
+      radial-gradient(700px 380px at 88% -8%, rgba(217, 243, 255, .13), transparent 70%),
+      radial-gradient(900px 420px at 50% -12%, rgba(127, 224, 255, .13), transparent 65%),
+      radial-gradient(640px 320px at 8% 106%, rgba(127, 224, 255, .07), transparent 70%),
       repeating-linear-gradient(0deg, rgba(255, 255, 255, .016) 0 1px, transparent 1px 44px),
       repeating-linear-gradient(90deg, rgba(255, 255, 255, .016) 0 1px, transparent 1px 44px);
     color: var(--text);
@@ -62,11 +65,11 @@
   .brand-mark {
     width: 32px; height: 32px; flex: none;
     border-radius: 7px;
-    background: linear-gradient(140deg, var(--accent), #146f8f);
+    background: linear-gradient(140deg, var(--accent), #2b7f9e);
     color: var(--accent-ink);
     display: grid; place-items: center;
     font-weight: 900; font-size: 11px; font-style: italic; letter-spacing: .04em;
-    box-shadow: 0 0 18px rgba(57, 211, 255, .28);
+    box-shadow: 0 0 18px rgba(127, 224, 255, .28);
   }
   .brand-name {
     font-size: 16px;
@@ -82,7 +85,7 @@
     margin-top: 3px;
   }
 
-  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 32px; }
+  main { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 20px 16px 32px; }
   .screen[hidden] { display: none; }
 
   .hero h1 {
@@ -146,7 +149,7 @@
   .field-search::placeholder { color: color-mix(in srgb, var(--muted) 78%, transparent); }
   .field-search:focus-visible, .select:focus-visible {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(57, 211, 255, .18);
+    box-shadow: 0 0 0 3px rgba(127, 224, 255, .18);
   }
   .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
@@ -166,7 +169,7 @@
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-ink);
-    box-shadow: 0 0 16px rgba(57, 211, 255, .25);
+    box-shadow: 0 0 16px rgba(127, 224, 255, .25);
   }
 
   .list { display: flex; flex-direction: column; gap: 9px; }
@@ -174,7 +177,7 @@
     display: flex;
     background: linear-gradient(180deg, #0c1017, #090c12);
     border: 1px solid var(--line);
-    border-left: 2px solid rgba(57, 211, 255, .35);
+    border-left: 2px solid rgba(127, 224, 255, .35);
     border-radius: var(--radius);
     overflow: hidden;
   }
@@ -220,11 +223,11 @@
     flex: none;
     width: 42px; height: 42px;
     border-radius: 9px;
-    background: linear-gradient(160deg, rgba(57, 211, 255, .18), rgba(57, 211, 255, .04));
+    background: linear-gradient(160deg, rgba(127, 224, 255, .18), rgba(127, 224, 255, .04));
     color: var(--accent);
     display: grid; place-items: center;
     font-size: 17px; font-weight: 800;
-    border: 1px solid rgba(57, 211, 255, .35);
+    border: 1px solid rgba(127, 224, 255, .35);
   }
   .player-main { flex: 1; min-width: 0; }
   .player-nick { font-size: 16px; overflow-wrap: anywhere; }
@@ -258,7 +261,7 @@
     width: 100%;
     background: linear-gradient(180deg, #0c1017, #090c12);
     border: 1px solid var(--line);
-    border-left: 2px solid rgba(57, 211, 255, .35);
+    border-left: 2px solid rgba(127, 224, 255, .35);
     border-radius: var(--radius);
     color: inherit;
   }
@@ -269,8 +272,8 @@
     border-radius: 10px;
     overflow: hidden;
     display: grid; place-items: center;
-    background: linear-gradient(160deg, rgba(57, 211, 255, .18), rgba(57, 211, 255, .04));
-    border: 1px solid rgba(57, 211, 255, .35);
+    background: linear-gradient(160deg, rgba(127, 224, 255, .18), rgba(127, 224, 255, .04));
+    border: 1px solid rgba(127, 224, 255, .35);
     color: var(--accent);
     font-size: 18px;
     font-weight: 800;
@@ -298,7 +301,7 @@
     letter-spacing: .12em;
     margin-bottom: 14px;
   }
-  .back-btn:hover { color: var(--text); border-color: rgba(57, 211, 255, .4); }
+  .back-btn:hover { color: var(--text); border-color: rgba(127, 224, 255, .4); }
 
   .team-hero {
     display: flex;
@@ -309,7 +312,7 @@
     border: 1px solid var(--line);
     border-radius: 14px;
     background:
-      radial-gradient(300px 160px at 10% 0%, rgba(57, 211, 255, .12), transparent 70%),
+      radial-gradient(300px 160px at 10% 0%, rgba(127, 224, 255, .12), transparent 70%),
       linear-gradient(160deg, #0d121b, #090c12);
     margin-bottom: 16px;
   }
@@ -351,9 +354,9 @@
     margin-top: 24px;
     margin-bottom: 12px;
     padding: 12px 14px;
-    border: 1px solid rgba(57, 211, 255, .35);
+    border: 1px solid rgba(127, 224, 255, .35);
     border-radius: 10px;
-    background: linear-gradient(90deg, rgba(57, 211, 255, .14), rgba(57, 211, 255, .02));
+    background: linear-gradient(90deg, rgba(127, 224, 255, .14), rgba(127, 224, 255, .02));
     font-size: 14px;
     font-weight: 800;
     letter-spacing: .32em;
@@ -400,7 +403,7 @@
     font-size: 10.5px;
     letter-spacing: .06em;
     color: var(--accent);
-    border: 1px solid rgba(57, 211, 255, .28);
+    border: 1px solid rgba(127, 224, 255, .28);
     border-radius: 4px;
     padding: 3px 6px;
   }
@@ -423,6 +426,54 @@
     font-size: 13px;
     font-weight: 700;
     color: var(--accent);
+  }
+
+  .frost-mark {
+    margin-left: auto;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    color: var(--ice);
+    opacity: .6;
+  }
+  .frost-mark svg { width: 20px; height: 20px; }
+
+  .tour-photo {
+    margin-top: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #08111b;
+    aspect-ratio: 16 / 9;
+  }
+  .tour-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .snow {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .snowflake {
+    position: absolute;
+    top: -6vh;
+    border-radius: 50%;
+    background: #eaf7ff;
+    box-shadow: 0 0 6px rgba(217, 243, 255, .65);
+    animation-name: snow-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+  @keyframes snow-fall {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    12% { opacity: var(--op, .5); }
+    100% { transform: translate3d(var(--drift, 24px), 118vh, 0); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .snowflake { display: none; }
   }
 
   .tabbar {
@@ -450,8 +501,8 @@
   }
   .tab[aria-selected="true"] {
     color: var(--text);
-    background: rgba(57, 211, 255, .09);
-    border-color: rgba(57, 211, 255, .28);
+    background: rgba(127, 224, 255, .09);
+    border-color: rgba(127, 224, 255, .28);
   }
   .tab svg { width: 19px; height: 19px; }
   .tab[aria-selected="true"] svg { color: var(--accent); }
@@ -481,6 +532,8 @@
 </head>
 <body>
 
+<div class="snow" id="snow" aria-hidden="true"></div>
+
 <header class="app-bar">
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">EPL</div>
@@ -489,6 +542,9 @@
       <div class="brand-sub">esports professional league</div>
     </div>
   </div>
+  <span class="frost-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 2v20M3.4 6.8l17.2 10.4M20.6 6.8L3.4 17.2M12 5.5l-2-2M12 5.5l2-2M12 18.5l-2 2M12 18.5l2 2M6.1 8.6l-2.7-.2M6.1 15.4l-2.7.2M17.9 8.6l2.7-.2M17.9 15.4l2.7.2"/></svg>
+  </span>
 </header>
 
 <main>
@@ -669,6 +725,7 @@
             '</div>' +
             (meta ? '<p class="card-meta">' + meta + '</p>' : '') +
             (item.note ? '<p class="card-note">' + esc(item.note) + '</p>' : '') +
+            (item.photo ? '<div class="tour-photo"><img src="' + esc(item.photo) + '" alt="Кубок турнира ' + esc(item.title) + '"></div>' : '') +
           '</div>' +
         '</article>';
     }).join("");
@@ -871,6 +928,26 @@
       if (tg.ready) { tg.ready(); }
       if (tg.expand) { tg.expand(); }
     } catch (error) { /* вне Telegram страница работает автономно */ }
+  })();
+
+  (function makeSnow() {
+    var layer = el("snow");
+    if (!layer) { return; }
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+    for (var i = 0; i < 26; i++) {
+      var flake = document.createElement("span");
+      var size = 2 + Math.random() * 3.4;
+      var opacity = 0.25 + Math.random() * 0.45;
+      flake.className = "snowflake";
+      flake.style.left = (Math.random() * 100).toFixed(1) + "%";
+      flake.style.width = size.toFixed(1) + "px";
+      flake.style.height = size.toFixed(1) + "px";
+      flake.style.setProperty("--op", opacity.toFixed(2));
+      flake.style.setProperty("--drift", (Math.random() * 120 - 60).toFixed(0) + "px");
+      flake.style.animationDuration = (9 + Math.random() * 14).toFixed(1) + "s";
+      flake.style.animationDelay = "-" + (Math.random() * 20).toFixed(1) + "s";
+      layer.appendChild(flake);
+    }
   })();
 
   if (!data) {
