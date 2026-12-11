@@ -9,6 +9,7 @@ window.ARENA_DATA = {
     { "code": "EPLMAJOR", "amount": 10000 }
   ],
   "ranking": { "url": "https://api.restful-api.dev/objects/ff808181a2289a8e01a266fb46b43ba0" },
+  "api": { "url": "" },
   "matches": [
     {
       "id": "m1",
