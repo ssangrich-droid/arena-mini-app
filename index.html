@@ -476,19 +476,19 @@
     .snowflake { display: none; }
   }
 
-  .hero h1, .team-hero h1 { position: relative; padding-top: 12px; }
+  .hero h1, .team-hero h1 { position: relative; padding-top: 20px; }
   .hero h1::before, .team-hero h1::before {
     content: "";
     position: absolute;
-    left: 1px;
-    top: 0;
-    width: 220px;
-    max-width: 88%;
-    height: 10px;
-    background-image: radial-gradient(circle at 5px 7px, rgba(234, 247, 255, .95) 4px, transparent 4.6px);
-    background-size: 14px 11px;
-    background-repeat: repeat-x;
-    opacity: .8;
+    left: -6px;
+    top: -4px;
+    width: min(100%, 420px);
+    max-width: 94%;
+    height: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%2044'%20preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23ffffff'/%3E%3Cstop%20offset='.55'%20stop-color='%23f3faff'/%3E%3Cstop%20offset='1'%20stop-color='%23c6e4f8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill='url(%23g)'%20d='M0%200h320v16c-18%209-30-2-46%205-16%207-24%2015-42%209-18-6-26-14-44-8-18%206-26%2016-44%2013-18-3-26-13-44-10-18%203-26%2011-44%207-18-4-26-9-46-4V0z'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 2px 3px rgba(2, 10, 20, .55)) drop-shadow(0 0 10px rgba(180, 230, 255, .22));
     pointer-events: none;
   }
   .card-title, .team-name, .player-nick { text-shadow: 0 0 14px rgba(217, 243, 255, .18); }
