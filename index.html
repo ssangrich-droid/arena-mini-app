@@ -249,12 +249,149 @@
   .empty strong { display: block; color: var(--text); font-size: 16px; font-weight: 800; margin-bottom: 4px; }
   .empty[hidden] { display: none; }
 
+  .team-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    text-align: left;
+    width: 100%;
+    background: linear-gradient(180deg, #0c1017, #090c12);
+    border: 1px solid var(--line);
+    border-left: 2px solid rgba(57, 211, 255, .35);
+    border-radius: var(--radius);
+    color: inherit;
+  }
+  .team-card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .team-logo {
+    flex: none;
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: grid; place-items: center;
+    background: linear-gradient(160deg, rgba(57, 211, 255, .18), rgba(57, 211, 255, .04));
+    border: 1px solid rgba(57, 211, 255, .35);
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .02em;
+  }
+  .team-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .team-logo.big { width: 84px; height: 84px; border-radius: 16px; font-size: 30px; }
+  .team-main { flex: 1; min-width: 0; }
+  .team-name { font-size: 16px; font-weight: 800; overflow-wrap: anywhere; }
+  .team-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .team-chevron { color: var(--muted); flex: none; font-size: 18px; }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 11px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin-bottom: 14px;
+  }
+  .back-btn:hover { color: var(--text); border-color: rgba(57, 211, 255, .4); }
+
+  .team-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background:
+      radial-gradient(300px 160px at 10% 0%, rgba(57, 211, 255, .12), transparent 70%),
+      linear-gradient(160deg, #0d121b, #090c12);
+    margin-bottom: 16px;
+  }
+  .team-hero h1 { font-size: 24px; line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; overflow-wrap: anywhere; }
+  .team-desc { margin: 0; color: var(--muted); font-size: 13px; max-width: 60ch; }
+  .team-facts {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  }
+  .team-facts b { color: var(--accent); font-weight: 700; }
+
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 20px 0 10px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .roster-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+  .roster-nick { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+  .roster-role { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+
+  .trophy-plate {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(57, 211, 255, .35);
+    border-radius: 10px;
+    background: linear-gradient(90deg, rgba(57, 211, 255, .14), rgba(57, 211, 255, .02));
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .trophy-plate span { font-size: 10px; letter-spacing: .14em; color: var(--muted); font-weight: 600; }
+
+  .trophy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .trophy-card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); margin: 0; }
+  .trophy-photo {
+    aspect-ratio: 4 / 3;
+    background: #0a0e15;
+    display: grid;
+    place-items: center;
+    color: color-mix(in srgb, var(--muted) 70%, transparent);
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+  }
+  .trophy-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .trophy-title { padding: 8px 10px; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+  .trophy-empty {
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 20px 16px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+  }
+
   .tabbar {
     position: fixed;
     left: 0; right: 0; bottom: 0;
     z-index: 30;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 4px;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
     background: rgba(6, 8, 12, .96);
@@ -310,7 +447,7 @@
     <div class="brand-mark" aria-hidden="true">E</div>
     <div>
       <div class="brand-name">EPL League</div>
-      <div class="brand-sub">турниры · игроки</div>
+      <div class="brand-sub">турниры · игроки · команды</div>
     </div>
   </div>
 </header>
@@ -364,6 +501,24 @@
       Участники появятся здесь после публикации заявок.
     </div>
   </section>
+
+  <section class="screen" id="screenTeams" role="tabpanel" aria-labelledby="tabTeams" hidden>
+    <div class="hero">
+      <h1>Команды</h1>
+      <p>Составы лиги. Откройте команду, чтобы увидеть профиль и трофеи.</p>
+    </div>
+
+    <div class="list" id="teamList"></div>
+    <div class="empty" id="teamEmpty" hidden>
+      <strong>Команд пока нет</strong>
+      Организаторы добавят составы позже.
+    </div>
+  </section>
+
+  <section class="screen" id="screenTeam" role="tabpanel" aria-labelledby="tabTeams" hidden>
+    <button class="back-btn" type="button" id="btnBackToTeams">← Команды</button>
+    <div id="teamDetail"></div>
+  </section>
 </main>
 
 <p class="footer-note" id="footerNote">EPL League</p>
@@ -376,6 +531,10 @@
   <button class="tab" type="button" id="tabPlayers" role="tab" aria-selected="false" aria-controls="screenPlayers">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.4A5 5 0 0 1 21 19.6"/></svg>
     Игроки
+  </button>
+  <button class="tab" type="button" id="tabTeams" role="tab" aria-selected="false" aria-controls="screenTeams">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6l7-3z"/></svg>
+    Команды
   </button>
 </nav>
 
@@ -391,6 +550,7 @@
   var data = window.ARENA_DATA && typeof window.ARENA_DATA === "object" ? window.ARENA_DATA : null;
   var tournaments = data && Array.isArray(data.tournaments) ? data.tournaments : [];
   var players = data && Array.isArray(data.players) ? data.players : [];
+  var teams = data && Array.isArray(data.teams) ? data.teams : [];
   var tournamentFilter = "all";
 
   var el = function (id) { return document.getElementById(id); };
@@ -400,6 +560,13 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   };
   var norm = function (value) { return String(value == null ? "" : value).toLowerCase().trim(); };
+  var initials = function (name) {
+    var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) { return "?"; }
+    var first = parts[0].charAt(0);
+    var second = parts.length > 1 ? parts[1].charAt(0) : parts[0].charAt(1) || "";
+    return (first + second).toUpperCase();
+  };
 
   function parseStamp(item) {
     var date = item.date || "";
@@ -488,17 +655,17 @@
 
   function renderPlayers() {
     var select = el("filterTeam");
-    var teams = [];
+    var teamNames = [];
     players.forEach(function (player) {
       var team = (player.team || "").trim();
-      if (team && teams.indexOf(team) === -1) { teams.push(team); }
+      if (team && teamNames.indexOf(team) === -1) { teamNames.push(team); }
     });
-    teams.sort(function (a, b) { return a.localeCompare(b, "ru"); });
+    teamNames.sort(function (a, b) { return a.localeCompare(b, "ru"); });
     var previous = select.value;
-    select.innerHTML = '<option value="all">Все команды</option>' + teams.map(function (name) {
+    select.innerHTML = '<option value="all">Все команды</option>' + teamNames.map(function (name) {
       return '<option value="' + esc(name) + '">' + esc(name) + '</option>';
     }).join("");
-    select.value = previous === "all" || teams.indexOf(previous) !== -1 ? previous : "all";
+    select.value = previous === "all" || teamNames.indexOf(previous) !== -1 ? previous : "all";
 
     var search = norm(el("searchPlayers").value);
     var team = select.value;
@@ -528,25 +695,121 @@
     empty.querySelector("strong").textContent = players.length ? "Ничего не найдено" : "Список игроков пуст";
   }
 
-  function switchTab(name) {
+  function rosterOf(team) {
+    var target = norm(team.name);
+    return players.filter(function (player) { return norm(player.team) === target; });
+  }
+
+  function renderTeams() {
+    var sorted = teams.slice().sort(function (a, b) {
+      return String(a.name || "").localeCompare(String(b.name || ""), "ru");
+    });
+
+    el("teamList").innerHTML = sorted.map(function (team) {
+      var roster = rosterOf(team);
+      var trophies = Array.isArray(team.trophies) ? team.trophies.length : 0;
+      var logo = team.avatar
+        ? '<img src="' + esc(team.avatar) + '" alt="">'
+        : esc(initials(team.name));
+      return '' +
+        '<button class="team-card" type="button" data-team="' + esc(team.id) + '">' +
+          '<span class="team-logo" aria-hidden="true">' + logo + '</span>' +
+          '<span class="team-main">' +
+            '<span class="team-name">' + esc(team.name) + '</span>' +
+            '<span class="team-meta">' + roster.length + ' игроков · ' + trophies + ' трофеев</span>' +
+          '</span>' +
+          '<span class="team-chevron" aria-hidden="true">›</span>' +
+        '</button>';
+    }).join("");
+
+    var empty = el("teamEmpty");
+    empty.hidden = sorted.length > 0;
+  }
+
+  function renderTeamDetail(team) {
+    var roster = rosterOf(team);
+    var trophies = Array.isArray(team.trophies) ? team.trophies : [];
+    var logo = team.avatar
+      ? '<img src="' + esc(team.avatar) + '" alt="">'
+      : esc(initials(team.name));
+
+    var rosterHtml = roster.length
+      ? roster.map(function (player) {
+          return '<div class="roster-row">' +
+            '<span class="roster-nick">' + esc(player.nick) + '</span>' +
+            '<span class="roster-role">' + esc([player.role, player.game].filter(Boolean).join(" · ")) + '</span>' +
+          '</div>';
+        }).join("")
+      : '<div class="trophy-empty">Состав пока не указан.</div>';
+
+    var trophiesHtml = trophies.length
+      ? '<div class="trophy-grid">' + trophies.map(function (trophy) {
+          var photo = trophy.photo
+            ? '<img src="' + esc(trophy.photo) + '" alt="' + esc(trophy.title) + '">'
+            : 'Фото не добавлено';
+          return '<figure class="trophy-card">' +
+            '<div class="trophy-photo">' + photo + '</div>' +
+            '<figcaption class="trophy-title">' + esc(trophy.title) + '</figcaption>' +
+          '</figure>';
+        }).join("") + '</div>'
+      : '<div class="trophy-empty">Кубков пока нет. Организаторы добавят их позже.</div>';
+
+    el("teamDetail").innerHTML = '' +
+      '<div class="team-hero">' +
+        '<span class="team-logo big" aria-hidden="true">' + logo + '</span>' +
+        '<h1>' + esc(team.name) + '</h1>' +
+        (team.description ? '<p class="team-desc">' + esc(team.description) + '</p>' : '') +
+        '<div class="team-facts">' +
+          '<span><b>' + roster.length + '</b> игроков</span>' +
+          '<span><b>' + trophies.length + '</b> трофеев</span>' +
+        '</div>' +
+      '</div>' +
+      '<h2 class="section-title">Состав</h2>' +
+      rosterHtml +
+      '<div class="trophy-plate">Trophy <span>' + trophies.length + '</span></div>' +
+      trophiesHtml;
+
+    document.title = team.name + " — EPL LEAGUE";
+  }
+
+  function showScreen(name) {
     el("screenTournaments").hidden = name !== "tournaments";
     el("screenPlayers").hidden = name !== "players";
-    el("tabTournaments").setAttribute("aria-selected", name === "tournaments" ? "true" : "false");
-    el("tabPlayers").setAttribute("aria-selected", name === "players" ? "true" : "false");
+    el("screenTeams").hidden = name !== "teams";
+    el("screenTeam").hidden = name !== "team";
+    ["Tournaments", "Players", "Teams"].forEach(function (key) {
+      el("tab" + key).setAttribute("aria-selected", key.toLowerCase() === name ? "true" : "false");
+    });
+  }
+
+  function goTab(name) {
     if (name === "players") { renderPlayers(); }
+    if (name === "teams") { renderTeams(); }
+    showScreen(name);
+    document.title = "EPL LEAGUE — расписание турниров";
   }
 
-  function applyTelegramTheme() {
-    var tg = window.Telegram && window.Telegram.WebApp;
-    if (!tg) { return; }
-    try {
-      if (tg.ready) { tg.ready(); }
-      if (tg.expand) { tg.expand(); }
-    } catch (error) { /* вне Telegram страница работает автономно */ }
+  function openTeam(id) {
+    var team = teams.find(function (entry) { return entry.id === id; });
+    if (!team) { goTab("teams"); return; }
+    renderTeamDetail(team);
+    showScreen("team");
   }
 
-  el("tabTournaments").addEventListener("click", function () { switchTab("tournaments"); });
-  el("tabPlayers").addEventListener("click", function () { switchTab("players"); });
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      goTab(tab.id.replace("tab", "").toLowerCase());
+    });
+  });
+
+  el("teamList").addEventListener("click", function (event) {
+    var card = event.target.closest("[data-team]");
+    if (!card) { return; }
+    openTeam(card.getAttribute("data-team"));
+  });
+
+  el("btnBackToTeams").addEventListener("click", function () { goTab("teams"); });
+
   el("searchTournaments").addEventListener("input", renderTournaments);
   document.querySelectorAll(".chip[data-status]").forEach(function (chip) {
     chip.addEventListener("click", function () {
@@ -560,14 +823,24 @@
   el("searchPlayers").addEventListener("input", renderPlayers);
   el("filterTeam").addEventListener("change", renderPlayers);
 
+  (function applyTelegram() {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (!tg) { return; }
+    try {
+      if (tg.ready) { tg.ready(); }
+      if (tg.expand) { tg.expand(); }
+    } catch (error) { /* вне Telegram страница работает автономно */ }
+  })();
+
   if (!data) {
     el("footerNote").textContent = "Файл data.js не найден рядом со страницей. Опубликуйте его вместе с index.html.";
   }
 
-  applyTelegramTheme();
   showUpdated();
   renderTournaments();
   renderPlayers();
+  renderTeams();
+  showScreen("tournaments");
 })();
 </script>
 </body>
