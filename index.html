@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050609">
-<title>EPL LEAGUE — расписание турниров</title>
+<meta name="theme-color" content="#04070e">
+<title>EPL LEAGUE — ставки</title>
 <style>
   :root {
     --bg: #04070e;
@@ -15,9 +15,9 @@
     --muted: #8ea3b8;
     --accent: #7fe0ff;
     --accent-ink: #03141c;
-    --ok: #3ddc97;
-    --live: #ff5c7a;
-    --idle: #8fb3ff;
+    --ok: #57e08f;
+    --live: #ff6b6b;
+    --gold: #ffd166;
     --ice: #d9f3ff;
     --radius: 12px;
   }
@@ -28,7 +28,6 @@
     background-image:
       radial-gradient(700px 380px at 88% -8%, rgba(217, 243, 255, .13), transparent 70%),
       radial-gradient(900px 420px at 50% -12%, rgba(127, 224, 255, .13), transparent 65%),
-      radial-gradient(640px 320px at 8% 106%, rgba(127, 224, 255, .07), transparent 70%),
       repeating-linear-gradient(0deg, rgba(255, 255, 255, .016) 0 1px, transparent 1px 44px),
       repeating-linear-gradient(90deg, rgba(255, 255, 255, .016) 0 1px, transparent 1px 44px);
     color: var(--text);
@@ -36,25 +35,15 @@
     font-size: 15px;
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 88px;
+    padding-bottom: 92px;
   }
-  h1, h2, h3 {
-    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-    font-weight: 800;
-    letter-spacing: -.01em;
-    margin: 0;
-  }
+  h1, h2, h3 { font-family: "Segoe UI", system-ui, Arial, sans-serif; font-weight: 800; margin: 0; letter-spacing: -.01em; }
   button, input, select { font: inherit; color: inherit; }
   button { cursor: pointer; }
 
   .app-bar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 13px 16px calc(13px + env(safe-area-inset-top, 0px));
     padding-top: calc(13px + env(safe-area-inset-top, 0px));
     background: color-mix(in srgb, #05070b 92%, transparent);
@@ -63,626 +52,237 @@
   }
   .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-mark {
-    width: 32px; height: 32px; flex: none;
-    border-radius: 7px;
+    width: 34px; height: 34px; flex: none; border-radius: 7px;
     background: linear-gradient(140deg, var(--accent), #2b7f9e);
     color: var(--accent-ink);
     display: grid; place-items: center;
     font-weight: 900; font-size: 11px; font-style: italic; letter-spacing: .04em;
     box-shadow: 0 0 18px rgba(127, 224, 255, .28);
   }
-  .brand-name {
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: .10em;
-    line-height: 1.05;
-    text-transform: uppercase;
-  }
+  .brand-name { font-size: 16px; font-weight: 800; letter-spacing: .10em; line-height: 1.05; text-transform: uppercase; }
   .brand-sub {
-    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-    font-size: 9px; letter-spacing: .18em; text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 3px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 3px;
   }
+  .balance-chip {
+    flex: none;
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid rgba(127, 224, 255, .35);
+    border-radius: 999px;
+    background: rgba(127, 224, 255, .07);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .balance-chip[hidden] { display: none; }
 
   main { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 20px 16px 32px; }
   .screen[hidden] { display: none; }
 
-  .hero h1 {
-    font-size: 22px;
-    line-height: 1.12;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-  }
+  .hero h1 { font-size: 22px; line-height: 1.12; text-transform: uppercase; letter-spacing: .04em; }
   .hero p { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
   .updated {
-    margin: 8px 0 0;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 10px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 18px 0 18px;
-  }
-  .stat {
-    background: linear-gradient(180deg, var(--surface-2), var(--surface));
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 12px 11px;
-    position: relative;
-  }
-  .stat::before {
-    content: "";
-    position: absolute;
-    left: 12px; right: 12px; top: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), transparent);
-    opacity: .7;
-  }
-  .stat-value {
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 23px; font-weight: 700;
-    display: block; line-height: 1.1;
-  }
-  .stat-label {
-    display: block; margin-top: 2px;
-    font-size: 9.5px; color: var(--muted);
-    text-transform: uppercase; letter-spacing: .14em;
+    margin: 8px 0 0; font-family: ui-monospace, Consolas, monospace;
+    font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
   }
 
   .main-banner {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0 0 16px;
-    padding: 12px 14px;
-    border: 1px solid rgba(127, 224, 255, .35);
-    border-radius: 12px;
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 0 16px; padding: 12px 14px;
+    border: 1px solid rgba(127, 224, 255, .35); border-radius: 12px;
     background: linear-gradient(135deg, rgba(127, 224, 255, .12), rgba(20, 40, 60, .2));
-    color: var(--text);
-    text-decoration: none;
-    overflow: hidden;
-    touch-action: manipulation;
-    -webkit-touch-callout: none;
-    user-select: none;
-    cursor: pointer;
+    color: var(--text); text-decoration: none; overflow: hidden;
+    touch-action: manipulation; -webkit-touch-callout: none; user-select: none;
   }
-  .main-banner:hover { border-color: rgba(127, 224, 255, .65); }
-  .banner-img {
-    width: 56px;
-    height: 56px;
-    border-radius: 10px;
-    object-fit: cover;
-    flex: none;
-  }
+  .banner-img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex: none; }
   .banner-content { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .banner-text { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
   .banner-cta { font-size: 11px; color: var(--accent); letter-spacing: .04em; }
 
-  .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-  .field-search, .select {
-    width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 11px 13px;
-    color: var(--text);
+  .stake-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 12px; margin-bottom: 16px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  }
+  .stake-bar label { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  .stake-input {
+    width: 92px; padding: 8px 10px;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px;
+    font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 700;
     outline: none;
   }
-  .field-search::placeholder { color: color-mix(in srgb, var(--muted) 78%, transparent); }
-  .field-search:focus-visible, .select:focus-visible {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(127, 224, 255, .18);
-  }
-  .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
+  .stake-input:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(127, 224, 255, .16); }
   .chip {
-    flex: none;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--muted);
-    border-radius: 6px;
-    padding: 7px 11px;
-    font-size: 10.5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .08em;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
+    border-radius: 6px; padding: 6px 10px; font-size: 11px; font-weight: 700;
   }
-  .chip[aria-pressed="true"] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-    box-shadow: 0 0 16px rgba(127, 224, 255, .25);
-  }
+  .chip:hover { color: var(--text); border-color: rgba(127, 224, 255, .4); }
 
-  .list { display: flex; flex-direction: column; gap: 9px; }
-  .card {
-    display: flex;
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .match {
     background: linear-gradient(180deg, #0c1017, #090c12);
     border: 1px solid var(--line);
     border-left: 2px solid rgba(127, 224, 255, .35);
     border-radius: var(--radius);
-    overflow: hidden;
+    padding: 12px 14px;
   }
-  .card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
-  .date-stub {
-    flex: none;
-    width: 74px;
-    padding: 12px 8px;
-    text-align: center;
-    background: #0e131c;
-    border-right: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-    font-family: ui-monospace, Consolas, monospace;
+  .match-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .match-date {
+    font-family: ui-monospace, Consolas, monospace; font-size: 10px;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
   }
-  .date-stub .day { font-size: 25px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
-  .date-stub .mon { font-size: 9.5px; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
-  .date-stub .time { margin-top: 6px; font-size: 11.5px; color: var(--accent); letter-spacing: .04em; }
-  .card-body { flex: 1; min-width: 0; padding: 12px 14px; }
-  .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .card-title { font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; letter-spacing: -.005em; }
   .pill {
-    flex: none;
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .09em;
-    padding: 4px 7px;
-    border-radius: 4px;
-    border: 1px solid currentColor;
-    white-space: nowrap;
+    font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em;
+    padding: 4px 7px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap;
   }
-  .pill.planned { color: var(--idle); background: rgba(122, 162, 255, .07); }
-  .pill.live { color: var(--live); background: rgba(255, 77, 94, .08); }
-  .pill.done { color: var(--muted); background: rgba(137, 147, 165, .06); }
-  .card-meta { margin: 5px 0 0; color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
-  .card-note { margin: 6px 0 0; font-size: 12.5px; color: color-mix(in srgb, var(--text) 74%, var(--muted)); overflow-wrap: anywhere; }
+  .pill.open { color: var(--ok); background: rgba(87, 224, 143, .08); }
+  .pill.finished { color: var(--muted); background: rgba(142, 163, 184, .06); }
+  .match-teams { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .match-team { font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }
+  .match-vs { color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 11px; }
+  .odds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .odd {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; border-radius: 8px;
+    border: 1px solid rgba(127, 224, 255, .3);
+    background: rgba(127, 224, 255, .06);
+    color: var(--text); font-size: 13px; font-weight: 700;
+  }
+  .odd:hover { border-color: var(--accent); background: rgba(127, 224, 255, .12); }
+  .odd[disabled] { opacity: .5; cursor: default; }
+  .odd b { font-family: ui-monospace, Consolas, monospace; color: var(--accent); font-size: 12px; }
+  .my-bet {
+    margin: 10px 0 0; font-size: 12px; color: var(--muted);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .my-bet b { color: var(--text); }
+  .match-result { margin: 10px 0 0; font-size: 13px; font-weight: 700; }
+  .match-result.win { color: var(--ok); }
+  .match-result.lose { color: var(--live); }
 
-  .player-card { align-items: center; gap: 12px; padding: 12px 14px; }
-  .avatar {
-    flex: none;
-    width: 42px; height: 42px;
-    border-radius: 9px;
-    background: linear-gradient(160deg, rgba(127, 224, 255, .18), rgba(127, 224, 255, .04));
-    color: var(--accent);
-    display: grid; place-items: center;
-    font-size: 17px; font-weight: 800;
-    border: 1px solid rgba(127, 224, 255, .35);
-  }
-  .player-main { flex: 1; min-width: 0; }
-  .player-nick { font-size: 16px; overflow-wrap: anywhere; }
-  .player-meta { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
-  .player-team {
-    display: inline-block;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 3px 6px;
-    margin-bottom: 4px;
-  }
   .empty {
-    text-align: center;
-    padding: 36px 20px;
-    border: 1px dashed var(--line);
-    border-radius: var(--radius);
-    color: var(--muted);
+    text-align: center; padding: 36px 20px;
+    border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted);
   }
   .empty strong { display: block; color: var(--text); font-size: 16px; font-weight: 800; margin-bottom: 4px; }
-  .empty[hidden] { display: none; }
 
-  .team-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    text-align: left;
-    width: 100%;
-    background: linear-gradient(180deg, #0c1017, #090c12);
-    border: 1px solid var(--line);
-    border-left: 2px solid rgba(127, 224, 255, .35);
-    border-radius: var(--radius);
-    color: inherit;
+  .panel {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px; margin-bottom: 12px;
   }
-  .team-card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
-  .team-logo {
-    flex: none;
-    width: 48px; height: 48px;
-    border-radius: 10px;
-    overflow: hidden;
-    display: grid; place-items: center;
+  .panel h2 { font-size: 18px; text-transform: uppercase; letter-spacing: .04em; }
+  .panel p { color: var(--muted); font-size: 13px; margin: 8px 0 14px; }
+  .field {
+    width: 100%; padding: 11px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--surface-2); outline: none;
+  }
+  .field:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(127, 224, 255, .16); }
+  .btn {
+    border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+    padding: 11px 14px; font-weight: 700; font-size: 14px;
+  }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn-block { width: 100%; }
+  .btn-ghost { background: transparent; color: var(--muted); }
+  .hint { font-size: 11px; color: var(--muted); margin: 10px 0 0; }
+
+  .profile-head {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .avatar {
+    width: 56px; height: 56px; flex: none; border-radius: 12px;
     background: linear-gradient(160deg, rgba(127, 224, 255, .18), rgba(127, 224, 255, .04));
-    border: 1px solid rgba(127, 224, 255, .35);
-    color: var(--accent);
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: .02em;
+    color: var(--accent); border: 1px solid rgba(127, 224, 255, .35);
+    display: grid; place-items: center; font-size: 20px; font-weight: 800;
   }
-  .team-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .team-logo.big { width: 84px; height: 84px; border-radius: 16px; font-size: 30px; }
-  .team-main { flex: 1; min-width: 0; }
-  .team-name { font-size: 16px; font-weight: 800; overflow-wrap: anywhere; }
-  .team-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .team-chevron { color: var(--muted); flex: none; font-size: 18px; }
-
-  .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: none;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 7px 11px;
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .12em;
+  .profile-nick { font-size: 18px; font-weight: 800; overflow-wrap: anywhere; }
+  .profile-sub { font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .coins {
+    display: flex; align-items: baseline; gap: 8px;
+    padding: 14px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 209, 102, .12), rgba(127, 224, 255, .05));
+    border: 1px solid rgba(255, 209, 102, .3);
     margin-bottom: 14px;
   }
-  .back-btn:hover { color: var(--text); border-color: rgba(127, 224, 255, .4); }
+  .coins b { font-family: ui-monospace, Consolas, monospace; font-size: 26px; color: var(--gold); }
+  .coins span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
 
-  .team-hero {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 18px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background:
-      radial-gradient(300px 160px at 10% 0%, rgba(127, 224, 255, .12), transparent 70%),
-      linear-gradient(160deg, #0d121b, #090c12);
-    margin-bottom: 16px;
-  }
-  .team-hero h1 { font-size: 24px; line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; overflow-wrap: anywhere; }
-  .team-desc { margin: 0; color: var(--muted); font-size: 13px; max-width: 60ch; }
-  .team-facts {
-    display: flex; gap: 16px; flex-wrap: wrap;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-  }
-  .team-facts b { color: var(--accent); font-weight: 700; }
-
-  .section-title {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 20px 0 10px;
-  }
-  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-
-  .roster-row {
+  .bet-row {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 10px 12px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    margin-bottom: 6px;
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); margin-bottom: 6px;
   }
-  .roster-nick { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
-  .roster-role { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+  .bet-main { min-width: 0; }
+  .bet-title { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+  .bet-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .bet-sum { font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .bet-sum.win { color: var(--ok); }
+  .bet-sum.lose { color: var(--live); }
+  .bet-sum.wait { color: var(--muted); }
 
-  .trophy-plate {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 24px;
-    margin-bottom: 12px;
-    padding: 12px 14px;
-    border: 1px solid rgba(127, 224, 255, .35);
-    border-radius: 10px;
-    background: linear-gradient(90deg, rgba(127, 224, 255, .14), rgba(127, 224, 255, .02));
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: .32em;
-    text-transform: uppercase;
-    color: var(--accent);
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(6, 8, 12, .96); border-top: 1px solid var(--line);
+    backdrop-filter: blur(12px);
   }
-  .trophy-plate span { font-size: 10px; letter-spacing: .14em; color: var(--muted); font-weight: 600; }
-
-  .trophy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-  .trophy-card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); margin: 0; }
-  .trophy-photo {
-    aspect-ratio: 4 / 3;
-    background: #0a0e15;
-    display: grid;
-    place-items: center;
-    color: color-mix(in srgb, var(--muted) 70%, transparent);
-    font-size: 9px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    border-bottom: 1px solid var(--line);
+  .tab {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    background: none; border: 1px solid transparent; border-radius: 8px;
+    padding: 12px 4px 7px;
+    color: var(--muted); font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em;
   }
-  .trophy-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .trophy-title { padding: 8px 10px; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
-  .trophy-empty {
-    border: 1px dashed var(--line);
-    border-radius: 10px;
-    padding: 20px 16px;
-    color: var(--muted);
-    font-size: 12px;
-    text-align: center;
+  .tab[aria-selected="true"] { color: var(--text); background: rgba(127, 224, 255, .09); border-color: rgba(127, 224, 255, .28); }
+  .tab svg { width: 19px; height: 19px; }
+  .tab[aria-selected="true"] svg { color: var(--accent); }
+  .tab-garland { position: absolute; left: 9px; right: 9px; top: 2px; height: 6px; pointer-events: none; }
+  .tab-garland::before {
+    content: ""; position: absolute; left: -3px; right: -3px; top: 2px; height: 1px;
+    background: linear-gradient(90deg, rgba(217, 243, 255, .04), rgba(217, 243, 255, .32), rgba(217, 243, 255, .04));
+  }
+  .bulb {
+    position: absolute; top: 0; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
+    background: var(--bulb, #ffe9b3);
+    box-shadow: 0 0 6px 1px var(--bulb, #ffe9b3), 0 0 12px 2px var(--bulb, #ffe9b3);
+    opacity: .55; animation: twinkle 2.6s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .45; transform: scale(.86); }
+    50% { opacity: 1; transform: scale(1.06); }
   }
 
-  .team-rank {
-    flex: none;
-    width: 16px;
-    text-align: center;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .vrs-badge {
-    flex: none;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 10.5px;
-    letter-spacing: .06em;
-    color: var(--accent);
-    border: 1px solid rgba(127, 224, 255, .28);
-    border-radius: 4px;
-    padding: 3px 6px;
-  }
-  .rating-plate { margin-top: 22px; }
-  .rating-list { display: flex; flex-direction: column; gap: 6px; }
-  .rating-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 12px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-  .rating-tour { font-size: 13px; overflow-wrap: anywhere; }
-  .rating-value {
-    flex: none;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .rating-value.low { color: #ff6b6b; }
-  .rating-value.mid { color: #57e08f; }
-  .rating-value.high { color: #ffd166; text-shadow: 0 0 12px rgba(255, 209, 102, .22); }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
-
-  .frost-mark {
-    margin-left: auto;
-    width: 26px;
-    height: 26px;
-    display: grid;
-    place-items: center;
-    color: var(--ice);
-    opacity: .6;
-  }
-  .frost-mark svg { width: 20px; height: 20px; }
-
-  .tour-photo {
-    margin-top: 10px;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: #08111b;
-    aspect-ratio: 16 / 9;
-  }
-  .tour-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .snow {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    overflow: hidden;
-  }
+  .snow { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
   .snowflake {
-    position: absolute;
-    top: -6vh;
-    border-radius: 50%;
-    background: #eaf7ff;
+    position: absolute; top: -6vh; border-radius: 50%; background: #eaf7ff;
     box-shadow: 0 0 6px rgba(217, 243, 255, .65);
-    animation-name: snow-fall;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    will-change: transform;
+    animation-name: snow-fall; animation-timing-function: linear; animation-iteration-count: infinite;
   }
   @keyframes snow-fall {
     0% { transform: translate3d(0, 0, 0); opacity: 0; }
     12% { opacity: var(--op, .5); }
     100% { transform: translate3d(var(--drift, 24px), 118vh, 0); opacity: 0; }
   }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 92px; transform: translate(-50%, 12px);
+    background: var(--text); color: var(--bg); border-radius: 10px;
+    padding: 9px 14px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+    z-index: 60; max-width: calc(100vw - 32px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
   @media (prefers-reduced-motion: reduce) {
-    .snowflake { display: none; }
+    .snowflake, .bulb { display: none; }
+    .toast { transition: none; }
   }
-
-  .hero h1, .team-hero h1 { position: relative; padding-top: 20px; }
-  .hero h1::before, .team-hero h1::before {
-    content: "";
-    position: absolute;
-    left: -6px;
-    top: -4px;
-    width: min(100%, 420px);
-    max-width: 94%;
-    height: 22px;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%2044'%20preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23ffffff'/%3E%3Cstop%20offset='.55'%20stop-color='%23f3faff'/%3E%3Cstop%20offset='1'%20stop-color='%23c6e4f8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill='url(%23g)'%20d='M0%200h320v16c-18%209-30-2-46%205-16%207-24%2015-42%209-18-6-26-14-44-8-18%206-26%2016-44%2013-18-3-26-13-44-10-18%203-26%2011-44%207-18-4-26-9-46-4V0z'/%3E%3C/svg%3E");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    filter: drop-shadow(0 2px 3px rgba(2, 10, 20, .55)) drop-shadow(0 0 10px rgba(180, 230, 255, .22));
-    pointer-events: none;
-  }
-  .card-title, .team-name, .player-nick { text-shadow: 0 0 14px rgba(217, 243, 255, .18); }
-
-  .garland {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 14px;
-    overflow: visible;
-    pointer-events: none;
-  }
-  .garland-top { bottom: -7px; }
-  .garland-bottom { top: -7px; }
-  .garland::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 6px;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(217, 243, 255, .04), rgba(217, 243, 255, .32), rgba(217, 243, 255, .04));
-  }
-  .bulb {
-    position: absolute;
-    top: 2px;
-    width: 7px;
-    height: 7px;
-    margin-left: -3.5px;
-    border-radius: 50%;
-    background: var(--bulb, #ffe9b3);
-    box-shadow: 0 0 8px 2px var(--bulb, #ffe9b3), 0 0 20px 4px var(--bulb, #ffe9b3);
-    opacity: .55;
-    animation: twinkle 2.8s ease-in-out infinite;
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: .45; transform: scale(.86); }
-    50% { opacity: 1; transform: scale(1.06); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bulb { animation: none; opacity: .85; }
-  }
-
-  .card.clickable { cursor: pointer; }
-  .card.clickable:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .detail-photo {
-    margin-bottom: 14px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: #08111b;
-    aspect-ratio: 16 / 9;
-  }
-  .detail-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .result-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 12px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    margin-bottom: 6px;
-  }
-  .place {
-    flex: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    display: grid;
-    place-items: center;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--accent);
-    background: rgba(127, 224, 255, .08);
-    border: 1px solid rgba(127, 224, 255, .3);
-  }
-  .place.second { color: var(--idle); border-color: rgba(143, 179, 255, .3); background: rgba(143, 179, 255, .07); }
-  .place.third { color: var(--muted); border-color: var(--line); background: rgba(142, 163, 184, .06); }
-  .result-team { font-size: 13px; overflow-wrap: anywhere; }
-
-  .tabbar {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 30;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
-    background: rgba(6, 8, 12, .96);
-    border-top: 1px solid var(--line);
-    backdrop-filter: blur(12px);
-  }
-  .tab {
-    position: relative;
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    background: none; border: 1px solid transparent;
-    border-radius: 8px;
-    padding: 12px 4px 7px;
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .1em;
-  }
-  .tab[aria-selected="true"] {
-    color: var(--text);
-    background: rgba(127, 224, 255, .09);
-    border-color: rgba(127, 224, 255, .28);
-  }
-  .tab svg { width: 19px; height: 19px; }
-  .tab[aria-selected="true"] svg { color: var(--accent); }
-
-  .tab-garland {
-    position: absolute;
-    left: 9px;
-    right: 9px;
-    top: 2px;
-    height: 6px;
-    pointer-events: none;
-  }
-  .tab-garland::before {
-    content: "";
-    position: absolute;
-    left: -3px;
-    right: -3px;
-    top: 2px;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(217, 243, 255, .04), rgba(217, 243, 255, .32), rgba(217, 243, 255, .04));
-  }
-  .tab-garland .bulb {
-    top: 0;
-    width: 4px;
-    height: 4px;
-    margin-left: -2px;
-    box-shadow: 0 0 6px 1px var(--bulb, #ffe9b3), 0 0 12px 2px var(--bulb, #ffe9b3);
-  }
-
-  .footer-note {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0 16px 24px;
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-  }
-
   @media (min-width: 720px) {
     body { padding-bottom: 40px; }
-    .tabbar {
-      position: sticky;
-      bottom: 0;
-      max-width: 760px;
-      margin: 0 auto 16px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-    }
+    .tabbar { position: sticky; bottom: 0; max-width: 760px; margin: 0 auto 16px; border: 1px solid var(--line); border-radius: 10px; }
   }
 </style>
 </head>
@@ -698,115 +298,69 @@
       <div class="brand-sub">esports professional league</div>
     </div>
   </div>
-  <span class="frost-mark" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 2v20M3.4 6.8l17.2 10.4M20.6 6.8L3.4 17.2M12 5.5l-2-2M12 5.5l2-2M12 18.5l-2 2M12 18.5l2 2M6.1 8.6l-2.7-.2M6.1 15.4l-2.7.2M17.9 8.6l2.7-.2M17.9 15.4l2.7.2"/></svg>
-  </span>
-  <div class="garland garland-top" id="garlandTop" aria-hidden="true"></div>
+  <span class="balance-chip" id="balanceChip" hidden><span id="balanceChipValue">0</span> EPL</span>
 </header>
 
 <main>
-  <section class="screen" id="screenTournaments" role="tabpanel" aria-labelledby="tabTournaments">
+  <section class="screen" id="screenLeague" role="tabpanel" aria-labelledby="tabLeague">
     <div class="hero">
-      <h1>Расписание турниров</h1>
-      <p class="updated" id="updatedAt"></p>
+      <h1>Ставки на матчи</h1>
+      <p>Выбирайте исход, ставьте EPL COINS и следите за результатами.</p>
     </div>
 
     <div id="mainBannerWrap"></div>
 
-    <div class="toolbar">
-      <input class="field-search" id="searchTournaments" type="search" placeholder="Поиск по названию, игре или формату" aria-label="Поиск турниров">
-      <div class="chips" role="group" aria-label="Фильтр по статусу">
-        <button class="chip" type="button" data-status="all" aria-pressed="true">Все</button>
-        <button class="chip" type="button" data-status="planned" aria-pressed="false">Запланированы</button>
-        <button class="chip" type="button" data-status="live" aria-pressed="false">Идут</button>
-        <button class="chip" type="button" data-status="done" aria-pressed="false">Завершены</button>
-      </div>
+    <div class="stake-bar">
+      <label for="stakeAmount">Ставка</label>
+      <input class="stake-input" id="stakeAmount" type="number" min="10" step="10" value="50" inputmode="numeric" aria-label="Сумма ставки">
+      <button class="chip" type="button" data-stake="10">10</button>
+      <button class="chip" type="button" data-stake="50">50</button>
+      <button class="chip" type="button" data-stake="100">100</button>
+      <span class="hint" style="margin:0 0 0 auto;">1 EPL = 1 ставка</span>
     </div>
 
-    <div class="list" id="tournamentList"></div>
-    <div class="empty" id="tournamentEmpty" hidden>
-      <strong>Расписание пока не опубликовано</strong>
-      Загляните позже — организаторы обновят сетку.
+    <div class="list" id="matchList"></div>
+    <div class="empty" id="matchEmpty" hidden>
+      <strong>Матчей пока нет</strong>
+      Организаторы добавят их позже.
     </div>
   </section>
 
-  <section class="screen" id="screenPlayers" role="tabpanel" aria-labelledby="tabPlayers" hidden>
+  <section class="screen" id="screenMe" role="tabpanel" aria-labelledby="tabMe" hidden>
     <div class="hero">
-      <h1>Список игроков</h1>
-      <p>Заявленные участники турниров: ник, команда и роль.</p>
+      <h1>Me</h1>
+      <p>Профиль, баланс EPL COINS и история ставок.</p>
     </div>
 
-    <div class="toolbar">
-      <input class="field-search" id="searchPlayers" type="search" placeholder="Поиск по нику" aria-label="Поиск игроков">
-    </div>
-
-    <div class="list" id="playerList"></div>
-    <div class="empty" id="playerEmpty" hidden>
-      <strong>Список игроков пуст</strong>
-      Участники появятся здесь после публикации заявок.
-    </div>
-  </section>
-
-  <section class="screen" id="screenTeams" role="tabpanel" aria-labelledby="tabTeams" hidden>
-    <div class="hero">
-      <h1>Команды</h1>
-      <p>Рейтинг команд по VRS. Откройте команду, чтобы увидеть трофеи и результаты турниров.</p>
-    </div>
-
-    <div class="list" id="teamList"></div>
-    <div class="empty" id="teamEmpty" hidden>
-      <strong>Команд пока нет</strong>
-      Организаторы добавят составы позже.
-    </div>
-  </section>
-
-  <section class="screen" id="screenTeam" role="tabpanel" aria-labelledby="tabTeams" hidden>
-    <button class="back-btn" type="button" id="btnBackToTeams">← Команды</button>
-    <div id="teamDetail"></div>
-  </section>
-
-  <section class="screen" id="screenTournament" role="region" aria-labelledby="tabTournaments" hidden>
-    <button class="back-btn" type="button" id="btnBackToTournaments">← Турниры</button>
-    <div id="tournamentDetail"></div>
-  </section>
-
-  <section class="screen" id="screenPlayer" role="region" aria-labelledby="tabPlayers" hidden>
-    <button class="back-btn" type="button" id="btnBackToPlayers">← Игроки</button>
-    <div id="playerDetail"></div>
+    <div id="meContent"></div>
   </section>
 </main>
 
-<p class="footer-note" id="footerNote">EPL League</p>
-
 <nav class="tabbar" role="tablist" aria-label="Разделы">
-  <button class="tab" type="button" id="tabTournaments" role="tab" aria-selected="true" aria-controls="screenTournaments">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-    Турниры
+  <button class="tab" type="button" id="tabLeague" role="tab" aria-selected="true" aria-controls="screenLeague">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V7l8-4 8 4v12"/><path d="M4 19h16M8 19v-6h8v6"/></svg>
+    Лига
   </button>
-  <button class="tab" type="button" id="tabPlayers" role="tab" aria-selected="false" aria-controls="screenPlayers">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.4A5 5 0 0 1 21 19.6"/></svg>
-    Игроки
-  </button>
-  <button class="tab" type="button" id="tabTeams" role="tab" aria-selected="false" aria-controls="screenTeams">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6l7-3z"/></svg>
-    Команды
+  <button class="tab" type="button" id="tabMe" role="tab" aria-selected="false" aria-controls="screenMe">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+    Me
   </button>
 </nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
 <script>
 (function () {
   "use strict";
 
+  var PROFILE_KEY = "epl-profile-v1";
+  var START_BALANCE = 1000;
   var MONTHS = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
-  var MONTHS_FULL = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
-  var STATUS_LABEL = { planned: "Запланирован", live: "Идёт", done: "Завершён" };
 
   var data = window.ARENA_DATA && typeof window.ARENA_DATA === "object" ? window.ARENA_DATA : null;
-  var tournaments = data && Array.isArray(data.tournaments) ? data.tournaments : [];
-  var players = data && Array.isArray(data.players) ? data.players : [];
-  var teams = data && Array.isArray(data.teams) ? data.teams : [];
-  var tournamentFilter = "all";
+  var matches = data && Array.isArray(data.matches) ? data.matches : [];
+  var banner = data && data.banner ? data.banner : null;
 
   var el = function (id) { return document.getElementById(id); };
   var esc = function (value) {
@@ -814,95 +368,138 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   };
-  var norm = function (value) { return String(value == null ? "" : value).toLowerCase().trim(); };
-  var initials = function (name) {
-    var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+
+  function toast(message) {
+    var node = el("toast");
+    node.textContent = message;
+    node.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { node.classList.remove("show"); }, 2600);
+  }
+
+  function loadProfile() {
+    try {
+      var raw = localStorage.getItem(PROFILE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (error) { return null; }
+  }
+
+  function saveProfile(profile) {
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (error) { /* профиль останется в памяти */ }
+  }
+
+  function telegramUser() {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) { return tg.initDataUnsafe.user; }
+    try {
+      var params = new URLSearchParams(String(location.hash || "").replace(/^#/, ""));
+      var raw = params.get("tgWebAppData");
+      if (!raw) { return null; }
+      var data = new URLSearchParams(raw);
+      var userJson = data.get("user");
+      return userJson ? JSON.parse(userJson) : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function nickOf(user) {
+    if (user.username) { return "@" + user.username; }
+    return [user.first_name, user.last_name].filter(Boolean).join(" ") || "player";
+  }
+
+  function initials(nick) {
+    var parts = String(nick || "").replace("@", "").trim().split(/[\s_]+/).filter(Boolean);
     if (!parts.length) { return "?"; }
-    var first = parts[0].charAt(0);
-    var second = parts.length > 1 ? parts[1].charAt(0) : parts[0].charAt(1) || "";
-    return (first + second).toUpperCase();
-  };
-
-  function parseStamp(item) {
-    var date = item.date || "";
-    var time = item.time || "00:00";
-    var stamp = Date.parse(date + "T" + (time.length === 5 ? time : "00:00"));
-    return isNaN(stamp) ? Number.MAX_SAFE_INTEGER : stamp;
+    return (parts[0].charAt(0) + (parts.length > 1 ? parts[1].charAt(0) : parts[0].charAt(1) || "")).toUpperCase();
   }
 
-  function dayParts(item) {
-    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(item.date || "");
-    if (!match) { return { day: "—", mon: "" }; }
-    var monthIndex = Math.min(11, Math.max(0, parseInt(match[2], 10) - 1));
-    return { day: String(parseInt(match[3], 10)), mon: MONTHS[monthIndex] };
+  function register(nick) {
+    var profile = { nick: nick, balance: START_BALANCE, bets: [], createdAt: new Date().toISOString() };
+    saveProfile(profile);
+    settleBets(profile);
+    renderAll();
+    toast("Профиль создан: " + nick);
   }
 
-  function showUpdated() {
-    var node = el("updatedAt");
-    if (!data || !data.updatedAt) {
-      node.textContent = "Дата обновления не указана";
-      return;
-    }
-    var date = new Date(data.updatedAt);
-    if (isNaN(date.getTime())) {
-      node.textContent = "Обновлено: " + data.updatedAt;
-      return;
-    }
-    node.textContent = "Обновлено " + date.getDate() + " " + MONTHS_FULL[date.getMonth()] + " " + date.getFullYear();
-  }
-
-  function renderTournaments() {
-    var search = norm(el("searchTournaments").value);
-    var items = tournaments.filter(function (item) {
-      if (tournamentFilter !== "all" && item.status !== tournamentFilter) { return false; }
-      if (!search) { return true; }
-      return (norm(item.title) + " " + norm(item.game) + " " + norm(item.format) + " " + norm(item.note)).indexOf(search) !== -1;
+  function settleBets(profile) {
+    if (!profile || !Array.isArray(profile.bets)) { return 0; }
+    var gained = 0;
+    var changed = false;
+    profile.bets.forEach(function (bet) {
+      if (bet.settled) { return; }
+      var match = matches.find(function (item) { return item.id === bet.matchId; });
+      if (!match || match.status !== "finished" || !match.result) { return; }
+      bet.settled = true;
+      bet.won = bet.pick === match.result;
+      if (bet.won) {
+        bet.payout = Math.round(bet.stake * bet.coef);
+        profile.balance += bet.payout;
+        gained += bet.payout;
+      } else {
+        bet.payout = 0;
+      }
+      changed = true;
     });
+    if (changed) {
+      saveProfile(profile);
+      if (gained > 0) { toast("Ставки рассчитаны: +" + gained + " EPL"); }
+    }
+    return gained;
+  }
 
-    items.sort(function (a, b) {
-      var aDone = a.status === "done" ? 1 : 0;
-      var bDone = b.status === "done" ? 1 : 0;
-      if (aDone !== bDone) { return aDone - bDone; }
-      if (aDone && bDone) { return parseStamp(b) - parseStamp(a); }
-      return parseStamp(a) - parseStamp(b);
+  function matchById(id) {
+    return matches.find(function (item) { return item.id === id; });
+  }
+
+  function betFor(profile, matchId) {
+    if (!profile || !Array.isArray(profile.bets)) { return null; }
+    return profile.bets.find(function (bet) { return bet.matchId === matchId; });
+  }
+
+  function formatDate(match) {
+    var parsed = /^(\d{4})-(\d{2})-(\d{2})$/.exec(match.date || "");
+    var date = parsed ? parseInt(parsed[3], 10) + " " + MONTHS[Math.min(11, parseInt(parsed[2], 10) - 1)] : "";
+    return [date, match.time].filter(Boolean).join(" · ");
+  }
+
+  function stakeValue() {
+    var value = parseInt(el("stakeAmount").value, 10);
+    return isFinite(value) && value > 0 ? value : 0;
+  }
+
+  function placeBet(matchId, side) {
+    var profile = loadProfile();
+    if (!profile) { toast("Сначала зарегистрируйтесь во вкладке Me"); switchTab("me"); return; }
+    var match = matchById(matchId);
+    if (!match || match.status !== "open") { toast("Ставки на этот матч закрыты"); return; }
+    if (betFor(profile, matchId)) { toast("Вы уже поставили на этот матч"); return; }
+    var stake = stakeValue();
+    if (!stake) { toast("Укажите сумму ставки"); return; }
+    if (stake > profile.balance) { toast("Недостаточно EPL COINS"); return; }
+    if (stake < 10) { toast("Минимальная ставка — 10 EPL"); return; }
+
+    var coef = Number(side === "a" ? match.coefA : match.coefB) || 2;
+    profile.balance -= stake;
+    profile.bets.push({
+      matchId: matchId,
+      pick: side,
+      stake: stake,
+      coef: coef,
+      settled: false,
+      won: false,
+      payout: 0,
+      createdAt: new Date().toISOString()
     });
-
-    el("tournamentList").innerHTML = items.map(function (item) {
-      var parts = dayParts(item);
-      var status = STATUS_LABEL[item.status] ? item.status : "planned";
-      var meta = [item.game, item.format].filter(Boolean).map(esc).join(" · ");
-      return '' +
-        '<article class="card clickable" data-tour="' + esc(item.id) + '" role="button" tabindex="0">' +
-          '<div class="date-stub">' +
-            '<span class="day">' + esc(parts.day) + '</span>' +
-            '<span class="mon">' + esc(parts.mon) + '</span>' +
-            (item.time ? '<span class="time">' + esc(item.time) + '</span>' : '') +
-          '</div>' +
-          '<div class="card-body">' +
-            '<div class="card-head">' +
-              '<h3 class="card-title">' + esc(item.title) + '</h3>' +
-              '<span class="pill ' + status + '">' + STATUS_LABEL[status] + '</span>' +
-            '</div>' +
-            (meta ? '<p class="card-meta">' + meta + '</p>' : '') +
-            (item.note ? '<p class="card-note">' + esc(item.note) + '</p>' : '') +
-            (item.photo ? '<div class="tour-photo"><img src="' + esc(item.photo) + '" alt="Кубок турнира ' + esc(item.title) + '"></div>' : '') +
-          '</div>' +
-        '</article>';
-    }).join("");
-
-    var empty = el("tournamentEmpty");
-    empty.hidden = items.length > 0;
-    empty.querySelector("strong").textContent = tournaments.length ? "Ничего не найдено" : "Расписание пока не опубликовано";
+    saveProfile(profile);
+    renderAll();
+    toast("Ставка " + stake + " EPL принята");
   }
 
   function renderBanner() {
     var wrap = el("mainBannerWrap");
-    if (!wrap) { return; }
-    var banner = data && data.banner ? data.banner : null;
     if (!banner || !banner.url) { wrap.innerHTML = ""; return; }
-    var image = banner.image
-      ? '<img class="banner-img" src="' + esc(banner.image) + '" alt="">'
-      : "";
+    var image = banner.image ? '<img class="banner-img" src="' + esc(banner.image) + '" alt="">' : "";
     wrap.innerHTML = '<a class="main-banner" id="mainBannerLink" href="' + esc(banner.url) + '" target="_blank" rel="noopener">' +
       image +
       '<span class="banner-content">' +
@@ -910,367 +507,179 @@
         '<span class="banner-cta">Открыть Telegram-канал →</span>' +
       '</span>' +
     '</a>';
-
     var link = el("mainBannerLink");
     if (link) {
       link.addEventListener("click", function (event) {
         event.preventDefault();
         var tg = window.Telegram && window.Telegram.WebApp;
-        if (tg && typeof tg.openLink === "function") {
-          tg.openLink(banner.url);
-          return;
-        }
+        if (tg && typeof tg.openLink === "function") { tg.openLink(banner.url); return; }
         window.open(banner.url, "_blank", "noopener");
       });
     }
   }
 
-  function renderPlayers() {
-    var search = norm(el("searchPlayers").value);
-    var items = players.filter(function (player) {
-      if (!search) { return true; }
-      return (norm(player.nick) + " " + norm(player.team) + " " + norm(player.role)).indexOf(search) !== -1;
+  function renderMatches() {
+    var profile = loadProfile();
+    var sorted = matches.slice().sort(function (a, b) {
+      var aOpen = a.status === "open" ? 0 : 1;
+      var bOpen = b.status === "open" ? 0 : 1;
+      if (aOpen !== bOpen) { return aOpen - bOpen; }
+      if (aOpen === 0) { return String(a.date + a.time).localeCompare(String(b.date + b.time)); }
+      return String(b.date + b.time).localeCompare(String(a.date + a.time));
     });
-    items.sort(function (a, b) { return String(a.nick || "").localeCompare(String(b.nick || ""), "ru"); });
 
-    el("playerList").innerHTML = items.map(function (player) {
-      var initial = (player.nick || "?").trim().charAt(0).toUpperCase() || "?";
-      var avatar = player.avatar
-        ? '<img src="' + esc(player.avatar) + '" alt="">'
-        : esc(initial);
-      return '' +
-        '<article class="card player-card clickable" data-player="' + esc(player.id) + '" role="button" tabindex="0">' +
-          '<div class="avatar" aria-hidden="true">' + avatar + '</div>' +
-          '<div class="player-main"><h3 class="player-nick">' + esc(player.nick) + '</h3></div>' +
-        '</article>';
+    el("matchList").innerHTML = sorted.map(function (match) {
+      var finished = match.status === "finished";
+      var bet = betFor(profile, match.id);
+      var coefA = Number(match.coefA) || 2;
+      var coefB = Number(match.coefB) || 2;
+      var odds = finished
+        ? '<p class="match-result ' + (bet ? (bet.won ? "win" : "lose") : "") + '">' +
+            "Результат: " + esc(match.result === "a" ? match.teamA : match.teamB) +
+            (bet ? (bet.won ? " · ваш прогноз сыграл +" + bet.payout + " EPL" : " · ставка не сыграла") : "") +
+          "</p>"
+        : '<div class="odds">' +
+            '<button class="odd" type="button" data-bet="' + esc(match.id) + '" data-side="a"' + (bet ? " disabled" : "") + '>' +
+              "<span>" + esc(match.teamA) + "</span><b>×" + coefA.toFixed(2) + "</b>" +
+            "</button>" +
+            '<button class="odd" type="button" data-bet="' + esc(match.id) + '" data-side="b"' + (bet ? " disabled" : "") + '>' +
+              "<span>" + esc(match.teamB) + "</span><b>×" + coefB.toFixed(2) + "</b>" +
+            "</button>" +
+          "</div>" +
+          (bet
+            ? '<p class="my-bet">Ваша ставка: <b>' + bet.stake + " EPL на " +
+              esc(bet.pick === "a" ? match.teamA : match.teamB) + "</b> · коэффициент " + Number(bet.coef).toFixed(2) + "</p>"
+            : '<p class="my-bet">Ставка принимается до начала матча.</p>');
+
+      return '<article class="match">' +
+        '<div class="match-head">' +
+          '<span class="match-date">' + esc(formatDate(match)) + "</span>" +
+          '<span class="pill ' + (finished ? "finished" : "open") + '">' + (finished ? "Завершён" : "Приём ставок") + "</span>" +
+        "</div>" +
+        '<div class="match-teams">' +
+          '<span class="match-team">' + esc(match.teamA) + "</span>" +
+          '<span class="match-vs">VS</span>' +
+          '<span class="match-team">' + esc(match.teamB) + "</span>" +
+        "</div>" +
+        odds +
+      "</article>";
     }).join("");
 
-    var empty = el("playerEmpty");
-    empty.hidden = items.length > 0;
-    empty.querySelector("strong").textContent = players.length ? "Ничего не найдено" : "Список игроков пуст";
+    el("matchEmpty").hidden = sorted.length > 0;
   }
 
-  function teamVrs(team) {
-    var value = Number(team && team.vrs);
-    return isFinite(value) ? value : 0;
-  }
+  function renderMe() {
+    var profile = loadProfile();
+    var box = el("meContent");
+    if (!profile) {
+      var tgUser = telegramUser();
+      var tgBlock = tgUser
+        ? '<button class="btn btn-primary btn-block" type="button" id="btnTgRegister">Войти как ' + esc(nickOf(tgUser)) + "</button>" +
+          '<p class="hint">Ник берётся из вашего Telegram-аккаунта.</p>'
+        : '<p class="hint">Откройте приложение в Telegram, чтобы войти по аккаунту, или введите ник вручную.</p>' +
+          '<input class="field" id="nickInput" type="text" maxlength="32" placeholder="Ваш ник" aria-label="Ваш ник">' +
+          '<button class="btn btn-primary btn-block" type="button" id="btnManualRegister" style="margin-top:10px;">Зарегистрироваться</button>';
 
-  function formatVrs(team) {
-    var value = teamVrs(team);
-    return Number.isInteger(value) ? String(value) : value.toFixed(2);
-  }
+      box.innerHTML = '<section class="panel">' +
+        '<h2>Регистрация</h2>' +
+        "<p>Создайте профиль, чтобы получать " + START_BALANCE + " EPL COINS и делать ставки.</p>" +
+        tgBlock +
+      "</section>";
+      return;
+    }
 
-  function ratingClass(value) {
-    var num = Number(value);
-    if (!isFinite(num) || String(value).trim() === "") { return ""; }
-    if (num < 1) { return " low"; }
-    if (num < 1.5) { return " mid"; }
-    return " high";
-  }
-
-  function averageRating(values) {
-    var nums = [];
-    (values || []).forEach(function (value) {
-      var num = Number(value);
-      if (isFinite(num) && String(value).trim() !== "") { nums.push(num); }
-    });
-    if (!nums.length) { return null; }
-    var sum = 0;
-    for (var i = 0; i < nums.length; i++) { sum += nums[i]; }
-    return sum / nums.length;
-  }
-
-  function renderTeams() {
-    var sorted = teams.slice().sort(function (a, b) {
-      var diff = teamVrs(b) - teamVrs(a);
-      if (diff) { return diff; }
-      return String(a.name || "").localeCompare(String(b.name || ""), "ru");
-    });
-
-    el("teamList").innerHTML = sorted.map(function (team, index) {
-      var logo = team.avatar
-        ? '<img src="' + esc(team.avatar) + '" alt="">'
-        : esc(initials(team.name));
-      return '' +
-        '<button class="team-card" type="button" data-team="' + esc(team.id) + '">' +
-          '<span class="team-rank">' + (index + 1) + '</span>' +
-          '<span class="team-logo" aria-hidden="true">' + logo + '</span>' +
-          '<span class="team-main"><span class="team-name">' + esc(team.name) + '</span></span>' +
-          '<span class="vrs-badge">VRS ' + esc(formatVrs(team)) + '</span>' +
-          '<span class="team-chevron" aria-hidden="true">›</span>' +
-        '</button>';
-    }).join("");
-
-    var empty = el("teamEmpty");
-    empty.hidden = sorted.length > 0;
-  }
-
-  function renderTeamDetail(team) {
-    var trophies = Array.isArray(team.trophies) ? team.trophies : [];
-    var ratings = Array.isArray(team.ratings) ? team.ratings : [];
-    var overall = averageRating(ratings.map(function (row) { return row.rating; }));
-    var overallShown = overall === null ? "—" : overall.toFixed(2);
-    var overallCls = overall === null ? "" : ratingClass(overall);
-    var logo = team.avatar
-      ? '<img src="' + esc(team.avatar) + '" alt="">'
-      : esc(initials(team.name));
-
-    var trophiesHtml = trophies.length
-      ? '<div class="trophy-grid">' + trophies.map(function (trophy) {
-          var photo = trophy.photo
-            ? '<img src="' + esc(trophy.photo) + '" alt="' + esc(trophy.title) + '">'
-            : 'Фото не добавлено';
-          return '<figure class="trophy-card">' +
-            '<div class="trophy-photo">' + photo + '</div>' +
-            '<figcaption class="trophy-title">' + esc(trophy.title) + '</figcaption>' +
-          '</figure>';
-        }).join("") + '</div>'
-      : '<div class="trophy-empty">Кубков пока нет. Организаторы добавят их позже.</div>';
-
-    var ratingsHtml = ratings.length
-      ? '<div class="rating-list">' + ratings.map(function (item) {
-          var value = Number(item.rating);
-          var shown = isFinite(value) ? value.toFixed(2) : "—";
-          return '<div class="rating-row">' +
-            '<span class="rating-tour">' + esc(item.tournament) + '</span>' +
-            '<span class="rating-value' + ratingClass(item.rating) + '">' + shown + '</span>' +
-          '</div>';
-        }).join("") + '</div>'
-      : '<div class="trophy-empty">Рейтинг пока не добавлен.</div>';
-
-    el("teamDetail").innerHTML = '' +
-      '<div class="team-hero">' +
-        '<span class="team-logo big" aria-hidden="true">' + logo + '</span>' +
-        '<h1>' + esc(team.name) + '</h1>' +
-        '<div class="team-facts">' +
-          '<span>VRS <b>' + esc(formatVrs(team)) + '</b></span>' +
-          '<span>Общий рейтинг <b class="rating-value' + overallCls + '">' + overallShown + '</b></span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="trophy-plate">Trophy</div>' +
-      trophiesHtml +
-      '<div class="trophy-plate rating-plate">Tournament rating</div>' +
-      ratingsHtml;
-
-    document.title = team.name + " — EPL LEAGUE";
-  }
-
-  function formatTournamentDate(item) {
-    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(item.date || "");
-    if (!match) { return ""; }
-    var month = MONTHS_FULL[Math.min(11, Math.max(0, parseInt(match[2], 10) - 1))];
-    return parseInt(match[3], 10) + " " + month + " " + match[1] + (item.time ? ", " + item.time : "");
-  }
-
-  function renderTournamentDetail(item) {
-    var status = STATUS_LABEL[item.status] ? item.status : "planned";
-    var results = item.results || {};
-    var places = [
-      { label: "1", cls: "", team: results.first },
-      { label: "2", cls: "second", team: results.second },
-      { label: "3", cls: "third", team: results.third }
-    ].filter(function (row) { return row.team; });
-
-    var resultsHtml = places.length
-      ? places.map(function (row) {
-          return '<div class="result-row">' +
-            '<span class="place ' + row.cls + '">' + row.label + '</span>' +
-            '<span class="result-team">' + esc(row.team) + '</span>' +
-          '</div>';
+    var bets = Array.isArray(profile.bets) ? profile.bets.slice().reverse() : [];
+    var history = bets.length
+      ? bets.map(function (bet) {
+          var match = matchById(bet.matchId);
+          var title = match ? match.teamA + " — " + match.teamB : "Матч удалён";
+          var pick = match ? (bet.pick === "a" ? match.teamA : match.teamB) : "—";
+          var status = bet.settled
+            ? (bet.won ? "Выигрыш +" + bet.payout : "Проигрыш")
+            : "Ожидает результата";
+          var cls = bet.settled ? (bet.won ? "win" : "lose") : "wait";
+          return '<div class="bet-row">' +
+            '<div class="bet-main">' +
+              '<div class="bet-title">' + esc(title) + "</div>" +
+              '<div class="bet-sub">' + esc(pick) + " · " + bet.stake + " EPL · ×" + Number(bet.coef).toFixed(2) + "</div>" +
+            "</div>" +
+            '<span class="bet-sum ' + cls + '">' + esc(status) + "</span>" +
+          "</div>";
         }).join("")
-      : '<div class="trophy-empty">Результаты пока не добавлены.</div>';
+      : '<div class="empty"><strong>Ставок пока нет</strong>Выберите матч во вкладке «Лига».</div>';
 
-    var top = Array.isArray(item.top) ? item.top : [];
-    var topHtml = top.length
-      ? '<div class="rating-list">' + top.map(function (row, index) {
-          var value = Number(row.rating);
-          var shown = isFinite(value) ? value.toFixed(2) : "—";
-          var nick = row.nick || "";
-          if (!nick && row.playerId) {
-            var found = players.find(function (entry) { return entry.id === row.playerId; });
-            nick = found ? found.nick : "";
-          }
-          return '<div class="rating-row">' +
-            '<span class="place">' + (index + 1) + '</span>' +
-            '<span class="rating-tour">' + esc(nick || "—") + '</span>' +
-            '<span class="rating-value' + ratingClass(row.rating) + '">' + shown + '</span>' +
-          '</div>';
-        }).join("") + '</div>'
-      : '<div class="trophy-empty">Топ игроков пока не заполнен.</div>';
-
-    el("tournamentDetail").innerHTML = '' +
-      (item.photo ? '<div class="detail-photo"><img src="' + esc(item.photo) + '" alt="Кубок турнира ' + esc(item.title) + '"></div>' : '') +
-      '<div class="team-hero">' +
-        '<h1>' + esc(item.title) + '</h1>' +
-        (item.game || item.format ? '<div class="team-facts"><span>' + esc([item.game, item.format].filter(Boolean).join(" · ")) + '</span></div>' : '') +
-        (item.note ? '<p class="team-desc">' + esc(item.note) + '</p>' : '') +
-        '<div class="team-facts"><span>' + esc(formatTournamentDate(item)) + '</span><span class="pill ' + status + '">' + STATUS_LABEL[status] + '</span></div>' +
-      '</div>' +
-      '<h2 class="section-title">Результаты</h2>' +
-      resultsHtml +
-      '<div class="trophy-plate rating-plate">Top 5 players</div>' +
-      topHtml;
-
-    document.title = item.title + " — EPL LEAGUE";
+    box.innerHTML = '<section class="panel">' +
+      '<div class="profile-head">' +
+        '<div class="avatar">' + esc(initials(profile.nick)) + "</div>" +
+        "<div><div class=\"profile-nick\">" + esc(profile.nick) + "</div>" +
+        '<div class="profile-sub">Профиль игрока</div></div>' +
+      "</div>" +
+      '<div class="coins"><b>' + profile.balance + "</b><span>EPL COINS</span></div>" +
+      "<p>Баланс хранится на этом устройстве.</p>" +
+      '<button class="btn btn-ghost btn-block" type="button" id="btnLogout">Выйти из профиля</button>' +
+    "</section>" +
+    '<section class="panel"><h2>Ставки</h2><div style="margin-top:12px;">' + history + "</div></section>";
   }
 
-  function openTournament(id) {
-    var item = tournaments.find(function (entry) { return entry.id === id; });
-    if (!item) { goTab("tournaments"); return; }
-    renderTournamentDetail(item);
-    showScreen("tournament");
+  function renderAll() {
+    var profile = loadProfile();
+    if (profile) {
+      settleBets(profile);
+      profile = loadProfile();
+    }
+    var chip = el("balanceChip");
+    if (profile) {
+      chip.hidden = false;
+      el("balanceChipValue").textContent = profile.balance;
+    } else {
+      chip.hidden = true;
+    }
+    renderMatches();
+    renderMe();
   }
 
-  function playerTournaments(player) {
-    var rows = [];
-    tournaments.forEach(function (item) {
-      var entries = Array.isArray(item.top) ? item.top : [];
-      var entry = entries.find(function (row) {
-        return row.playerId === player.id || (!row.playerId && row.nick === player.nick);
-      });
-      if (entry) { rows.push({ tournament: item.title, rating: entry.rating, date: item.date || "" }); }
-    });
-    rows.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
-    return rows;
+  function switchTab(name) {
+    el("screenLeague").hidden = name !== "league";
+    el("screenMe").hidden = name !== "me";
+    el("tabLeague").setAttribute("aria-selected", name === "league" ? "true" : "false");
+    el("tabMe").setAttribute("aria-selected", name === "me" ? "true" : "false");
+    if (name === "me") { renderMe(); }
+    if (name === "league") { renderMatches(); }
   }
 
-  function renderPlayerDetail(player) {
-    var trophies = Array.isArray(player.trophies) ? player.trophies : [];
-    var logo = player.avatar ? '<img src="' + esc(player.avatar) + '" alt="">' : esc(initials(player.nick));
+  el("tabLeague").addEventListener("click", function () { switchTab("league"); });
+  el("tabMe").addEventListener("click", function () { switchTab("me"); });
 
-    var trophiesHtml = trophies.length
-      ? '<div class="trophy-grid">' + trophies.map(function (trophy) {
-          var photo = trophy.photo
-            ? '<img src="' + esc(trophy.photo) + '" alt="' + esc(trophy.title) + '">'
-            : 'Фото не добавлено';
-          return '<figure class="trophy-card">' +
-            '<div class="trophy-photo">' + photo + '</div>' +
-            '<figcaption class="trophy-title">' + esc(trophy.title) + '</figcaption>' +
-          '</figure>';
-        }).join("") + '</div>'
-      : '<div class="trophy-empty">Трофеев пока нет.</div>';
-
-    var rows = playerTournaments(player);
-    var overall = averageRating(rows.map(function (row) { return row.rating; }));
-    var overallShown = overall === null ? "—" : overall.toFixed(2);
-    var overallCls = overall === null ? "" : ratingClass(overall);
-    var ratingHtml = rows.length
-      ? '<div class="rating-list">' + rows.map(function (row) {
-          var value = Number(row.rating);
-          return '<div class="rating-row">' +
-            '<span class="rating-tour">' + esc(row.tournament) + '</span>' +
-            '<span class="rating-value' + ratingClass(row.rating) + '">' + (isFinite(value) ? value.toFixed(2) : "—") + '</span>' +
-          '</div>';
-        }).join("") + '</div>'
-      : '<div class="trophy-empty">Пока нет турниров с рейтингом.</div>';
-
-    el("playerDetail").innerHTML = '' +
-      '<div class="team-hero">' +
-        '<span class="team-logo big" aria-hidden="true">' + logo + '</span>' +
-        '<h1>' + esc(player.nick) + '</h1>' +
-        '<div class="team-facts"><span>Общий рейтинг <b class="rating-value' + overallCls + '">' + overallShown + '</b></span></div>' +
-      '</div>' +
-      '<div class="trophy-plate">Trophy</div>' +
-      trophiesHtml +
-      '<div class="trophy-plate rating-plate">Tournament rating</div>' +
-      ratingHtml;
-
-    document.title = player.nick + " — EPL LEAGUE";
-  }
-
-  function openPlayer(id) {
-    var player = players.find(function (entry) { return entry.id === id; });
-    if (!player) { goTab("players"); return; }
-    renderPlayerDetail(player);
-    showScreen("player");
-  }
-
-  function showScreen(name) {
-    el("screenTournaments").hidden = name !== "tournaments";
-    el("screenPlayers").hidden = name !== "players";
-    el("screenTeams").hidden = name !== "teams";
-    el("screenTeam").hidden = name !== "team";
-    el("screenTournament").hidden = name !== "tournament";
-    el("screenPlayer").hidden = name !== "player";
-    ["Tournaments", "Players", "Teams"].forEach(function (key) {
-      el("tab" + key).setAttribute("aria-selected", key.toLowerCase() === name ? "true" : "false");
-    });
-  }
-
-  function goTab(name) {
-    if (name === "players") { renderPlayers(); }
-    if (name === "teams") { renderTeams(); }
-    showScreen(name);
-    document.title = "EPL LEAGUE — расписание турниров";
-  }
-
-  function openTeam(id) {
-    var team = teams.find(function (entry) { return entry.id === id; });
-    if (!team) { goTab("teams"); return; }
-    renderTeamDetail(team);
-    showScreen("team");
-  }
-
-  document.querySelectorAll(".tab").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      goTab(tab.id.replace("tab", "").toLowerCase());
-    });
+  el("matchList").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-bet]");
+    if (!button) { return; }
+    placeBet(button.getAttribute("data-bet"), button.getAttribute("data-side"));
   });
 
-  el("teamList").addEventListener("click", function (event) {
-    var card = event.target.closest("[data-team]");
-    if (!card) { return; }
-    openTeam(card.getAttribute("data-team"));
+  el("meContent").addEventListener("click", function (event) {
+    if (event.target.id === "btnTgRegister") {
+      var user = telegramUser();
+      if (user) { register(nickOf(user)); }
+      return;
+    }
+    if (event.target.id === "btnManualRegister") {
+      var nick = (el("nickInput").value || "").trim();
+      if (!nick) { toast("Введите ник"); return; }
+      register(nick);
+      return;
+    }
+    if (event.target.id === "btnLogout") {
+      try { localStorage.removeItem(PROFILE_KEY); } catch (error) { /* игнорируем */ }
+      renderAll();
+      toast("Вы вышли из профиля");
+    }
   });
 
-  el("btnBackToTeams").addEventListener("click", function () { goTab("teams"); });
-  el("btnBackToTournaments").addEventListener("click", function () { goTab("tournaments"); });
-  el("btnBackToPlayers").addEventListener("click", function () { goTab("players"); });
-
-  el("tournamentList").addEventListener("click", function (event) {
-    var card = event.target.closest("[data-tour]");
-    if (card) { openTournament(card.getAttribute("data-tour")); }
-  });
-  el("tournamentList").addEventListener("keydown", function (event) {
-    if (event.key !== "Enter" && event.key !== " ") { return; }
-    var card = event.target.closest("[data-tour]");
-    if (!card) { return; }
-    event.preventDefault();
-    openTournament(card.getAttribute("data-tour"));
-  });
-
-  el("playerList").addEventListener("click", function (event) {
-    var card = event.target.closest("[data-player]");
-    if (card) { openPlayer(card.getAttribute("data-player")); }
-  });
-  el("playerList").addEventListener("keydown", function (event) {
-    if (event.key !== "Enter" && event.key !== " ") { return; }
-    var card = event.target.closest("[data-player]");
-    if (!card) { return; }
-    event.preventDefault();
-    openPlayer(card.getAttribute("data-player"));
-  });
-
-  el("searchTournaments").addEventListener("input", renderTournaments);
-  document.querySelectorAll(".chip[data-status]").forEach(function (chip) {
+  document.querySelectorAll("[data-stake]").forEach(function (chip) {
     chip.addEventListener("click", function () {
-      tournamentFilter = chip.getAttribute("data-status");
-      document.querySelectorAll(".chip[data-status]").forEach(function (other) {
-        other.setAttribute("aria-pressed", other === chip ? "true" : "false");
-      });
-      renderTournaments();
+      el("stakeAmount").value = chip.getAttribute("data-stake");
     });
   });
-  el("searchPlayers").addEventListener("input", renderPlayers);
-
-  (function applyTelegram() {
-    var tg = window.Telegram && window.Telegram.WebApp;
-    if (!tg) { return; }
-    try {
-      if (tg.ready) { tg.ready(); }
-      if (tg.expand) { tg.expand(); }
-    } catch (error) { /* вне Telegram страница работает автономно */ }
-  })();
 
   (function makeSnow() {
     var layer = el("snow");
@@ -1279,35 +688,16 @@
     for (var i = 0; i < 26; i++) {
       var flake = document.createElement("span");
       var size = 2 + Math.random() * 3.4;
-      var opacity = 0.25 + Math.random() * 0.45;
       flake.className = "snowflake";
       flake.style.left = (Math.random() * 100).toFixed(1) + "%";
       flake.style.width = size.toFixed(1) + "px";
       flake.style.height = size.toFixed(1) + "px";
-      flake.style.setProperty("--op", opacity.toFixed(2));
+      flake.style.setProperty("--op", (0.25 + Math.random() * 0.45).toFixed(2));
       flake.style.setProperty("--drift", (Math.random() * 120 - 60).toFixed(0) + "px");
       flake.style.animationDuration = (9 + Math.random() * 14).toFixed(1) + "s";
       flake.style.animationDelay = "-" + (Math.random() * 20).toFixed(1) + "s";
       layer.appendChild(flake);
     }
-  })();
-
-  (function makeGarland() {
-    var colors = ["#ffd88a", "#8fe6ff", "#ff8fa3", "#a9ffd6", "#d6c4ff"];
-    [["garlandTop", 26]].forEach(function (config) {
-      var layer = el(config[0]);
-      var count = config[1];
-      if (!layer) { return; }
-      for (var i = 0; i < count; i++) {
-        var bulb = document.createElement("span");
-        bulb.className = "bulb";
-        bulb.style.left = (((i + 0.5) / count) * 100).toFixed(2) + "%";
-        bulb.style.setProperty("--bulb", colors[i % colors.length]);
-        bulb.style.animationDelay = "-" + (Math.random() * 2.8).toFixed(2) + "s";
-        bulb.style.animationDuration = (2.2 + Math.random() * 1.8).toFixed(2) + "s";
-        layer.appendChild(bulb);
-      }
-    });
   })();
 
   (function makeTabGarlands() {
@@ -1329,16 +719,17 @@
     });
   })();
 
-  if (!data) {
-    el("footerNote").textContent = "Файл data.js не найден рядом со страницей. Опубликуйте его вместе с index.html.";
-  }
+  (function applyTelegram() {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (!tg) { return; }
+    try {
+      if (tg.ready) { tg.ready(); }
+      if (tg.expand) { tg.expand(); }
+    } catch (error) { /* вне Telegram страница работает автономно */ }
+  })();
 
-  showUpdated();
   renderBanner();
-  renderTournaments();
-  renderPlayers();
-  renderTeams();
-  showScreen("tournaments");
+  renderAll();
 })();
 </script>
 </body>
