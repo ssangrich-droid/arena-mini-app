@@ -613,6 +613,15 @@
     height: 6px;
     pointer-events: none;
   }
+  .tab-garland::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    top: 2px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(217, 243, 255, .04), rgba(217, 243, 255, .32), rgba(217, 243, 255, .04));
+  }
   .tab-garland .bulb {
     top: 0;
     width: 4px;
@@ -744,7 +753,6 @@
 <p class="footer-note" id="footerNote">EPL League</p>
 
 <nav class="tabbar" role="tablist" aria-label="Разделы">
-  <div class="garland garland-bottom" id="garlandBottom" aria-hidden="true"></div>
   <button class="tab" type="button" id="tabTournaments" role="tab" aria-selected="true" aria-controls="screenTournaments">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     Турниры
@@ -1236,7 +1244,7 @@
 
   (function makeGarland() {
     var colors = ["#ffd88a", "#8fe6ff", "#ff8fa3", "#a9ffd6", "#d6c4ff"];
-    [["garlandTop", 26], ["garlandBottom", 16]].forEach(function (config) {
+    [["garlandTop", 26]].forEach(function (config) {
       var layer = el(config[0]);
       var count = config[1];
       if (!layer) { return; }
