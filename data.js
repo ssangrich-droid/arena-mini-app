@@ -6,16 +6,16 @@ window.ARENA_DATA = {
     "text": "Официальный канал лиги"
   },
   "promos": [
-    { "code": "EPL100", "amount": 100 },
-    { "code": "WINTER50", "amount": 50 }
+    { "code": "EPLMAJOR", "amount": 10000 },
+    
   ],
   "ranking": { "url": "https://api.restful-api.dev/objects/ff808181a2289a8e01a266fb46b43ba0" },
   "matches": [
     {
       "id": "m1",
-      "teamA": "Arctic Five",
-      "teamB": "Night Owls",
-      "date": "2026-12-18",
+      "teamA": "PEEK",
+      "teamB": "Lykons",
+      "date": "2026-12-12",
       "time": "18:00",
       "status": "open",
       "coefA": 2.0,
@@ -23,26 +23,70 @@ window.ARENA_DATA = {
       "result": ""
     },
     {
-      "id": "m2",
-      "teamA": "Solstice",
-      "teamB": "Arctic Five",
-      "date": "2026-12-19",
-      "time": "20:00",
+       "id": "m2",
+      "teamA": E8 academy",
+      "teamB": "AMKAL",
+      "date": "2026-12-12",
+      "time": "18:00",
       "status": "open",
-      "coefA": 1.8,
-      "coefB": 2.1,
+      "coefA": 2.0,
+      "coefB": 2.0,
       "result": ""
     },
     {
-      "id": "m3",
-      "teamA": "Night Owls",
-      "teamB": "Solstice",
-      "date": "2026-12-15",
-      "time": "19:30",
-      "status": "finished",
-      "coefA": 1.9,
-      "coefB": 1.9,
-      "result": "a"
+        "id": "m3",
+      "teamA": "AVENGER",
+      "teamB": "BIG",
+      "date": "2026-12-12",
+      "time": "18:00",
+      "status": "open",
+      "coefA": 2.0,
+      "coefB": 2.0,
+      "result": ""
+    }
+     {
+        "id": "m4",
+      "teamA": "TONUS",
+      "teamB": "Forgotten",
+      "date": "2026-12-12",
+      "time": "18:00",
+      "status": "open",
+      "coefA": 2.0,
+      "coefB": 2.0,
+      "result": ""
+    }
+        {
+        "id": "m5",
+      "teamA": "VILYFILY",
+      "teamB": "HWN",
+      "date": "2026-12-12",
+      "time": "18:00",
+      "status": "open",
+      "coefA": 2.0,
+      "coefB": 2.0,
+      "result": ""
+    }
+        {
+        "id": "m6",
+      "teamA": "ELITE EMPIRE",
+      "teamB": "GodLike",
+      "date": "2026-12-12",
+      "time": "18:00",
+      "status": "open",
+      "coefA": 2.0,
+      "coefB": 2.0,
+      "result": ""
     }
   ]
+        {
+        "id": "m7",
+      "teamA": "E8",
+      "teamB": "NAVI",
+      "date": "2026-12-12",
+      "time": "18:00",
+      "status": "open",
+      "coefA": 2.0,
+      "coefB": 2.0,
+      "result": ""
+    }
 };
