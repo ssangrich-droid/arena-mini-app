@@ -476,6 +476,62 @@
     .snowflake { display: none; }
   }
 
+  .hero h1, .team-hero h1 { position: relative; padding-top: 12px; }
+  .hero h1::before, .team-hero h1::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 0;
+    width: 220px;
+    max-width: 88%;
+    height: 10px;
+    background-image: radial-gradient(circle at 5px 7px, rgba(234, 247, 255, .95) 4px, transparent 4.6px);
+    background-size: 14px 11px;
+    background-repeat: repeat-x;
+    opacity: .8;
+    pointer-events: none;
+  }
+  .card-title, .team-name, .player-nick { text-shadow: 0 0 14px rgba(217, 243, 255, .18); }
+
+  .garland {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 14px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .garland-top { bottom: -7px; }
+  .garland-bottom { top: -7px; }
+  .garland::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(217, 243, 255, .04), rgba(217, 243, 255, .32), rgba(217, 243, 255, .04));
+  }
+  .bulb {
+    position: absolute;
+    top: 2px;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 50%;
+    background: var(--bulb, #ffe9b3);
+    box-shadow: 0 0 8px 2px var(--bulb, #ffe9b3), 0 0 20px 4px var(--bulb, #ffe9b3);
+    opacity: .55;
+    animation: twinkle 2.8s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .45; transform: scale(.86); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bulb { animation: none; opacity: .85; }
+  }
+
   .tabbar {
     position: fixed;
     left: 0; right: 0; bottom: 0;
@@ -545,6 +601,7 @@
   <span class="frost-mark" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 2v20M3.4 6.8l17.2 10.4M20.6 6.8L3.4 17.2M12 5.5l-2-2M12 5.5l2-2M12 18.5l-2 2M12 18.5l2 2M6.1 8.6l-2.7-.2M6.1 15.4l-2.7.2M17.9 8.6l2.7-.2M17.9 15.4l2.7.2"/></svg>
   </span>
+  <div class="garland garland-top" id="garlandTop" aria-hidden="true"></div>
 </header>
 
 <main>
@@ -619,6 +676,7 @@
 <p class="footer-note" id="footerNote">EPL League</p>
 
 <nav class="tabbar" role="tablist" aria-label="Разделы">
+  <div class="garland garland-bottom" id="garlandBottom" aria-hidden="true"></div>
   <button class="tab" type="button" id="tabTournaments" role="tab" aria-selected="true" aria-controls="screenTournaments">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     Турниры
@@ -948,6 +1006,24 @@
       flake.style.animationDelay = "-" + (Math.random() * 20).toFixed(1) + "s";
       layer.appendChild(flake);
     }
+  })();
+
+  (function makeGarland() {
+    var colors = ["#ffd88a", "#8fe6ff", "#ff8fa3", "#a9ffd6", "#d6c4ff"];
+    [["garlandTop", 26], ["garlandBottom", 16]].forEach(function (config) {
+      var layer = el(config[0]);
+      var count = config[1];
+      if (!layer) { return; }
+      for (var i = 0; i < count; i++) {
+        var bulb = document.createElement("span");
+        bulb.className = "bulb";
+        bulb.style.left = (((i + 0.5) / count) * 100).toFixed(2) + "%";
+        bulb.style.setProperty("--bulb", colors[i % colors.length]);
+        bulb.style.animationDelay = "-" + (Math.random() * 2.8).toFixed(2) + "s";
+        bulb.style.animationDuration = (2.2 + Math.random() * 1.8).toFixed(2) + "s";
+        layer.appendChild(bulb);
+      }
+    });
   })();
 
   if (!data) {
