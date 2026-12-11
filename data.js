@@ -9,7 +9,7 @@ window.ARENA_DATA = {
     { "code": "EPL100", "amount": 100 },
     { "code": "WINTER50", "amount": 50 }
   ],
-  "ranking": { "url": "" },
+  "ranking": { "url": "https://api.restful-api.dev/objects/ff808181a2289a8e01a266fb46b43ba0" },
   "matches": [
     {
       "id": "m1",
