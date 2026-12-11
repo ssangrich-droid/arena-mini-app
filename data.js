@@ -5,6 +5,11 @@ window.ARENA_DATA = {
     "url": "https://t.me/EPL_League",
     "text": "Официальный канал лиги"
   },
+  "promos": [
+    { "code": "EPL100", "amount": 100 },
+    { "code": "WINTER50", "amount": 50 }
+  ],
+  "ranking": { "url": "" },
   "matches": [
     {
       "id": "m1",
