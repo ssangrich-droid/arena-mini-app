@@ -2,7 +2,7 @@ window.ARENA_DATA = {
   "updatedAt": "2026-12-11T10:00:00+05:00",
   "banner": {
     "image": "",
-    "url": "https://t.me/EPL_League",
+    "url": "https://t.me/EPLcf",
     "text": "Официальный канал лиги"
   },
   "tournaments": [
