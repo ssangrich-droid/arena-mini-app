@@ -65,7 +65,7 @@
     background: linear-gradient(140deg, var(--accent), #146f8f);
     color: var(--accent-ink);
     display: grid; place-items: center;
-    font-weight: 900; font-size: 17px; font-style: italic;
+    font-weight: 900; font-size: 11px; font-style: italic; letter-spacing: .04em;
     box-shadow: 0 0 18px rgba(57, 211, 255, .28);
   }
   .brand-name {
@@ -386,6 +386,45 @@
     text-align: center;
   }
 
+  .team-rank {
+    flex: none;
+    width: 16px;
+    text-align: center;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .vrs-badge {
+    flex: none;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: .06em;
+    color: var(--accent);
+    border: 1px solid rgba(57, 211, 255, .28);
+    border-radius: 4px;
+    padding: 3px 6px;
+  }
+  .rating-plate { margin-top: 22px; }
+  .rating-list { display: flex; flex-direction: column; gap: 6px; }
+  .rating-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .rating-tour { font-size: 13px; overflow-wrap: anywhere; }
+  .rating-value {
+    flex: none;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
   .tabbar {
     position: fixed;
     left: 0; right: 0; bottom: 0;
@@ -444,10 +483,10 @@
 
 <header class="app-bar">
   <div class="brand">
-    <div class="brand-mark" aria-hidden="true">E</div>
+    <div class="brand-mark" aria-hidden="true">EPL</div>
     <div>
       <div class="brand-name">EPL League</div>
-      <div class="brand-sub">турниры · игроки · команды</div>
+      <div class="brand-sub">esports professional league</div>
     </div>
   </div>
 </header>
@@ -505,7 +544,7 @@
   <section class="screen" id="screenTeams" role="tabpanel" aria-labelledby="tabTeams" hidden>
     <div class="hero">
       <h1>Команды</h1>
-      <p>Составы лиги. Откройте команду, чтобы увидеть профиль и трофеи.</p>
+      <p>Рейтинг команд по VRS. Откройте команду, чтобы увидеть трофеи и результаты турниров.</p>
     </div>
 
     <div class="list" id="teamList"></div>
@@ -695,29 +734,33 @@
     empty.querySelector("strong").textContent = players.length ? "Ничего не найдено" : "Список игроков пуст";
   }
 
-  function rosterOf(team) {
-    var target = norm(team.name);
-    return players.filter(function (player) { return norm(player.team) === target; });
+  function teamVrs(team) {
+    var value = Number(team && team.vrs);
+    return isFinite(value) ? value : 0;
+  }
+
+  function formatVrs(team) {
+    var value = teamVrs(team);
+    return Number.isInteger(value) ? String(value) : value.toFixed(2);
   }
 
   function renderTeams() {
     var sorted = teams.slice().sort(function (a, b) {
+      var diff = teamVrs(b) - teamVrs(a);
+      if (diff) { return diff; }
       return String(a.name || "").localeCompare(String(b.name || ""), "ru");
     });
 
-    el("teamList").innerHTML = sorted.map(function (team) {
-      var roster = rosterOf(team);
-      var trophies = Array.isArray(team.trophies) ? team.trophies.length : 0;
+    el("teamList").innerHTML = sorted.map(function (team, index) {
       var logo = team.avatar
         ? '<img src="' + esc(team.avatar) + '" alt="">'
         : esc(initials(team.name));
       return '' +
         '<button class="team-card" type="button" data-team="' + esc(team.id) + '">' +
+          '<span class="team-rank">' + (index + 1) + '</span>' +
           '<span class="team-logo" aria-hidden="true">' + logo + '</span>' +
-          '<span class="team-main">' +
-            '<span class="team-name">' + esc(team.name) + '</span>' +
-            '<span class="team-meta">' + roster.length + ' игроков · ' + trophies + ' трофеев</span>' +
-          '</span>' +
+          '<span class="team-main"><span class="team-name">' + esc(team.name) + '</span></span>' +
+          '<span class="vrs-badge">VRS ' + esc(formatVrs(team)) + '</span>' +
           '<span class="team-chevron" aria-hidden="true">›</span>' +
         '</button>';
     }).join("");
@@ -727,20 +770,11 @@
   }
 
   function renderTeamDetail(team) {
-    var roster = rosterOf(team);
     var trophies = Array.isArray(team.trophies) ? team.trophies : [];
+    var ratings = Array.isArray(team.ratings) ? team.ratings : [];
     var logo = team.avatar
       ? '<img src="' + esc(team.avatar) + '" alt="">'
       : esc(initials(team.name));
-
-    var rosterHtml = roster.length
-      ? roster.map(function (player) {
-          return '<div class="roster-row">' +
-            '<span class="roster-nick">' + esc(player.nick) + '</span>' +
-            '<span class="roster-role">' + esc([player.role, player.game].filter(Boolean).join(" · ")) + '</span>' +
-          '</div>';
-        }).join("")
-      : '<div class="trophy-empty">Состав пока не указан.</div>';
 
     var trophiesHtml = trophies.length
       ? '<div class="trophy-grid">' + trophies.map(function (trophy) {
@@ -754,20 +788,27 @@
         }).join("") + '</div>'
       : '<div class="trophy-empty">Кубков пока нет. Организаторы добавят их позже.</div>';
 
+    var ratingsHtml = ratings.length
+      ? '<div class="rating-list">' + ratings.map(function (item) {
+          var value = Number(item.rating);
+          var shown = isFinite(value) ? value.toFixed(2) : "—";
+          return '<div class="rating-row">' +
+            '<span class="rating-tour">' + esc(item.tournament) + '</span>' +
+            '<span class="rating-value">' + shown + '</span>' +
+          '</div>';
+        }).join("") + '</div>'
+      : '<div class="trophy-empty">Рейтинг пока не добавлен.</div>';
+
     el("teamDetail").innerHTML = '' +
       '<div class="team-hero">' +
         '<span class="team-logo big" aria-hidden="true">' + logo + '</span>' +
         '<h1>' + esc(team.name) + '</h1>' +
-        (team.description ? '<p class="team-desc">' + esc(team.description) + '</p>' : '') +
-        '<div class="team-facts">' +
-          '<span><b>' + roster.length + '</b> игроков</span>' +
-          '<span><b>' + trophies.length + '</b> трофеев</span>' +
-        '</div>' +
+        '<div class="team-facts"><span>VRS <b>' + esc(formatVrs(team)) + '</b></span></div>' +
       '</div>' +
-      '<h2 class="section-title">Состав</h2>' +
-      rosterHtml +
-      '<div class="trophy-plate">Trophy <span>' + trophies.length + '</span></div>' +
-      trophiesHtml;
+      '<div class="trophy-plate">Trophy</div>' +
+      trophiesHtml +
+      '<div class="trophy-plate rating-plate">Tournament rating</div>' +
+      ratingsHtml;
 
     document.title = team.name + " — EPL LEAGUE";
   }
