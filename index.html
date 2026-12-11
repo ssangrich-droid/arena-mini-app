@@ -448,7 +448,13 @@
   function loadProfile() {
     try {
       var raw = localStorage.getItem(PROFILE_KEY);
-      return raw ? JSON.parse(raw) : null;
+      if (!raw) { return null; }
+      var profile = JSON.parse(raw);
+      if (profile && !profile.id) {
+        profile.id = "local:" + uid();
+        try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (error) { /* игнорируем */ }
+      }
+      return profile;
     } catch (error) { return null; }
   }
 
@@ -482,10 +488,50 @@
     return (parts[0].charAt(0) + (parts.length > 1 ? parts[1].charAt(0) : parts[0].charAt(1) || "")).toUpperCase();
   }
 
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function rankingUrl() {
+    return data && data.ranking && data.ranking.url ? String(data.ranking.url) : "";
+  }
+
+  function syncProfile(profile) {
+    var url = rankingUrl();
+    if (!url || !profile) { return; }
+    fetch(url, { cache: "no-store" })
+      .then(function (response) { return response.ok ? response.json() : { profiles: [] }; })
+      .then(function (payload) {
+        var list = Array.isArray(payload) ? payload : (Array.isArray(payload.profiles) ? payload.profiles : []);
+        var entry = { id: profile.id || "", nick: profile.nick, coins: profile.balance };
+        var found = false;
+        var next = list.map(function (item) {
+          if (item && item.id === entry.id) { found = true; return entry; }
+          return item;
+        });
+        if (!found) { next.push(entry); }
+        return fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ profiles: next })
+        });
+      })
+      .catch(function () { /* нет сети — рейтинг останется локальным */ });
+  }
+
   function register(nick) {
-    var profile = { nick: nick, balance: START_BALANCE, bets: [], createdAt: new Date().toISOString() };
+    var tgUser = telegramUser();
+    var profile = {
+      id: tgUser && tgUser.id ? "tg:" + tgUser.id : "local:" + uid(),
+      nick: nick,
+      balance: START_BALANCE,
+      bets: [],
+      usedPromos: [],
+      createdAt: new Date().toISOString()
+    };
     saveProfile(profile);
     settleBets(profile);
+    syncProfile(profile);
     renderAll();
     toast("Профиль создан: " + nick);
   }
@@ -741,28 +787,101 @@
       "<p>Баланс хранится на этом устройстве.</p>" +
       '<button class="btn btn-ghost btn-block" type="button" id="btnLogout">Выйти из профиля</button>' +
     "</section>" +
+    '<section class="panel"><h2>Промокод</h2>' +
+      "<p>Введите код и получите EPL COINS.</p>" +
+      '<input class="field" id="promoInput" type="text" maxlength="24" placeholder="Промокод" aria-label="Промокод">' +
+      '<button class="btn btn-primary btn-block" type="button" id="btnActivatePromo" style="margin-top:10px;">Активировать</button>' +
+      '<p class="ok-text" id="promoStatus" hidden></p>' +
+    "</section>" +
     '<section class="panel"><h2>Ставки</h2><div style="margin-top:12px;">' + history + "</div></section>";
+  }
+
+  function activatePromo() {
+    var profile = loadProfile();
+    if (!profile) { toast("Сначала зарегистрируйтесь"); return; }
+    var input = el("promoInput");
+    var status = el("promoStatus");
+    var code = ((input && input.value) || "").trim().toUpperCase();
+    if (!code) {
+      status.hidden = false; status.style.color = "var(--live)"; status.textContent = "Введите промокод.";
+      return;
+    }
+    var promos = data && Array.isArray(data.promos) ? data.promos : [];
+    var promo = promos.find(function (item) { return String(item.code || "").toUpperCase() === code; });
+    if (!promo) {
+      status.hidden = false; status.style.color = "var(--live)"; status.textContent = "Такого промокода нет.";
+      return;
+    }
+    profile.usedPromos = Array.isArray(profile.usedPromos) ? profile.usedPromos : [];
+    if (profile.usedPromos.indexOf(code) !== -1) {
+      status.hidden = false; status.style.color = "var(--live)"; status.textContent = "Этот код уже активирован.";
+      return;
+    }
+    var amount = Number(promo.amount) || 0;
+    profile.usedPromos.push(code);
+    profile.balance += amount;
+    saveProfile(profile);
+    syncProfile(profile);
+    if (input) { input.value = ""; }
+    status.hidden = false; status.style.color = "var(--ok)";
+    status.textContent = "Начислено " + amount + " EPL COINS.";
+    renderAll();
+    toast("Промокод активирован: +" + amount + " EPL");
   }
 
   function renderRanking() {
     var profile = loadProfile();
     var box = el("rankingContent");
-    if (!profile) {
-      box.innerHTML = '<div class="empty"><strong>Рейтинг пуст</strong>Зарегистрируйтесь во вкладке Me, чтобы попасть в топ.</div>';
+    var url = rankingUrl();
+
+    function renderList(list, note) {
+      list = list.filter(function (row) { return row && Number.isFinite(Number(row.coins)); });
+      list.sort(function (a, b) { return Number(b.coins) - Number(a.coins); });
+      if (!list.length) {
+        box.innerHTML = '<div class="empty"><strong>Рейтинг пуст</strong>Зарегистрируйтесь во вкладке Me, чтобы попасть в топ.</div>';
+        return;
+      }
+      box.innerHTML = '<section class="panel"><h2>Топ по EPL COINS</h2>' +
+        '<div style="margin-top:12px;">' + list.map(function (row, index) {
+          var mine = profile && row.id === profile.id;
+          return '<div class="rank-row' + (mine ? " me" : "") + '">' +
+            '<span class="rank-place">' + (index + 1) + '</span>' +
+            '<span class="rank-name">' + esc(row.nick) + '</span>' +
+            '<span class="rank-coins">' + (Number(row.coins) || 0) + ' EPL</span>' +
+          '</div>';
+        }).join("") + '</div>' +
+        (note ? '<p class="hint">' + esc(note) + '</p>' : '') +
+      '</section>';
+    }
+
+    if (!url) {
+      renderList(profile ? [{ id: profile.id || "", nick: profile.nick, coins: profile.balance }] : [],
+        "Общий рейтинг включится, когда в data.js будет указан ranking.url.");
       return;
     }
-    var rows = [{ nick: profile.nick, coins: profile.balance }];
-    rows.sort(function (a, b) { return b.coins - a.coins; });
-    box.innerHTML = '<section class="panel"><h2>Топ по EPL COINS</h2>' +
-      '<div style="margin-top:12px;">' + rows.map(function (row, index) {
-        return '<div class="rank-row' + (row.nick === profile.nick ? " me" : "") + '">' +
-          '<span class="rank-place">' + (index + 1) + '</span>' +
-          '<span class="rank-name">' + esc(row.nick) + '</span>' +
-          '<span class="rank-coins">' + row.coins + ' EPL</span>' +
-        '</div>';
-      }).join("") + '</div>' +
-      '<p class="hint">Рейтинг считается по балансу на этом устройстве. Общий топ всех игроков требует серверного хранения балансов.</p>' +
-    '</section>';
+
+    box.innerHTML = '<div class="empty"><strong>Загружаю рейтинг…</strong></div>';
+    fetch(url, { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) { throw new Error("HTTP " + response.status); }
+        return response.json();
+      })
+      .then(function (payload) {
+        var list = Array.isArray(payload) ? payload : (Array.isArray(payload.profiles) ? payload.profiles : []);
+        if (profile) {
+          var found = false;
+          list = list.map(function (row) {
+            if (row && row.id === profile.id) { found = true; return { id: profile.id, nick: profile.nick, coins: profile.balance }; }
+            return row;
+          });
+          if (!found) { list.push({ id: profile.id, nick: profile.nick, coins: profile.balance }); }
+        }
+        renderList(list, "");
+      })
+      .catch(function () {
+        renderList(profile ? [{ id: profile.id || "", nick: profile.nick, coins: profile.balance }] : [],
+          "Не удалось загрузить общий рейтинг — показан локальный баланс.");
+      });
   }
 
   function renderAll() {
@@ -837,6 +956,7 @@
       register(nick);
       return;
     }
+    if (event.target.id === "btnActivatePromo") { activatePromo(); return; }
     if (event.target.id === "btnLogout") {
       try { localStorage.removeItem(PROFILE_KEY); } catch (error) { /* игнорируем */ }
       renderAll();
