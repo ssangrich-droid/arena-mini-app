@@ -9,7 +9,16 @@ window.ARENA_DATA = {
       "time": "18:00",
       "format": "BO3",
       "status": "planned",
-      "note": "Плей-офф на 8 команд, призовой фонд 50 000 ₽."
+      "note": "Плей-офф на 8 команд, призовой фонд 50 000 ₽.",
+      "photo": "",
+      "results": { "first": "Arctic Five", "second": "Night Owls", "third": "Solstice" },
+      "top": [
+        { "playerId": "p1", "nick": "frostbite", "rating": 1.32 },
+        { "playerId": "p2", "nick": "sova", "rating": 1.21 },
+        { "playerId": "p3", "nick": "kadr", "rating": 1.12 },
+        { "playerId": "p4", "nick": "vetra", "rating": 1.05 },
+        { "playerId": "p5", "nick": "linza", "rating": 0.98 }
+      ]
     },
     {
       "id": "t2",
@@ -19,7 +28,14 @@ window.ARENA_DATA = {
       "time": "21:30",
       "format": "BO1",
       "status": "planned",
-      "note": "Групповой этап, три раунда за вечер."
+      "note": "Групповой этап, три раунда за вечер.",
+      "photo": "",
+      "results": { "first": "Night Owls", "second": "Arctic Five", "third": "Solstice" },
+      "top": [
+        { "playerId": "p3", "nick": "kadr", "rating": 1.28 },
+        { "playerId": "p4", "nick": "vetra", "rating": 1.14 },
+        { "playerId": "p1", "nick": "frostbite", "rating": 1.02 }
+      ]
     },
     {
       "id": "t3",
@@ -29,15 +45,26 @@ window.ARENA_DATA = {
       "time": "19:00",
       "format": "BO5",
       "status": "done",
-      "note": "Финал завершён, результаты в закреплённом сообщении."
+      "note": "Финал завершён, результаты в закреплённом сообщении.",
+      "photo": "",
+      "results": { "first": "Solstice", "second": "Night Owls", "third": "Arctic Five" },
+      "top": [
+        { "playerId": "p5", "nick": "linza", "rating": 1.35 },
+        { "playerId": "p4", "nick": "vetra", "rating": 1.11 },
+        { "playerId": "p2", "nick": "sova", "rating": 1.04 }
+      ]
     }
   ],
   "players": [
-    { "id": "p1", "nick": "frostbite", "team": "Arctic Five", "role": "Carry", "game": "Dota 2", "contact": "@frostbite" },
-    { "id": "p2", "nick": "sova", "team": "Arctic Five", "role": "Support", "game": "Dota 2", "contact": "@sova_gg" },
-    { "id": "p3", "nick": "kadr", "team": "Night Owls", "role": "Entry", "game": "CS2", "contact": "@kadr" },
-    { "id": "p4", "nick": "vetra", "team": "Night Owls", "role": "AWPer", "game": "CS2", "contact": "@vetra" },
-    { "id": "p5", "nick": "linza", "team": "Solstice", "role": "Controller", "game": "Valorant", "contact": "@linza" }
+    {
+      "id": "p1", "nick": "frostbite", "team": "Arctic Five", "role": "Carry", "game": "Dota 2",
+      "contact": "@frostbite", "avatar": "",
+      "trophies": [{ "id": "ptr1", "title": "MVP Зимнего кубка", "photo": "" }]
+    },
+    { "id": "p2", "nick": "sova", "team": "Arctic Five", "role": "Support", "game": "Dota 2", "contact": "@sova_gg", "avatar": "", "trophies": [] },
+    { "id": "p3", "nick": "kadr", "team": "Night Owls", "role": "Entry", "game": "CS2", "contact": "@kadr", "avatar": "", "trophies": [] },
+    { "id": "p4", "nick": "vetra", "team": "Night Owls", "role": "AWPer", "game": "CS2", "contact": "@vetra", "avatar": "", "trophies": [] },
+    { "id": "p5", "nick": "linza", "team": "Solstice", "role": "Controller", "game": "Valorant", "contact": "@linza", "avatar": "", "trophies": [] }
   ],
   "teams": [
     {
