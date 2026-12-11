@@ -8,13 +8,13 @@ window.ARENA_DATA = {
   "tournaments": [
     {
       "id": "t1",
-      "title": "Зимний кубок Арены",
-      "game": "Dota 2",
-      "date": "2026-12-18",
-      "time": "18:00",
+      "title": "EPL MAJOR 2027",
+      "game": "CounterFlame",
+      "date": "2027-01-10",
+      "time": "14:00",
       "format": "BO3",
       "status": "planned",
-      "note": "Плей-офф на 8 команд, призовой фонд 50 000 ₽.",
+      "note": "Плей-офф на 8 команд, призовой фонд 100 000с.",
       "photo": "",
       "results": { "first": "Arctic Five", "second": "Night Owls", "third": "Solstice" },
       "top": [
@@ -27,13 +27,13 @@ window.ARENA_DATA = {
     },
     {
       "id": "t2",
-      "title": "Ночная лига CS2",
-      "game": "CS2",
-      "date": "2026-12-21",
+      "title": "EPL MASTERS 2027",
+      "game": "CounterFlame",
+      "date": "2027-02-15",
       "time": "21:30",
-      "format": "BO1",
+      "format": "BO3",
       "status": "planned",
-      "note": "Групповой этап, три раунда за вечер.",
+      "note": "Турнир на 16 команд, призовой фонд 50 000с",
       "photo": "",
       "results": { "first": "Night Owls", "second": "Arctic Five", "third": "Solstice" },
       "top": [
@@ -44,19 +44,19 @@ window.ARENA_DATA = {
     },
     {
       "id": "t3",
-      "title": "Осенний сплит — финал",
-      "game": "Valorant",
-      "date": "2026-11-30",
+      "title": "EPL FIRST EVENT",
+      "game": "CounterFlame",
+      "date": "2026-09-30",
       "time": "19:00",
-      "format": "BO5",
+      "format": "BO3",
       "status": "done",
-      "note": "Финал завершён, результаты в закреплённом сообщении.",
+      "note": "призовой фонд 100 000с",
       "photo": "",
-      "results": { "first": "Solstice", "second": "Night Owls", "third": "Arctic Five" },
+      "results": { "first": "BIG", "second": "Vox Eminor", "third": "Imperial esports" },
       "top": [
-        { "playerId": "p5", "nick": "linza", "rating": 1.35 },
-        { "playerId": "p4", "nick": "vetra", "rating": 1.11 },
-        { "playerId": "p2", "nick": "sova", "rating": 1.04 }
+        { "playerId": "p5", "nick": "unbroken", "rating": 1.38 },
+        { "playerId": "p4", "nick": "enchant", "rating": 3.21 },
+        { "playerId": "p2", "nick": "aladin", "rating": 1.31 }
       ]
     }
   ],
@@ -74,34 +74,35 @@ window.ARENA_DATA = {
   "teams": [
     {
       "id": "tm1",
-      "name": "Arctic Five",
-      "vrs": 1245,
+      "name": "BIG",
+      "vrs": 0,
       "avatar": "",
       "trophies": [
         { "id": "tr1", "title": "Зимний кубок Арены 2025", "photo": "" }
       ],
       "ratings": [
-        { "id": "rg1", "tournament": "Зимний кубок Арены", "rating": 1.2 },
-        { "id": "rg2", "tournament": "Ночная лига CS2", "rating": 1.05 }
-      ]
+        { "id": "rg1", "tournament": "EPL FIRST EVENT", "rating": 1.68 }      
+     ]
     },
     {
       "id": "tm2",
-      "name": "Night Owls",
-      "vrs": 980,
+      "name": "Vox Eminor",
+      "vrs": 0,
       "avatar": "",
       "trophies": [],
       "ratings": [
-        { "id": "rg3", "tournament": "Ночная лига CS2", "rating": 0.95 }
+        { "id": "rg3", "tournament": "EPL FIRST EVENT", "rating": 1.22 }
       ]
     },
     {
       "id": "tm3",
-      "name": "Solstice",
-      "vrs": 640,
+      "name": "Imperial esports",
+      "vrs": 460,
       "avatar": "",
       "trophies": [],
-      "ratings": []
+      "ratings": [
+        { "id": "rg1", "tournament": "EPL FIRST EVENT", "rating": 1.00 }
+      ]
     }
   ]
 };
