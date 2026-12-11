@@ -506,6 +506,98 @@
     try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (error) { /* профиль останется в памяти */ }
   }
 
+  function apiBase() {
+    return data && data.api && data.api.url ? String(data.api.url).replace(/\/+$/, "") : "";
+  }
+
+  function serverToken() {
+    try { return localStorage.getItem("epl-server-token") || ""; } catch (error) { return ""; }
+  }
+
+  function serverMode() {
+    return !!apiBase() && !!serverToken();
+  }
+
+  function initDataRaw() {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (tg && tg.initData) { return tg.initData; }
+    try {
+      var params = new URLSearchParams(String(location.hash || "").replace(/^#/, ""));
+      return params.get("tgWebAppData") || "";
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function apiCall(path, options) {
+    var opts = options || {};
+    var headers = { "Content-Type": "application/json" };
+    if (serverToken()) { headers.Authorization = "Bearer " + serverToken(); }
+    return fetch(apiBase() + path, {
+      method: opts.method || "GET",
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: "no-store"
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (payload) {
+        if (!response.ok || payload.ok === false) {
+          throw new Error(payload.error || ("HTTP " + response.status));
+        }
+        return payload;
+      });
+    });
+  }
+
+  function mapServerProfile(serverProfile) {
+    var last = serverProfile.advent && serverProfile.advent.lastAt;
+    return {
+      id: serverProfile.id,
+      nick: serverProfile.nick,
+      balance: Number(serverProfile.balance) || 0,
+      bets: (serverProfile.bets || []).map(function (bet) {
+        return {
+          matchId: bet.matchId,
+          pick: bet.pick,
+          stake: bet.stake,
+          coef: bet.coef,
+          settled: !!bet.settled,
+          won: !!bet.won,
+          payout: bet.payout || 0
+        };
+      }),
+      usedPromos: serverProfile.usedPromos || [],
+      advent: {
+        opened: (serverProfile.advent && serverProfile.advent.opened) || [],
+        lastAt: last ? new Date(Number(last) * 1000).toISOString() : ""
+      }
+    };
+  }
+
+  function applyServerProfile(payload) {
+    if (!payload || !payload.profile) { return; }
+    saveProfile(mapServerProfile(payload.profile));
+    renderAll();
+  }
+
+  function serverAuth() {
+    var base = apiBase();
+    if (!base) { return Promise.resolve(); }
+    var initData = initDataRaw();
+    if (!initData) { return Promise.resolve(); }
+    return fetch(base + "/api/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData: initData }),
+      cache: "no-store"
+    }).then(function (response) {
+      return response.json();
+    }).then(function (payload) {
+      if (!payload || !payload.ok || !payload.token) { throw new Error("auth"); }
+      try { localStorage.setItem("epl-server-token", payload.token); } catch (error) { /* игнорируем */ }
+      applyServerProfile(payload);
+    }).catch(function () { /* остаёмся в локальном режиме */ });
+  }
+
   function telegramUser() {
     var tg = window.Telegram && window.Telegram.WebApp;
     if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) { return tg.initDataUnsafe.user; }
@@ -637,6 +729,23 @@
   }
 
   function placeBet() {
+    if (serverMode()) {
+      if (!selectedSide) { toast("Выберите исход"); return; }
+      var serverStake = matchStakeValue();
+      if (!serverStake) { toast("Укажите сумму ставки"); return; }
+      if (serverStake < 10) { toast("Минимальная ставка — 10 EPL"); return; }
+      apiCall("/api/bet", {
+        method: "POST",
+        body: { matchId: currentMatchId, pick: selectedSide, stake: serverStake }
+      }).then(function (payload) {
+        selectedSide = null;
+        applyServerProfile(payload);
+        toast("Ставка " + serverStake + " EPL принята");
+      }).catch(function (error) {
+        toast(error.message);
+      });
+      return;
+    }
     var profile = loadProfile();
     if (!profile) { toast("Сначала зарегистрируйтесь во вкладке Me"); switchTab("me"); return; }
     var match = matchById(currentMatchId);
@@ -850,6 +959,27 @@
   }
 
   function activatePromo() {
+    if (serverMode()) {
+      var sInput = el("promoInput");
+      var sStatus = el("promoStatus");
+      var sCode = ((sInput && sInput.value) || "").trim().toUpperCase();
+      if (!sCode) {
+        sStatus.hidden = false; sStatus.style.color = "var(--live)"; sStatus.textContent = "Введите промокод.";
+        return;
+      }
+      apiCall("/api/promo", { method: "POST", body: { code: sCode } })
+        .then(function (payload) {
+          if (sInput) { sInput.value = ""; }
+          sStatus.hidden = false; sStatus.style.color = "var(--ok)";
+          sStatus.textContent = "Начислено " + payload.amount + " EPL COINS.";
+          applyServerProfile(payload);
+        })
+        .catch(function (error) {
+          sStatus.hidden = false; sStatus.style.color = "var(--live)";
+          sStatus.textContent = error.message;
+        });
+      return;
+    }
     var profile = loadProfile();
     if (!profile) { toast("Сначала зарегистрируйтесь"); return; }
     var input = el("promoInput");
@@ -905,6 +1035,19 @@
         }).join("") + '</div>' +
         (note ? '<p class="hint">' + esc(note) + '</p>' : '') +
       '</section>';
+    }
+
+    if (serverMode()) {
+      box.innerHTML = '<div class="empty"><strong>Загружаю рейтинг…</strong></div>';
+      apiCall("/api/leaderboard").then(function (payload) {
+        renderList((payload.profiles || []).map(function (row) {
+          return { id: row.id, nick: row.nick, coins: row.balance };
+        }), "");
+      }).catch(function () {
+        renderList(profile ? [{ id: profile.id || "", nick: profile.nick, coins: profile.balance }] : [],
+          "Сервер недоступен — показан локальный баланс.");
+      });
+      return;
     }
 
     if (!url) {
@@ -1006,6 +1149,15 @@
   }
 
   function openAdventDay() {
+    if (serverMode()) {
+      apiCall("/api/advent/open", { method: "POST" })
+        .then(function (payload) {
+          applyServerProfile(payload);
+          toast("День " + payload.day + ": +" + payload.amount + " EPL");
+        })
+        .catch(function (error) { toast(error.message); });
+      return;
+    }
     var profile = loadProfile();
     if (!profile) { toast("Сначала зарегистрируйтесь"); return; }
     var st = adventState(profile);
@@ -1038,7 +1190,7 @@
 
   function renderAll() {
     var profile = loadProfile();
-    if (profile) {
+    if (profile && !serverMode()) {
       var gained = settleBets(profile);
       profile = loadProfile();
       if (gained > 0) { syncProfile(profile); }
@@ -1120,7 +1272,10 @@
     }
     if (event.target.id === "btnActivatePromo") { activatePromo(); return; }
     if (event.target.id === "btnLogout") {
-      try { localStorage.removeItem(PROFILE_KEY); } catch (error) { /* игнорируем */ }
+      try {
+        localStorage.removeItem(PROFILE_KEY);
+        localStorage.removeItem("epl-server-token");
+      } catch (error) { /* игнорируем */ }
       renderAll();
       toast("Вы вышли из профиля");
     }
@@ -1192,6 +1347,7 @@
 
   renderBanner();
   renderAll();
+  serverAuth();
 })();
 </script>
 </body>
