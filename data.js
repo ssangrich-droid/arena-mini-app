@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-12T21:14:57.641Z",
+  "updatedAt": "2026-12-12T21:16:02.709Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -392,7 +392,7 @@ window.ARENA_DATA = {
   ],
   "banner2": {
     "url": "https://cscase.pro/bonus",
-    "text": "CF Case - получи 249 коинов за регистрацию, и +249 коинов по промо EPL",
-    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797109873669at70.jpg"
+    "text": "CF Case - получи 249 коинов за регистрацию и +249 коинов по промо EPL",
+    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797110162709bx1n.jpg"
   }
 };
