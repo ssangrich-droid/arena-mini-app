@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-12T17:11:34.517Z",
+  "updatedAt": "2026-12-12T17:24:10.678Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -141,6 +141,16 @@ window.ARENA_DATA = {
           "roster": "Ynchik \nextaZ \nNAMIX \nMenami \nKluvert",
           "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797095494517uif3.png"
         }
+      ],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST EVENT",
+          "rating": 0.99
+        },
+        {
+          "tournament": "EPL FAST CUP",
+          "rating": 1.56
+        }
       ]
     },
     {
@@ -211,6 +221,16 @@ window.ARENA_DATA = {
           "title": "EPL FIRST EVENT",
           "roster": "Enchant,TON618,Orbit,Chapp,90",
           "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17970941312903zq6.png"
+        }
+      ],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST EVENT",
+          "rating": 1.6
+        },
+        {
+          "tournament": "EPL FAST CUP",
+          "rating": 0.96
         }
       ]
     },
