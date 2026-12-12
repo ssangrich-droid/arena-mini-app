@@ -553,6 +553,7 @@
     </div>
 
     <div id="mainBannerWrap"></div>
+    <div id="mainBanner2Wrap"></div>
 
     <div class="list" id="matchList"></div>
     <div class="empty" id="matchEmpty" hidden>
@@ -723,6 +724,7 @@
   var data = window.ARENA_DATA && typeof window.ARENA_DATA === "object" ? window.ARENA_DATA : null;
   var matches = data && Array.isArray(data.matches) ? data.matches : [];
   var banner = data && data.banner ? data.banner : null;
+  var banner2 = data && data.banner2 ? data.banner2 : null;
   var teams = data && Array.isArray(data.teams) ? data.teams : [];
   var tournaments = data && Array.isArray(data.tournaments) ? data.tournaments : [];
   var tournamentFilter = "all";
@@ -1059,26 +1061,32 @@
     toast("Ставка " + stake + " EPL принята");
   }
 
-  function renderBanner() {
-    var wrap = el("mainBannerWrap");
-    if (!banner || !banner.url) { wrap.innerHTML = ""; return; }
-    var image = banner.image ? '<img class="banner-img" src="' + esc(banner.image) + '" alt="">' : "";
-    wrap.innerHTML = '<a class="main-banner" id="mainBannerLink" href="' + esc(banner.url) + '" target="_blank" rel="noopener">' +
+  function bannerBlock(item, wrapId, linkId) {
+    var wrap = el(wrapId);
+    if (!wrap) { return; }
+    if (!item || !item.url) { wrap.innerHTML = ""; return; }
+    var image = item.image ? '<img class="banner-img" src="' + esc(item.image) + '" alt="">' : "";
+    wrap.innerHTML = '<a class="main-banner" id="' + linkId + '" href="' + esc(item.url) + '" target="_blank" rel="noopener">' +
       image +
       '<span class="banner-content">' +
-        '<span class="banner-text">' + esc(banner.text || "Официальный канал лиги") + '</span>' +
-        '<span class="banner-cta">Открыть Telegram-канал →</span>' +
-      '</span>' +
-    '</a>';
-    var link = el("mainBannerLink");
+        '<span class="banner-text">' + esc(item.text || "Официальный канал лиги") + "</span>" +
+        '<span class="banner-cta">Открыть →</span>' +
+      "</span>" +
+    "</a>";
+    var link = el(linkId);
     if (link) {
       link.addEventListener("click", function (event) {
         event.preventDefault();
         var tg = window.Telegram && window.Telegram.WebApp;
-        if (tg && typeof tg.openLink === "function") { tg.openLink(banner.url); return; }
-        window.open(banner.url, "_blank", "noopener");
+        if (tg && typeof tg.openLink === "function") { tg.openLink(item.url); return; }
+        window.open(item.url, "_blank", "noopener");
       });
     }
+  }
+
+  function renderBanner() {
+    bannerBlock(banner, "mainBannerWrap", "mainBannerLink");
+    bannerBlock(banner2, "mainBanner2Wrap", "mainBanner2Link");
   }
 
   function renderMatches() {
