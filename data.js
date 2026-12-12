@@ -7,6 +7,7 @@ window.ARENA_DATA = {
   },
   "promos": [
     { "code": "EPLMAJOR", "amount": 10000 }
+     { "code": "EPLCase", "amount": 1000 }
   ],
   "ranking": { "url": "https://api.restful-api.dev/objects/ff808181a2289a8e01a266fb46b43ba0" },
   "api": { "url": "" },
