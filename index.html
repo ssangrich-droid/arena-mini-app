@@ -383,9 +383,16 @@
   .filter-chip[aria-pressed="true"] { color: var(--gold); border-color: rgba(255, 209, 102, .6); background: rgba(255, 209, 102, .08); }
 
   .team-row {
-    display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 6px; width: 100%;
     border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    color: var(--text); text-align: left; cursor: pointer; font: inherit;
   }
+  .team-row:hover { border-color: rgba(255, 209, 102, .5); }
+  .team-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .team-logo { width: 76px; height: 76px; flex: none; border-radius: 18px; object-fit: cover; border: 1px solid rgba(255, 209, 102, .45); background: #0f1b2d; }
+  .team-logo.placeholder { display: grid; place-items: center; color: var(--gold); font-size: 22px; font-weight: 900; }
+  .team-hero-name { font-size: 20px; font-weight: 800; }
+  .team-hero-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .team-rank { width: 34px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--gold); }
   .team-avatar { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
   .team-avatar.placeholder { display: grid; place-items: center; background: rgba(255, 209, 102, .12); color: var(--gold); font-size: 10px; font-weight: 800; }
@@ -610,6 +617,11 @@
     <div id="teamRatingList"></div>
   </section>
 
+  <section class="screen" id="screenTeam" role="region" aria-labelledby="tabEpl" hidden>
+    <button class="back-btn" type="button" id="btnBackToTeamRating">← TEAM RATING</button>
+    <div id="teamContent"></div>
+  </section>
+
   <section class="screen" id="screenTournament" role="region" aria-labelledby="tabEpl" hidden>
     <button class="back-btn" type="button" id="btnBackToTournaments">← Турниры</button>
     <div id="tournamentContent"></div>
@@ -691,6 +703,7 @@
   var matchOrigin = "league";
   var currentCaseId = null;
   var currentTournamentId = null;
+  var currentTeamIndex = null;
   var spinning = false;
 
   var el = function (id) { return document.getElementById(id); };
@@ -1092,14 +1105,46 @@
           var avatar = team.avatar
             ? '<img class="team-avatar" src="' + esc(team.avatar) + '" alt="">'
             : '<span class="team-avatar placeholder">' + esc(initials(team.name)) + "</span>";
-          return '<div class="team-row">' +
+          return '<button class="team-row" type="button" data-team="' + index + '">' +
             '<span class="team-rank">' + (index + 1) + "</span>" +
             avatar +
             '<span class="team-name">' + esc(team.name) + "</span>" +
             '<span class="team-vrs">' + Number(team.vrs || 0) + " VRS</span>" +
-          "</div>";
+          "</button>";
         }).join("")
       : '<div class="empty"><strong>Команд пока нет</strong>Список появится позже.</div>';
+  }
+
+  function openTeam(index) {
+    var list = teamRanking();
+    if (!list[index]) { switchTab("teamrating"); return; }
+    currentTeamIndex = index;
+    renderTeam();
+    switchTab("team");
+  }
+
+  function renderTeam() {
+    var box = el("teamContent");
+    if (!box) { return; }
+    var list = teamRanking();
+    var team = list[currentTeamIndex];
+    if (!team) { switchTab("teamrating"); return; }
+    var rank = currentTeamIndex + 1;
+    var logo = team.avatar
+      ? '<img class="team-logo" src="' + esc(team.avatar) + '" alt="">'
+      : '<span class="team-logo placeholder">' + esc(initials(team.name)) + "</span>";
+    var trophies = Array.isArray(team.trophies) && team.trophies.length
+      ? '<section class="panel"><h2>Достижения</h2>' + team.trophies.map(function (trophy) {
+          return "<p>" + esc(trophy && trophy.title ? trophy.title : trophy) + "</p>";
+        }).join("") + "</section>"
+      : "";
+    box.innerHTML =
+      '<div class="team-hero">' + logo +
+        '<div><div class="team-hero-name">' + esc(team.name) + "</div>" +
+        '<div class="team-hero-sub">#' + rank + " в рейтинге · " + Number(team.vrs || 0) + " VRS</div></div>" +
+      "</div>" +
+      '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + "</p></section>" +
+      trophies;
   }
 
   function tournamentStatusLabel(status) {
@@ -1747,11 +1792,12 @@
     el("screenEpl").hidden = name !== "epl";
     el("screenTournaments").hidden = name !== "tournaments";
     el("screenTeamRating").hidden = name !== "teamrating";
+    el("screenTeam").hidden = name !== "team";
     el("screenTournament").hidden = name !== "tournament";
     el("tabLeague").setAttribute("aria-selected", (name === "league" || name === "match") ? "true" : "false");
     el("tabAdvent").setAttribute("aria-selected", name === "advent" ? "true" : "false");
     el("tabCases").setAttribute("aria-selected", (name === "cases" || name === "case") ? "true" : "false");
-    el("tabEpl").setAttribute("aria-selected", (name === "epl" || name === "tournaments" || name === "teamrating" || name === "tournament") ? "true" : "false");
+    el("tabEpl").setAttribute("aria-selected", (name === "epl" || name === "tournaments" || name === "teamrating" || name === "tournament" || name === "team") ? "true" : "false");
     el("tabRanking").setAttribute("aria-selected", name === "ranking" ? "true" : "false");
     el("tabMe").setAttribute("aria-selected", name === "me" ? "true" : "false");
     if (name === "me") { renderMe(); }
@@ -1763,6 +1809,7 @@
     if (name === "case") { renderCase(); }
     if (name === "tournaments") { renderTournaments(); }
     if (name === "teamrating") { renderTeamRating(); }
+    if (name === "team") { renderTeam(); }
     if (name === "tournament") { renderTournament(); }
   }
 
@@ -1790,6 +1837,13 @@
     var card = event.target.closest("[data-tournament]");
     if (card) { openTournament(card.getAttribute("data-tournament")); }
   });
+
+  el("teamRatingList").addEventListener("click", function (event) {
+    var row = event.target.closest("[data-team]");
+    if (row) { openTeam(Number(row.getAttribute("data-team"))); }
+  });
+
+  el("btnBackToTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
 
   el("adventGrid").addEventListener("click", function (event) {
     if (event.target.id === "btnOpenAdvent") { openAdventDay(); }
