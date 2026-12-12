@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-12T16:40:43.308Z",
+  "updatedAt": "2026-12-12T16:48:51.289Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -197,7 +197,14 @@ window.ARENA_DATA = {
     },
     {
       "name": "BIG",
-      "vrs": 0
+      "vrs": 0,
+      "trophies": [
+        {
+          "title": "EPL FIRST EVENT",
+          "roster": "Enchant,TON618,Orbit,Chapp,90",
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17970941312903zq6.png"
+        }
+      ]
     },
     {
       "name": "Evolution",
