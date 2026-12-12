@@ -311,44 +311,44 @@ window.ARENA_DATA = {
   "tournaments": [
     {
       "id": "t1",
-      "name": "EPL League Season 3",
-      "prize": 100000,
-      "date": "2026-12-12",
+      "name": "EPL StarSeries",
+      "prize": 50000,
+      "date": "2027-03-10",
       "status": "live"
     },
     {
       "id": "t2",
-      "name": "EPL Winter Cup",
+      "name": "EPL MASTERS",
       "prize": 50000,
-      "date": "2026-12-20",
+      "date": "2027-02-20",
       "status": "upcoming"
     },
     {
       "id": "t3",
-      "name": "EPL New Year Showdown",
+      "name": "EPL MAJOR 2027",
       "prize": 75000,
-      "date": "2026-12-31",
+      "date": "2027-01-13",
       "status": "upcoming"
     },
     {
       "id": "t4",
       "name": "EPL Major Qualifier",
-      "prize": 25000,
-      "date": "2027-01-10",
-      "status": "upcoming"
+      "prize": 100000,
+      "date": "2026-12-12",
+      "status": "Live"
     },
     {
       "id": "t5",
-      "name": "EPL Autumn Series",
-      "prize": 40000,
-      "date": "2026-11-15",
+      "name": "EPL Fast Cup",
+      "prize": 10000c,
+      "date": "2026-09-27",
       "status": "finished"
     },
     {
       "id": "t6",
-      "name": "EPL Summer Open",
-      "prize": 30000,
-      "date": "2026-08-20",
+      "name": "EPL FIRST EVENT",
+      "prize": 100000c,
+      "date": "2026-09-20",
       "status": "finished"
     }
   ]
