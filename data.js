@@ -3,7 +3,7 @@ window.ARENA_DATA = {
   "banner": {
     "image": "",
     "url": "https://t.me/EPLcf",
-    "text": "Официальный канал EPL LEAGUE, подписывайся и следи за турнирами!"
+    "text": "Официальный канал EPL LEAGUE, подписывайся!"
   },
   "promos": [
     {
@@ -103,185 +103,241 @@ window.ARENA_DATA = {
   ],
   "teams": [
     {
-      "name": "Imperial esports",
-      "vrs": 460
-    },
-    {
-      "name": "TRL",
-      "vrs": 360
-    },
-    {
-      "name": "Toobisie",
-      "vrs": 105
-    },
-    {
-      "name": "BUBAL",
-      "vrs": 95
-    },
-    {
-      "name": "Team Spirit",
-      "vrs": 95
-    },
-    {
-      "name": "NIP",
-      "vrs": 90
-    },
-    {
-      "name": "Astralis",
-      "vrs": 40
-    },
-    {
-      "name": "Wakatta",
-      "vrs": 25
-    },
-    {
-      "name": "Resstine",
-      "vrs": 20
-    },
-    {
-      "name": "FURIA",
-      "vrs": 20
-    },
-    {
-      "name": "YTKRONIX",
-      "vrs": 15
-    },
-    {
-      "name": "ClientMod",
-      "vrs": 10
-    },
-    {
-      "name": "Nexus Team",
-      "vrs": 10
-    },
-    {
-      "name": "VESUS Team",
-      "vrs": 0
-    },
-    {
-      "name": "Vitality",
-      "vrs": 0
-    },
-    {
-      "name": "VANTOR",
-      "vrs": 0
-    },
-    {
-      "name": "RIP",
-      "vrs": 0
+      "name": "NAVI",
+      "vrs": 1000
     },
     {
       "name": "BIG",
-      "vrs": 0
-    },
-    {
-      "name": "Evolution",
-      "vrs": 0
-    },
-    {
-      "name": "Nursery",
-      "vrs": 0
-    },
-    {
-      "name": "Athleitc",
-      "vrs": 0
-    },
-    {
-      "name": "FORZE",
-      "vrs": 0
-    },
-    {
-      "name": "Falcons",
-      "vrs": 0
-    },
-    {
-      "name": "Heroic",
-      "vrs": 0
-    },
-    {
-      "name": "NAVI",
-      "vrs": 0
-    },
-    {
-      "name": "Aliens",
-      "vrs": 0
-    },
-    {
-      "name": "E8",
-      "vrs": 0
-    },
-    {
-      "name": "GodLike",
-      "vrs": 0
+      "vrs": 988
     },
     {
       "name": "AMKAL",
-      "vrs": 0
+      "vrs": 976
     },
     {
-      "name": "Lykons",
-      "vrs": 0
+      "name": "GodLike",
+      "vrs": 964
     },
     {
-      "name": "AVENGER",
-      "vrs": 0
+      "name": "Virtus.pro",
+      "vrs": 952
     },
     {
-      "name": "HwN",
-      "vrs": 0
+      "name": "Team Spirit",
+      "vrs": 940
     },
     {
-      "name": "PEEK",
-      "vrs": 0
+      "name": "Falcons",
+      "vrs": 928
     },
     {
-      "name": "VILYFILY",
-      "vrs": 0
+      "name": "G2",
+      "vrs": 916
     },
     {
-      "name": "FOCUS",
-      "vrs": 0
+      "name": "Vitality",
+      "vrs": 904
     },
     {
-      "name": "TONUS",
-      "vrs": 0
+      "name": "FaZe",
+      "vrs": 892
+    },
+    {
+      "name": "MOUZ",
+      "vrs": 880
+    },
+    {
+      "name": "Astralis",
+      "vrs": 868
+    },
+    {
+      "name": "Heroic",
+      "vrs": 856
+    },
+    {
+      "name": "Liquid",
+      "vrs": 844
+    },
+    {
+      "name": "Complexity",
+      "vrs": 832
+    },
+    {
+      "name": "FURIA",
+      "vrs": 808
+    },
+    {
+      "name": "paiN",
+      "vrs": 796
+    },
+    {
+      "name": "Imperial",
+      "vrs": 784
+    },
+    {
+      "name": "MIBR",
+      "vrs": 772
+    },
+    {
+      "name": "9z",
+      "vrs": 760
+    },
+    {
+      "name": "Fnatic",
+      "vrs": 748
+    },
+    {
+      "name": "Ninjas in Pyjamas",
+      "vrs": 736
+    },
+    {
+      "name": "GamerLegion",
+      "vrs": 724
+    },
+    {
+      "name": "B8",
+      "vrs": 712
+    },
+    {
+      "name": "Passion UA",
+      "vrs": 700
+    },
+    {
+      "name": "Monte",
+      "vrs": 688
+    },
+    {
+      "name": "SAW",
+      "vrs": 676
+    },
+    {
+      "name": "Eternal Fire",
+      "vrs": 664
+    },
+    {
+      "name": "Aurora",
+      "vrs": 652
+    },
+    {
+      "name": "BetBoom",
+      "vrs": 640
+    },
+    {
+      "name": "Nemiga",
+      "vrs": 628
+    },
+    {
+      "name": "FORZE",
+      "vrs": 616
+    },
+    {
+      "name": "K23",
+      "vrs": 604
+    },
+    {
+      "name": "1win",
+      "vrs": 592
+    },
+    {
+      "name": "E8",
+      "vrs": 580
     },
     {
       "name": "E8 academy",
-      "vrs": 0
+      "vrs": 568
     },
     {
-      "name": "ELITE EMPIRE",
-      "vrs": 0
+      "name": "PEEK",
+      "vrs": 556
+    },
+    {
+      "name": "Lykons",
+      "vrs": 544
+    },
+    {
+      "name": "AVENGER",
+      "vrs": 532
+    },
+    {
+      "name": "TONUS",
+      "vrs": 520
     },
     {
       "name": "Forgotten",
-      "vrs": 0
+      "vrs": 508
     },
     {
-      "name": "FUT",
-      "vrs": 0
+      "name": "VILYFILY",
+      "vrs": 496
     },
     {
-      "name": "Enjoy",
-      "vrs": 0
+      "name": "HWN",
+      "vrs": 484
     },
     {
-      "name": "gncd",
-      "vrs": 0
+      "name": "ELITE EMPIRE",
+      "vrs": 472
     },
     {
-      "name": "K27",
-      "vrs": 0
+      "name": "Insilio",
+      "vrs": 460
     },
     {
-      "name": "VANTOR academy",
-      "vrs": 0
+      "name": "Iberian Soul",
+      "vrs": 448
     },
     {
-      "name": "Farizon Team",
-      "vrs": 0
+      "name": "Zero Tenacity",
+      "vrs": 436
     },
+    {
+      "name": "Sashi",
+      "vrs": 424
+    },
+    {
+      "name": "TSM",
+      "vrs": 412
+    },
+    {
+      "name": "OG",
+      "vrs": 400
+    },
+    {
+      "name": "ENCE",
+      "vrs": 388
+    },
+    {
+      "name": "BLEED",
+      "vrs": 376
+    },
+    {
+      "name": "Rebels",
+      "vrs": 364
+    },
+    {
+      "name": "Rhyno",
+      "vrs": 352
+    },
+    {
+      "name": "Nexus",
+      "vrs": 340
+    },
+    {
+      "name": "GTZ",
+      "vrs": 328
+    },
+    {
+      "name": "UNiTY",
+      "vrs": 316
+    },
+    {
+      "name": "kONO",
+      "vrs": 304
+    },
+    {
+      "name": "Apeks",
+      "vrs": 290
+    }
   ],
   "tournaments": [
     {
