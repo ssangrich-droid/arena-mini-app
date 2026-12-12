@@ -355,10 +355,29 @@
   .case-result.win { color: var(--gold); }
   .cell-prize.revealed { border-color: rgba(255, 209, 102, .75); box-shadow: 0 0 14px rgba(255, 209, 102, .35); }
 
+  .hub-list { display: grid; gap: 12px; }
+  .hub-card {
+    display: flex; align-items: center; gap: 14px; width: 100%;
+    text-align: left; padding: 18px 16px;
+    border: 1px solid rgba(255, 209, 102, .28); border-radius: 14px;
+    background: linear-gradient(160deg, #101b2e, #0a1220);
+    color: var(--text); cursor: pointer;
+  }
+  .hub-card:hover { border-color: rgba(255, 209, 102, .6); }
+  .hub-badge {
+    width: 48px; height: 48px; flex: none; border-radius: 12px;
+    display: grid; place-items: center;
+    background: linear-gradient(160deg, rgba(255, 209, 102, .22), rgba(255, 209, 102, .04));
+    border: 1px solid rgba(255, 209, 102, .4);
+    color: var(--gold); font-weight: 900; font-size: 11px; letter-spacing: .04em;
+  }
+  .hub-title { display: block; font-size: 16px; font-weight: 800; letter-spacing: .04em; }
+  .hub-sub { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
     background: rgba(6, 8, 12, .96); border-top: 1px solid var(--line);
     backdrop-filter: blur(12px);
   }
@@ -366,9 +385,9 @@
     position: relative;
     display: flex; flex-direction: column; align-items: center; gap: 3px;
     background: none; border: 1px solid transparent; border-radius: 8px;
-    padding: 12px 4px 7px;
-    color: var(--muted); font-size: 10px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .1em;
+    padding: 12px 2px 7px;
+    color: var(--muted); font-size: 9px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .06em;
   }
   .tab[aria-selected="true"] { color: var(--text); background: rgba(255, 209, 102, .09); border-color: rgba(255, 209, 102, .28); }
   .tab svg { width: 19px; height: 19px; }
@@ -505,6 +524,32 @@
     <button class="back-btn" type="button" id="btnBackToCases">← Кейсы</button>
     <div id="caseContent"></div>
   </section>
+
+  <section class="screen" id="screenEpl" role="tabpanel" aria-labelledby="tabEpl" hidden>
+    <div class="hero">
+      <h1>EPL LEAGUE</h1>
+      <p>Командный рейтинг и турниры лиги в одном месте.</p>
+    </div>
+    <div class="hub-list">
+      <button class="hub-card" type="button" id="hubTeamRating">
+        <span class="hub-badge">TR</span>
+        <span><span class="hub-title">TEAM RATING</span><span class="hub-sub">Рейтинг команд и игроков по EPL COINS</span></span>
+      </button>
+      <button class="hub-card" type="button" id="hubTournaments">
+        <span class="hub-badge">TRN</span>
+        <span><span class="hub-title">Турниры</span><span class="hub-sub">Расписание матчей и результаты</span></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="screen" id="screenTournaments" role="region" aria-labelledby="tabEpl" hidden>
+    <button class="back-btn" type="button" id="btnBackToEpl">← EPL LEAGUE</button>
+    <div class="hero">
+      <h1>Турниры</h1>
+      <p>Все матчи лиги: расписание и результаты.</p>
+    </div>
+    <div class="list" id="tournamentList"></div>
+  </section>
 </main>
 
 <nav class="tabbar" role="tablist" aria-label="Разделы">
@@ -519,6 +564,10 @@
   <button class="tab" type="button" id="tabCases" role="tab" aria-selected="false" aria-controls="screenCases">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
     Кейсы
+  </button>
+  <button class="tab" type="button" id="tabEpl" role="tab" aria-selected="false" aria-controls="screenEpl">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 4h8v3a4 4 0 0 1-8 0V4z"/><path d="M8 5H5.5A2.5 2.5 0 0 0 8 7.5M16 5h2.5A2.5 2.5 0 0 1 16 7.5"/><path d="M12 11v5M9 20h6M10 16h4"/></svg>
+    EPL
   </button>
   <button class="tab" type="button" id="tabRanking" role="tab" aria-selected="false" aria-controls="screenRanking">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
@@ -571,6 +620,8 @@
   var banner = data && data.banner ? data.banner : null;
   var currentMatchId = null;
   var selectedSide = null;
+  var currentTab = "league";
+  var matchOrigin = "league";
   var currentCaseId = null;
   var spinning = false;
 
@@ -958,7 +1009,37 @@
     el("matchEmpty").hidden = sorted.length > 0;
   }
 
+  function renderTournaments() {
+    var box = el("tournamentList");
+    if (!box) { return; }
+    var sorted = matches.slice().sort(function (a, b) {
+      var aOpen = a.status === "open" ? 0 : 1;
+      var bOpen = b.status === "open" ? 0 : 1;
+      if (aOpen !== bOpen) { return aOpen - bOpen; }
+      return String(b.date + b.time).localeCompare(String(a.date + a.time));
+    });
+    box.innerHTML = sorted.map(function (match) {
+      var finished = match.status === "finished";
+      var resultLine = finished
+        ? "Результат: " + (match.result === "a" ? match.teamA : match.teamB)
+        : "Открыть матч и сделать ставку";
+      return '<button class="match" type="button" data-match="' + esc(match.id) + '">' +
+        '<div class="match-head">' +
+          '<span class="match-date">' + esc(formatDate(match)) + "</span>" +
+          '<span class="pill ' + (finished ? "finished" : "open") + '">' + (finished ? "Завершён" : "Приём ставок") + "</span>" +
+        "</div>" +
+        '<div class="match-teams">' +
+          '<span class="match-team">' + esc(match.teamA) + "</span>" +
+          '<span class="match-vs">VS</span>' +
+          '<span class="match-team">' + esc(match.teamB) + "</span>" +
+        "</div>" +
+        '<p class="my-bet">' + esc(resultLine) + "</p>" +
+      "</button>";
+    }).join("");
+  }
+
   function openMatch(id) {
+    matchOrigin = currentTab === "match" ? matchOrigin : currentTab;
     currentMatchId = id;
     selectedSide = null;
     renderMatch();
@@ -1511,10 +1592,12 @@
     renderRanking();
     renderAdvent();
     renderCases();
+    renderTournaments();
     if (currentMatchId) { renderMatch(); }
   }
 
   function switchTab(name) {
+    currentTab = name;
     el("screenLeague").hidden = name !== "league";
     el("screenMe").hidden = name !== "me";
     el("screenMatch").hidden = name !== "match";
@@ -1522,9 +1605,12 @@
     el("screenAdvent").hidden = name !== "advent";
     el("screenCases").hidden = name !== "cases";
     el("screenCase").hidden = name !== "case";
+    el("screenEpl").hidden = name !== "epl";
+    el("screenTournaments").hidden = name !== "tournaments";
     el("tabLeague").setAttribute("aria-selected", (name === "league" || name === "match") ? "true" : "false");
     el("tabAdvent").setAttribute("aria-selected", name === "advent" ? "true" : "false");
     el("tabCases").setAttribute("aria-selected", (name === "cases" || name === "case") ? "true" : "false");
+    el("tabEpl").setAttribute("aria-selected", (name === "epl" || name === "tournaments") ? "true" : "false");
     el("tabRanking").setAttribute("aria-selected", name === "ranking" ? "true" : "false");
     el("tabMe").setAttribute("aria-selected", name === "me" ? "true" : "false");
     if (name === "me") { renderMe(); }
@@ -1534,13 +1620,19 @@
     if (name === "advent") { renderAdvent(); }
     if (name === "cases") { renderCases(); }
     if (name === "case") { renderCase(); }
+    if (name === "tournaments") { renderTournaments(); }
   }
 
   el("tabLeague").addEventListener("click", function () { switchTab("league"); });
   el("tabAdvent").addEventListener("click", function () { switchTab("advent"); });
   el("tabCases").addEventListener("click", function () { switchTab("cases"); });
+  el("tabEpl").addEventListener("click", function () { switchTab("epl"); });
   el("tabRanking").addEventListener("click", function () { switchTab("ranking"); });
   el("tabMe").addEventListener("click", function () { switchTab("me"); });
+
+  el("hubTeamRating").addEventListener("click", function () { switchTab("ranking"); });
+  el("hubTournaments").addEventListener("click", function () { switchTab("tournaments"); });
+  el("btnBackToEpl").addEventListener("click", function () { switchTab("epl"); });
 
   el("adventGrid").addEventListener("click", function (event) {
     if (event.target.id === "btnOpenAdvent") { openAdventDay(); }
