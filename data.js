@@ -337,6 +337,10 @@ window.ARENA_DATA = {
     {
       "name": "kONO",
       "vrs": 304
+    },
+    {
+      "name": "Apeks",
+      "vrs": 290
     }
   ],
   "tournaments": [
