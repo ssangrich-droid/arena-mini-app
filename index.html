@@ -400,6 +400,20 @@
   .tournament-name { font-size: 15px; font-weight: 800; }
   .tournament-meta { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
 
+  .place-row {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 6px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  }
+  .place-row.gold { border-color: rgba(255, 209, 102, .7); background: linear-gradient(90deg, rgba(255, 209, 102, .16), transparent); }
+  .place-row.silver { border-color: rgba(203, 213, 225, .6); background: linear-gradient(90deg, rgba(203, 213, 225, .14), transparent); }
+  .place-row.bronze { border-color: rgba(205, 127, 50, .6); background: linear-gradient(90deg, rgba(205, 127, 50, .14), transparent); }
+  .place-num { width: 26px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--muted); }
+  .place-row.gold .place-num { color: var(--gold); }
+  .place-row.silver .place-num { color: #cbd5e1; }
+  .place-row.bronze .place-num { color: #cd7f32; }
+  .place-team { flex: 1; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+  .place-team.empty { color: var(--muted); font-weight: 500; }
+
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
     display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px;
@@ -1133,11 +1147,22 @@
     if (!box) { return; }
     var item = tournaments.find(function (entry) { return entry.id === currentTournamentId; });
     if (!item) { switchTab("tournaments"); return; }
+    var places = Array.isArray(item.places) ? item.places.slice(0, 8) : [];
+    var rows = "";
+    for (var i = 0; i < 8; i++) {
+      var placeClass = i === 0 ? " gold" : (i === 1 ? " silver" : (i === 2 ? " bronze" : ""));
+      var team = places[i] ? String(places[i]) : "—";
+      rows += '<div class="place-row' + placeClass + '">' +
+        '<span class="place-num">' + (i + 1) + "</span>" +
+        '<span class="place-team' + (places[i] ? "" : " empty") + '">' + esc(team) + "</span>" +
+      "</div>";
+    }
     box.innerHTML =
       '<div class="match-hero"><h1>' + esc(item.name) + "</h1>" +
         '<span class="match-date">' + esc(tournamentStatusLabel(item.status)) + "</span></div>" +
       '<section class="panel"><h2>Призовой фонд</h2><p><b>' + Number(item.prize || 0) + " EPL</b></p></section>" +
-      '<section class="panel"><h2>Дата проведения</h2><p>' + esc(formatTournamentDate(item.date)) + "</p></section>";
+      '<section class="panel"><h2>Дата проведения</h2><p>' + esc(formatTournamentDate(item.date)) + "</p></section>" +
+      '<section class="panel"><h2>Итоговые места</h2>' + rows + "</section>";
   }
 
   function openMatch(id) {
