@@ -163,8 +163,8 @@ window.ARENA_DATA = {
       "vrs": 0
     },
     {
-      "name": "Cloud9",
-      "vrs": 820
+      "name": "VANTOR",
+      "vrs": 0
     },
     {
       "name": "RIP",
