@@ -532,7 +532,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=20261212-1"></script>
+<script src="data.js?v=20261212-2"></script>
 <script>
 (function () {
   "use strict";
@@ -608,6 +608,18 @@
 
   function saveProfile(profile) {
     try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (error) { /* профиль останется в памяти */ }
+  }
+
+  function loadPromoUses() {
+    try {
+      var raw = localStorage.getItem("epl-promo-uses-v1");
+      var parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (error) { return {}; }
+  }
+
+  function savePromoUses(uses) {
+    try { localStorage.setItem("epl-promo-uses-v1", JSON.stringify(uses)); } catch (error) { /* счётчик останется в памяти */ }
   }
 
   function apiBase() {
@@ -1104,11 +1116,19 @@
       status.hidden = false; status.style.color = "var(--live)"; status.textContent = "Этот код уже активирован.";
       return;
     }
+    var maxUses = Number(promo.maxUses || promo.max_uses || 0);
+    var uses = loadPromoUses();
+    var usedCount = Number(uses[code] || 0);
+    if (maxUses > 0 && usedCount >= maxUses) {
+      status.hidden = false; status.style.color = "var(--live)"; status.textContent = "Лимит активаций исчерпан.";
+      return;
+    }
     var amount = Number(promo.amount) || 0;
     profile.usedPromos.push(code);
     profile.balance += amount;
     saveProfile(profile);
     syncProfile(profile);
+    if (maxUses > 0) { uses[code] = usedCount + 1; savePromoUses(uses); }
     if (input) { input.value = ""; }
     status.hidden = false; status.style.color = "var(--ok)";
     status.textContent = "Начислено " + amount + " EPL COINS.";
