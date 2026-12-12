@@ -728,6 +728,23 @@
   var teams = data && Array.isArray(data.teams) ? data.teams : [];
   var tournaments = data && Array.isArray(data.tournaments) ? data.tournaments : [];
   var tournamentFilter = "all";
+
+  var BUILD = "2026-12-13-1";
+  (function checkBuild() {
+    try {
+      fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (meta) {
+          if (!meta || !meta.version) { return; }
+          var current = "";
+          try { current = new URLSearchParams(window.location.search).get("v") || ""; } catch (error) { current = ""; }
+          if (meta.version !== BUILD && current !== meta.version) {
+            window.location.replace(window.location.pathname + "?v=" + encodeURIComponent(meta.version));
+          }
+        })
+        .catch(function () { /* нет сети — работаем с текущей версией */ });
+    } catch (error) { /* старый браузер */ }
+  })();
   var currentMatchId = null;
   var selectedSide = null;
   var currentTab = "league";
