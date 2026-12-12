@@ -6,8 +6,8 @@ window.ARENA_DATA = {
     "text": "Официальный канал EPL LEAGUE, подписывайся!"
   },
   "promos": [
-    { "code": "EPLMAJOR", "amount": 10000 }
-     { "code": "EPLCase", "amount": 1000 }
+    { "code": "EPLMAJOR", "amount": 10000 },
+    { "code": "EPLCASE", "amount": 1000, "maxUses": 20 }
   ],
   "ranking": { "url": "https://api.restful-api.dev/objects/ff808181a2289a8e01a266fb46b43ba0" },
   "api": { "url": "" },
