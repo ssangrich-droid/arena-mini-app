@@ -402,6 +402,26 @@
   .trophy-title { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
   .trophy-roster { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 12px; color: var(--muted); text-align: right; max-width: 46%; overflow-wrap: anywhere; }
   .trophy-roster .roster-line { display: block; line-height: 1.35; }
+
+  .team-rating-chip {
+    display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 4px 10px;
+    border-radius: 999px; border: 1px solid var(--line); vertical-align: middle;
+    font-size: 10px; font-weight: 800; letter-spacing: .08em; white-space: nowrap;
+  }
+  .rating-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 12px; margin-bottom: 6px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--surface);
+  }
+  .rating-tournament { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+  .rating-value { font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; }
+  .rating-red { color: #ff6b6b; }
+  .rating-default { color: var(--text); }
+  .rating-green { color: #4cd97b; }
+  .rating-gold { color: var(--gold); }
+  .team-rating-chip.rating-red { border-color: rgba(255, 107, 107, .55); }
+  .team-rating-chip.rating-green { border-color: rgba(76, 217, 123, .55); }
+  .team-rating-chip.rating-gold { border-color: rgba(255, 209, 102, .6); }
   .team-rank { width: 34px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--gold); }
   .team-avatar { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
   .team-avatar.placeholder { display: grid; place-items: center; background: rgba(255, 209, 102, .12); color: var(--gold); font-size: 10px; font-weight: 800; }
@@ -1132,6 +1152,15 @@
     switchTab("team");
   }
 
+  function ratingClass(value) {
+    var v = Number(value);
+    if (!isFinite(v)) { return ""; }
+    if (v < 0.96) { return " rating-red"; }
+    if (v <= 1.0) { return " rating-default"; }
+    if (v < 1.5) { return " rating-green"; }
+    return " rating-gold";
+  }
+
   function renderTeam() {
     var box = el("teamContent");
     if (!box) { return; }
@@ -1161,13 +1190,34 @@
             roster + "</div>";
         }).join("") + "</section>"
       : "";
+    var ratings = (Array.isArray(team.ratings) ? team.ratings : []).filter(function (entry) {
+      return entry && isFinite(Number(entry.rating));
+    });
+    var average = ratings.length
+      ? ratings.reduce(function (sum, entry) { return sum + Number(entry.rating); }, 0) / ratings.length
+      : null;
+    var ratingChip = average === null
+      ? ""
+      : '<span class="team-rating-chip' + ratingClass(average) + '">TEAM RATING ' + average.toFixed(2) + "</span>";
+    var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
+      (ratings.length
+        ? ratings.map(function (entry) {
+            var value = Number(entry.rating);
+            return '<div class="rating-row">' +
+              '<span class="rating-tournament">' + esc(entry.tournament || "Турнир") + "</span>" +
+              '<span class="rating-value' + ratingClass(value) + '">' + value.toFixed(2) + "</span>" +
+            "</div>";
+          }).join("")
+        : '<p class="hint">Пока нет оценок за турниры.</p>') +
+      "</section>";
     box.innerHTML =
       '<div class="team-hero">' + logo +
-        '<div><div class="team-hero-name">' + esc(team.name) + "</div>" +
+        '<div><div class="team-hero-name">' + esc(team.name) + ratingChip + "</div>" +
         '<div class="team-hero-sub">#' + rank + " в рейтинге · " + Number(team.vrs || 0) + " VRS</div></div>" +
       "</div>" +
       '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + "</p></section>" +
-      trophies;
+      trophies +
+      ratingsPanel;
   }
 
   function tournamentStatusLabel(status) {
