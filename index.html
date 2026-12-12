@@ -396,6 +396,8 @@
     background: linear-gradient(160deg, #101b2e, #0a1220); color: var(--text); cursor: pointer;
   }
   .tournament-card:hover { border-color: rgba(255, 209, 102, .6); }
+  .tournament-img { display: block; width: 100%; height: 130px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--line); }
+  .tournament-photo { display: block; width: 100%; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--line); }
   .tournament-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .tournament-name { font-size: 15px; font-weight: 800; }
   .tournament-meta { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
@@ -1121,7 +1123,9 @@
     box.innerHTML = list.length
       ? list.map(function (item) {
           var pillClass = item.status === "finished" ? "finished" : "open";
+          var photo = item.image ? '<img class="tournament-img" src="' + esc(item.image) + '" alt="">' : "";
           return '<button class="tournament-card" type="button" data-tournament="' + esc(item.id) + '">' +
+            photo +
             '<span class="tournament-head">' +
               '<span class="tournament-name">' + esc(item.name) + "</span>" +
               '<span class="pill ' + pillClass + '">' + esc(tournamentStatusLabel(item.status)) + "</span>" +
@@ -1158,6 +1162,7 @@
       "</div>";
     }
     box.innerHTML =
+      (item.image ? '<img class="tournament-photo" src="' + esc(item.image) + '" alt="">' : "") +
       '<div class="match-hero"><h1>' + esc(item.name) + "</h1>" +
         '<span class="match-date">' + esc(tournamentStatusLabel(item.status)) + "</span></div>" +
       '<section class="panel"><h2>Призовой фонд</h2><p><b>' + Number(item.prize || 0) + " EPL</b></p></section>" +
