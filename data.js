@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-12T17:08:55.672Z",
+  "updatedAt": "2026-12-12T17:11:34.517Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -130,17 +130,18 @@ window.ARENA_DATA = {
     {
       "name": "Imperial esports",
       "vrs": 460,
-      "trophies": [
-        {
-          "title": "EPL FAST CUP",
-          "roster": "Ynchik\nextaZ\nNAMIX\nMenami\nKluvert",
-          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797095335672u0qk.png"
-        }
-      ]
+      "trophies": []
     },
     {
       "name": "TRL",
-      "vrs": 360
+      "vrs": 360,
+      "trophies": [
+        {
+          "title": "EPL FAST CUP",
+          "roster": "Ynchik \nextaZ \nNAMIX \nMenami \nKluvert",
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797095494517uif3.png"
+        }
+      ]
     },
     {
       "name": "Toobisie",
