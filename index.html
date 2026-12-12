@@ -309,9 +309,54 @@
   .bet-sum.lose { color: var(--live); }
   .bet-sum.wait { color: var(--muted); }
 
+  .case-card {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    text-align: left; padding: 16px; margin-bottom: 10px;
+    border: 1px solid rgba(255, 209, 102, .28); border-radius: 14px;
+    background: linear-gradient(160deg, #101b2e, #0a1220);
+    color: var(--text); cursor: pointer;
+  }
+  .case-card:hover { border-color: rgba(255, 209, 102, .6); }
+  .case-mark {
+    width: 50px; height: 50px; flex: none; border-radius: 12px;
+    display: grid; place-items: center;
+    background: linear-gradient(160deg, rgba(255, 209, 102, .22), rgba(255, 209, 102, .04));
+    border: 1px solid rgba(255, 209, 102, .4);
+    color: var(--gold); font-weight: 900; font-size: 11px; letter-spacing: .04em;
+  }
+  .case-name { display: block; font-size: 16px; font-weight: 800; }
+  .case-meta { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .case-price { margin-left: auto; font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+  .roulette {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: #070e18; height: 120px; margin: 14px 0;
+  }
+  .roulette::before, .roulette::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 42px; z-index: 2; pointer-events: none;
+  }
+  .roulette::before { left: 0; background: linear-gradient(90deg, #070e18, transparent); }
+  .roulette::after { right: 0; background: linear-gradient(270deg, #070e18, transparent); }
+  .roulette-marker {
+    position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px;
+    background: var(--gold); z-index: 3; box-shadow: 0 0 12px rgba(255, 209, 102, .65);
+  }
+  .track { display: flex; height: 100%; align-items: center; will-change: transform; }
+  .cell-prize {
+    flex: 0 0 96px; height: 86px; margin: 0 4px; border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #0f1b2d, #0b1422);
+  }
+  .cell-prize .amount { font-family: ui-monospace, Consolas, monospace; font-size: 15px; font-weight: 800; color: var(--gold); }
+  .cell-prize .lbl { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .case-result { text-align: center; font-size: 14px; font-weight: 700; min-height: 22px; color: var(--muted); }
+  .case-result.win { color: var(--gold); }
+
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
     background: rgba(6, 8, 12, .96); border-top: 1px solid var(--line);
     backdrop-filter: blur(12px);
@@ -446,6 +491,19 @@
     <div id="adventNote"></div>
     <div class="advent-grid" id="adventGrid"></div>
   </section>
+
+  <section class="screen" id="screenCases" role="tabpanel" aria-labelledby="tabCases" hidden>
+    <div class="hero">
+      <h1>Кейсы</h1>
+      <p>Крутите кейс и забирайте EPL COINS. Шанс выпадения приза указан на странице кейса.</p>
+    </div>
+    <div id="casesList"></div>
+  </section>
+
+  <section class="screen" id="screenCase" role="region" aria-labelledby="tabCases" hidden>
+    <button class="back-btn" type="button" id="btnBackToCases">← Кейсы</button>
+    <div id="caseContent"></div>
+  </section>
 </main>
 
 <nav class="tabbar" role="tablist" aria-label="Разделы">
@@ -456,6 +514,10 @@
   <button class="tab" type="button" id="tabAdvent" role="tab" aria-selected="false" aria-controls="screenAdvent">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2.5 0-4-1-4-2.5S9 3 10.5 3 12 4.5 12 8zM12 8c2.5 0 4-1 4-2.5S15 3 13.5 3 12 4.5 12 8z"/></svg>
     Адвент
+  </button>
+  <button class="tab" type="button" id="tabCases" role="tab" aria-selected="false" aria-controls="screenCases">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+    Кейсы
   </button>
   <button class="tab" type="button" id="tabRanking" role="tab" aria-selected="false" aria-controls="screenRanking">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
@@ -478,6 +540,29 @@
   var START_BALANCE = 1000;
   var ADVENT_PRIZES = [200, 500, 700, 200, 800, 900, 1000, 1000, 1000, 1100, 1200, 1300, 2000, 5000];
   var DAY_MS = 24 * 60 * 60 * 1000;
+  var CASES = {
+    league: {
+      id: "league",
+      name: "EPL LEAGUE",
+      price: 100,
+      prizes: [
+        { amount: 150, chance: 5 },
+        { amount: 75, chance: 75 },
+        { amount: 100, chance: 20 }
+      ]
+    },
+    major: {
+      id: "major",
+      name: "EPL MAJOR",
+      price: 250,
+      prizes: [
+        { amount: 1500, chance: 2 },
+        { amount: 500, chance: 3 },
+        { amount: 200, chance: 90 },
+        { amount: 250, chance: 5 }
+      ]
+    }
+  };
   var MONTHS = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
 
   var data = window.ARENA_DATA && typeof window.ARENA_DATA === "object" ? window.ARENA_DATA : null;
@@ -485,6 +570,8 @@
   var banner = data && data.banner ? data.banner : null;
   var currentMatchId = null;
   var selectedSide = null;
+  var currentCaseId = null;
+  var spinning = false;
 
   var el = function (id) { return document.getElementById(id); };
   var esc = function (value) {
@@ -1206,6 +1293,144 @@
     for (var i = 0; i < nodes.length; i++) { nodes[i].textContent = text; }
   }
 
+  function updateBalanceChip(profile) {
+    var chip = el("balanceChip");
+    if (profile) {
+      chip.hidden = false;
+      el("balanceChipValue").textContent = profile.balance;
+    } else {
+      chip.hidden = true;
+    }
+  }
+
+  function renderCases() {
+    var list = el("casesList");
+    if (!list) { return; }
+    list.innerHTML = Object.keys(CASES).map(function (key) {
+      var def = CASES[key];
+      var max = def.prizes.reduce(function (best, prize) { return Math.max(best, prize.amount); }, 0);
+      return '<button class="case-card" type="button" data-case="' + esc(def.id) + '">' +
+        '<span class="case-mark">' + (def.id === "major" ? "MAJOR" : "LEAGUE") + '</span>' +
+        '<span><span class="case-name">' + esc(def.name) + '</span>' +
+        '<span class="case-meta">Приз до ' + max + ' EPL</span></span>' +
+        '<span class="case-price">' + def.price + ' EPL</span>' +
+      '</button>';
+    }).join("");
+  }
+
+  function buildTrack(def, winning) {
+    var track = el("rouletteTrack");
+    if (!track) { return; }
+    var cells = [];
+    for (var i = 0; i < 40; i++) { cells.push(def.prizes[i % def.prizes.length]); }
+    if (winning) { cells[32] = winning; }
+    track.style.transition = "none";
+    track.style.transform = "translateX(0)";
+    track.innerHTML = cells.map(function (prize) {
+      return '<div class="cell-prize"><span class="amount">' + prize.amount + '</span><span class="lbl">EPL</span></div>';
+    }).join("");
+  }
+
+  function pickPrize(def) {
+    var roll = Math.random() * 100;
+    var sum = 0;
+    for (var i = 0; i < def.prizes.length; i++) {
+      sum += def.prizes[i].chance;
+      if (roll < sum) { return def.prizes[i]; }
+    }
+    return def.prizes[def.prizes.length - 1];
+  }
+
+  function animateCase(def, prize, done) {
+    var track = el("rouletteTrack");
+    if (!track || !track.parentElement) { done(); return; }
+    var viewport = track.parentElement;
+    buildTrack(def, prize);
+    var winIndex = 32;
+    var cellWidth = 104;
+    var offset = winIndex * cellWidth + 52 - viewport.clientWidth / 2;
+    void track.offsetWidth;
+    track.style.transition = "transform 4s cubic-bezier(.12, .72, .16, 1)";
+    track.style.transform = "translateX(" + (-offset + (Math.random() * 20 - 10)).toFixed(1) + "px)";
+    setTimeout(done, 4200);
+  }
+
+  function renderCase() {
+    var def = CASES[currentCaseId];
+    if (!def) { switchTab("cases"); return; }
+    var box = el("caseContent");
+    var chances = def.prizes.map(function (prize) { return prize.amount + " — " + prize.chance + "%"; }).join(" · ");
+    box.innerHTML =
+      '<div class="match-hero"><h1>' + esc(def.name) + '</h1>' +
+        '<span class="match-date">Цена прокрута: ' + def.price + ' EPL</span></div>' +
+      '<div class="roulette"><div class="roulette-marker"></div><div class="track" id="rouletteTrack"></div></div>' +
+      '<p class="case-result" id="caseResult">Нажмите «Крутить», чтобы испытать удачу.</p>' +
+      '<button class="place-btn" type="button" id="btnSpinCase">Крутить за ' + def.price + ' EPL</button>' +
+      '<p class="hint">Шансы: ' + esc(chances) + '.</p>';
+    buildTrack(def);
+  }
+
+  function openCase(id) {
+    if (!CASES[id]) { switchTab("cases"); return; }
+    currentCaseId = id;
+    renderCase();
+    switchTab("case");
+  }
+
+  function spinCase() {
+    if (spinning) { return; }
+    var def = CASES[currentCaseId];
+    if (!def) { return; }
+    var profile = loadProfile();
+    if (!profile) { toast("Сначала зарегистрируйтесь во вкладке Me"); switchTab("me"); return; }
+    if (!serverMode() && profile.balance < def.price) { toast("Недостаточно EPL COINS"); return; }
+    spinning = true;
+    var button = el("btnSpinCase");
+    if (button) { button.disabled = true; }
+    var result = el("caseResult");
+    if (result) { result.className = "case-result"; result.textContent = "Крутим…"; }
+
+    function finish(prize, fresh) {
+      if (fresh) { updateBalanceChip(fresh); }
+      var node = el("caseResult");
+      if (node) {
+        node.className = "case-result win";
+        node.textContent = "Выигрыш: +" + prize.amount + " EPL";
+      }
+      var spinButton = el("btnSpinCase");
+      if (spinButton) { spinButton.disabled = false; }
+      spinning = false;
+    }
+
+    if (serverMode()) {
+      apiCall("/api/case", { method: "POST", body: { caseId: def.id } })
+        .then(function (payload) {
+          animateCase(def, payload.prize, function () {
+            applyServerProfile(payload);
+            finish(payload.prize, loadProfile());
+          });
+        })
+        .catch(function (error) {
+          toast(error.message);
+          spinning = false;
+          if (button) { button.disabled = false; }
+        });
+      return;
+    }
+
+    profile.balance -= def.price;
+    saveProfile(profile);
+    updateBalanceChip(profile);
+    var prize = pickPrize(def);
+    animateCase(def, prize, function () {
+      var fresh = loadProfile();
+      fresh.balance += prize.amount;
+      saveProfile(fresh);
+      syncProfile(fresh);
+      finish(prize, fresh);
+    });
+  }
+
   function renderAll() {
     var profile = loadProfile();
     if (profile && !serverMode()) {
@@ -1224,6 +1449,7 @@
     renderMe();
     renderRanking();
     renderAdvent();
+    renderCases();
     if (currentMatchId) { renderMatch(); }
   }
 
@@ -1233,8 +1459,11 @@
     el("screenMatch").hidden = name !== "match";
     el("screenRanking").hidden = name !== "ranking";
     el("screenAdvent").hidden = name !== "advent";
+    el("screenCases").hidden = name !== "cases";
+    el("screenCase").hidden = name !== "case";
     el("tabLeague").setAttribute("aria-selected", (name === "league" || name === "match") ? "true" : "false");
     el("tabAdvent").setAttribute("aria-selected", name === "advent" ? "true" : "false");
+    el("tabCases").setAttribute("aria-selected", (name === "cases" || name === "case") ? "true" : "false");
     el("tabRanking").setAttribute("aria-selected", name === "ranking" ? "true" : "false");
     el("tabMe").setAttribute("aria-selected", name === "me" ? "true" : "false");
     if (name === "me") { renderMe(); }
@@ -1242,16 +1471,30 @@
     if (name === "match") { renderMatch(); }
     if (name === "ranking") { renderRanking(); }
     if (name === "advent") { renderAdvent(); }
+    if (name === "cases") { renderCases(); }
+    if (name === "case") { renderCase(); }
   }
 
   el("tabLeague").addEventListener("click", function () { switchTab("league"); });
   el("tabAdvent").addEventListener("click", function () { switchTab("advent"); });
+  el("tabCases").addEventListener("click", function () { switchTab("cases"); });
   el("tabRanking").addEventListener("click", function () { switchTab("ranking"); });
   el("tabMe").addEventListener("click", function () { switchTab("me"); });
 
   el("adventGrid").addEventListener("click", function (event) {
     if (event.target.id === "btnOpenAdvent") { openAdventDay(); }
   });
+
+  el("casesList").addEventListener("click", function (event) {
+    var card = event.target.closest("[data-case]");
+    if (card) { openCase(card.getAttribute("data-case")); }
+  });
+
+  el("caseContent").addEventListener("click", function (event) {
+    if (event.target.id === "btnSpinCase") { spinCase(); }
+  });
+
+  el("btnBackToCases").addEventListener("click", function () { switchTab("cases"); });
 
   el("matchList").addEventListener("click", function (event) {
     var card = event.target.closest("[data-match]");
