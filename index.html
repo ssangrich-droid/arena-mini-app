@@ -831,6 +831,13 @@
     return profile.bets.find(function (bet) { return bet.matchId === matchId; });
   }
 
+  function betTotal(profile, matchId) {
+    if (!profile || !Array.isArray(profile.bets)) { return 0; }
+    return profile.bets.reduce(function (sum, bet) {
+      return bet.matchId === matchId ? sum + Number(bet.stake || 0) : sum;
+    }, 0);
+  }
+
   function formatDate(match) {
     var parsed = /^(\d{4})-(\d{2})-(\d{2})$/.exec(match.date || "");
     var date = parsed ? parseInt(parsed[3], 10) + " " + MONTHS[Math.min(11, parseInt(parsed[2], 10) - 1)] : "";
@@ -866,7 +873,6 @@
     if (!profile) { toast("Сначала зарегистрируйтесь во вкладке Me"); switchTab("me"); return; }
     var match = matchById(currentMatchId);
     if (!match || match.status !== "open") { toast("Ставки на этот матч закрыты"); return; }
-    if (betFor(profile, match.id)) { toast("Вы уже поставили на этот матч"); return; }
     if (!selectedSide) { toast("Выберите исход"); return; }
     var stake = matchStakeValue();
     if (!stake) { toast("Укажите сумму ставки"); return; }
@@ -926,12 +932,12 @@
 
     el("matchList").innerHTML = sorted.map(function (match) {
       var finished = match.status === "finished";
-      var bet = betFor(profile, match.id);
+      var totalBet = betTotal(profile, match.id);
       var summary;
       if (finished) {
         summary = "Результат: " + (match.result === "a" ? match.teamA : match.teamB);
-      } else if (bet) {
-        summary = "Ваша ставка: " + bet.stake + " EPL";
+      } else if (totalBet > 0) {
+        summary = "Ваша ставка: " + totalBet + " EPL";
       } else {
         summary = "Открыть исходы и коэффициенты";
       }
@@ -963,7 +969,8 @@
     var match = matchById(currentMatchId);
     if (!match) { switchTab("league"); return; }
     var profile = loadProfile();
-    var bet = betFor(profile, match.id);
+    var myBets = (profile && Array.isArray(profile.bets) ? profile.bets : []).filter(function (item) { return item.matchId === match.id; });
+    var totalStake = myBets.reduce(function (sum, item) { return sum + Number(item.stake || 0); }, 0);
     var finished = match.status === "finished";
     var coefA = Number(match.coefA) || 2;
     var coefB = Number(match.coefB) || 2;
@@ -980,22 +987,23 @@
     "</div>";
 
     if (finished) {
-      var outcome = bet ? (bet.won ? " · ваш прогноз сыграл +" + bet.payout + " EPL" : " · ставка не сыграла") : "";
+      var payoutSum = myBets.reduce(function (sum, item) { return sum + Number(item.payout || 0); }, 0);
+      var outcome = "";
+      if (myBets.length) {
+        outcome = payoutSum > 0 ? " · ваш прогноз сыграл +" + payoutSum + " EPL" : " · ставка не сыграла";
+      }
       box.innerHTML = hero +
-        '<p class="match-result ' + (bet ? (bet.won ? "win" : "lose") : "") + '">' +
+        '<p class="match-result ' + (myBets.length ? (payoutSum > 0 ? "win" : "lose") : "") + '">' +
           "Результат: " + esc(match.result === "a" ? match.teamA : match.teamB) + outcome +
         "</p>";
       return;
     }
 
-    if (bet) {
-      box.innerHTML = hero +
-        '<p class="my-bet">Ваша ставка: <b>' + bet.stake + " EPL на " +
-        esc(bet.pick === "a" ? match.teamA : match.teamB) + "</b> · коэффициент " + Number(bet.coef).toFixed(2) + "</p>";
-      return;
-    }
+    var stakeNote = totalStake > 0
+      ? '<p class="my-bet">Уже поставлено: <b>' + totalStake + ' EPL</b> — можно ставить ещё.</p>'
+      : "";
 
-    box.innerHTML = hero +
+    box.innerHTML = hero + stakeNote +
       '<div class="outcomes">' +
         '<button class="outcome" type="button" data-side="a"' + (selectedSide === "a" ? ' aria-pressed="true"' : "") + '>' +
           "<span>" + esc(match.teamA) + "</span><b>×" + coefA.toFixed(2) + "</b>" +
@@ -1036,19 +1044,45 @@
     }
 
     var bets = Array.isArray(profile.bets) ? profile.bets.slice().reverse() : [];
-    var history = bets.length
-      ? bets.map(function (bet) {
-          var match = matchById(bet.matchId);
+    var groups = [];
+    var byKey = {};
+    bets.forEach(function (bet) {
+      var key = bet.matchId + "|" + bet.pick;
+      var group = byKey[key];
+      if (!group) {
+        group = { matchId: bet.matchId, pick: bet.pick, coef: bet.coef, stake: 0, settled: 0, payout: 0, open: false };
+        byKey[key] = group;
+        groups.push(group);
+      }
+      group.stake += Number(bet.stake || 0);
+      if (bet.settled) {
+        group.settled += 1;
+        group.payout += Number(bet.payout || 0);
+      } else {
+        group.open = true;
+      }
+    });
+    var history = groups.length
+      ? groups.map(function (group) {
+          var match = matchById(group.matchId);
           var title = match ? match.teamA + " — " + match.teamB : "Матч удалён";
-          var pick = match ? (bet.pick === "a" ? match.teamA : match.teamB) : "—";
-          var status = bet.settled
-            ? (bet.won ? "Выигрыш +" + bet.payout : "Проигрыш")
-            : "Ожидает результата";
-          var cls = bet.settled ? (bet.won ? "win" : "lose") : "wait";
+          var pick = match ? (group.pick === "a" ? match.teamA : match.teamB) : "—";
+          var status;
+          var cls;
+          if (group.open) {
+            status = "Ожидает результата";
+            cls = "wait";
+          } else if (group.payout > 0) {
+            status = "Выигрыш +" + group.payout;
+            cls = "win";
+          } else {
+            status = "Проигрыш";
+            cls = "lose";
+          }
           return '<div class="bet-row">' +
             '<div class="bet-main">' +
               '<div class="bet-title">' + esc(title) + "</div>" +
-              '<div class="bet-sub">' + esc(pick) + " · " + bet.stake + " EPL · ×" + Number(bet.coef).toFixed(2) + "</div>" +
+              '<div class="bet-sub">' + esc(pick) + " · " + group.stake + " EPL · ×" + Number(group.coef).toFixed(2) + "</div>" +
             "</div>" +
             '<span class="bet-sum ' + cls + '">' + esc(status) + "</span>" +
           "</div>";
