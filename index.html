@@ -374,6 +374,32 @@
   .hub-title { display: block; font-size: 16px; font-weight: 800; letter-spacing: .04em; }
   .hub-sub { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
 
+  .filters { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; }
+  .filter-chip {
+    flex: none; border: 1px solid var(--line); background: var(--surface);
+    color: var(--muted); border-radius: 999px; padding: 8px 12px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .filter-chip[aria-pressed="true"] { color: var(--gold); border-color: rgba(255, 209, 102, .6); background: rgba(255, 209, 102, .08); }
+
+  .team-row {
+    display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 6px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  }
+  .team-rank { width: 34px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--gold); }
+  .team-name { flex: 1; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+  .team-vrs { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  .tournament-card {
+    display: block; width: 100%; text-align: left; padding: 14px; margin-bottom: 10px;
+    border: 1px solid rgba(255, 209, 102, .28); border-radius: 12px;
+    background: linear-gradient(160deg, #101b2e, #0a1220); color: var(--text); cursor: pointer;
+  }
+  .tournament-card:hover { border-color: rgba(255, 209, 102, .6); }
+  .tournament-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .tournament-name { font-size: 15px; font-weight: 800; }
+  .tournament-meta { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
     display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px;
@@ -533,11 +559,11 @@
     <div class="hub-list">
       <button class="hub-card" type="button" id="hubTeamRating">
         <span class="hub-badge">TR</span>
-        <span><span class="hub-title">TEAM RATING</span><span class="hub-sub">Рейтинг команд и игроков по EPL COINS</span></span>
+        <span><span class="hub-title">TEAM RATING</span></span>
       </button>
       <button class="hub-card" type="button" id="hubTournaments">
         <span class="hub-badge">TRN</span>
-        <span><span class="hub-title">Турниры</span><span class="hub-sub">Расписание матчей и результаты</span></span>
+        <span><span class="hub-title">Турниры</span></span>
       </button>
     </div>
   </section>
@@ -546,9 +572,29 @@
     <button class="back-btn" type="button" id="btnBackToEpl">← EPL LEAGUE</button>
     <div class="hero">
       <h1>Турниры</h1>
-      <p>Все матчи лиги: расписание и результаты.</p>
+      <p>Актуальные турниры лиги: призовые фонды и даты.</p>
+    </div>
+    <div class="filters" id="tournamentFilters">
+      <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">Все</button>
+      <button class="filter-chip" type="button" data-filter="upcoming" aria-pressed="false">Предстоящие</button>
+      <button class="filter-chip" type="button" data-filter="live" aria-pressed="false">Текущие</button>
+      <button class="filter-chip" type="button" data-filter="finished" aria-pressed="false">Завершённые</button>
     </div>
     <div class="list" id="tournamentList"></div>
+  </section>
+
+  <section class="screen" id="screenTeamRating" role="region" aria-labelledby="tabEpl" hidden>
+    <button class="back-btn" type="button" id="btnBackToEplFromRating">← EPL LEAGUE</button>
+    <div class="hero">
+      <h1>TEAM RATING</h1>
+      <p>Команды лиги по очкам VRS — у кого больше, тот выше.</p>
+    </div>
+    <div id="teamRatingList"></div>
+  </section>
+
+  <section class="screen" id="screenTournament" role="region" aria-labelledby="tabEpl" hidden>
+    <button class="back-btn" type="button" id="btnBackToTournaments">← Турниры</button>
+    <div id="tournamentContent"></div>
   </section>
 </main>
 
@@ -618,11 +664,15 @@
   var data = window.ARENA_DATA && typeof window.ARENA_DATA === "object" ? window.ARENA_DATA : null;
   var matches = data && Array.isArray(data.matches) ? data.matches : [];
   var banner = data && data.banner ? data.banner : null;
+  var teams = data && Array.isArray(data.teams) ? data.teams : [];
+  var tournaments = data && Array.isArray(data.tournaments) ? data.tournaments : [];
+  var tournamentFilter = "all";
   var currentMatchId = null;
   var selectedSide = null;
   var currentTab = "league";
   var matchOrigin = "league";
   var currentCaseId = null;
+  var currentTournamentId = null;
   var spinning = false;
 
   var el = function (id) { return document.getElementById(id); };
@@ -1009,33 +1059,85 @@
     el("matchEmpty").hidden = sorted.length > 0;
   }
 
+  function teamRanking() {
+    return teams.slice().sort(function (a, b) {
+      return Number(b.vrs || 0) - Number(a.vrs || 0);
+    }).slice(0, 60);
+  }
+
+  function renderTeamRating() {
+    var box = el("teamRatingList");
+    if (!box) { return; }
+    var list = teamRanking();
+    box.innerHTML = list.length
+      ? list.map(function (team, index) {
+          return '<div class="team-row">' +
+            '<span class="team-rank">' + (index + 1) + "</span>" +
+            '<span class="team-name">' + esc(team.name) + "</span>" +
+            '<span class="team-vrs">' + Number(team.vrs || 0) + " VRS</span>" +
+          "</div>";
+        }).join("")
+      : '<div class="empty"><strong>Команд пока нет</strong>Список появится позже.</div>';
+  }
+
+  function tournamentStatusLabel(status) {
+    if (status === "live") { return "Текущий"; }
+    if (status === "finished") { return "Завершён"; }
+    return "Предстоящий";
+  }
+
+  function formatTournamentDate(value) {
+    var parsed = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ""));
+    if (!parsed) { return String(value || ""); }
+    return parseInt(parsed[3], 10) + " " + MONTHS[Math.min(11, parseInt(parsed[2], 10) - 1)] + " " + parsed[1];
+  }
+
   function renderTournaments() {
     var box = el("tournamentList");
     if (!box) { return; }
-    var sorted = matches.slice().sort(function (a, b) {
-      var aOpen = a.status === "open" ? 0 : 1;
-      var bOpen = b.status === "open" ? 0 : 1;
-      if (aOpen !== bOpen) { return aOpen - bOpen; }
-      return String(b.date + b.time).localeCompare(String(a.date + a.time));
+    var filters = document.querySelectorAll("#tournamentFilters .filter-chip");
+    Array.prototype.forEach.call(filters, function (chip) {
+      chip.setAttribute("aria-pressed", chip.getAttribute("data-filter") === tournamentFilter ? "true" : "false");
     });
-    box.innerHTML = sorted.map(function (match) {
-      var finished = match.status === "finished";
-      var resultLine = finished
-        ? "Результат: " + (match.result === "a" ? match.teamA : match.teamB)
-        : "Открыть матч и сделать ставку";
-      return '<button class="match" type="button" data-match="' + esc(match.id) + '">' +
-        '<div class="match-head">' +
-          '<span class="match-date">' + esc(formatDate(match)) + "</span>" +
-          '<span class="pill ' + (finished ? "finished" : "open") + '">' + (finished ? "Завершён" : "Приём ставок") + "</span>" +
-        "</div>" +
-        '<div class="match-teams">' +
-          '<span class="match-team">' + esc(match.teamA) + "</span>" +
-          '<span class="match-vs">VS</span>' +
-          '<span class="match-team">' + esc(match.teamB) + "</span>" +
-        "</div>" +
-        '<p class="my-bet">' + esc(resultLine) + "</p>" +
-      "</button>";
-    }).join("");
+    var list = tournaments.filter(function (item) {
+      return tournamentFilter === "all" || item.status === tournamentFilter;
+    }).sort(function (a, b) {
+      return String(a.date || "").localeCompare(String(b.date || ""));
+    });
+    box.innerHTML = list.length
+      ? list.map(function (item) {
+          var pillClass = item.status === "finished" ? "finished" : "open";
+          return '<button class="tournament-card" type="button" data-tournament="' + esc(item.id) + '">' +
+            '<span class="tournament-head">' +
+              '<span class="tournament-name">' + esc(item.name) + "</span>" +
+              '<span class="pill ' + pillClass + '">' + esc(tournamentStatusLabel(item.status)) + "</span>" +
+            "</span>" +
+            '<span class="tournament-meta">Призовой фонд: ' + Number(item.prize || 0) + " EPL · " + esc(formatTournamentDate(item.date)) + "</span>" +
+          "</button>";
+        }).join("")
+      : '<div class="empty"><strong>Турниров нет</strong>Попробуйте другой фильтр.</div>';
+  }
+
+  function openTournament(id) {
+    if (!tournaments.some(function (item) { return item.id === id; })) {
+      switchTab("tournaments");
+      return;
+    }
+    currentTournamentId = id;
+    renderTournament();
+    switchTab("tournament");
+  }
+
+  function renderTournament() {
+    var box = el("tournamentContent");
+    if (!box) { return; }
+    var item = tournaments.find(function (entry) { return entry.id === currentTournamentId; });
+    if (!item) { switchTab("tournaments"); return; }
+    box.innerHTML =
+      '<div class="match-hero"><h1>' + esc(item.name) + "</h1>" +
+        '<span class="match-date">' + esc(tournamentStatusLabel(item.status)) + "</span></div>" +
+      '<section class="panel"><h2>Призовой фонд</h2><p><b>' + Number(item.prize || 0) + " EPL</b></p></section>" +
+      '<section class="panel"><h2>Дата проведения</h2><p>' + esc(formatTournamentDate(item.date)) + "</p></section>";
   }
 
   function openMatch(id) {
@@ -1593,6 +1695,7 @@
     renderAdvent();
     renderCases();
     renderTournaments();
+    renderTeamRating();
     if (currentMatchId) { renderMatch(); }
   }
 
@@ -1607,10 +1710,12 @@
     el("screenCase").hidden = name !== "case";
     el("screenEpl").hidden = name !== "epl";
     el("screenTournaments").hidden = name !== "tournaments";
+    el("screenTeamRating").hidden = name !== "teamrating";
+    el("screenTournament").hidden = name !== "tournament";
     el("tabLeague").setAttribute("aria-selected", (name === "league" || name === "match") ? "true" : "false");
     el("tabAdvent").setAttribute("aria-selected", name === "advent" ? "true" : "false");
     el("tabCases").setAttribute("aria-selected", (name === "cases" || name === "case") ? "true" : "false");
-    el("tabEpl").setAttribute("aria-selected", (name === "epl" || name === "tournaments") ? "true" : "false");
+    el("tabEpl").setAttribute("aria-selected", (name === "epl" || name === "tournaments" || name === "teamrating" || name === "tournament") ? "true" : "false");
     el("tabRanking").setAttribute("aria-selected", name === "ranking" ? "true" : "false");
     el("tabMe").setAttribute("aria-selected", name === "me" ? "true" : "false");
     if (name === "me") { renderMe(); }
@@ -1621,6 +1726,8 @@
     if (name === "cases") { renderCases(); }
     if (name === "case") { renderCase(); }
     if (name === "tournaments") { renderTournaments(); }
+    if (name === "teamrating") { renderTeamRating(); }
+    if (name === "tournament") { renderTournament(); }
   }
 
   el("tabLeague").addEventListener("click", function () { switchTab("league"); });
@@ -1630,9 +1737,23 @@
   el("tabRanking").addEventListener("click", function () { switchTab("ranking"); });
   el("tabMe").addEventListener("click", function () { switchTab("me"); });
 
-  el("hubTeamRating").addEventListener("click", function () { switchTab("ranking"); });
+  el("hubTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
   el("hubTournaments").addEventListener("click", function () { switchTab("tournaments"); });
   el("btnBackToEpl").addEventListener("click", function () { switchTab("epl"); });
+  el("btnBackToEplFromRating").addEventListener("click", function () { switchTab("epl"); });
+  el("btnBackToTournaments").addEventListener("click", function () { switchTab("tournaments"); });
+
+  el("tournamentFilters").addEventListener("click", function (event) {
+    var chip = event.target.closest("[data-filter]");
+    if (!chip) { return; }
+    tournamentFilter = chip.getAttribute("data-filter");
+    renderTournaments();
+  });
+
+  el("tournamentList").addEventListener("click", function (event) {
+    var card = event.target.closest("[data-tournament]");
+    if (card) { openTournament(card.getAttribute("data-tournament")); }
+  });
 
   el("adventGrid").addEventListener("click", function (event) {
     if (event.target.id === "btnOpenAdvent") { openAdventDay(); }
