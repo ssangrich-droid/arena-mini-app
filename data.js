@@ -14,6 +14,31 @@ window.ARENA_DATA = {
       "code": "EPLCASE",
       "amount": 1000,
       "maxUses": 20
+    },
+    {
+      "code": "EPLWIN",
+      "amount": 3000,
+      "maxUses": 1
+    },
+    {
+      "code": "EPLFTG",
+      "amount": 2000,
+      "maxUses": 1
+    },
+    {
+      "code": "EPLJTRY",
+      "amount": 2000,
+      "maxUses": 1
+    },
+    {
+      "code": "EPLLITR",
+      "amount": 2000,
+      "maxUses": 1
+    },
+    {
+      "code": "EPLDRES",
+      "amount": 2000,
+      "maxUses": 1
     }
   ],
   "ranking": {
