@@ -353,6 +353,7 @@
   .cell-prize .lbl { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .case-result { text-align: center; font-size: 14px; font-weight: 700; min-height: 22px; color: var(--muted); }
   .case-result.win { color: var(--gold); }
+  .cell-prize.revealed { border-color: rgba(255, 209, 102, .75); box-shadow: 0 0 14px rgba(255, 209, 102, .35); }
 
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
@@ -1308,11 +1309,9 @@
     if (!list) { return; }
     list.innerHTML = Object.keys(CASES).map(function (key) {
       var def = CASES[key];
-      var max = def.prizes.reduce(function (best, prize) { return Math.max(best, prize.amount); }, 0);
       return '<button class="case-card" type="button" data-case="' + esc(def.id) + '">' +
         '<span class="case-mark">' + (def.id === "major" ? "MAJOR" : "LEAGUE") + '</span>' +
-        '<span><span class="case-name">' + esc(def.name) + '</span>' +
-        '<span class="case-meta">Приз до ' + max + ' EPL</span></span>' +
+        '<span><span class="case-name">' + esc(def.name) + '</span></span>' +
         '<span class="case-price">' + def.price + ' EPL</span>' +
       '</button>';
     }).join("");
@@ -1327,7 +1326,7 @@
     track.style.transition = "none";
     track.style.transform = "translateX(0)";
     track.innerHTML = cells.map(function (prize) {
-      return '<div class="cell-prize"><span class="amount">' + prize.amount + '</span><span class="lbl">EPL</span></div>';
+      return '<div class="cell-prize" data-amount="' + prize.amount + '"><span class="amount">?</span><span class="lbl">EPL</span></div>';
     }).join("");
   }
 
@@ -1352,21 +1351,29 @@
     void track.offsetWidth;
     track.style.transition = "transform 4s cubic-bezier(.12, .72, .16, 1)";
     track.style.transform = "translateX(" + (-offset + (Math.random() * 20 - 10)).toFixed(1) + "px)";
-    setTimeout(done, 4200);
+    setTimeout(function () {
+      var cells = track.children;
+      var winCell = cells[winIndex];
+      if (winCell) {
+        var amountNode = winCell.querySelector(".amount");
+        if (amountNode) { amountNode.textContent = prize.amount; }
+        winCell.className += " revealed";
+      }
+      done();
+    }, 4200);
   }
 
   function renderCase() {
     var def = CASES[currentCaseId];
     if (!def) { switchTab("cases"); return; }
     var box = el("caseContent");
-    var chances = def.prizes.map(function (prize) { return prize.amount + " — " + prize.chance + "%"; }).join(" · ");
     box.innerHTML =
       '<div class="match-hero"><h1>' + esc(def.name) + '</h1>' +
         '<span class="match-date">Цена прокрута: ' + def.price + ' EPL</span></div>' +
       '<div class="roulette"><div class="roulette-marker"></div><div class="track" id="rouletteTrack"></div></div>' +
       '<p class="case-result" id="caseResult">Нажмите «Крутить», чтобы испытать удачу.</p>' +
       '<button class="place-btn" type="button" id="btnSpinCase">Крутить за ' + def.price + ' EPL</button>' +
-      '<p class="hint">Шансы: ' + esc(chances) + '.</p>';
+      '<p class="hint">Состав призов скрыт — узнаете после прокрута.</p>';
     buildTrack(def);
   }
 
