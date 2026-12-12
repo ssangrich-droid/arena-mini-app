@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-12T18:00:00+05:00",
+  "updatedAt": "2026-12-12T13:21:52.588Z",
   "banner": {
     "image": "",
     "url": "https://t.me/EPLcf",
@@ -55,8 +55,8 @@ window.ARENA_DATA = {
       "date": "2026-12-12",
       "time": "18:00",
       "status": "open",
-      "coefA": 2.0,
-      "coefB": 2.0,
+      "coefA": 2,
+      "coefB": 2,
       "result": ""
     },
     {
@@ -66,8 +66,8 @@ window.ARENA_DATA = {
       "date": "2026-12-12",
       "time": "18:00",
       "status": "open",
-      "coefA": 2.0,
-      "coefB": 2.0,
+      "coefA": 2,
+      "coefB": 2,
       "result": ""
     },
     {
@@ -77,8 +77,8 @@ window.ARENA_DATA = {
       "date": "2026-12-12",
       "time": "18:00",
       "status": "open",
-      "coefA": 2.0,
-      "coefB": 2.0,
+      "coefA": 2,
+      "coefB": 2,
       "result": ""
     },
     {
@@ -88,8 +88,8 @@ window.ARENA_DATA = {
       "date": "2026-12-12",
       "time": "18:00",
       "status": "open",
-      "coefA": 2.0,
-      "coefB": 2.0,
+      "coefA": 2,
+      "coefB": 2,
       "result": ""
     },
     {
@@ -99,8 +99,8 @@ window.ARENA_DATA = {
       "date": "2026-12-12",
       "time": "18:00",
       "status": "open",
-      "coefA": 2.0,
-      "coefB": 2.0,
+      "coefA": 2,
+      "coefB": 2,
       "result": ""
     },
     {
@@ -110,8 +110,8 @@ window.ARENA_DATA = {
       "date": "2026-12-12",
       "time": "18:00",
       "status": "open",
-      "coefA": 2.0,
-      "coefB": 2.0,
+      "coefA": 2,
+      "coefB": 2,
       "result": ""
     },
     {
@@ -121,8 +121,8 @@ window.ARENA_DATA = {
       "date": "2026-12-12",
       "time": "18:00",
       "status": "open",
-      "coefA": 2.0,
-      "coefB": 2.0,
+      "coefA": 2,
+      "coefB": 2,
       "result": ""
     }
   ],
@@ -311,45 +311,69 @@ window.ARENA_DATA = {
   "tournaments": [
     {
       "id": "t1",
-      "name": "EPL League Season 3",
+      "name": "EPL MAJOR QUALIFICATION",
       "prize": 100000,
       "date": "2026-12-12",
-      "status": "live"
+      "status": "live",
+      "places": []
     },
     {
       "id": "t2",
-      "name": "EPL Winter Cup",
-      "prize": 50000,
-      "date": "2026-12-20",
-      "status": "upcoming"
+      "name": "EPL MAJOR 2027",
+      "prize": 100000,
+      "date": "2027-01-10",
+      "status": "upcoming",
+      "places": []
     },
     {
       "id": "t3",
-      "name": "EPL New Year Showdown",
-      "prize": 75000,
-      "date": "2026-12-31",
-      "status": "upcoming"
+      "name": "EPL MASTERS",
+      "prize": 50000,
+      "date": "2027-02-10",
+      "status": "upcoming",
+      "places": []
     },
     {
       "id": "t4",
-      "name": "EPL Major Qualifier",
-      "prize": 25000,
-      "date": "2027-01-10",
-      "status": "upcoming"
+      "name": "EPL StarSeries",
+      "prize": 50000,
+      "date": "2027-03-10",
+      "status": "upcoming",
+      "places": []
     },
     {
       "id": "t5",
-      "name": "EPL Autumn Series",
-      "prize": 40000,
-      "date": "2026-11-15",
-      "status": "finished"
+      "name": "EPL FAST CUP",
+      "prize": 10000,
+      "date": "2026-09-27",
+      "status": "finished",
+      "places": [
+        "TRL",
+        "Imperial esports",
+        "TYLOO",
+        "BIG",
+        "Astralis",
+        "9z",
+        "NAVI",
+        "AURORA"
+      ]
     },
     {
       "id": "t6",
-      "name": "EPL Summer Open",
-      "prize": 30000,
-      "date": "2026-08-20",
-      "status": "finished"
+      "name": "EPL FIRST EVENT",
+      "prize": 100000,
+      "date": "2026-09-20",
+      "status": "finished",
+      "places": [
+        "BIG",
+        "Vox Eminor",
+        "Imperial esports",
+        "Team Spirit",
+        "Vibex",
+        "TRL academy",
+        "TRL",
+        "NAVI"
+      ]
     }
   ]
 };
