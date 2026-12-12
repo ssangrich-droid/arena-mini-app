@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-12T02:30:00+05:00",
+  "updatedAt": "2026-12-12T18:00:00+05:00",
   "banner": {
     "image": "",
     "url": "https://t.me/EPLcf",
@@ -306,49 +306,49 @@ window.ARENA_DATA = {
     {
       "name": "Farizon Team",
       "vrs": 0
-    },
+    }
   ],
   "tournaments": [
     {
       "id": "t1",
-      "name": "EPL StarSeries",
-      "prize": 50000,
-      "date": "2027-03-10",
+      "name": "EPL League Season 3",
+      "prize": 100000,
+      "date": "2026-12-12",
       "status": "live"
     },
     {
       "id": "t2",
-      "name": "EPL MASTERS",
+      "name": "EPL Winter Cup",
       "prize": 50000,
-      "date": "2027-02-20",
+      "date": "2026-12-20",
       "status": "upcoming"
     },
     {
       "id": "t3",
-      "name": "EPL MAJOR 2027",
+      "name": "EPL New Year Showdown",
       "prize": 75000,
-      "date": "2027-01-13",
+      "date": "2026-12-31",
       "status": "upcoming"
     },
     {
       "id": "t4",
       "name": "EPL Major Qualifier",
-      "prize": 100000,
-      "date": "2026-12-12",
-      "status": "Live"
+      "prize": 25000,
+      "date": "2027-01-10",
+      "status": "upcoming"
     },
     {
       "id": "t5",
-      "name": "EPL Fast Cup",
-      "prize": 10000c,
-      "date": "2026-09-27",
+      "name": "EPL Autumn Series",
+      "prize": 40000,
+      "date": "2026-11-15",
       "status": "finished"
     },
     {
       "id": "t6",
-      "name": "EPL FIRST EVENT",
-      "prize": 100000c,
-      "date": "2026-09-20",
+      "name": "EPL Summer Open",
+      "prize": 30000,
+      "date": "2026-08-20",
       "status": "finished"
     }
   ]
