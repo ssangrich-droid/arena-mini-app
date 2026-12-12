@@ -1,7 +1,7 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-12T13:21:52.588Z",
+  "updatedAt": "2026-12-12T14:23:04.332Z",
   "banner": {
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085384333pigd.jpg",
     "url": "https://t.me/EPLcf",
     "text": "Официальный канал EPL LEAGUE, подписывайся и следи за турнирами!"
   },
@@ -308,72 +308,5 @@ window.ARENA_DATA = {
       "vrs": 0
     }
   ],
-  "tournaments": [
-    {
-      "id": "t1",
-      "name": "EPL MAJOR QUALIFICATION",
-      "prize": 100000,
-      "date": "2026-12-12",
-      "status": "live",
-      "places": []
-    },
-    {
-      "id": "t2",
-      "name": "EPL MAJOR 2027",
-      "prize": 100000,
-      "date": "2027-01-10",
-      "status": "upcoming",
-      "places": []
-    },
-    {
-      "id": "t3",
-      "name": "EPL MASTERS",
-      "prize": 50000,
-      "date": "2027-02-10",
-      "status": "upcoming",
-      "places": []
-    },
-    {
-      "id": "t4",
-      "name": "EPL StarSeries",
-      "prize": 50000,
-      "date": "2027-03-10",
-      "status": "upcoming",
-      "places": []
-    },
-    {
-      "id": "t5",
-      "name": "EPL FAST CUP",
-      "prize": 10000,
-      "date": "2026-09-27",
-      "status": "finished",
-      "places": [
-        "TRL",
-        "Imperial esports",
-        "TYLOO",
-        "BIG",
-        "Astralis",
-        "9z",
-        "NAVI",
-        "AURORA"
-      ]
-    },
-    {
-      "id": "t6",
-      "name": "EPL FIRST EVENT",
-      "prize": 100000,
-      "date": "2026-09-20",
-      "status": "finished",
-      "places": [
-        "BIG",
-        "Vox Eminor",
-        "Imperial esports",
-        "Team Spirit",
-        "Vibex",
-        "TRL academy",
-        "TRL",
-        "NAVI"
-      ]
-    }
-  ]
+  "tournaments": []
 };
