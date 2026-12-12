@@ -3,7 +3,7 @@ window.ARENA_DATA = {
   "banner": {
     "image": "",
     "url": "https://t.me/EPLcf",
-    "text": "Официальный канал EPL LEAGUE, подписывайся!"
+    "text": "Официальный канал EPL LEAGUE, подписывайся и следи за турнирами!"
   },
   "promos": [
     {
