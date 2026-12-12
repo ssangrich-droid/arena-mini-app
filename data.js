@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-12T14:25:48.577Z",
+  "updatedAt": "2026-12-12T14:34:56.195Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -308,5 +308,51 @@ window.ARENA_DATA = {
       "vrs": 0
     }
   ],
-  "tournaments": []
+  "tournaments": [
+    {
+      "id": "tmxkikcev06",
+      "name": "EPL FIRST EVENT",
+      "prize": 100000,
+      "date": "2026-09-20",
+      "status": "finished",
+      "places": [
+        "BIG",
+        "Vox Eminor",
+        "Imperial esports",
+        "Team Spirit",
+        "Vibex",
+        "TRL academy",
+        "TRL",
+        "NAVI"
+      ],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797086055012wbn0.jpg"
+    },
+    {
+      "id": "tmxkim1mfk4",
+      "name": "EPL FAST CUP",
+      "prize": 10000,
+      "date": "2026-09-27",
+      "status": "finished",
+      "places": [
+        "TRL",
+        "Imperial esports",
+        "TYLOO",
+        "BIG",
+        "Astralis",
+        "9z",
+        "NAVI",
+        "AURORA"
+      ],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797086096195zkmv.jpg"
+    },
+    {
+      "id": "tmxkimm0vat",
+      "name": "EPL MAJOR QUALIFICATIONS",
+      "prize": 100000,
+      "date": "2026-12-12",
+      "status": "live",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17970860962153tsp.jpg"
+    }
+  ]
 };
