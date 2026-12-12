@@ -1,7 +1,7 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-12T14:23:04.332Z",
+  "updatedAt": "2026-12-12T14:25:48.577Z",
   "banner": {
-    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085384333pigd.jpg",
+    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
     "text": "Официальный канал EPL LEAGUE, подписывайся и следи за турнирами!"
   },
