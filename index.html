@@ -393,6 +393,14 @@
   .team-logo.placeholder { display: grid; place-items: center; color: var(--gold); font-size: 22px; font-weight: 900; }
   .team-hero-name { font-size: 20px; font-weight: 800; }
   .team-hero-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .trophy-row {
+    display: flex; align-items: center; gap: 12px; padding: 10px; margin-bottom: 8px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  }
+  .trophy-photo { width: 56px; height: 56px; flex: none; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255, 209, 102, .4); background: #0a1422; }
+  .trophy-main { flex: 1; min-width: 0; }
+  .trophy-title { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+  .trophy-roster { font-size: 12px; color: var(--muted); text-align: right; max-width: 46%; overflow-wrap: anywhere; }
   .team-rank { width: 34px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--gold); }
   .team-avatar { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
   .team-avatar.placeholder { display: grid; place-items: center; background: rgba(255, 209, 102, .12); color: var(--gold); font-size: 10px; font-weight: 800; }
@@ -1134,8 +1142,15 @@
       ? '<img class="team-logo" src="' + esc(team.avatar) + '" alt="">'
       : '<span class="team-logo placeholder">' + esc(initials(team.name)) + "</span>";
     var trophies = Array.isArray(team.trophies) && team.trophies.length
-      ? '<section class="panel"><h2>Достижения</h2>' + team.trophies.map(function (trophy) {
-          return "<p>" + esc(trophy && trophy.title ? trophy.title : trophy) + "</p>";
+      ? '<section class="panel"><h2>Трофеи</h2>' + team.trophies.map(function (trophy) {
+          var item = trophy && typeof trophy === "object" ? trophy : { title: String(trophy) };
+          var photo = item.photo
+            ? '<img class="trophy-photo" src="' + esc(item.photo) + '" alt="">'
+            : '<span class="trophy-photo"></span>';
+          var roster = item.roster ? '<span class="trophy-roster">' + esc(item.roster) + "</span>" : "";
+          return '<div class="trophy-row">' + photo +
+            '<span class="trophy-main"><span class="trophy-title">' + esc(item.title || "Трофей") + "</span></span>" +
+            roster + "</div>";
         }).join("") + "</section>"
       : "";
     box.innerHTML =
