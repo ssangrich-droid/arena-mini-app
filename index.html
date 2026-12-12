@@ -387,6 +387,8 @@
     border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
   }
   .team-rank { width: 34px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--gold); }
+  .team-avatar { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+  .team-avatar.placeholder { display: grid; place-items: center; background: rgba(255, 209, 102, .12); color: var(--gold); font-size: 10px; font-weight: 800; }
   .team-name { flex: 1; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
   .team-vrs { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
 
@@ -1087,8 +1089,12 @@
     var list = teamRanking();
     box.innerHTML = list.length
       ? list.map(function (team, index) {
+          var avatar = team.avatar
+            ? '<img class="team-avatar" src="' + esc(team.avatar) + '" alt="">'
+            : '<span class="team-avatar placeholder">' + esc(initials(team.name)) + "</span>";
           return '<div class="team-row">' +
             '<span class="team-rank">' + (index + 1) + "</span>" +
+            avatar +
             '<span class="team-name">' + esc(team.name) + "</span>" +
             '<span class="team-vrs">' + Number(team.vrs || 0) + " VRS</span>" +
           "</div>";
