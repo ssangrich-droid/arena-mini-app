@@ -729,7 +729,7 @@
   var tournaments = data && Array.isArray(data.tournaments) ? data.tournaments : [];
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-1";
+  var BUILD = "2026-12-13-2";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -983,7 +983,7 @@
     profile.bets.forEach(function (bet) {
       if (bet.settled) { return; }
       var match = matches.find(function (item) { return item.id === bet.matchId; });
-      if (!match || match.status !== "finished" || !match.result) { return; }
+      if (!match || !match.result) { return; }
       bet.settled = true;
       bet.won = bet.pick === match.result;
       if (bet.won) {
@@ -1117,7 +1117,7 @@
     });
 
     el("matchList").innerHTML = sorted.map(function (match) {
-      var finished = match.status === "finished";
+      var finished = match.status === "finished" || !!match.result;
       var totalBet = betTotal(profile, match.id);
       var summary;
       if (finished) {
@@ -1333,7 +1333,7 @@
     var profile = loadProfile();
     var myBets = (profile && Array.isArray(profile.bets) ? profile.bets : []).filter(function (item) { return item.matchId === match.id; });
     var totalStake = myBets.reduce(function (sum, item) { return sum + Number(item.stake || 0); }, 0);
-    var finished = match.status === "finished";
+    var finished = match.status === "finished" || !!match.result;
     var coefA = Number(match.coefA) || 2;
     var coefB = Number(match.coefB) || 2;
     var box = el("matchDetail");
