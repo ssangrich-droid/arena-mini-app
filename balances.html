@@ -194,27 +194,38 @@
     if (!isFinite(amount) || amount <= 0) { set("Укажите сумму больше нуля.", false); return; }
     var url = el("storeUrl").value.trim();
     if (!url) { set("Укажите URL хранилища.", false); return; }
-    set("Выдаю…", true);
-    fetchJson(url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now(), 35000)
-      .then(function (payload) {
-        var profiles = parseProfiles(payload);
-        var data = payload && payload.data && typeof payload.data === "object" ? payload.data : {};
-        var grants = data.grants && typeof data.grants === "object" ? data.grants : {};
-        grants[userId] = Number(grants[userId] || 0) + amount;
-        return fetch(url, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: "epl-ranking", data: { profiles: profiles, grants: grants } })
-        }).then(function (response) {
-          if (!response.ok) { throw new Error("HTTP " + response.status); }
+    var attempt = 0;
+    function run() {
+      attempt += 1;
+      set("Выдаю… попытка " + attempt + " из 2", true);
+      fetchJson(url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now(), 20000)
+        .then(function (payload) {
+          var profiles = parseProfiles(payload);
+          var data = payload && payload.data && typeof payload.data === "object" ? payload.data : {};
+          var grants = data.grants && typeof data.grants === "object" ? data.grants : {};
+          grants[userId] = Number(grants[userId] || 0) + amount;
+          return fetch(url, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: "epl-ranking", data: { profiles: profiles, grants: grants } })
+          }).then(function (response) {
+            if (!response.ok) { throw new Error("HTTP " + response.status); }
+          });
+        })
+        .then(function () {
+          state.profiles = state.profiles.map(function (row) {
+            return row && row.id === userId ? { id: row.id, nick: row.nick, coins: Number(row.coins || 0) + amount } : row;
+          });
+          render();
+          set("Выдано " + amount + " EPL. Начислится при следующем входе игрока в приложение.", true);
+          el("grantAmount").value = "";
+        })
+        .catch(function (error) {
+          if (attempt < 2) { setTimeout(run, 2000); return; }
+          set("Не удалось выдать: " + error.message + ". Хранилище недоступно — повторите позже.", false);
         });
-      })
-      .then(function () {
-        set("Выдано " + amount + " EPL. Начислится при следующем входе игрока в приложение.", true);
-        el("grantAmount").value = "";
-        refresh();
-      })
-      .catch(function (error) { set("Не удалось выдать: " + error.message, false); });
+    }
+    run();
   }
 
   el("btnGrant").addEventListener("click", grantCoins);
