@@ -76,7 +76,7 @@ window.ARENA_DATA = {
       "teamB": "BIG",
       "date": "2026-12-12",
       "time": "18:00",
-      "status": "open",
+      "status": "finished",
       "coefA": 2,
       "coefB": 2,
       "result": "BIG"
