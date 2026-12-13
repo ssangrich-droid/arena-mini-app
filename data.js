@@ -113,6 +113,12 @@ window.ARENA_DATA = {
       "caseId": "major",
       "spins": 5,
       "maxUses": 1
+    },
+    {
+      "code": "CASE8",
+      "caseId": "major",
+      "spins": 5,
+      "maxUses": 1
     }
   ],
   "ranking": {
