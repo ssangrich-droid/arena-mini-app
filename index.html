@@ -936,7 +936,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-23";
+  var BUILD = "2026-12-13-24";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1605,6 +1605,13 @@
     var ratingChip = average === null
       ? ""
       : '<span class="team-rating-chip' + ratingClass(average) + '">TEAM RATING ' + average.toFixed(2) + "</span>";
+    var teamBadges = Array.isArray(team.badges) ? team.badges.filter(function (badge) {
+      return badge && String(badge.label || "").trim();
+    }) : [];
+    var teamBadgeChips = teamBadges.map(function (badge) {
+      var count = Math.max(1, Math.round(Number(badge.count) || 1));
+      return '<span class="player-badge">' + count + "x " + esc(String(badge.label).trim()) + "</span>";
+    }).join("");
     var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
       (ratings.length
         ? ratings.map(function (entry) {
@@ -1618,7 +1625,7 @@
       "</section>";
     box.innerHTML =
       '<div class="team-hero">' + logo +
-        '<div><div class="team-hero-name">' + esc(team.name) + ratingChip + "</div>" +
+        '<div><div class="team-hero-name">' + esc(team.name) + ratingChip + teamBadgeChips + "</div>" +
         '<div class="team-hero-sub">#' + rank + " в рейтинге · " + Number(team.vrs || 0) + " VRS</div></div>" +
       "</div>" +
       '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + "</p></section>" +
