@@ -764,7 +764,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-13";
+  var BUILD = "2026-12-13-14";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -962,6 +962,8 @@
   function rankingUrl() {
     return data && data.ranking && data.ranking.url ? String(data.ranking.url) : "";
   }
+
+  var rankingFallback = data && data.ranking && Array.isArray(data.ranking.fallback) ? data.ranking.fallback : [];
 
   function parseProfiles(payload) {
     if (Array.isArray(payload)) { return payload; }
@@ -1845,16 +1847,18 @@
     }
 
     var cachedFirst = loadRankingCache();
-    if (cachedFirst) {
-      renderList(mergeProfile(cachedFirst.profiles), "Показан сохранённый рейтинг от " +
-        new Date(cachedFirst.at).toLocaleString("ru-RU") + " — обновляю…");
+    var initialList = cachedFirst ? cachedFirst.profiles : rankingFallback;
+    if (initialList && initialList.length) {
+      renderList(mergeProfile(initialList), cachedFirst
+        ? "Показан сохранённый рейтинг от " + new Date(cachedFirst.at).toLocaleString("ru-RU") + " — обновляю…"
+        : "Показан встроенный рейтинг — обновляю…");
     } else if (profile) {
       box.innerHTML = '<div class="empty"><strong>Обновляю рейтинг…</strong></div>';
     }
 
     function loadRanking(attempt) {
       attempt = attempt || 1;
-      if (!cachedFirst) {
+      if (!initialList || !initialList.length) {
         box.innerHTML = '<div class="empty"><strong>' + (attempt > 1 ? "Повторяю загрузку…" : "Загружаю рейтинг…") + "</strong></div>";
       }
       var cacheUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now();
@@ -1877,6 +1881,8 @@
           if (fallback) {
             renderList(mergeProfile(fallback.profiles), "Хранилище не ответило — показан сохранённый рейтинг от " +
               new Date(fallback.at).toLocaleString("ru-RU") + ". Нажмите «Обновить рейтинг».");
+          } else if (rankingFallback.length) {
+            renderList(mergeProfile(rankingFallback), "Хранилище не ответило — показан встроенный рейтинг. Нажмите «Обновить рейтинг».");
           } else {
             renderList(mergeProfile([]), "Не удалось загрузить общий рейтинг — показан локальный баланс.");
           }
