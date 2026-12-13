@@ -847,7 +847,6 @@
     <button class="back-btn" type="button" id="btnBackToEplFromPlayers">← EPL LEAGUE</button>
     <div class="hero">
       <h1>Игроки</h1>
-      <p>Игроки лиги по очкам VRS — у кого больше, тот выше.</p>
     </div>
     <div id="playersList"></div>
   </section>
@@ -932,7 +931,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-21";
+  var BUILD = "2026-12-13-22";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1658,7 +1657,8 @@
           return '<button class="team-row" type="button" data-player="' + index + '">' +
             '<span class="team-rank">' + (index + 1) + "</span>" +
             avatar +
-            '<span class="team-name">' + esc(player.name) + chip + "</span>" +
+            '<span class="team-name">' + esc(player.name) + "</span>" +
+            chip +
           "</button>";
         }).join("")
       : '<div class="empty"><strong>Игроков пока нет</strong>Добавьте их в редакторе.</div>';
