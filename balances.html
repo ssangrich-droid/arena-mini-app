@@ -81,6 +81,7 @@
   "use strict";
   var DEFAULT_URL = "https://api.restful-api.dev/objects/ff808181a2289a8e01a266fb46b43ba0";
   var KEY = "epl-balances-editor-url";
+  var SNAPSHOT_KEY = "epl-balances-snapshot-v1";
   var state = { profiles: [] };
   var timer = null;
   var el = function (id) { return document.getElementById(id); };
@@ -155,7 +156,9 @@
     saveUrl(url);
     setStatus("Загружаю…");
     var cacheUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now();
-    fetch(cacheUrl, { cache: "no-store" })
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 15000);
+    fetch(cacheUrl, { cache: "no-store", signal: controller.signal })
       .then(function (response) {
         if (!response.ok) { throw new Error("HTTP " + response.status); }
         return response.json();
@@ -163,11 +166,33 @@
       .then(function (payload) {
         state.profiles = parseProfiles(payload);
         render();
+        try {
+          localStorage.setItem(SNAPSHOT_KEY, JSON.stringify({ at: Date.now(), profiles: state.profiles }));
+        } catch (error) { /* ignore */ }
         setStatus("Обновлено: " + new Date().toLocaleTimeString("ru-RU") + " · пользователей: " + state.profiles.length, "ok");
       })
       .catch(function (error) {
-        setStatus("Не удалось загрузить: " + error.message, "err");
-      });
+        var cached = loadSnapshot();
+        if (cached) {
+          state.profiles = cached.profiles;
+          render();
+          setStatus("Хранилище недоступно (" + error.message + "). Показаны данные от " +
+            new Date(cached.at).toLocaleString("ru-RU") + ". Нажмите «Обновить», чтобы повторить.", "err");
+        } else {
+          setStatus("Не удалось загрузить: " + error.message + ". Проверьте сеть и нажмите «Обновить».", "err");
+        }
+      })
+      .then(function () { clearTimeout(timeout); });
+  }
+
+  function loadSnapshot() {
+    try {
+      var raw = localStorage.getItem(SNAPSHOT_KEY);
+      if (!raw) { return null; }
+      var parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length) { return parsed; }
+    } catch (error) { /* ignore */ }
+    return null;
   }
 
   el("btnRefresh").addEventListener("click", refresh);
