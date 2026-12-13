@@ -764,7 +764,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-8";
+  var BUILD = "2026-12-13-9";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2095,8 +2095,21 @@
         node.className = "case-result win";
         node.textContent = "Выигрыш: +" + prize.amount + " EPL";
       }
+      var remaining = fresh && fresh.caseSpins ? Number(fresh.caseSpins[def.id] || 0) : 0;
+      var freeNode = el("caseFreeSpins");
+      if (freeNode) {
+        if (remaining > 0) {
+          freeNode.hidden = false;
+          freeNode.innerHTML = "Бесплатных прокрутов: <b>" + remaining + "</b>";
+        } else {
+          freeNode.hidden = true;
+        }
+      }
       var spinButton = el("btnSpinCase");
-      if (spinButton) { spinButton.disabled = false; }
+      if (spinButton) {
+        spinButton.disabled = false;
+        spinButton.textContent = remaining > 0 ? "Крутить бесплатно" : "Крутить за " + def.price + " EPL";
+      }
       spinning = false;
     }
 
