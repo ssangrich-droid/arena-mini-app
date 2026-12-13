@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-13T15:53:19.750Z",
+  "updatedAt": "2026-12-13T16:08:14.266Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -579,79 +579,5 @@ window.ARENA_DATA = {
       "winners": []
     }
   ],
-  "players": [
-    {
-      "id": "pl1797176986608",
-      "name": "R1nx",
-      "vrs": 0,
-      "avatar": "",
-      "trophies": [
-        {
-          "title": "EPL MAJOR 2027",
-          "roster": "https://img-cdn.hltv.org/eventtrophy/JJIRGIdvCumBwbwHn1UL6D.png?ixlib=java-2.1.0&w=200&s=2c07062bd9269c67e2bcf599ddcf002b",
-          "photo": ""
-        }
-      ],
-      "ratings": [
-        {
-          "tournament": "EPL MAJOR 2027",
-          "rating": 3.89
-        }
-      ]
-    },
-    {
-      "id": "pl1797177124757",
-      "name": "R1nx",
-      "avatar": "",
-      "trophies": [
-        {
-          "title": "EPL MAJOR 2027",
-          "roster": "",
-          "photo": ""
-        }
-      ],
-      "ratings": [
-        {
-          "tournament": "EPL MAJOR 2027",
-          "rating": 3.89
-        }
-      ]
-    },
-    {
-      "id": "pl1797177167360",
-      "name": "R1nx",
-      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797177199751roel.png",
-      "trophies": [
-        {
-          "title": "EPL MAJOR 2027",
-          "roster": "",
-          "photo": ""
-        }
-      ],
-      "ratings": [
-        {
-          "tournament": "EPL MAJOR 2027",
-          "rating": 3.89
-        }
-      ]
-    },
-    {
-      "id": "pl1797177185768",
-      "name": "R1nx",
-      "avatar": "",
-      "trophies": [
-        {
-          "title": "EPL MAJOR 2027",
-          "roster": "",
-          "photo": ""
-        }
-      ],
-      "ratings": [
-        {
-          "tournament": "EPL MAJOR 2027",
-          "rating": 3.89
-        }
-      ]
-    }
-  ]
+  "players": []
 };
