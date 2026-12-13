@@ -764,7 +764,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-15";
+  var BUILD = "2026-12-13-16";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -995,6 +995,17 @@
       .then(function (response) { return response.ok ? response.json() : { profiles: [] }; })
       .then(function (payload) {
         var list = parseProfiles(payload);
+        var data = payload && payload.data && typeof payload.data === "object" ? payload.data : {};
+        var grants = data.grants && typeof data.grants === "object" ? data.grants : {};
+        var granted = Number(grants[profile.id] || 0);
+        if (granted > 0) {
+          profile.balance += granted;
+          saveProfile(profile);
+          var chip = el("balanceChip");
+          if (chip) { chip.hidden = false; el("balanceChipValue").textContent = profile.balance; }
+          delete grants[profile.id];
+          toast("Начислено " + granted + " EPL от администратора");
+        }
         var entry = { id: profile.id || "", nick: profile.nick, coins: profile.balance };
         var found = false;
         var next = list.map(function (item) {
@@ -1005,7 +1016,7 @@
         return fetchWithTimeout(url, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: "epl-ranking", data: { profiles: next } })
+          body: JSON.stringify({ name: "epl-ranking", data: { profiles: next, grants: grants } })
         }, 12000).then(function (response) {
           if (!response.ok) { throw new Error("HTTP " + response.status); }
           return response;
