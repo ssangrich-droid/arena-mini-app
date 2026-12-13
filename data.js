@@ -79,7 +79,7 @@ window.ARENA_DATA = {
       "status": "open",
       "coefA": 2,
       "coefB": 2,
-      "result": ""
+      "result": "BIG"
     },
     {
       "id": "m4",
