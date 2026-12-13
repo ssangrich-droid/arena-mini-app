@@ -44,6 +44,18 @@ window.ARENA_DATA = {
       "code": "UPDATE",
       "amount": 15000,
       "maxUses": 20
+    },
+    {
+      "code": "EPLFREE",
+      "caseId": "league",
+      "spins": 1,
+      "maxUses": 20
+    },
+    {
+      "code": "EPLMAJORFREE",
+      "caseId": "major",
+      "spins": 1,
+      "maxUses": 20
     }
   ],
   "ranking": {
