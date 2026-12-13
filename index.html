@@ -802,6 +802,10 @@
         <span class="hub-badge">TRN</span>
         <span><span class="hub-title">Турниры</span></span>
       </button>
+      <button class="hub-card" type="button" id="hubPlayers">
+        <span class="hub-badge">PL</span>
+        <span><span class="hub-title">Игроки</span></span>
+      </button>
     </div>
   </section>
 
@@ -837,6 +841,20 @@
   <section class="screen" id="screenTournament" role="region" aria-labelledby="tabEpl" hidden>
     <button class="back-btn" type="button" id="btnBackToTournaments">← Турниры</button>
     <div id="tournamentContent"></div>
+  </section>
+
+  <section class="screen" id="screenPlayers" role="region" aria-labelledby="tabEpl" hidden>
+    <button class="back-btn" type="button" id="btnBackToEplFromPlayers">← EPL LEAGUE</button>
+    <div class="hero">
+      <h1>Игроки</h1>
+      <p>Игроки лиги по очкам VRS — у кого больше, тот выше.</p>
+    </div>
+    <div id="playersList"></div>
+  </section>
+
+  <section class="screen" id="screenPlayer" role="region" aria-labelledby="tabEpl" hidden>
+    <button class="back-btn" type="button" id="btnBackToPlayers">← Игроки</button>
+    <div id="playerContent"></div>
   </section>
 </main>
 
@@ -908,12 +926,13 @@
   var banner = data && data.banner ? data.banner : null;
   var banner2 = data && data.banner2 ? data.banner2 : null;
   var teams = data && Array.isArray(data.teams) ? data.teams : [];
+  var players = data && Array.isArray(data.players) ? data.players : [];
   var tournaments = data && Array.isArray(data.tournaments) ? data.tournaments : [];
   var specials = data && Array.isArray(data.specials) ? data.specials : [];
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-18";
+  var BUILD = "2026-12-13-19";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -936,6 +955,7 @@
   var currentCaseId = null;
   var currentTournamentId = null;
   var currentTeamIndex = null;
+  var currentPlayerIndex = null;
   var spinning = false;
 
   var el = function (id) { return document.getElementById(id); };
@@ -1598,6 +1618,98 @@
         '<div class="team-hero-sub">#' + rank + " в рейтинге · " + Number(team.vrs || 0) + " VRS</div></div>" +
       "</div>" +
       '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + "</p></section>" +
+      trophies +
+      ratingsPanel;
+  }
+
+  function playerRanking() {
+    return players.slice().sort(function (a, b) {
+      return Number(b.vrs || 0) - Number(a.vrs || 0);
+    }).slice(0, 50);
+  }
+
+  function renderPlayers() {
+    var box = el("playersList");
+    if (!box) { return; }
+    var list = playerRanking();
+    box.innerHTML = list.length
+      ? list.map(function (player, index) {
+          var avatar = player.avatar
+            ? '<img class="team-avatar" src="' + esc(player.avatar) + '" alt="">'
+            : '<span class="team-avatar placeholder">' + esc(initials(player.name)) + "</span>";
+          return '<button class="team-row" type="button" data-player="' + index + '">' +
+            '<span class="team-rank">' + (index + 1) + "</span>" +
+            avatar +
+            '<span class="team-name">' + esc(player.name) + "</span>" +
+            '<span class="team-vrs">' + Number(player.vrs || 0) + " VRS</span>" +
+          "</button>";
+        }).join("")
+      : '<div class="empty"><strong>Игроков пока нет</strong>Добавьте их в редакторе.</div>';
+  }
+
+  function openPlayer(index) {
+    var list = playerRanking();
+    if (!list[index]) { switchTab("players"); return; }
+    currentPlayerIndex = index;
+    renderPlayer();
+    switchTab("player");
+  }
+
+  function renderPlayer() {
+    var box = el("playerContent");
+    if (!box) { return; }
+    var list = playerRanking();
+    var player = list[currentPlayerIndex];
+    if (!player) { switchTab("players"); return; }
+    var rank = currentPlayerIndex + 1;
+    var logo = player.avatar
+      ? '<img class="team-logo" src="' + esc(player.avatar) + '" alt="">'
+      : '<span class="team-logo placeholder">' + esc(initials(player.name)) + "</span>";
+    var trophies = Array.isArray(player.trophies) && player.trophies.length
+      ? '<section class="panel"><h2>Трофеи</h2>' + player.trophies.map(function (trophy) {
+          var item = trophy && typeof trophy === "object" ? trophy : { title: String(trophy) };
+          var photo = item.photo
+            ? '<img class="trophy-photo" src="' + esc(item.photo) + '" alt="">'
+            : '<span class="trophy-photo"></span>';
+          var rosterNames = item.roster
+            ? String(item.roster).split(/[\n,;]+/).map(function (name) { return name.trim(); }).filter(Boolean)
+            : [];
+          var roster = rosterNames.length
+            ? '<span class="trophy-roster">' + rosterNames.map(function (name) {
+                return '<span class="roster-line">' + esc(name) + "</span>";
+              }).join("") + "</span>"
+            : "";
+          return '<div class="trophy-row">' + photo +
+            '<span class="trophy-main"><span class="trophy-title">' + esc(item.title || "Трофей") + "</span></span>" +
+            roster + "</div>";
+        }).join("") + "</section>"
+      : "";
+    var ratings = (Array.isArray(player.ratings) ? player.ratings : []).filter(function (entry) {
+      return entry && isFinite(Number(entry.rating));
+    });
+    var average = ratings.length
+      ? ratings.reduce(function (sum, entry) { return sum + Number(entry.rating); }, 0) / ratings.length
+      : null;
+    var ratingChip = average === null
+      ? ""
+      : '<span class="team-rating-chip' + ratingClass(average) + '">RATING ' + average.toFixed(2) + "</span>";
+    var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
+      (ratings.length
+        ? ratings.map(function (entry) {
+            var value = Number(entry.rating);
+            return '<div class="rating-row">' +
+              '<span class="rating-tournament">' + esc(entry.tournament || "Турнир") + "</span>" +
+              '<span class="rating-value' + ratingClass(value) + '">' + value.toFixed(2) + "</span>" +
+            "</div>";
+          }).join("")
+        : '<p class="hint">Пока нет оценок за турниры.</p>') +
+      "</section>";
+    box.innerHTML =
+      '<div class="team-hero">' + logo +
+        '<div><div class="team-hero-name">' + esc(player.name) + ratingChip + "</div>" +
+        '<div class="team-hero-sub">#' + rank + " в рейтинге игроков · " + Number(player.vrs || 0) + " VRS</div></div>" +
+      "</div>" +
+      '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(player.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + "</p></section>" +
       trophies +
       ratingsPanel;
   }
@@ -2405,6 +2517,7 @@
     renderCases();
     renderTournaments();
     renderTeamRating();
+    renderPlayers();
     if (currentMatchId) { renderMatch(); }
   }
 
@@ -2421,11 +2534,13 @@
     el("screenTournaments").hidden = name !== "tournaments";
     el("screenTeamRating").hidden = name !== "teamrating";
     el("screenTeam").hidden = name !== "team";
+    el("screenPlayers").hidden = name !== "players";
+    el("screenPlayer").hidden = name !== "player";
     el("screenTournament").hidden = name !== "tournament";
     el("tabLeague").setAttribute("aria-selected", (name === "league" || name === "match") ? "true" : "false");
     el("tabAdvent").setAttribute("aria-selected", name === "advent" ? "true" : "false");
     el("tabCases").setAttribute("aria-selected", (name === "cases" || name === "case") ? "true" : "false");
-    el("tabEpl").setAttribute("aria-selected", (name === "epl" || name === "tournaments" || name === "teamrating" || name === "tournament" || name === "team") ? "true" : "false");
+    el("tabEpl").setAttribute("aria-selected", (name === "epl" || name === "tournaments" || name === "teamrating" || name === "tournament" || name === "team" || name === "players" || name === "player") ? "true" : "false");
     el("tabRanking").setAttribute("aria-selected", name === "ranking" ? "true" : "false");
     el("tabMe").setAttribute("aria-selected", name === "me" ? "true" : "false");
     if (name === "me") { renderMe(); }
@@ -2438,6 +2553,8 @@
     if (name === "tournaments") { renderTournaments(); }
     if (name === "teamrating") { renderTeamRating(); }
     if (name === "team") { renderTeam(); }
+    if (name === "players") { renderPlayers(); }
+    if (name === "player") { renderPlayer(); }
     if (name === "tournament") { renderTournament(); }
   }
 
@@ -2454,6 +2571,7 @@
 
   el("hubTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
   el("hubTournaments").addEventListener("click", function () { switchTab("tournaments"); });
+  el("hubPlayers").addEventListener("click", function () { switchTab("players"); });
   el("btnBackToEpl").addEventListener("click", function () { switchTab("epl"); });
   el("btnBackToEplFromRating").addEventListener("click", function () { switchTab("epl"); });
   el("btnBackToTournaments").addEventListener("click", function () { switchTab("tournaments"); });
@@ -2476,6 +2594,13 @@
   });
 
   el("btnBackToTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
+
+  el("btnBackToEplFromPlayers").addEventListener("click", function () { switchTab("epl"); });
+  el("btnBackToPlayers").addEventListener("click", function () { switchTab("players"); });
+  el("playersList").addEventListener("click", function (event) {
+    var row = event.target.closest("[data-player]");
+    if (row) { openPlayer(Number(row.getAttribute("data-player"))); }
+  });
 
   el("adventGrid").addEventListener("click", function (event) {
     if (event.target.id === "btnOpenAdvent") { openAdventDay(); }
