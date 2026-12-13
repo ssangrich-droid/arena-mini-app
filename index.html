@@ -764,7 +764,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-12";
+  var BUILD = "2026-12-13-13";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1832,25 +1832,39 @@
 
     if (url && el("screenRanking").hidden) { return; }
 
+    function mergeProfile(list) {
+      var out = Array.isArray(list) ? list.slice() : [];
+      if (!profile) { return out; }
+      var found = false;
+      out = out.map(function (row) {
+        if (row && row.id === profile.id) { found = true; return { id: profile.id, nick: profile.nick, coins: profile.balance }; }
+        return row;
+      });
+      if (!found) { out.push({ id: profile.id, nick: profile.nick, coins: profile.balance }); }
+      return out;
+    }
+
+    var cachedFirst = loadRankingCache();
+    if (cachedFirst) {
+      renderList(mergeProfile(cachedFirst.profiles), "Показан сохранённый рейтинг от " +
+        new Date(cachedFirst.at).toLocaleString("ru-RU") + " — обновляю…");
+    } else if (profile) {
+      box.innerHTML = '<div class="empty"><strong>Обновляю рейтинг…</strong></div>';
+    }
+
     function loadRanking(attempt) {
       attempt = attempt || 1;
-      box.innerHTML = '<div class="empty"><strong>' + (attempt > 1 ? "Повторяю загрузку…" : "Загружаю рейтинг…") + "</strong></div>";
+      if (!cachedFirst) {
+        box.innerHTML = '<div class="empty"><strong>' + (attempt > 1 ? "Повторяю загрузку…" : "Загружаю рейтинг…") + "</strong></div>";
+      }
       var cacheUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now();
-      fetchWithTimeout(cacheUrl, { cache: "no-store" }, 15000)
+      fetchWithTimeout(cacheUrl, { cache: "no-store" }, 12000)
         .then(function (response) {
           if (!response.ok) { throw new Error("HTTP " + response.status); }
           return response.json();
         })
         .then(function (payload) {
-          var list = parseProfiles(payload);
-          if (profile) {
-            var found = false;
-            list = list.map(function (row) {
-              if (row && row.id === profile.id) { found = true; return { id: profile.id, nick: profile.nick, coins: profile.balance }; }
-              return row;
-            });
-            if (!found) { list.push({ id: profile.id, nick: profile.nick, coins: profile.balance }); }
-          }
+          var list = mergeProfile(parseProfiles(payload));
           saveRankingCache(list);
           renderList(list, "");
         })
@@ -1859,30 +1873,20 @@
             setTimeout(function () { loadRanking(attempt + 1); }, 1500);
             return;
           }
-          var cached = loadRankingCache();
-          var list = cached ? cached.profiles.slice() : [];
-          if (profile) {
-            var found = false;
-            list = list.map(function (row) {
-              if (row && row.id === profile.id) { found = true; return { id: profile.id, nick: profile.nick, coins: profile.balance }; }
-              return row;
-            });
-            if (!found) { list.push({ id: profile.id, nick: profile.nick, coins: profile.balance }); }
-          }
-          if (cached) {
-            renderList(list, "Хранилище не ответило — показан сохранённый рейтинг от " +
-              new Date(cached.at).toLocaleString("ru-RU") + ". Нажмите «Обновить рейтинг».");
+          var fallback = loadRankingCache();
+          if (fallback) {
+            renderList(mergeProfile(fallback.profiles), "Хранилище не ответило — показан сохранённый рейтинг от " +
+              new Date(fallback.at).toLocaleString("ru-RU") + ". Нажмите «Обновить рейтинг».");
           } else {
-            renderList(list, "Не удалось загрузить общий рейтинг — показан локальный баланс.");
+            renderList(mergeProfile([]), "Не удалось загрузить общий рейтинг — показан локальный баланс.");
           }
         });
     }
 
     if (profile) {
-      box.innerHTML = '<div class="empty"><strong>Обновляю рейтинг…</strong></div>';
       Promise.race([
         Promise.resolve(syncProfile(profile)).catch(function () { /* продолжаем загрузку */ }),
-        new Promise(function (resolve) { setTimeout(resolve, 6000); })
+        new Promise(function (resolve) { setTimeout(resolve, 4000); })
       ]).then(function () { loadRanking(1); });
     } else {
       loadRanking(1);
