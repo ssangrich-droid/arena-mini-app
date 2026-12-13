@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-12T21:17:44.992Z",
+  "updatedAt": "2026-12-13T08:21:10.970Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -399,13 +399,41 @@ window.ARENA_DATA = {
     {
       "id": "qualify",
       "title": "Кто выйдет в основную стадию",
-      "options": [],
+      "options": [
+        "GodLike | 1.50",
+        "Amkal | 1.30",
+        "Lykons | 1.63",
+        "AVENGER | 1.58",
+        "BIG | 1.08",
+        "HwN | 1.23",
+        "PEEK | 1.70",
+        "VILYTIFY | 1.80",
+        "NAVI | 1.41",
+        "TONUS | 1.33",
+        "E8 ACD | 1.44",
+        "Forgotten | 1.58",
+        "Some Reasons | 1.50"
+      ],
       "winners": []
     },
     {
       "id": "drop",
       "title": "Кто вылетит с квалификации",
-      "options": [],
+      "options": [
+        "GodLike | 1.80",
+        "Amkal | 1.78",
+        "Lykons | 1.20",
+        "AVENGER | 1.12",
+        "BIG | 3.78",
+        "HwN | 1.60",
+        "PEEK | 1.88",
+        "VILYTIFY | 1.90",
+        "NAVI | 1.96",
+        "TONUS | 1.85",
+        "E8 ACD | 1.43",
+        "Forgotten | 1.78",
+        "Some Reasons | 1.33"
+      ],
       "winners": []
     }
   ]
