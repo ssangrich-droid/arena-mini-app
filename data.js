@@ -122,7 +122,69 @@ window.ARENA_DATA = {
     }
   ],
   "ranking": {
-    "url": "https://api.restful-api.dev/objects/ff808181a2289a8e01a266fb46b43ba0"
+    "url": "https://api.restful-api.dev/objects/ff808181a2289a8e01a266fb46b43ba0",
+    "fallback": [
+      {
+        "id": "local:mxji27ougd766",
+        "nick": "@R1nxez",
+        "coins": 39150
+      },
+      {
+        "id": "tg:8969188435",
+        "nick": "@extazwh",
+        "coins": 21825
+      },
+      {
+        "id": "tg:5507395941",
+        "nick": "sezzynqwq",
+        "coins": 11200
+      },
+      {
+        "id": "tg:7702704595",
+        "nick": "@aidarr0",
+        "coins": 10800
+      },
+      {
+        "id": "tg:9157641263",
+        "nick": "@djarthd",
+        "coins": 9950
+      },
+      {
+        "id": "tg:9272006834",
+        "nick": "@BCE_KAZHETCA_CMECIHIM",
+        "coins": 1150
+      },
+      {
+        "id": "tg:7532437448",
+        "nick": "@Go7tESP",
+        "coins": 950
+      },
+      {
+        "id": "tg:7524617175",
+        "nick": "@mesecko",
+        "coins": 175
+      },
+      {
+        "id": "tg:6024472094",
+        "nick": "@pozvonyupozhee",
+        "coins": 0
+      },
+      {
+        "id": "tg:1312324835",
+        "nick": "@stepashk4",
+        "coins": 0
+      },
+      {
+        "id": "tg:7666769485",
+        "nick": "@VeryLoveTeamSpirit",
+        "coins": 0
+      },
+      {
+        "id": "tg:1227703248",
+        "nick": "@h1ruko10",
+        "coins": 0
+      }
+    ]
   },
   "api": {
     "url": ""
