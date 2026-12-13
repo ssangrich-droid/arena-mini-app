@@ -72,6 +72,15 @@
   </section>
 
   <section class="panel">
+    <h2>Выдать коины</h2>
+    <p>Выберите игрока и сумму — коины начислятся при следующем входе игрока в приложение.</p>
+    <select class="field" id="grantUser"></select>
+    <input class="field" id="grantAmount" type="number" min="1" step="100" placeholder="Сумма, EPL" style="margin-top:8px;">
+    <button class="btn btn-primary" type="button" id="btnGrant" style="margin-top:8px;">Выдать</button>
+    <p class="status" id="grantStatus"></p>
+  </section>
+
+  <section class="panel">
     <table>
       <thead>
         <tr>
@@ -159,7 +168,56 @@
       "</tr>";
     }).join("");
     el("emptyNote").hidden = list.length > 0;
+    fillGrantUsers();
   }
+
+  function fillGrantUsers() {
+    var select = el("grantUser");
+    if (!select) { return; }
+    var current = select.value;
+    var list = state.profiles.slice().sort(function (a, b) { return Number(b.coins || 0) - Number(a.coins || 0); });
+    select.innerHTML = list.map(function (row) {
+      return '<option value="' + esc(row.id || "") + '">' + esc(row.nick || row.id) + " · " + Number(row.coins || 0) + " EPL</option>";
+    }).join("");
+    if (current) { select.value = current; }
+  }
+
+  function grantCoins() {
+    var userId = el("grantUser").value;
+    var amount = Number(el("grantAmount").value);
+    var note = el("grantStatus");
+    function set(text, ok) {
+      note.className = "status " + (ok ? "ok" : "err");
+      note.textContent = text;
+    }
+    if (!userId) { set("Выберите игрока.", false); return; }
+    if (!isFinite(amount) || amount <= 0) { set("Укажите сумму больше нуля.", false); return; }
+    var url = el("storeUrl").value.trim();
+    if (!url) { set("Укажите URL хранилища.", false); return; }
+    set("Выдаю…", true);
+    fetchJson(url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now(), 35000)
+      .then(function (payload) {
+        var profiles = parseProfiles(payload);
+        var data = payload && payload.data && typeof payload.data === "object" ? payload.data : {};
+        var grants = data.grants && typeof data.grants === "object" ? data.grants : {};
+        grants[userId] = Number(grants[userId] || 0) + amount;
+        return fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: "epl-ranking", data: { profiles: profiles, grants: grants } })
+        }).then(function (response) {
+          if (!response.ok) { throw new Error("HTTP " + response.status); }
+        });
+      })
+      .then(function () {
+        set("Выдано " + amount + " EPL. Начислится при следующем входе игрока в приложение.", true);
+        el("grantAmount").value = "";
+        refresh();
+      })
+      .catch(function (error) { set("Не удалось выдать: " + error.message, false); });
+  }
+
+  el("btnGrant").addEventListener("click", grantCoins);
 
   function fetchJson(url, timeoutMs) {
     var controller = new AbortController();
