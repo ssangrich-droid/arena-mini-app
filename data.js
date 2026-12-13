@@ -56,6 +56,63 @@ window.ARENA_DATA = {
       "caseId": "major",
       "spins": 1,
       "maxUses": 20
+    },
+    {
+      "code": "FDUWWS",
+      "amount": 3000,
+      "maxUses": 1
+    },
+    {
+      "code": "EIOFJFRE",
+      "amount": 3000,
+      "maxUses": 1
+    },
+    {
+      "code": "EWPDDW",
+      "amount": 3000,
+      "maxUses": 1
+    },
+    {
+      "code": "CASE1",
+      "caseId": "major",
+      "spins": 5,
+      "maxUses": 1
+    },
+    {
+      "code": "CASE2",
+      "caseId": "major",
+      "spins": 5,
+      "maxUses": 1
+    },
+    {
+      "code": "CASE3",
+      "caseId": "major",
+      "spins": 5,
+      "maxUses": 1
+    },
+    {
+      "code": "CASE4",
+      "caseId": "major",
+      "spins": 5,
+      "maxUses": 1
+    },
+    {
+      "code": "CASE5",
+      "caseId": "major",
+      "spins": 5,
+      "maxUses": 1
+    },
+    {
+      "code": "CASE6",
+      "caseId": "major",
+      "spins": 5,
+      "maxUses": 1
+    },
+    {
+      "code": "CASE7",
+      "caseId": "major",
+      "spins": 5,
+      "maxUses": 1
     }
   ],
   "ranking": {
