@@ -764,7 +764,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-9";
+  var BUILD = "2026-12-13-10";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -970,9 +970,10 @@
     return [];
   }
 
-  function syncProfile(profile) {
+  function syncProfile(profile, attempt) {
     var url = rankingUrl();
     if (!url || !profile) { return Promise.resolve(); }
+    attempt = attempt || 1;
     return fetch(url, { cache: "no-store" })
       .then(function (response) { return response.ok ? response.json() : { profiles: [] }; })
       .then(function (payload) {
@@ -988,9 +989,16 @@
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name: "epl-ranking", data: { profiles: next } })
+        }).then(function (response) {
+          if (!response.ok) { throw new Error("HTTP " + response.status); }
+          return response;
         });
       })
-      .catch(function () { /* нет сети — рейтинг останется локальным */ });
+      .catch(function (error) {
+        if (attempt >= 3) { return; }
+        return new Promise(function (resolve) { setTimeout(resolve, 1200 * attempt); })
+          .then(function () { return syncProfile(profile, attempt + 1); });
+      });
   }
 
   function register(nick) {
