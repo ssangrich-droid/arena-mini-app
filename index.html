@@ -423,6 +423,11 @@
   .team-rating-chip.rating-red { border-color: rgba(255, 107, 107, .55); }
   .team-rating-chip.rating-green { border-color: rgba(76, 217, 123, .55); }
   .team-rating-chip.rating-gold { border-color: rgba(255, 209, 102, .6); }
+  .player-badge {
+    display: inline-flex; align-items: center; margin-left: 8px; padding: 3px 9px;
+    border-radius: 999px; border: 1px solid rgba(255, 209, 102, .55); color: var(--gold);
+    font-size: 10px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; vertical-align: middle;
+  }
   .team-rank { width: 34px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--gold); }
   .team-avatar { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
   .team-avatar.placeholder { display: grid; place-items: center; background: rgba(255, 209, 102, .12); color: var(--gold); font-size: 10px; font-weight: 800; }
@@ -931,7 +936,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-22";
+  var BUILD = "2026-12-13-23";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1707,6 +1712,13 @@
     var ratingChip = average === null
       ? ""
       : '<span class="team-rating-chip' + ratingClass(average) + '">RATING ' + average.toFixed(2) + "</span>";
+    var badges = Array.isArray(player.badges) ? player.badges.filter(function (badge) {
+      return badge && String(badge.label || "").trim();
+    }) : [];
+    var badgeChips = badges.map(function (badge) {
+      var count = Math.max(1, Math.round(Number(badge.count) || 1));
+      return '<span class="player-badge">' + count + "x " + esc(String(badge.label).trim()) + "</span>";
+    }).join("");
     var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
       (ratings.length
         ? ratings.map(function (entry) {
@@ -1720,7 +1732,7 @@
       "</section>";
     box.innerHTML =
       '<div class="team-hero">' + logo +
-        '<div><div class="team-hero-name">' + esc(player.name) + ratingChip + "</div>" +
+        '<div><div class="team-hero-name">' + esc(player.name) + ratingChip + badgeChips + "</div>" +
         '<div class="team-hero-sub">Игрок лиги</div></div>' +
       "</div>" +
       trophies +
