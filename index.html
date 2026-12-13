@@ -729,7 +729,7 @@
   var tournaments = data && Array.isArray(data.tournaments) ? data.tournaments : [];
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-2";
+  var BUILD = "2026-12-13-3";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -976,18 +976,41 @@
     toast("Профиль создан: " + nick);
   }
 
+  function resultSide(match) {
+    if (!match || !match.result) { return ""; }
+    var value = String(match.result).trim();
+    if (value === "a" || value === "b") { return value; }
+    var lower = value.toLowerCase();
+    if (lower === "teama" || lower === "team_a") { return "a"; }
+    if (lower === "teamb" || lower === "team_b") { return "b"; }
+    if (match.teamA && value === String(match.teamA)) { return "a"; }
+    if (match.teamB && value === String(match.teamB)) { return "b"; }
+    return "";
+  }
+
   function settleBets(profile) {
     if (!profile || !Array.isArray(profile.bets)) { return 0; }
     var gained = 0;
     var changed = false;
     profile.bets.forEach(function (bet) {
-      if (bet.settled) { return; }
       var match = matches.find(function (item) { return item.id === bet.matchId; });
-      if (!match || !match.result) { return; }
+      var side = resultSide(match);
+      if (!side) { return; }
+      var shouldWin = bet.pick === side;
+      if (bet.settled) {
+        if (shouldWin && !bet.won) {
+          bet.won = true;
+          bet.payout = Math.round(Number(bet.stake || 0) * Number(bet.coef || 1));
+          profile.balance += bet.payout;
+          gained += bet.payout;
+          changed = true;
+        }
+        return;
+      }
       bet.settled = true;
-      bet.won = bet.pick === match.result;
-      if (bet.won) {
-        bet.payout = Math.round(bet.stake * bet.coef);
+      bet.won = shouldWin;
+      if (shouldWin) {
+        bet.payout = Math.round(Number(bet.stake || 0) * Number(bet.coef || 1));
         profile.balance += bet.payout;
         gained += bet.payout;
       } else {
@@ -1121,7 +1144,7 @@
       var totalBet = betTotal(profile, match.id);
       var summary;
       if (finished) {
-        summary = "Результат: " + (match.result === "a" ? match.teamA : match.teamB);
+        summary = "Результат: " + (resultSide(match) === "b" ? match.teamB : match.teamA);
       } else if (totalBet > 0) {
         summary = "Ваша ставка: " + totalBet + " EPL";
       } else {
@@ -1356,7 +1379,7 @@
       }
       box.innerHTML = hero +
         '<p class="match-result ' + (myBets.length ? (payoutSum > 0 ? "win" : "lose") : "") + '">' +
-          "Результат: " + esc(match.result === "a" ? match.teamA : match.teamB) + outcome +
+          "Результат: " + esc(resultSide(match) === "b" ? match.teamB : match.teamA) + outcome +
         "</p>";
       return;
     }
