@@ -578,5 +578,6 @@ window.ARENA_DATA = {
       ],
       "winners": []
     }
-  ]
+  ],
+  "players": []
 };
