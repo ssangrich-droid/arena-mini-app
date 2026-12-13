@@ -453,11 +453,21 @@
     border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .special-chip:hover { border-color: rgba(255, 209, 102, .6); color: var(--gold); }
+  .special-chip.selected {
+    border-color: rgba(255, 209, 102, .85); color: var(--gold);
+    background: rgba(255, 209, 102, .16); box-shadow: 0 0 0 1px rgba(255, 209, 102, .25) inset;
+  }
   .special-stake-row { display: flex; align-items: center; gap: 8px; }
   .special-stake {
     flex: 1; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line);
     background: #0a1422; color: var(--text); font: inherit;
   }
+  .special-place {
+    width: 100%; margin-top: 10px; padding: 11px 12px; border-radius: 10px;
+    border: 1px solid rgba(255, 209, 102, .55); background: rgba(255, 209, 102, .1);
+    color: var(--gold); font: inherit; font-weight: 800; cursor: pointer;
+  }
+  .special-place:hover { background: rgba(255, 209, 102, .18); }
 
   .place-row {
     display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 6px;
@@ -749,9 +759,10 @@
   var teams = data && Array.isArray(data.teams) ? data.teams : [];
   var tournaments = data && Array.isArray(data.tournaments) ? data.tournaments : [];
   var specials = data && Array.isArray(data.specials) ? data.specials : [];
+  var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-4";
+  var BUILD = "2026-12-13-5";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1139,9 +1150,11 @@
     if (!specials.length) { box.innerHTML = ""; return; }
     box.innerHTML = specials.map(function (special) {
       var options = specialOptions(special);
+      var selectedTeam = specialSelections[special.id] || "";
       var chips = options.length
         ? options.map(function (option) {
-            return '<button class="special-chip" type="button" data-special="' + esc(special.id) + '" data-team="' + esc(option.team) + '">' +
+            var selected = option.team === selectedTeam;
+            return '<button class="special-chip' + (selected ? " selected" : "") + '" type="button" aria-pressed="' + (selected ? "true" : "false") + '" data-special-team="' + esc(special.id) + '" data-team="' + esc(option.team) + '">' +
               esc(option.team) + " ×" + option.coef.toFixed(2) + "</button>";
           }).join("")
         : '<p class="special-hint">Варианты появятся позже.</p>';
@@ -1153,16 +1166,21 @@
           '<input class="special-stake" id="specialStake-' + esc(special.id) + '" type="number" min="10" step="10" value="50" inputmode="numeric" aria-label="Сумма ставки">' +
           '<span class="special-hint" style="margin:0;">EPL</span>' +
         "</div>" +
+        '<button class="special-place" type="button" data-special-bet="' + esc(special.id) + '">' +
+          (selectedTeam ? "Поставить на " + esc(selectedTeam) : "Выберите вариант") +
+        "</button>" +
       "</div>";
     }).join("");
   }
 
-  function placeSpecialBet(specialId, team) {
+  function placeSpecialBet(specialId) {
     if (serverMode()) { toast("Спецставки пока доступны в локальном режиме"); return; }
     var profile = loadProfile();
     if (!profile) { toast("Сначала зарегистрируйтесь во вкладке Me"); switchTab("me"); return; }
     var special = specials.find(function (item) { return item.id === specialId; });
     if (!special) { return; }
+    var team = specialSelections[specialId] || "";
+    if (!team) { toast("Выберите вариант"); return; }
     var option = specialOptions(special).find(function (item) { return item.team === team; });
     if (!option) { toast("Этот вариант недоступен"); return; }
     var input = el("specialStake-" + specialId);
@@ -1183,6 +1201,7 @@
     });
     saveProfile(profile);
     syncProfile(profile);
+    specialSelections[specialId] = "";
     renderAll();
     toast("Ставка " + stake + " EPL на " + team + " принята");
   }
@@ -2134,8 +2153,16 @@
   });
 
   el("specialsList").addEventListener("click", function (event) {
-    var chip = event.target.closest("[data-special]");
-    if (chip) { placeSpecialBet(chip.getAttribute("data-special"), chip.getAttribute("data-team")); }
+    var chip = event.target.closest("[data-special-team]");
+    if (chip) {
+      var specialId = chip.getAttribute("data-special-team");
+      var team = chip.getAttribute("data-team");
+      specialSelections[specialId] = specialSelections[specialId] === team ? "" : team;
+      renderSpecials();
+      return;
+    }
+    var place = event.target.closest("[data-special-bet]");
+    if (place) { placeSpecialBet(place.getAttribute("data-special-bet")); }
   });
 
   el("matchDetail").addEventListener("click", function (event) {
