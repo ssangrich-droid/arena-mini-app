@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-13T16:18:19.953Z",
+  "updatedAt": "2026-12-13T16:30:10.846Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -604,17 +604,16 @@ window.ARENA_DATA = {
       "avatar": "",
       "trophies": [
         {
-          "title": "EPL MAJOR 2027",
-          "roster": "",
-          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797178472201gze3.png"
-        },
-        {
           "title": "EPL FAST CUP",
           "roster": "Ynchik\nextaZ\nNAMIX\nMenami\nKluvert",
           "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t179717846676876c7.png"
         }
       ],
       "ratings": [
+        {
+          "tournament": "EPL FIRST EVENT",
+          "rating": 1.03
+        },
         {
           "tournament": "EPL FAST CUP",
           "rating": 1.17
