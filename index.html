@@ -932,7 +932,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-20";
+  var BUILD = "2026-12-13-21";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1622,8 +1622,22 @@
       ratingsPanel;
   }
 
+  function playerOverallRating(player) {
+    var ratings = (Array.isArray(player.ratings) ? player.ratings : []).filter(function (entry) {
+      return entry && isFinite(Number(entry.rating));
+    });
+    if (!ratings.length) { return null; }
+    return ratings.reduce(function (sum, entry) { return sum + Number(entry.rating); }, 0) / ratings.length;
+  }
+
   function playerRanking() {
     return players.slice().sort(function (a, b) {
+      var ra = playerOverallRating(a);
+      var rb = playerOverallRating(b);
+      if (ra === null && rb === null) { return String(a.name || "").localeCompare(String(b.name || ""), "ru"); }
+      if (ra === null) { return 1; }
+      if (rb === null) { return -1; }
+      if (rb !== ra) { return rb - ra; }
       return String(a.name || "").localeCompare(String(b.name || ""), "ru");
     }).slice(0, 50);
   }
@@ -1637,10 +1651,14 @@
           var avatar = player.avatar
             ? '<img class="team-avatar" src="' + esc(player.avatar) + '" alt="">'
             : '<span class="team-avatar placeholder">' + esc(initials(player.name)) + "</span>";
+          var overall = playerOverallRating(player);
+          var chip = overall === null
+            ? ""
+            : '<span class="team-rating-chip' + ratingClass(overall) + '">RATING ' + overall.toFixed(2) + "</span>";
           return '<button class="team-row" type="button" data-player="' + index + '">' +
             '<span class="team-rank">' + (index + 1) + "</span>" +
             avatar +
-            '<span class="team-name">' + esc(player.name) + "</span>" +
+            '<span class="team-name">' + esc(player.name) + chip + "</span>" +
           "</button>";
         }).join("")
       : '<div class="empty"><strong>Игроков пока нет</strong>Добавьте их в редакторе.</div>';
@@ -1685,9 +1703,7 @@
     var ratings = (Array.isArray(player.ratings) ? player.ratings : []).filter(function (entry) {
       return entry && isFinite(Number(entry.rating));
     });
-    var average = ratings.length
-      ? ratings.reduce(function (sum, entry) { return sum + Number(entry.rating); }, 0) / ratings.length
-      : null;
+    var average = playerOverallRating(player);
     var ratingChip = average === null
       ? ""
       : '<span class="team-rating-chip' + ratingClass(average) + '">RATING ' + average.toFixed(2) + "</span>";
