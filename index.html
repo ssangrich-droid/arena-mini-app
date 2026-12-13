@@ -932,7 +932,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-19";
+  var BUILD = "2026-12-13-20";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1624,7 +1624,7 @@
 
   function playerRanking() {
     return players.slice().sort(function (a, b) {
-      return Number(b.vrs || 0) - Number(a.vrs || 0);
+      return String(a.name || "").localeCompare(String(b.name || ""), "ru");
     }).slice(0, 50);
   }
 
@@ -1641,7 +1641,6 @@
             '<span class="team-rank">' + (index + 1) + "</span>" +
             avatar +
             '<span class="team-name">' + esc(player.name) + "</span>" +
-            '<span class="team-vrs">' + Number(player.vrs || 0) + " VRS</span>" +
           "</button>";
         }).join("")
       : '<div class="empty"><strong>Игроков пока нет</strong>Добавьте их в редакторе.</div>';
@@ -1661,7 +1660,6 @@
     var list = playerRanking();
     var player = list[currentPlayerIndex];
     if (!player) { switchTab("players"); return; }
-    var rank = currentPlayerIndex + 1;
     var logo = player.avatar
       ? '<img class="team-logo" src="' + esc(player.avatar) + '" alt="">'
       : '<span class="team-logo placeholder">' + esc(initials(player.name)) + "</span>";
@@ -1707,9 +1705,8 @@
     box.innerHTML =
       '<div class="team-hero">' + logo +
         '<div><div class="team-hero-name">' + esc(player.name) + ratingChip + "</div>" +
-        '<div class="team-hero-sub">#' + rank + " в рейтинге игроков · " + Number(player.vrs || 0) + " VRS</div></div>" +
+        '<div class="team-hero-sub">Игрок лиги</div></div>' +
       "</div>" +
-      '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(player.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + "</p></section>" +
       trophies +
       ratingsPanel;
   }
