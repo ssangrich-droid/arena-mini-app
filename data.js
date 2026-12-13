@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-13T16:30:10.846Z",
+  "updatedAt": "2026-12-13T16:43:58.132Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -617,6 +617,78 @@ window.ARENA_DATA = {
         {
           "tournament": "EPL FAST CUP",
           "rating": 1.17
+        }
+      ]
+    },
+    {
+      "id": "pl1797180014092",
+      "name": "extaZ",
+      "avatar": "",
+      "trophies": [
+        {
+          "title": "EPL FAST CUP",
+          "roster": "Ynchik\nextaZ\nNAMIX\nMenami\nKluvert",
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797180222516gyze.png"
+        }
+      ],
+      "ratings": [
+        {
+          "tournament": "EPL FAST CUP",
+          "rating": 1.32
+        }
+      ]
+    },
+    {
+      "id": "pl1797180061707",
+      "name": "NAMIX",
+      "avatar": "",
+      "trophies": [
+        {
+          "title": "EPL FAST",
+          "roster": "Ynchik\nextaZ\nNAMIX\nMenami\nKluvert",
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797180218275vlj0.png"
+        }
+      ],
+      "ratings": [
+        {
+          "tournament": "EPL FAST CUP",
+          "rating": 1.22
+        }
+      ]
+    },
+    {
+      "id": "pl1797180144211",
+      "name": "Menami",
+      "avatar": "",
+      "trophies": [
+        {
+          "title": "EPL FAST CUP",
+          "roster": "Ynchik\nextaZ\nNAMIX\nMenami\nKluvert",
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17971802252220adf.png"
+        }
+      ],
+      "ratings": [
+        {
+          "tournament": "EPL FAST CUP",
+          "rating": 1.27
+        }
+      ]
+    },
+    {
+      "id": "pl1797180212187",
+      "name": "Kluvert",
+      "avatar": "",
+      "trophies": [
+        {
+          "title": "EPL FAST CUP",
+          "roster": "Ynchik\nextaZ\nNAMIX\nMenami\nKluvert",
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t179718023813292ax.png"
+        }
+      ],
+      "ratings": [
+        {
+          "tournament": "EPL FAST CUP",
+          "rating": 1.31
         }
       ]
     }
