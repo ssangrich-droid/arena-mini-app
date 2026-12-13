@@ -90,7 +90,7 @@ window.ARENA_DATA = {
       "status": "open",
       "coefA": 2,
       "coefB": 2,
-      "result": "a"
+      "result": ""
     },
     {
       "id": "m5",
@@ -101,7 +101,7 @@ window.ARENA_DATA = {
       "status": "open",
       "coefA": 2,
       "coefB": 2,
-      "result": "b"
+      "result": ""
     },
     {
       "id": "m6",
@@ -394,5 +394,19 @@ window.ARENA_DATA = {
     "url": "https://cfcase.pro/bonus",
     "text": "CF Case - получи 249 коинов за регистрацию и +249 коинов по промо EPL",
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797110162709bx1n.jpg"
-  }
+  },
+  "specials": [
+    {
+      "id": "qualify",
+      "title": "Кто выйдет в основную стадию",
+      "options": [],
+      "winners": []
+    },
+    {
+      "id": "drop",
+      "title": "Кто вылетит с квалификации",
+      "options": [],
+      "winners": []
+    }
+  ]
 };
