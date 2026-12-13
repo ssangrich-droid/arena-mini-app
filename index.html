@@ -3,34 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#04070e">
+<meta name="theme-color" content="#070a14">
 <title>EPL LEAGUE — ставки</title>
 <style>
   :root {
-    --bg: #050a12;
-    --surface: #0a1220;
-    --surface-2: #0e1a2b;
-    --line: #22344a;
-    --text: #f3f8ff;
-    --muted: #94a8bf;
-    --accent: #ffd166;
-    --accent-ink: #2a1a00;
-    --ok: #57e08f;
-    --live: #ff6b6b;
+    --bg: #070a14;
+    --surface: #0d1626;
+    --surface-2: #121e33;
+    --line: rgba(140, 170, 220, .18);
+    --text: #eef4ff;
+    --muted: #93a7c4;
+    --accent: #6ee7ff;
+    --accent-ink: #04222a;
+    --ok: #4ade80;
+    --live: #fb7185;
     --gold: #ffd166;
-    --ice: #d9f3ff;
-    --radius: 12px;
+    --ice: #eafcff;
+    --radius: 16px;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
     background-color: var(--bg);
     background-image:
-      radial-gradient(700px 380px at 88% -8%, rgba(255, 209, 102, .12), transparent 70%),
-      radial-gradient(900px 420px at 50% -12%, rgba(70, 190, 150, .10), transparent 65%),
-      radial-gradient(640px 320px at 8% 106%, rgba(255, 209, 102, .06), transparent 70%),
-      repeating-linear-gradient(0deg, rgba(255, 255, 255, .016) 0 1px, transparent 1px 44px),
-      repeating-linear-gradient(90deg, rgba(255, 255, 255, .016) 0 1px, transparent 1px 44px);
+      radial-gradient(900px 520px at 86% -12%, rgba(110, 231, 255, .16), transparent 62%),
+      radial-gradient(780px 500px at 8% -8%, rgba(139, 92, 246, .20), transparent 64%),
+      radial-gradient(700px 420px at 50% 108%, rgba(255, 209, 102, .10), transparent 68%),
+      linear-gradient(180deg, #070a14 0%, #060812 100%);
     color: var(--text);
     font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     font-size: 15px;
@@ -558,6 +557,156 @@
     body { padding-bottom: 40px; }
     .tabbar { position: sticky; bottom: 0; max-width: 760px; margin: 0 auto 16px; border: 1px solid var(--line); border-radius: 10px; }
   }
+  /* ===== Aurora redesign v2 ===== */
+  .app-bar {
+    background: rgba(7, 10, 20, .74);
+    border-bottom: 1px solid rgba(140, 170, 220, .14);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+  .brand-mark {
+    border-radius: 12px;
+    background: linear-gradient(140deg, #6ee7ff, #8b5cf6);
+    color: #04121a;
+    box-shadow: 0 8px 24px rgba(110, 231, 255, .3);
+  }
+  .brand-name { letter-spacing: .14em; }
+  .brand-sub { color: rgba(147, 167, 196, .9); }
+  .balance-chip {
+    border-color: rgba(110, 231, 255, .35);
+    background: rgba(110, 231, 255, .08);
+    color: var(--accent);
+  }
+
+  .hero h1, .match-hero h1 {
+    background: linear-gradient(180deg, #eafcff 0%, #6ee7ff 48%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .main-banner {
+    border-color: rgba(110, 231, 255, .28);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(110, 231, 255, .12), rgba(139, 92, 246, .12));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  .banner-cta { color: var(--accent); }
+
+  .match {
+    border-radius: 16px;
+    border: 1px solid rgba(140, 170, 220, .16);
+    background: linear-gradient(165deg, #0e1a2c, #0a1220);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+  }
+  .match:hover { border-color: rgba(110, 231, 255, .42); }
+  .pill.open { color: var(--accent); border-color: rgba(110, 231, 255, .4); background: rgba(110, 231, 255, .08); }
+
+  .outcome {
+    border-radius: 14px;
+    border: 1px solid rgba(140, 170, 220, .18);
+    background: linear-gradient(165deg, #101d31, #0b1422);
+  }
+  .outcome[aria-pressed="true"] {
+    border-color: rgba(110, 231, 255, .65);
+    background: rgba(110, 231, 255, .12);
+    box-shadow: 0 0 0 1px rgba(110, 231, 255, .25) inset;
+  }
+
+  .place-btn {
+    border-radius: 14px;
+    border: 1px solid rgba(110, 231, 255, .45);
+    background: linear-gradient(135deg, rgba(110, 231, 255, .2), rgba(139, 92, 246, .2));
+    color: #eafcff;
+    font-weight: 800;
+    box-shadow: 0 10px 26px rgba(110, 231, 255, .16);
+  }
+  .place-btn:hover { background: linear-gradient(135deg, rgba(110, 231, 255, .3), rgba(139, 92, 246, .3)); }
+
+  .btn { border-radius: 12px; border-color: rgba(140, 170, 220, .2); background: #101c2f; }
+  .btn-primary {
+    border-color: rgba(110, 231, 255, .45);
+    background: linear-gradient(135deg, rgba(110, 231, 255, .2), rgba(139, 92, 246, .2));
+    color: #eafcff;
+  }
+  .btn-ghost { background: rgba(140, 170, 220, .06); }
+
+  .panel {
+    border-radius: 16px;
+    border: 1px solid rgba(140, 170, 220, .16);
+    background: linear-gradient(170deg, #0d1727, #0a1220);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+  }
+  .bet-row { border-radius: 12px; }
+
+  .rank-row { border-radius: 12px; border: 1px solid rgba(140, 170, 220, .14); background: #0c1626; }
+  .rank-row.me { border-color: rgba(110, 231, 255, .5); background: rgba(110, 231, 255, .08); }
+  .rank-place { color: var(--accent); }
+
+  .tabbar {
+    background: rgba(6, 9, 17, .84);
+    border-top: 1px solid rgba(140, 170, 220, .14);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .tab[aria-selected="true"] {
+    color: var(--accent);
+    background: rgba(110, 231, 255, .12);
+    border-color: rgba(110, 231, 255, .35);
+  }
+  .tab[aria-selected="true"] svg { color: var(--accent); }
+
+  .case-card, .tournament-card, .special-card, .hub-card {
+    border-radius: 16px;
+    border: 1px solid rgba(140, 170, 220, .16);
+    background: linear-gradient(165deg, #0e1a2c, #0a1220);
+  }
+  .case-card:hover, .tournament-card:hover, .hub-card:hover { border-color: rgba(110, 231, 255, .45); }
+  .case-mark, .hub-badge {
+    border-radius: 12px;
+    background: linear-gradient(160deg, rgba(110, 231, 255, .18), rgba(139, 92, 246, .12));
+    border-color: rgba(110, 231, 255, .35);
+    color: var(--accent);
+  }
+  .case-price { color: var(--accent); }
+  .special-chip { border-radius: 999px; }
+  .special-chip.selected {
+    border-color: rgba(110, 231, 255, .8);
+    background: rgba(110, 231, 255, .16);
+    color: #eafcff;
+  }
+  .special-place {
+    border-radius: 12px;
+    border-color: rgba(110, 231, 255, .5);
+    background: rgba(110, 231, 255, .1);
+    color: var(--accent);
+  }
+  .special-stake { border-radius: 12px; }
+
+  .team-row, .trophy-row, .rating-row {
+    border-radius: 12px;
+    border: 1px solid rgba(140, 170, 220, .14);
+    background: #0c1626;
+  }
+  .team-row:hover { border-color: rgba(110, 231, 255, .45); }
+  .team-rank { color: var(--accent); }
+  .place-row.gold { border-color: rgba(255, 209, 102, .7); }
+  .place-row.silver { border-color: rgba(203, 213, 225, .6); }
+  .place-row.bronze { border-color: rgba(205, 127, 50, .6); }
+
+  .filter-chip { border-radius: 999px; }
+  .filter-chip[aria-pressed="true"] {
+    color: var(--accent);
+    border-color: rgba(110, 231, 255, .6);
+    background: rgba(110, 231, 255, .1);
+  }
+
+  .back-btn { border-radius: 10px; }
+  .toast {
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0f1c2f, #0a1220);
+    border: 1px solid rgba(110, 231, 255, .3);
+    color: var(--text);
+  }
+  .empty { border-radius: 16px; border: 1px dashed rgba(140, 170, 220, .25); }
 </style>
 </head>
 <body>
@@ -764,7 +913,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-17";
+  var BUILD = "2026-12-13-18";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
