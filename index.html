@@ -764,7 +764,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-16";
+  var BUILD = "2026-12-13-17";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1876,7 +1876,7 @@
         box.innerHTML = '<div class="empty"><strong>' + (attempt > 1 ? "Повторяю загрузку…" : "Загружаю рейтинг…") + "</strong></div>";
       }
       var cacheUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now();
-      fetchWithTimeout(cacheUrl, { cache: "no-store" }, 12000)
+      fetchWithTimeout(cacheUrl, { cache: "no-store" }, 8000)
         .then(function (response) {
           if (!response.ok) { throw new Error("HTTP " + response.status); }
           return response.json();
