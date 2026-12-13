@@ -150,39 +150,57 @@
     el("emptyNote").hidden = list.length > 0;
   }
 
-  function refresh() {
-    var url = el("storeUrl").value.trim();
-    if (!url) { setStatus("Укажите URL хранилища рейтинга.", "err"); return; }
-    saveUrl(url);
-    setStatus("Загружаю…");
-    var cacheUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now();
+  function fetchJson(url, timeoutMs) {
     var controller = new AbortController();
-    var timeout = setTimeout(function () { controller.abort(); }, 15000);
-    fetch(cacheUrl, { cache: "no-store", signal: controller.signal })
+    var timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+    return fetch(url, { cache: "no-store", signal: controller.signal })
       .then(function (response) {
         if (!response.ok) { throw new Error("HTTP " + response.status); }
         return response.json();
       })
+      .then(function (data) { clearTimeout(timer); return data; })
+      .catch(function (error) { clearTimeout(timer); throw error; });
+  }
+
+  function loadProfiles(url) {
+    var cacheUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now();
+    return fetchJson(cacheUrl, 40000).catch(function (firstError) {
+      var proxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(cacheUrl);
+      return fetchJson(proxy, 40000).catch(function () { throw firstError; });
+    });
+  }
+
+  function refresh() {
+    var url = el("storeUrl").value.trim();
+    if (!url) { setStatus("Укажите URL хранилища рейтинга.", "err"); return; }
+    saveUrl(url);
+    var button = el("btnRefresh");
+    if (button) { button.disabled = true; }
+    setStatus("Загружаю…");
+    loadProfiles(url)
       .then(function (payload) {
-        state.profiles = parseProfiles(payload);
+        var next = parseProfiles(payload);
+        var changed = JSON.stringify(next) !== JSON.stringify(state.profiles);
+        state.profiles = next;
         render();
         try {
-          localStorage.setItem(SNAPSHOT_KEY, JSON.stringify({ at: Date.now(), profiles: state.profiles }));
+          localStorage.setItem(SNAPSHOT_KEY, JSON.stringify({ at: Date.now(), profiles: next }));
         } catch (error) { /* ignore */ }
-        setStatus("Обновлено: " + new Date().toLocaleTimeString("ru-RU") + " · пользователей: " + state.profiles.length, "ok");
+        setStatus("Обновлено: " + new Date().toLocaleTimeString("ru-RU") + " · пользователей: " + next.length +
+          (changed ? "" : " · данные не изменились"), "ok");
       })
       .catch(function (error) {
         var cached = loadSnapshot();
         if (cached) {
           state.profiles = cached.profiles;
           render();
-          setStatus("Хранилище недоступно (" + error.message + "). Показаны данные от " +
-            new Date(cached.at).toLocaleString("ru-RU") + ". Нажмите «Обновить», чтобы повторить.", "err");
+          setStatus("Хранилище не ответило (" + error.message + "). Показаны данные от " +
+            new Date(cached.at).toLocaleString("ru-RU") + ". Нажмите «Обновить» ещё раз.", "err");
         } else {
-          setStatus("Не удалось загрузить: " + error.message + ". Проверьте сеть и нажмите «Обновить».", "err");
+          setStatus("Не удалось загрузить: " + error.message + ". Нажмите «Обновить» ещё раз.", "err");
         }
       })
-      .then(function () { clearTimeout(timeout); });
+      .then(function () { if (button) { button.disabled = false; } });
   }
 
   function loadSnapshot() {
