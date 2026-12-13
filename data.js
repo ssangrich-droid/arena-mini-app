@@ -39,6 +39,11 @@ window.ARENA_DATA = {
       "code": "EPLDRES",
       "amount": 2000,
       "maxUses": 1
+    },
+    {
+      "code": "UPDATE",
+      "amount": 15000,
+      "maxUses": 20
     }
   ],
   "ranking": {
