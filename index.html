@@ -353,6 +353,8 @@
   .cell-prize .lbl { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .case-result { text-align: center; font-size: 14px; font-weight: 700; min-height: 22px; color: var(--muted); }
   .case-result.win { color: var(--gold); }
+  .case-promo { display: flex; gap: 8px; margin-top: 10px; }
+  .case-promo .field { flex: 1; }
   .cell-prize.revealed { border-color: rgba(255, 209, 102, .75); box-shadow: 0 0 14px rgba(255, 209, 102, .35); }
 
   .hub-list { display: grid; gap: 12px; }
@@ -762,7 +764,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-7";
+  var BUILD = "2026-12-13-8";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1714,6 +1716,11 @@
       status.hidden = false; status.style.color = "var(--live)"; status.textContent = "Такого промокода нет.";
       return;
     }
+    if (promo.caseId) {
+      status.hidden = false; status.style.color = "var(--live)";
+      status.textContent = "Этот код активируется на странице кейса.";
+      return;
+    }
     profile.usedPromos = Array.isArray(profile.usedPromos) ? profile.usedPromos : [];
     if (profile.usedPromos.indexOf(code) !== -1) {
       status.hidden = false; status.style.color = "var(--live)"; status.textContent = "Этот код уже активирован.";
@@ -1938,6 +1945,43 @@
     }
   }
 
+  function activateCasePromo(caseId) {
+    var profile = loadProfile();
+    var input = el("casePromoInput");
+    function show(text, ok) {
+      var node = el("casePromoStatus");
+      if (!node) { return; }
+      node.hidden = false;
+      node.style.color = ok ? "var(--ok)" : "var(--live)";
+      node.textContent = text;
+    }
+    if (serverMode()) { show("Коды кейсов доступны в локальном режиме.", false); return; }
+    if (!profile) { show("Сначала зарегистрируйтесь во вкладке Me.", false); return; }
+    var code = ((input && input.value) || "").trim().toUpperCase();
+    if (!code) { show("Введите промокод.", false); return; }
+    var promos = data && Array.isArray(data.promos) ? data.promos : [];
+    var promo = promos.find(function (item) {
+      return String(item.code || "").toUpperCase() === code && String(item.caseId || "") === String(caseId);
+    });
+    if (!promo) { show("Этот код не подходит к данному кейсу.", false); return; }
+    profile.usedPromos = Array.isArray(profile.usedPromos) ? profile.usedPromos : [];
+    if (profile.usedPromos.indexOf(code) !== -1) { show("Этот код уже активирован.", false); return; }
+    var maxUses = Number(promo.maxUses || promo.max_uses || 0);
+    var uses = loadPromoUses();
+    var usedCount = Number(uses[code] || 0);
+    if (maxUses > 0 && usedCount >= maxUses) { show("Лимит активаций исчерпан.", false); return; }
+    var spins = Number(promo.spins || 1) || 1;
+    profile.caseSpins = profile.caseSpins && typeof profile.caseSpins === "object" ? profile.caseSpins : {};
+    profile.caseSpins[caseId] = Number(profile.caseSpins[caseId] || 0) + spins;
+    profile.usedPromos.push(code);
+    saveProfile(profile);
+    syncProfile(profile);
+    if (maxUses > 0) { uses[code] = usedCount + 1; savePromoUses(uses); }
+    renderCase();
+    show("Активировано: +" + spins + " бесплатный прокрут.", true);
+    toast("Промокод активирован: +" + spins + " прокрут");
+  }
+
   function renderCases() {
     var list = el("casesList");
     if (!list) { return; }
@@ -2001,12 +2045,22 @@
     var def = CASES[currentCaseId];
     if (!def) { switchTab("cases"); return; }
     var box = el("caseContent");
+    var profile = loadProfile();
+    var free = profile && profile.caseSpins ? Number(profile.caseSpins[def.id] || 0) : 0;
     box.innerHTML =
       '<div class="match-hero"><h1>' + esc(def.name) + '</h1>' +
         '<span class="match-date">Цена прокрута: ' + def.price + ' EPL</span></div>' +
       '<div class="roulette"><div class="roulette-marker"></div><div class="track" id="rouletteTrack"></div></div>' +
       '<p class="case-result" id="caseResult">Нажмите «Крутить», чтобы испытать удачу.</p>' +
-      '<button class="place-btn" type="button" id="btnSpinCase">Крутить за ' + def.price + ' EPL</button>' +
+      '<p class="hint" id="caseFreeSpins"' + (free > 0 ? "" : " hidden") + '>Бесплатных прокрутов: <b>' + free + "</b></p>" +
+      '<button class="place-btn" type="button" id="btnSpinCase">' +
+        (free > 0 ? "Крутить бесплатно" : "Крутить за " + def.price + " EPL") +
+      "</button>" +
+      '<div class="case-promo">' +
+        '<input class="field" id="casePromoInput" type="text" maxlength="24" placeholder="Промокод на бесплатный прокрут" aria-label="Промокод">' +
+        '<button class="btn btn-primary" type="button" id="btnCasePromo">Активировать</button>' +
+      "</div>" +
+      '<p class="ok-text" id="casePromoStatus" hidden></p>' +
       '<p class="hint">Состав призов скрыт — узнаете после прокрута.</p>';
     buildTrack(def);
   }
@@ -2024,7 +2078,10 @@
     if (!def) { return; }
     var profile = loadProfile();
     if (!profile) { toast("Сначала зарегистрируйтесь во вкладке Me"); switchTab("me"); return; }
-    if (!serverMode() && profile.balance < def.price) { toast("Недостаточно EPL COINS"); return; }
+    if (!serverMode()) {
+      var free = profile.caseSpins ? Number(profile.caseSpins[def.id] || 0) : 0;
+      if (free <= 0 && profile.balance < def.price) { toast("Недостаточно EPL COINS"); return; }
+    }
     spinning = true;
     var button = el("btnSpinCase");
     if (button) { button.disabled = true; }
@@ -2059,7 +2116,12 @@
       return;
     }
 
-    profile.balance -= def.price;
+    var freeSpins = profile.caseSpins ? Number(profile.caseSpins[def.id] || 0) : 0;
+    if (freeSpins > 0) {
+      profile.caseSpins[def.id] = freeSpins - 1;
+    } else {
+      profile.balance -= def.price;
+    }
     saveProfile(profile);
     updateBalanceChip(profile);
     var prize = pickPrize(def);
@@ -2177,7 +2239,8 @@
   });
 
   el("caseContent").addEventListener("click", function (event) {
-    if (event.target.id === "btnSpinCase") { spinCase(); }
+    if (event.target.id === "btnSpinCase") { spinCase(); return; }
+    if (event.target.id === "btnCasePromo") { activateCasePromo(currentCaseId); }
   });
 
   el("btnBackToCases").addEventListener("click", function () { switchTab("cases"); });
