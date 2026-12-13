@@ -762,7 +762,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-6";
+  var BUILD = "2026-12-13-7";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -970,8 +970,8 @@
 
   function syncProfile(profile) {
     var url = rankingUrl();
-    if (!url || !profile) { return; }
-    fetch(url, { cache: "no-store" })
+    if (!url || !profile) { return Promise.resolve(); }
+    return fetch(url, { cache: "no-store" })
       .then(function (response) { return response.ok ? response.json() : { profiles: [] }; })
       .then(function (payload) {
         var list = parseProfiles(payload);
@@ -1761,6 +1761,7 @@
           '</div>';
         }).join("") + '</div>' +
         (note ? '<p class="hint">' + esc(note) + '</p>' : '') +
+        '<button class="btn btn-ghost btn-block" type="button" id="btnRefreshRanking" style="margin-top:10px;">Обновить рейтинг</button>' +
       '</section>';
     }
 
@@ -1785,28 +1786,38 @@
 
     if (url && el("screenRanking").hidden) { return; }
 
-    box.innerHTML = '<div class="empty"><strong>Загружаю рейтинг…</strong></div>';
-    fetch(url, { cache: "no-store" })
-      .then(function (response) {
-        if (!response.ok) { throw new Error("HTTP " + response.status); }
-        return response.json();
-      })
-      .then(function (payload) {
-        var list = parseProfiles(payload);
-        if (profile) {
-          var found = false;
-          list = list.map(function (row) {
-            if (row && row.id === profile.id) { found = true; return { id: profile.id, nick: profile.nick, coins: profile.balance }; }
-            return row;
-          });
-          if (!found) { list.push({ id: profile.id, nick: profile.nick, coins: profile.balance }); }
-        }
-        renderList(list, "");
-      })
-      .catch(function () {
-        renderList(profile ? [{ id: profile.id || "", nick: profile.nick, coins: profile.balance }] : [],
-          "Не удалось загрузить общий рейтинг — показан локальный баланс.");
-      });
+    function loadRanking() {
+      box.innerHTML = '<div class="empty"><strong>Загружаю рейтинг…</strong></div>';
+      var cacheUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now();
+      fetch(cacheUrl, { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) { throw new Error("HTTP " + response.status); }
+          return response.json();
+        })
+        .then(function (payload) {
+          var list = parseProfiles(payload);
+          if (profile) {
+            var found = false;
+            list = list.map(function (row) {
+              if (row && row.id === profile.id) { found = true; return { id: profile.id, nick: profile.nick, coins: profile.balance }; }
+              return row;
+            });
+            if (!found) { list.push({ id: profile.id, nick: profile.nick, coins: profile.balance }); }
+          }
+          renderList(list, "");
+        })
+        .catch(function () {
+          renderList(profile ? [{ id: profile.id || "", nick: profile.nick, coins: profile.balance }] : [],
+            "Не удалось загрузить общий рейтинг — показан локальный баланс.");
+        });
+    }
+
+    if (profile) {
+      box.innerHTML = '<div class="empty"><strong>Обновляю рейтинг…</strong></div>';
+      Promise.resolve(syncProfile(profile)).catch(function () { /* продолжаем загрузку */ }).then(loadRanking);
+    } else {
+      loadRanking();
+    }
   }
 
   function adventState(profile) {
@@ -2125,6 +2136,10 @@
   el("tabCases").addEventListener("click", function () { switchTab("cases"); });
   el("tabEpl").addEventListener("click", function () { switchTab("epl"); });
   el("tabRanking").addEventListener("click", function () { switchTab("ranking"); });
+
+  el("rankingContent").addEventListener("click", function (event) {
+    if (event.target.id === "btnRefreshRanking") { renderRanking(); }
+  });
   el("tabMe").addEventListener("click", function () { switchTab("me"); });
 
   el("hubTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
