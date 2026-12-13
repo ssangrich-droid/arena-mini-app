@@ -440,6 +440,25 @@
   .tournament-name { font-size: 15px; font-weight: 800; }
   .tournament-meta { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
 
+  .special-card {
+    padding: 14px; margin-top: 12px;
+    border: 1px solid rgba(255, 209, 102, .28); border-radius: 12px;
+    background: linear-gradient(160deg, #101b2e, #0a1220);
+  }
+  .special-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .special-hint { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .special-options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .special-chip {
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .special-chip:hover { border-color: rgba(255, 209, 102, .6); color: var(--gold); }
+  .special-stake-row { display: flex; align-items: center; gap: 8px; }
+  .special-stake {
+    flex: 1; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line);
+    background: #0a1422; color: var(--text); font: inherit;
+  }
+
   .place-row {
     display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 6px;
     border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
@@ -560,6 +579,8 @@
       <strong>Матчей пока нет</strong>
       Организаторы добавят их позже.
     </div>
+
+    <div id="specialsList"></div>
   </section>
 
   <section class="screen" id="screenMe" role="tabpanel" aria-labelledby="tabMe" hidden>
@@ -727,9 +748,10 @@
   var banner2 = data && data.banner2 ? data.banner2 : null;
   var teams = data && Array.isArray(data.teams) ? data.teams : [];
   var tournaments = data && Array.isArray(data.tournaments) ? data.tournaments : [];
+  var specials = data && Array.isArray(data.specials) ? data.specials : [];
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-3";
+  var BUILD = "2026-12-13-4";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1099,6 +1121,108 @@
     selectedSide = null;
     renderAll();
     toast("Ставка " + stake + " EPL принята");
+  }
+
+  function specialOptions(special) {
+    return (Array.isArray(special.options) ? special.options : []).slice(0, 16).map(function (option) {
+      if (option && typeof option === "object") {
+        return { team: String(option.team || "").trim(), coef: Number(option.coef) || 2 };
+      }
+      var parts = String(option || "").split("|");
+      return { team: parts[0].trim(), coef: Number(parts[1]) || 2 };
+    }).filter(function (option) { return option.team; });
+  }
+
+  function renderSpecials() {
+    var box = el("specialsList");
+    if (!box) { return; }
+    if (!specials.length) { box.innerHTML = ""; return; }
+    box.innerHTML = specials.map(function (special) {
+      var options = specialOptions(special);
+      var chips = options.length
+        ? options.map(function (option) {
+            return '<button class="special-chip" type="button" data-special="' + esc(special.id) + '" data-team="' + esc(option.team) + '">' +
+              esc(option.team) + " ×" + option.coef.toFixed(2) + "</button>";
+          }).join("")
+        : '<p class="special-hint">Варианты появятся позже.</p>';
+      return '<div class="special-card">' +
+        '<div class="special-title">' + esc(special.title || "Спецставка") + "</div>" +
+        '<div class="special-hint">Исходов может быть несколько. Выберите команду и сумму.</div>' +
+        '<div class="special-options">' + chips + "</div>" +
+        '<div class="special-stake-row">' +
+          '<input class="special-stake" id="specialStake-' + esc(special.id) + '" type="number" min="10" step="10" value="50" inputmode="numeric" aria-label="Сумма ставки">' +
+          '<span class="special-hint" style="margin:0;">EPL</span>' +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+
+  function placeSpecialBet(specialId, team) {
+    if (serverMode()) { toast("Спецставки пока доступны в локальном режиме"); return; }
+    var profile = loadProfile();
+    if (!profile) { toast("Сначала зарегистрируйтесь во вкладке Me"); switchTab("me"); return; }
+    var special = specials.find(function (item) { return item.id === specialId; });
+    if (!special) { return; }
+    var option = specialOptions(special).find(function (item) { return item.team === team; });
+    if (!option) { toast("Этот вариант недоступен"); return; }
+    var input = el("specialStake-" + specialId);
+    var stake = input ? parseInt(input.value, 10) : 0;
+    if (!stake || stake < 10) { toast("Минимальная ставка — 10 EPL"); return; }
+    if (stake > profile.balance) { toast("Недостаточно EPL COINS"); return; }
+    profile.balance -= stake;
+    profile.specialBets = Array.isArray(profile.specialBets) ? profile.specialBets : [];
+    profile.specialBets.push({
+      specialId: specialId,
+      team: team,
+      stake: stake,
+      coef: option.coef,
+      settled: false,
+      won: false,
+      payout: 0,
+      createdAt: new Date().toISOString()
+    });
+    saveProfile(profile);
+    syncProfile(profile);
+    renderAll();
+    toast("Ставка " + stake + " EPL на " + team + " принята");
+  }
+
+  function settleSpecialBets(profile) {
+    if (!profile || !Array.isArray(profile.specialBets)) { return 0; }
+    var gained = 0;
+    var changed = false;
+    profile.specialBets.forEach(function (bet) {
+      var special = specials.find(function (item) { return item.id === bet.specialId; });
+      if (!special) { return; }
+      var winners = (Array.isArray(special.winners) ? special.winners : []).map(function (name) { return String(name).trim(); });
+      if (!winners.length) { return; }
+      var shouldWin = winners.indexOf(bet.team) !== -1;
+      if (bet.settled) {
+        if (shouldWin && !bet.won) {
+          bet.won = true;
+          bet.payout = Math.round(Number(bet.stake || 0) * Number(bet.coef || 1));
+          profile.balance += bet.payout;
+          gained += bet.payout;
+          changed = true;
+        }
+        return;
+      }
+      bet.settled = true;
+      bet.won = shouldWin;
+      if (shouldWin) {
+        bet.payout = Math.round(Number(bet.stake || 0) * Number(bet.coef || 1));
+        profile.balance += bet.payout;
+        gained += bet.payout;
+      } else {
+        bet.payout = 0;
+      }
+      changed = true;
+    });
+    if (changed) {
+      saveProfile(profile);
+      if (gained > 0) { toast("Спецставки рассчитаны: +" + gained + " EPL"); }
+    }
+    return gained;
   }
 
   function bannerBlock(item, wrapId, linkId) {
@@ -1474,6 +1598,27 @@
         }).join("")
       : '<div class="empty"><strong>Ставок пока нет</strong>Выберите матч во вкладке «Ставки».</div>';
 
+    var specialBets = Array.isArray(profile.specialBets) ? profile.specialBets.slice().reverse() : [];
+    var specialHistory = specialBets.map(function (bet) {
+      var special = specials.find(function (item) { return item.id === bet.specialId; });
+      var status;
+      var cls;
+      if (bet.settled) {
+        status = bet.won ? "Выигрыш +" + bet.payout : "Проигрыш";
+        cls = bet.won ? "win" : "lose";
+      } else {
+        status = "Ожидает результата";
+        cls = "wait";
+      }
+      return '<div class="bet-row">' +
+        '<div class="bet-main">' +
+          '<div class="bet-title">' + esc(special ? special.title : "Спецставка") + "</div>" +
+          '<div class="bet-sub">' + esc(bet.team) + " · " + bet.stake + " EPL · ×" + Number(bet.coef).toFixed(2) + "</div>" +
+        "</div>" +
+        '<span class="bet-sum ' + cls + '">' + esc(status) + "</span>" +
+      "</div>";
+    }).join("");
+
     box.innerHTML = '<section class="panel">' +
       '<div class="profile-head">' +
         '<div class="avatar">' + esc(initials(profile.nick)) + "</div>" +
@@ -1490,7 +1635,7 @@
       '<button class="btn btn-primary btn-block" type="button" id="btnActivatePromo" style="margin-top:10px;">Активировать</button>' +
       '<p class="ok-text" id="promoStatus" hidden></p>' +
     "</section>" +
-    '<section class="panel"><h2>Ставки</h2><div style="margin-top:12px;">' + history + "</div></section>";
+    '<section class="panel"><h2>Ставки</h2><div style="margin-top:12px;">' + history + specialHistory + "</div></section>";
   }
 
   function activatePromo() {
@@ -1881,8 +2026,9 @@
     var profile = loadProfile();
     if (profile && !serverMode()) {
       var gained = settleBets(profile);
+      var specialGained = settleSpecialBets(profile);
       profile = loadProfile();
-      if (gained > 0) { syncProfile(profile); }
+      if (gained + specialGained > 0) { syncProfile(profile); }
     }
     var chip = el("balanceChip");
     if (profile) {
@@ -1892,6 +2038,7 @@
       chip.hidden = true;
     }
     renderMatches();
+    renderSpecials();
     renderMe();
     renderRanking();
     renderAdvent();
@@ -1922,7 +2069,7 @@
     el("tabRanking").setAttribute("aria-selected", name === "ranking" ? "true" : "false");
     el("tabMe").setAttribute("aria-selected", name === "me" ? "true" : "false");
     if (name === "me") { renderMe(); }
-    if (name === "league") { renderMatches(); }
+    if (name === "league") { renderMatches(); renderSpecials(); }
     if (name === "match") { renderMatch(); }
     if (name === "ranking") { renderRanking(); }
     if (name === "advent") { renderAdvent(); }
@@ -1984,6 +2131,11 @@
   el("matchList").addEventListener("click", function (event) {
     var card = event.target.closest("[data-match]");
     if (card) { openMatch(card.getAttribute("data-match")); }
+  });
+
+  el("specialsList").addEventListener("click", function (event) {
+    var chip = event.target.closest("[data-special]");
+    if (chip) { placeSpecialBet(chip.getAttribute("data-special"), chip.getAttribute("data-team")); }
   });
 
   el("matchDetail").addEventListener("click", function (event) {
