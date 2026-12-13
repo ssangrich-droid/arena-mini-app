@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-13T17:32:08.182Z",
+  "updatedAt": "2026-12-13T18:04:34.341Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -609,12 +609,12 @@ window.ARENA_DATA = {
       "trophies": [
         {
           "title": "EPL FAST CUP",
-          "roster": "Ynchik\nextaZ\nNAMIX\nMenami\nKluvert",
+          "roster": "Ynchik\nextaZ\nNAIMIX\nMenami\nKluvert",
           "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797180222516gyze.png"
         },
         {
           "title": "MVP EPL FAST CUP",
-          "roster": "Ynchik\nextaZ\nNAMIX\nMenami\nKluvert",
+          "roster": "Ynchik\nextaZ\nNAIMIX\nMenami\nKluvert",
           "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797180832747815h.avif"
         }
       ],
@@ -624,21 +624,16 @@ window.ARENA_DATA = {
           "rating": 1.32
         }
       ],
-      "badges": [
-        {
-          "label": "Major winner",
-          "count": 1
-        }
-      ]
+      "badges": []
     },
     {
       "id": "pl1797180061707",
-      "name": "NAMIX",
+      "name": "NAIMIX",
       "avatar": "",
       "trophies": [
         {
           "title": "EPL FAST",
-          "roster": "Ynchik\nextaZ\nNAMIX\nMenami\nKluvert",
+          "roster": "Ynchik\nextaZ\nNAIMIX\nMenami\nKluvert",
           "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797180218275vlj0.png"
         }
       ],
@@ -647,7 +642,8 @@ window.ARENA_DATA = {
           "tournament": "EPL FAST CUP",
           "rating": 1.22
         }
-      ]
+      ],
+      "badges": []
     },
     {
       "id": "pl1797180144211",
@@ -684,6 +680,114 @@ window.ARENA_DATA = {
           "rating": 1.31
         }
       ]
+    },
+    {
+      "id": "pl1797184628397",
+      "name": "Unbroken",
+      "avatar": "",
+      "trophies": [
+        {
+          "title": "MVP EPL FIRST EVENT",
+          "roster": "",
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17971850504175yrt.avif"
+        }
+      ],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST EVENT",
+          "rating": 1.5
+        }
+      ],
+      "badges": []
+    },
+    {
+      "id": "pl1797184725733",
+      "name": "Enchant",
+      "avatar": "",
+      "trophies": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST EVENT",
+          "rating": 3.57
+        }
+      ],
+      "badges": []
+    },
+    {
+      "id": "pl1797184810924",
+      "name": "TON618",
+      "avatar": "",
+      "trophies": [
+        {
+          "title": "EPL FIRST EVENT",
+          "roster": "Enchant\nTON618\n90\nChapp\nOrbit",
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17971849818594j60.png"
+        }
+      ],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST EVENT",
+          "rating": 1.48
+        }
+      ],
+      "badges": []
+    },
+    {
+      "id": "pl1797184854028",
+      "name": "90",
+      "avatar": "",
+      "trophies": [
+        {
+          "title": "EPL FIRST EVENT",
+          "roster": "Enchant\nTON618\n90\nChapp\nOrbit",
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17971849818629fkc.png"
+        }
+      ],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST EVENT",
+          "rating": 1.18
+        }
+      ],
+      "badges": []
+    },
+    {
+      "id": "pl1797184888477",
+      "name": "Chapp",
+      "avatar": "",
+      "trophies": [
+        {
+          "title": "EPL FIRST EVENT",
+          "roster": "Enchant\nTON618\n90\nChapp\nOrbit",
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797185074342xk7a.png"
+        }
+      ],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST EVENT",
+          "rating": 1.15
+        }
+      ],
+      "badges": []
+    },
+    {
+      "id": "pl1797184920188",
+      "name": "Orbit",
+      "avatar": "",
+      "trophies": [
+        {
+          "title": "EPL FIRST EVENT",
+          "roster": "Enchant\nTON618\n90\nChapp\nOrbit",
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797185050436eenh.png"
+        }
+      ],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST EVENT",
+          "rating": 1.12
+        }
+      ],
+      "badges": []
     }
   ]
 };
