@@ -764,7 +764,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-11";
+  var BUILD = "2026-12-13-12";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -970,11 +970,26 @@
     return [];
   }
 
+  function fetchWithTimeout(url, options, timeoutMs) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+    var opts = {};
+    Object.keys(options || {}).forEach(function (key) { opts[key] = options[key]; });
+    opts.signal = controller.signal;
+    return fetch(url, opts).then(function (response) {
+      clearTimeout(timer);
+      return response;
+    }, function (error) {
+      clearTimeout(timer);
+      throw error;
+    });
+  }
+
   function syncProfile(profile, attempt) {
     var url = rankingUrl();
     if (!url || !profile) { return Promise.resolve(); }
     attempt = attempt || 1;
-    return fetch(url, { cache: "no-store" })
+    return fetchWithTimeout(url, { cache: "no-store" }, 12000)
       .then(function (response) { return response.ok ? response.json() : { profiles: [] }; })
       .then(function (payload) {
         var list = parseProfiles(payload);
@@ -985,11 +1000,11 @@
           return item;
         });
         if (!found) { next.push(entry); }
-        return fetch(url, {
+        return fetchWithTimeout(url, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name: "epl-ranking", data: { profiles: next } })
-        }).then(function (response) {
+        }, 12000).then(function (response) {
           if (!response.ok) { throw new Error("HTTP " + response.status); }
           return response;
         });
@@ -1821,7 +1836,7 @@
       attempt = attempt || 1;
       box.innerHTML = '<div class="empty"><strong>' + (attempt > 1 ? "Повторяю загрузку…" : "Загружаю рейтинг…") + "</strong></div>";
       var cacheUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now();
-      fetch(cacheUrl, { cache: "no-store" })
+      fetchWithTimeout(cacheUrl, { cache: "no-store" }, 15000)
         .then(function (response) {
           if (!response.ok) { throw new Error("HTTP " + response.status); }
           return response.json();
@@ -1865,9 +1880,12 @@
 
     if (profile) {
       box.innerHTML = '<div class="empty"><strong>Обновляю рейтинг…</strong></div>';
-      Promise.resolve(syncProfile(profile)).catch(function () { /* продолжаем загрузку */ }).then(loadRanking);
+      Promise.race([
+        Promise.resolve(syncProfile(profile)).catch(function () { /* продолжаем загрузку */ }),
+        new Promise(function (resolve) { setTimeout(resolve, 6000); })
+      ]).then(function () { loadRanking(1); });
     } else {
-      loadRanking();
+      loadRanking(1);
     }
   }
 
