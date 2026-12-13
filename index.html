@@ -762,7 +762,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-5";
+  var BUILD = "2026-12-13-6";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1618,21 +1618,41 @@
       : '<div class="empty"><strong>Ставок пока нет</strong>Выберите матч во вкладке «Ставки».</div>';
 
     var specialBets = Array.isArray(profile.specialBets) ? profile.specialBets.slice().reverse() : [];
-    var specialHistory = specialBets.map(function (bet) {
-      var special = specials.find(function (item) { return item.id === bet.specialId; });
+    var specialGroups = [];
+    var specialByKey = {};
+    specialBets.forEach(function (bet) {
+      var key = bet.specialId + "|" + bet.team;
+      var group = specialByKey[key];
+      if (!group) {
+        group = { specialId: bet.specialId, team: bet.team, coef: bet.coef, stake: 0, payout: 0, open: false };
+        specialByKey[key] = group;
+        specialGroups.push(group);
+      }
+      group.stake += Number(bet.stake || 0);
+      if (bet.settled) {
+        group.payout += Number(bet.payout || 0);
+      } else {
+        group.open = true;
+      }
+    });
+    var specialHistory = specialGroups.map(function (group) {
+      var special = specials.find(function (item) { return item.id === group.specialId; });
       var status;
       var cls;
-      if (bet.settled) {
-        status = bet.won ? "Выигрыш +" + bet.payout : "Проигрыш";
-        cls = bet.won ? "win" : "lose";
-      } else {
+      if (group.open) {
         status = "Ожидает результата";
         cls = "wait";
+      } else if (group.payout > 0) {
+        status = "Выигрыш +" + group.payout;
+        cls = "win";
+      } else {
+        status = "Проигрыш";
+        cls = "lose";
       }
       return '<div class="bet-row">' +
         '<div class="bet-main">' +
           '<div class="bet-title">' + esc(special ? special.title : "Спецставка") + "</div>" +
-          '<div class="bet-sub">' + esc(bet.team) + " · " + bet.stake + " EPL · ×" + Number(bet.coef).toFixed(2) + "</div>" +
+          '<div class="bet-sub">' + esc(group.team) + " · " + group.stake + " EPL · ×" + Number(group.coef).toFixed(2) + "</div>" +
         "</div>" +
         '<span class="bet-sum ' + cls + '">' + esc(status) + "</span>" +
       "</div>";
