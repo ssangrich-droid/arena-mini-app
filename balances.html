@@ -42,6 +42,11 @@
   <h1>Балансы пользователей</h1>
   <p>Актуальные EPL COINS из общего рейтинга. Нажмите «Обновить» после того, как игроки зайдут в приложение.</p>
 
+  <div class="panel" id="fileWarning" hidden style="border-color: rgba(255,107,107,.55); color: var(--err); margin-top: 0;">
+    Файл открыт локально — браузер блокирует запросы к хранилищу. Откройте опубликованную версию:
+    <a href="https://ssangrich-droid.github.io/arena-mini-app/balances.html" target="_blank" rel="noopener" style="color: var(--gold);">balances.html</a>
+  </div>
+
   <section class="panel">
     <div class="row">
       <input class="field" id="storeUrl" style="flex:1; min-width:260px;" placeholder="URL хранилища рейтинга">
@@ -58,6 +63,12 @@
     </div>
     <p class="status" id="status">Загрузка…</p>
     <input class="field" id="search" placeholder="Поиск по нику или ID" style="margin-top:8px;">
+    <details style="margin-top:10px;">
+      <summary class="muted" style="cursor:pointer;">Хранилище не отвечает — вставить данные вручную</summary>
+      <textarea class="field" id="manualJson" rows="5" placeholder='Вставьте JSON: {"data":{"profiles":[{"id":"tg:1","nick":"@nick","coins":1000}]}}' style="margin-top:8px;"></textarea>
+      <button class="btn" type="button" id="btnManual">Показать данные</button>
+      <p class="status" id="manualStatus"></p>
+    </details>
   </section>
 
   <section class="panel">
@@ -164,9 +175,9 @@
 
   function loadProfiles(url) {
     var cacheUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now();
-    return fetchJson(cacheUrl, 40000).catch(function (firstError) {
+    return fetchJson(cacheUrl, 35000).catch(function (firstError) {
       var proxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(cacheUrl);
-      return fetchJson(proxy, 40000).catch(function () { throw firstError; });
+      return fetchJson(proxy, 15000).catch(function () { throw firstError; });
     });
   }
 
@@ -176,31 +187,51 @@
     saveUrl(url);
     var button = el("btnRefresh");
     if (button) { button.disabled = true; }
-    setStatus("Загружаю…");
-    loadProfiles(url)
-      .then(function (payload) {
-        var next = parseProfiles(payload);
-        var changed = JSON.stringify(next) !== JSON.stringify(state.profiles);
-        state.profiles = next;
+    var attempt = 0;
+    var total = 2;
+
+    function done() { if (button) { button.disabled = false; } }
+
+    function fail(error) {
+      var cached = loadSnapshot();
+      if (cached) {
+        state.profiles = cached.profiles;
         render();
-        try {
-          localStorage.setItem(SNAPSHOT_KEY, JSON.stringify({ at: Date.now(), profiles: next }));
-        } catch (error) { /* ignore */ }
-        setStatus("Обновлено: " + new Date().toLocaleTimeString("ru-RU") + " · пользователей: " + next.length +
-          (changed ? "" : " · данные не изменились"), "ok");
-      })
-      .catch(function (error) {
-        var cached = loadSnapshot();
-        if (cached) {
-          state.profiles = cached.profiles;
+        setStatus("Хранилище не ответило (" + error.message + "). Показаны данные от " +
+          new Date(cached.at).toLocaleString("ru-RU") + ". Нажмите «Обновить» ещё раз.", "err");
+      } else {
+        setStatus("Не удалось загрузить: " + error.message + ". Нажмите «Обновить» ещё раз.", "err");
+      }
+      done();
+    }
+
+    function run() {
+      attempt += 1;
+      setStatus("Загружаю… попытка " + attempt + " из " + total);
+      loadProfiles(url)
+        .then(function (payload) {
+          var next = parseProfiles(payload);
+          var changed = JSON.stringify(next) !== JSON.stringify(state.profiles);
+          state.profiles = next;
           render();
-          setStatus("Хранилище не ответило (" + error.message + "). Показаны данные от " +
-            new Date(cached.at).toLocaleString("ru-RU") + ". Нажмите «Обновить» ещё раз.", "err");
-        } else {
-          setStatus("Не удалось загрузить: " + error.message + ". Нажмите «Обновить» ещё раз.", "err");
-        }
-      })
-      .then(function () { if (button) { button.disabled = false; } });
+          try {
+            localStorage.setItem(SNAPSHOT_KEY, JSON.stringify({ at: Date.now(), profiles: next }));
+          } catch (error) { /* ignore */ }
+          setStatus("Обновлено: " + new Date().toLocaleTimeString("ru-RU") + " · пользователей: " + next.length +
+            (changed ? "" : " · данные не изменились"), "ok");
+          done();
+        })
+        .catch(function (error) {
+          if (attempt < total) {
+            setStatus("Не ответило, повторяю… (" + error.message + ")");
+            setTimeout(run, 3000);
+            return;
+          }
+          fail(error);
+        });
+    }
+
+    run();
   }
 
   function loadSnapshot() {
@@ -215,12 +246,28 @@
 
   el("btnRefresh").addEventListener("click", refresh);
   el("search").addEventListener("input", render);
+  el("btnManual").addEventListener("click", function () {
+    var raw = el("manualJson").value.trim();
+    var note = el("manualStatus");
+    if (!raw) { note.textContent = "Вставьте JSON."; return; }
+    try {
+      var payload = JSON.parse(raw);
+      var list = parseProfiles(payload);
+      if (!list.length) { throw new Error("в данных нет profiles"); }
+      state.profiles = list;
+      render();
+      note.textContent = "Показано пользователей: " + list.length;
+    } catch (error) {
+      note.textContent = "Не удалось разобрать: " + error.message;
+    }
+  });
   el("autoRefresh").addEventListener("change", function () {
     if (timer) { clearInterval(timer); timer = null; }
     if (this.checked) { timer = setInterval(refresh, 30000); }
   });
 
   el("storeUrl").value = loadUrl();
+  if (window.location.protocol === "file:") { el("fileWarning").hidden = false; }
   refresh();
 })();
 </script>
