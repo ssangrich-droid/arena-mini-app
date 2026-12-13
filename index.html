@@ -764,7 +764,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-10";
+  var BUILD = "2026-12-13-11";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1759,6 +1759,22 @@
     var box = el("rankingContent");
     var url = rankingUrl();
 
+    function loadRankingCache() {
+      try {
+        var raw = localStorage.getItem("epl-ranking-cache-v1");
+        if (!raw) { return null; }
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length) { return parsed; }
+      } catch (error) { /* ignore */ }
+      return null;
+    }
+
+    function saveRankingCache(list) {
+      try {
+        localStorage.setItem("epl-ranking-cache-v1", JSON.stringify({ at: Date.now(), profiles: list }));
+      } catch (error) { /* ignore */ }
+    }
+
     function renderList(list, note) {
       list = list.filter(function (row) { return row && Number.isFinite(Number(row.coins)); });
       list.sort(function (a, b) { return Number(b.coins) - Number(a.coins); });
@@ -1801,8 +1817,9 @@
 
     if (url && el("screenRanking").hidden) { return; }
 
-    function loadRanking() {
-      box.innerHTML = '<div class="empty"><strong>Загружаю рейтинг…</strong></div>';
+    function loadRanking(attempt) {
+      attempt = attempt || 1;
+      box.innerHTML = '<div class="empty"><strong>' + (attempt > 1 ? "Повторяю загрузку…" : "Загружаю рейтинг…") + "</strong></div>";
       var cacheUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "ts=" + Date.now();
       fetch(cacheUrl, { cache: "no-store" })
         .then(function (response) {
@@ -1819,11 +1836,30 @@
             });
             if (!found) { list.push({ id: profile.id, nick: profile.nick, coins: profile.balance }); }
           }
+          saveRankingCache(list);
           renderList(list, "");
         })
-        .catch(function () {
-          renderList(profile ? [{ id: profile.id || "", nick: profile.nick, coins: profile.balance }] : [],
-            "Не удалось загрузить общий рейтинг — показан локальный баланс.");
+        .catch(function (error) {
+          if (attempt < 2) {
+            setTimeout(function () { loadRanking(attempt + 1); }, 1500);
+            return;
+          }
+          var cached = loadRankingCache();
+          var list = cached ? cached.profiles.slice() : [];
+          if (profile) {
+            var found = false;
+            list = list.map(function (row) {
+              if (row && row.id === profile.id) { found = true; return { id: profile.id, nick: profile.nick, coins: profile.balance }; }
+              return row;
+            });
+            if (!found) { list.push({ id: profile.id, nick: profile.nick, coins: profile.balance }); }
+          }
+          if (cached) {
+            renderList(list, "Хранилище не ответило — показан сохранённый рейтинг от " +
+              new Date(cached.at).toLocaleString("ru-RU") + ". Нажмите «Обновить рейтинг».");
+          } else {
+            renderList(list, "Не удалось загрузить общий рейтинг — показан локальный баланс.");
+          }
         });
     }
 
