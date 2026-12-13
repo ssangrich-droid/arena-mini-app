@@ -79,7 +79,7 @@ window.ARENA_DATA = {
       "status": "finished",
       "coefA": 2,
       "coefB": 2,
-      "result": "BIG"
+      "result": "teamB"
     },
     {
       "id": "m4",
@@ -112,7 +112,7 @@ window.ARENA_DATA = {
       "status": "open",
       "coefA": 2,
       "coefB": 2,
-      "result": ""
+      "result": "teamB"
     },
     {
       "id": "m7",
