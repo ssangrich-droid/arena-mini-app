@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-13T18:07:45.510Z",
+  "updatedAt": "2026-12-14T08:28:27.209Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -610,12 +610,8 @@ window.ARENA_DATA = {
         {
           "title": "EPL FAST CUP",
           "roster": "Ynchik\nextaZ\nNAIMIX\nMenami\nKluvert",
-          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797180222516gyze.png"
-        },
-        {
-          "title": "MVP EPL FAST CUP",
-          "roster": "Ynchik\nextaZ\nNAIMIX\nMenami\nKluvert",
-          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797180832747815h.avif"
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797180222516gyze.png",
+          "mvp": true
         }
       ],
       "ratings": [
