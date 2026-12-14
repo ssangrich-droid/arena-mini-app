@@ -428,6 +428,14 @@
     border-radius: 999px; border: 1px solid rgba(255, 209, 102, .55); color: var(--gold);
     font-size: 10px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; vertical-align: middle;
   }
+  .player-gauge { position: relative; width: 210px; max-width: 100%; margin: 2px auto 0; text-align: center; }
+  .player-gauge svg { display: block; width: 100%; height: auto; }
+  .player-gauge .gauge-track { fill: none; stroke: rgba(140, 170, 220, .18); stroke-width: 10; stroke-linecap: round; }
+  .player-gauge .gauge-value { fill: none; stroke-width: 10; stroke-linecap: round; }
+  .player-gauge .gauge-center { position: absolute; left: 0; right: 0; top: 40px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .player-gauge .gauge-label { font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+  .player-gauge .gauge-score { font-size: 34px; font-weight: 900; line-height: 1; }
+  .player-gauge .gauge-caption { display: block; margin-top: 2px; font-size: 10px; letter-spacing: .12em; color: var(--muted); }
   .team-rank { width: 34px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--gold); }
   .team-avatar { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
   .team-avatar.placeholder { display: grid; place-items: center; background: rgba(255, 209, 102, .12); color: var(--gold); font-size: 10px; font-weight: 800; }
@@ -936,7 +944,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-25";
+  var BUILD = "2026-12-13-26";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1567,6 +1575,32 @@
     return " rating-gold";
   }
 
+  function playerGaugeHtml(value) {
+    var v = Number(value);
+    if (!isFinite(v)) { return ""; }
+    var max = 3;
+    var ratio = Math.max(0, Math.min(1, v / max));
+    var cls = ratingClass(v).trim();
+    var colors = { "rating-red": "#ff6b6b", "rating-default": "#c9d6ea", "rating-green": "#4cd97b", "rating-gold": "#ffd166" };
+    var labels = { "rating-red": "LOW", "rating-default": "AVERAGE", "rating-green": "GOOD", "rating-gold": "ELITE" };
+    var color = colors[cls] || "#c9d6ea";
+    var label = labels[cls] || "RATING";
+    var radius = 70;
+    var length = Math.PI * radius;
+    var dash = length * ratio;
+    return '<div class="player-gauge">' +
+      '<svg viewBox="0 0 160 92" aria-hidden="true">' +
+        '<path class="gauge-track" d="M10 80 A70 70 0 0 1 150 80"></path>' +
+        '<path class="gauge-value" d="M10 80 A70 70 0 0 1 150 80" stroke="' + color + '" stroke-dasharray="' + dash.toFixed(1) + " " + length.toFixed(1) + '"></path>' +
+      '</svg>' +
+      '<div class="gauge-center">' +
+        '<span class="gauge-label" style="color:' + color + '">' + label + "</span>" +
+        '<span class="gauge-score">' + v.toFixed(2) + "</span>" +
+      "</div>" +
+      '<span class="gauge-caption">RATING ' + max.toFixed(1) + "</span>" +
+    "</div>";
+  }
+
   function renderTeam() {
     var box = el("teamContent");
     if (!box) { return; }
@@ -1726,6 +1760,7 @@
       var count = Math.max(1, Math.round(Number(badge.count) || 1));
       return '<span class="player-badge">' + count + "x " + esc(String(badge.label).trim()) + "</span>";
     }).join("");
+    var gaugePanel = average === null ? "" : '<section class="panel">' + playerGaugeHtml(average) + "</section>";
     var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
       (ratings.length
         ? ratings.map(function (entry) {
@@ -1739,9 +1774,10 @@
       "</section>";
     box.innerHTML =
       '<div class="team-hero">' + logo +
-        '<div><div class="team-hero-name">' + esc(player.name) + ratingChip + badgeChips + "</div>" +
+        '<div><div class="team-hero-name">' + esc(player.name) + badgeChips + "</div>" +
         '<div class="team-hero-sub">Игрок лиги</div></div>' +
       "</div>" +
+      gaugePanel +
       trophies +
       ratingsPanel;
   }
