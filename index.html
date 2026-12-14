@@ -428,14 +428,15 @@
     border-radius: 999px; border: 1px solid rgba(255, 209, 102, .55); color: var(--gold);
     font-size: 10px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; vertical-align: middle;
   }
-  .player-gauge { position: relative; width: 210px; max-width: 100%; margin: 2px auto 0; text-align: center; }
+  .player-gauge-panel { padding: 9px 12px; }
+  .player-gauge { position: relative; width: 150px; max-width: 100%; margin: 0 auto; text-align: center; }
   .player-gauge svg { display: block; width: 100%; height: auto; }
-  .player-gauge .gauge-track { fill: none; stroke: rgba(140, 170, 220, .18); stroke-width: 10; stroke-linecap: round; }
-  .player-gauge .gauge-value { fill: none; stroke-width: 10; stroke-linecap: round; }
-  .player-gauge .gauge-center { position: absolute; left: 0; right: 0; top: 40px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .player-gauge .gauge-label { font-size: 11px; font-weight: 800; letter-spacing: .12em; }
-  .player-gauge .gauge-score { font-size: 34px; font-weight: 900; line-height: 1; }
-  .player-gauge .gauge-caption { display: block; margin-top: 2px; font-size: 10px; letter-spacing: .12em; color: var(--muted); }
+  .player-gauge .gauge-track { fill: none; stroke: rgba(140, 170, 220, .18); stroke-width: 8; stroke-linecap: round; }
+  .player-gauge .gauge-value { fill: none; stroke-width: 8; stroke-linecap: round; }
+  .player-gauge .gauge-center { position: absolute; left: 0; right: 0; top: 29px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .player-gauge .gauge-label { font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+  .player-gauge .gauge-score { font-size: 24px; font-weight: 900; line-height: 1; }
+  .player-gauge .gauge-caption { display: block; margin-top: 1px; font-size: 8px; letter-spacing: .12em; color: var(--muted); }
   .team-rank { width: 34px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--gold); }
   .team-avatar { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
   .team-avatar.placeholder { display: grid; place-items: center; background: rgba(255, 209, 102, .12); color: var(--gold); font-size: 10px; font-weight: 800; }
@@ -944,7 +945,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-27";
+  var BUILD = "2026-12-13-28";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1760,7 +1761,7 @@
       var count = Math.max(1, Math.round(Number(badge.count) || 1));
       return '<span class="player-badge">' + count + "x " + esc(String(badge.label).trim()) + "</span>";
     }).join("");
-    var gaugePanel = average === null ? "" : '<section class="panel">' + playerGaugeHtml(average) + "</section>";
+    var gaugePanel = average === null ? "" : '<section class="panel player-gauge-panel">' + playerGaugeHtml(average) + "</section>";
     var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
       (ratings.length
         ? ratings.map(function (entry) {
