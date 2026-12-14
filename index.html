@@ -390,6 +390,7 @@
   }
   .team-row:hover { border-color: rgba(255, 209, 102, .5); }
   .team-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .team-hero > div { flex: 1; min-width: 0; }
   .team-logo { width: 76px; height: 76px; flex: none; border-radius: 18px; object-fit: cover; border: 1px solid rgba(255, 209, 102, .45); background: #0f1b2d; }
   .team-logo.placeholder { display: grid; place-items: center; color: var(--gold); font-size: 22px; font-weight: 900; }
   .team-hero-name { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -953,7 +954,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-31";
+  var BUILD = "2026-12-13-32";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
