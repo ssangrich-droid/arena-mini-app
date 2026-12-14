@@ -944,7 +944,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-26";
+  var BUILD = "2026-12-13-27";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1597,7 +1597,7 @@
         '<span class="gauge-label" style="color:' + color + '">' + label + "</span>" +
         '<span class="gauge-score">' + v.toFixed(2) + "</span>" +
       "</div>" +
-      '<span class="gauge-caption">RATING ' + max.toFixed(1) + "</span>" +
+      '<span class="gauge-caption">EPL RATING</span>' +
     "</div>";
   }
 
