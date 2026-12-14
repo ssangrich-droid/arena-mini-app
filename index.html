@@ -445,6 +445,15 @@
   .tier-badge.tier-3 { color: #6ee7ff; border-color: rgba(110, 231, 255, .5); }
   .tier-badge.tier-4 { color: #8b9bb4; border-color: rgba(140, 170, 220, .3); }
   .tier-count { font-size: 10px; color: var(--muted); letter-spacing: .08em; }
+  .cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; align-items: start; }
+  .cal-month { border: 1px solid var(--line); border-radius: 12px; background: #0c1626; padding: 10px; }
+  .cal-month-title { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+  .cal-item { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px; margin-bottom: 6px; border-radius: 8px; border: 1px solid transparent; background: rgba(140, 170, 220, .06); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .cal-item:hover { border-color: rgba(110, 231, 255, .4); background: rgba(110, 231, 255, .06); }
+  .cal-logo { width: 22px; height: 22px; flex: none; border-radius: 6px; object-fit: cover; background: #0a1422; }
+  .cal-logo.placeholder { display: grid; place-items: center; color: var(--gold); font-size: 9px; font-weight: 900; }
+  .cal-name { flex: 1; min-width: 0; font-size: 11px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cal-date { font-size: 10px; color: var(--muted); white-space: nowrap; }
   .player-badge {
     display: inline-flex; align-items: center; margin-left: 8px; padding: 3px 9px;
     border-radius: 999px; border: 1px solid rgba(255, 209, 102, .55); color: var(--gold);
@@ -853,9 +862,9 @@
     </div>
     <div class="filters" id="tournamentFilters">
       <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">Все</button>
-      <button class="filter-chip" type="button" data-filter="upcoming" aria-pressed="false">Предстоящие</button>
+      <button class="filter-chip" type="button" data-filter="upcoming" aria-pressed="false">Будущие</button>
       <button class="filter-chip" type="button" data-filter="live" aria-pressed="false">Текущие</button>
-      <button class="filter-chip" type="button" data-filter="finished" aria-pressed="false">Завершённые</button>
+      <button class="filter-chip" type="button" data-filter="finished" aria-pressed="false">Прошедшие</button>
     </div>
     <div class="list" id="tournamentList"></div>
   </section>
@@ -955,6 +964,7 @@
     }
   };
   var MONTHS = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+  var MONTHS_FULL = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
 
   var data = window.ARENA_DATA && typeof window.ARENA_DATA === "object" ? window.ARENA_DATA : null;
   var matches = data && Array.isArray(data.matches) ? data.matches : [];
@@ -967,7 +977,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-34";
+  var BUILD = "2026-12-13-35";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1841,20 +1851,38 @@
     }).sort(function (a, b) {
       return String(a.date || "").localeCompare(String(b.date || ""));
     });
-    box.innerHTML = list.length
-      ? list.map(function (item) {
-          var pillClass = item.status === "finished" ? "finished" : "open";
-          var photo = item.image ? '<img class="tournament-img" src="' + esc(item.image) + '" alt="">' : "";
-          return '<button class="tournament-card" type="button" data-tournament="' + esc(item.id) + '">' +
-            photo +
-            '<span class="tournament-head">' +
-              '<span class="tournament-name">' + esc(item.name) + "</span>" +
-              '<span class="pill ' + pillClass + '">' + esc(tournamentStatusLabel(item.status)) + "</span>" +
-            "</span>" +
-            '<span class="tournament-meta">Призовой фонд: ' + Number(item.prize || 0) + " EPL · " + esc(formatTournamentDate(item.date)) + "</span>" +
-          "</button>";
-        }).join("")
-      : '<div class="empty"><strong>Турниров нет</strong>Попробуйте другой фильтр.</div>';
+    if (!list.length) {
+      box.innerHTML = '<div class="empty"><strong>Турниров нет</strong>Попробуйте другой фильтр.</div>';
+      return;
+    }
+    var groups = [];
+    var index = {};
+    list.forEach(function (item) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(item.date || ""));
+      var key = m ? m[1] + "-" + m[2] : "0000-00";
+      if (!(key in index)) {
+        index[key] = groups.length;
+        groups.push({ year: m ? m[1] : "", month: m ? Number(m[2]) : 0, items: [] });
+      }
+      groups[index[key]].items.push(item);
+    });
+    box.innerHTML = '<div class="cal-grid">' + groups.map(function (group) {
+      var title = group.month ? (MONTHS_FULL[group.month - 1] + (group.year ? " " + group.year : "")) : "Без даты";
+      var rows = group.items.map(function (item) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(item.date || ""));
+        var day = m ? parseInt(m[3], 10) : "";
+        var shortMonth = m ? MONTHS[Number(m[2]) - 1] : "";
+        var logo = item.image
+          ? '<img class="cal-logo" src="' + esc(item.image) + '" alt="">'
+          : '<span class="cal-logo placeholder">' + esc(initials(item.name)) + "</span>";
+        return '<button class="cal-item" type="button" data-tournament="' + esc(item.id) + '">' +
+          logo +
+          '<span class="cal-name">' + esc(item.name) + "</span>" +
+          '<span class="cal-date">' + day + (shortMonth ? " " + shortMonth : "") + "</span>" +
+        "</button>";
+      }).join("");
+      return '<div class="cal-month"><div class="cal-month-title">' + esc(title) + "</div>" + rows + "</div>";
+    }).join("") + "</div>";
   }
 
   function openTournament(id) {
