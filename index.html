@@ -437,6 +437,14 @@
   .team-rating-chip.rating-red { border-color: rgba(255, 107, 107, .55); }
   .team-rating-chip.rating-green { border-color: rgba(76, 217, 123, .55); }
   .team-rating-chip.rating-gold { border-color: rgba(255, 209, 102, .6); }
+  .tier-heading { display: flex; align-items: center; gap: 8px; margin: 14px 2px 8px; }
+  .tier-heading:first-child { margin-top: 2px; }
+  .tier-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(140, 170, 220, .4); font-size: 10px; font-weight: 900; letter-spacing: .1em; color: var(--text); }
+  .tier-badge.tier-1 { color: #ffd166; border-color: rgba(255, 209, 102, .6); }
+  .tier-badge.tier-2 { color: #c9d6ea; border-color: rgba(140, 170, 220, .5); }
+  .tier-badge.tier-3 { color: #6ee7ff; border-color: rgba(110, 231, 255, .5); }
+  .tier-badge.tier-4 { color: #8b9bb4; border-color: rgba(140, 170, 220, .3); }
+  .tier-count { font-size: 10px; color: var(--muted); letter-spacing: .08em; }
   .player-badge {
     display: inline-flex; align-items: center; margin-left: 8px; padding: 3px 9px;
     border-radius: 999px; border: 1px solid rgba(255, 209, 102, .55); color: var(--gold);
@@ -959,7 +967,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-33";
+  var BUILD = "2026-12-13-34";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1558,19 +1566,31 @@
     var box = el("teamRatingList");
     if (!box) { return; }
     var list = teamRanking();
-    box.innerHTML = list.length
-      ? list.map(function (team, index) {
-          var avatar = team.avatar
-            ? '<img class="team-avatar" src="' + esc(team.avatar) + '" alt="">'
-            : '<span class="team-avatar placeholder">' + esc(initials(team.name)) + "</span>";
-          return '<button class="team-row" type="button" data-team="' + index + '">' +
-            '<span class="team-rank">' + (index + 1) + "</span>" +
-            avatar +
-            '<span class="team-name">' + esc(team.name) + "</span>" +
-            '<span class="team-vrs">' + Number(team.vrs || 0) + " VRS</span>" +
-          "</button>";
-        }).join("")
-      : '<div class="empty"><strong>Команд пока нет</strong>Список появится позже.</div>';
+    if (!list.length) {
+      box.innerHTML = '<div class="empty"><strong>Команд пока нет</strong>Список появится позже.</div>';
+      return;
+    }
+    var parts = [];
+    var currentTier = 0;
+    list.forEach(function (team, index) {
+      var rank = index + 1;
+      var tier = rank <= 8 ? 1 : rank <= 16 ? 2 : rank <= 32 ? 3 : 4;
+      if (tier !== currentTier) {
+        currentTier = tier;
+        var range = tier === 1 ? "1-8" : tier === 2 ? "9-16" : tier === 3 ? "17-32" : "ниже 32";
+        parts.push('<div class="tier-heading"><span class="tier-badge tier-' + tier + '">TIER-' + tier + '</span><span class="tier-count">' + range + " места</span></div>");
+      }
+      var avatar = team.avatar
+        ? '<img class="team-avatar" src="' + esc(team.avatar) + '" alt="">'
+        : '<span class="team-avatar placeholder">' + esc(initials(team.name)) + "</span>";
+      parts.push('<button class="team-row" type="button" data-team="' + index + '">' +
+        '<span class="team-rank">' + rank + "</span>" +
+        avatar +
+        '<span class="team-name">' + esc(team.name) + "</span>" +
+        '<span class="team-vrs">' + Number(team.vrs || 0) + " VRS</span>" +
+      "</button>");
+    });
+    box.innerHTML = parts.join("");
   }
 
   function openTeam(index) {
