@@ -401,6 +401,11 @@
   .trophy-photo { width: 40px; height: 40px; flex: none; border-radius: 8px; object-fit: cover; border: 1px solid rgba(255, 209, 102, .4); background: #0a1422; }
   .trophy-main { flex: 1; min-width: 0; }
   .trophy-title { font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+  .trophy-mvp {
+    display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px;
+    border: 1px solid rgba(255, 209, 102, .6); color: var(--gold);
+    font-size: 8px; font-weight: 800; letter-spacing: .08em; vertical-align: middle;
+  }
   .trophy-roster { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 10px; color: var(--muted); text-align: right; max-width: 50%; overflow-wrap: anywhere; }
   .trophy-roster .roster-line { display: block; line-height: 1.35; }
 
@@ -945,7 +950,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-28";
+  var BUILD = "2026-12-13-29";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1743,7 +1748,7 @@
               }).join("") + "</span>"
             : "";
           return '<div class="trophy-row">' + photo +
-            '<span class="trophy-main"><span class="trophy-title">' + esc(item.title || "Трофей") + "</span></span>" +
+            '<span class="trophy-main"><span class="trophy-title">' + esc(item.title || "Трофей") + "</span>" + (item.mvp ? '<span class="trophy-mvp">MVP</span>' : "") + "</span>" +
             roster + "</div>";
         }).join("") + "</section>"
       : "";
