@@ -392,7 +392,10 @@
   .team-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
   .team-logo { width: 76px; height: 76px; flex: none; border-radius: 18px; object-fit: cover; border: 1px solid rgba(255, 209, 102, .45); background: #0f1b2d; }
   .team-logo.placeholder { display: grid; place-items: center; color: var(--gold); font-size: 22px; font-weight: 900; }
-  .team-hero-name { font-size: 20px; font-weight: 800; }
+  .team-hero-name { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .team-hero-name .hero-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .team-hero-name .hero-badges { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .team-hero-name .hero-badges .player-badge { margin-left: 0; }
   .team-hero-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .trophy-row {
     display: flex; align-items: center; gap: 8px; padding: 7px; margin-bottom: 6px;
@@ -950,7 +953,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-29";
+  var BUILD = "2026-12-13-30";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1665,7 +1668,7 @@
       "</section>";
     box.innerHTML =
       '<div class="team-hero">' + logo +
-        '<div><div class="team-hero-name">' + esc(team.name) + ratingChip + teamBadgeChips + "</div>" +
+        '<div><div class="team-hero-name"><span class="hero-name">' + esc(team.name) + ratingChip + '</span>' + (teamBadgeChips ? '<span class="hero-badges">' + teamBadgeChips + "</span>" : "") + "</div>" +
         '<div class="team-hero-sub">#' + rank + " в рейтинге · " + Number(team.vrs || 0) + " VRS</div></div>" +
       "</div>" +
       '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + "</p></section>" +
@@ -1780,7 +1783,7 @@
       "</section>";
     box.innerHTML =
       '<div class="team-hero">' + logo +
-        '<div><div class="team-hero-name">' + esc(player.name) + badgeChips + "</div>" +
+        '<div><div class="team-hero-name"><span class="hero-name">' + esc(player.name) + '</span>' + (badgeChips ? '<span class="hero-badges">' + badgeChips + "</span>" : "") + "</div>" +
         '<div class="team-hero-sub">Игрок лиги</div></div>' +
       "</div>" +
       gaugePanel +
