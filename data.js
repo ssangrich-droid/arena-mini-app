@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-14T08:28:27.209Z",
+  "updatedAt": "2026-12-14T08:38:37.512Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -620,7 +620,16 @@ window.ARENA_DATA = {
           "rating": 1.32
         }
       ],
-      "badges": []
+      "badges": [
+        {
+          "label": "Major winner",
+          "count": 1
+        },
+        {
+          "label": "Major mvp",
+          "count": 1
+        }
+      ]
     },
     {
       "id": "pl1797180061707",
