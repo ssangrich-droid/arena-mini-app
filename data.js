@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-15T08:39:30.107Z",
+  "updatedAt": "2026-12-15T08:56:13.172Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -803,6 +803,66 @@ window.ARENA_DATA = {
   ],
   "caseImages": {
     "major": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797323970108zrpf.png",
-    "league": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973239347227bt7.png"
-  }
+    "league": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797324973173ggv9.png"
+  },
+  "cases": [
+    {
+      "id": "league",
+      "name": "EPL EMERALD",
+      "price": 350,
+      "prizes": [
+        {
+          "amount": 200,
+          "chance": 5
+        },
+        {
+          "amount": 300,
+          "chance": 75
+        },
+        {
+          "amount": 350,
+          "chance": 15
+        },
+        {
+          "amount": 550,
+          "chance": 1
+        },
+        {
+          "amount": 1000,
+          "chance": 1
+        },
+        {
+          "amount": 1500,
+          "chance": 1
+        },
+        {
+          "amount": 700,
+          "chance": 2
+        }
+      ]
+    },
+    {
+      "id": "major",
+      "name": "EPL MAJOR",
+      "price": 250,
+      "prizes": [
+        {
+          "amount": 1500,
+          "chance": 2
+        },
+        {
+          "amount": 500,
+          "chance": 3
+        },
+        {
+          "amount": 200,
+          "chance": 90
+        },
+        {
+          "amount": 250,
+          "chance": 5
+        }
+      ]
+    }
+  ]
 };
