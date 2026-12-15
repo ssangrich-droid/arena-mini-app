@@ -760,6 +760,11 @@
   .cases-grid .case-info { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .cases-grid .case-name { font-size: 13px; }
   .cases-grid .case-price { margin-left: 0; font-size: 12px; }
+
+  .cases-grid .case-card.has-image { border: none; background: transparent; padding: 0; border-radius: 0; }
+  .cases-grid .case-card.has-image:hover { border: none; background: transparent; }
+  .cases-grid .case-card.has-image .case-media { border: none; background: transparent; border-radius: 0; overflow: visible; aspect-ratio: auto; }
+  .cases-grid .case-card.has-image .case-cover { width: 100%; height: auto; object-fit: contain; }
 </style>
 </head>
 <body>
@@ -985,7 +990,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-36";
+  var BUILD = "2026-12-13-37";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2478,7 +2483,7 @@
       var media = image
         ? '<span class="case-media"><img class="case-cover" src="' + esc(image) + '" alt=""></span>'
         : '<span class="case-media"><span class="case-mark">' + (def.id === "major" ? "MAJOR" : "LEAGUE") + '</span></span>';
-      return '<button class="case-card" type="button" data-case="' + esc(def.id) + '">' +
+      return '<button class="case-card' + (image ? " has-image" : "") + '" type="button" data-case="' + esc(def.id) + '">' +
         media +
         '<span class="case-info"><span class="case-name">' + esc(def.name) + '</span>' +
         '<span class="case-price">' + def.price + ' EPL</span></span>' +
