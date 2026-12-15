@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-15T18:57:46.729Z",
+  "updatedAt": "2026-12-15T18:58:49.007Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -452,10 +452,6 @@ window.ARENA_DATA = {
       "ratings": [
         {
           "tournament": "EPL FIRST EVENT",
-          "rating": 1.6
-        },
-        {
-          "tournament": "EPL FAST CUP",
           "rating": 1.7,
           "players": [
             {
@@ -479,6 +475,11 @@ window.ARENA_DATA = {
               "rating": 1.12
             }
           ]
+        },
+        {
+          "tournament": "EPL FAST CUP",
+          "rating": 0.96,
+          "players": []
         }
       ]
     },
@@ -936,10 +937,6 @@ window.ARENA_DATA = {
         {
           "tournament": "EPL FIRST EVENT",
           "rating": 3.57
-        },
-        {
-          "tournament": "EPL FAST CUP",
-          "rating": 3.57
         }
       ],
       "badges": []
@@ -958,10 +955,6 @@ window.ARENA_DATA = {
       "ratings": [
         {
           "tournament": "EPL FIRST EVENT",
-          "rating": 1.48
-        },
-        {
-          "tournament": "EPL FAST CUP",
           "rating": 1.48
         }
       ],
@@ -982,10 +975,6 @@ window.ARENA_DATA = {
         {
           "tournament": "EPL FIRST EVENT",
           "rating": 1.18
-        },
-        {
-          "tournament": "EPL FAST CUP",
-          "rating": 1.18
         }
       ],
       "badges": []
@@ -1005,10 +994,6 @@ window.ARENA_DATA = {
         {
           "tournament": "EPL FIRST EVENT",
           "rating": 1.15
-        },
-        {
-          "tournament": "EPL FAST CUP",
-          "rating": 1.15
         }
       ],
       "badges": []
@@ -1027,10 +1012,6 @@ window.ARENA_DATA = {
       "ratings": [
         {
           "tournament": "EPL FIRST EVENT",
-          "rating": 1.12
-        },
-        {
-          "tournament": "EPL FAST CUP",
           "rating": 1.12
         }
       ],
