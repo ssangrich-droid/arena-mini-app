@@ -434,14 +434,14 @@
   .rating-item .rating-row { margin-bottom: 0; }
   .rating-head { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
   .rating-toggle {
-    width: 24px; height: 24px; flex: none; display: grid; place-items: center;
-    padding: 0; border: 1px solid var(--line); border-radius: 8px;
-    background: rgba(140, 170, 220, .06); color: var(--muted);
-    cursor: pointer; font-size: 11px; line-height: 1;
-    transition: transform .15s ease, color .15s ease, border-color .15s ease;
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: auto; height: auto; padding: 0 2px; margin: 0;
+    border: none; border-radius: 0; background: none; color: var(--muted);
+    cursor: pointer; font-size: 12px; line-height: 1;
+    transition: transform .15s ease, color .15s ease;
   }
   .rating-toggle[aria-expanded="true"] {
-    transform: rotate(90deg); color: var(--accent); border-color: rgba(110, 231, 255, .45);
+    transform: rotate(90deg); color: var(--accent);
   }
   .rating-stats {
     margin-top: 6px; padding: 10px 12px;
@@ -947,7 +947,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-48";
+  var BUILD = "2026-12-13-49";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
