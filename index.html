@@ -430,6 +430,36 @@
     padding: 10px 12px; margin-bottom: 6px; border: 1px solid var(--line);
     border-radius: 10px; background: var(--surface);
   }
+  .rating-item { margin-bottom: 6px; }
+  .rating-item .rating-row { margin-bottom: 0; }
+  .rating-head { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+  .rating-toggle {
+    width: 24px; height: 24px; flex: none; display: grid; place-items: center;
+    padding: 0; border: 1px solid var(--line); border-radius: 8px;
+    background: rgba(140, 170, 220, .06); color: var(--muted);
+    cursor: pointer; font-size: 11px; line-height: 1;
+    transition: transform .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .rating-toggle[aria-expanded="true"] {
+    transform: rotate(90deg); color: var(--accent); border-color: rgba(110, 231, 255, .45);
+  }
+  .rating-stats {
+    margin-top: 6px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: rgba(140, 170, 220, .04);
+  }
+  .rating-stats[hidden] { display: none; }
+  .rating-stats-title {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+  }
+  .rating-stat-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 5px 0; border-bottom: 1px solid rgba(140, 170, 220, .12); font-size: 13px;
+  }
+  .rating-stat-row:last-child { border-bottom: none; }
+  .rating-stat-name { overflow-wrap: anywhere; }
+  .rating-stat-value { font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 800; flex: none; }
   .rating-tournament { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
   .rating-value { font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; }
   .rating-red { color: #ff6b6b; }
@@ -917,7 +947,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-47";
+  var BUILD = "2026-12-13-48";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1638,11 +1668,38 @@
     }).join("");
     var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
       (ratings.length
-        ? ratings.map(function (entry) {
+        ? ratings.map(function (entry, index) {
             var value = Number(entry.rating);
-            return '<div class="rating-row">' +
-              '<span class="rating-tournament">' + esc(entry.tournament || "Турнир") + "</span>" +
-              '<span class="rating-value' + ratingClass(value) + '">' + value.toFixed(2) + "</span>" +
+            var playerStats = (Array.isArray(entry.players) ? entry.players : []).map(function (player) {
+              if (!player) { return null; }
+              if (typeof player === "string") { return { name: player, rating: null }; }
+              return { name: player.name || player.nick || "", rating: player.rating };
+            }).filter(function (player) {
+              return player && String(player.name || "").trim();
+            }).slice(0, 5);
+            var statsRows = playerStats.length
+              ? playerStats.map(function (player) {
+                  var playerRating = Number(player.rating);
+                  return '<div class="rating-stat-row">' +
+                    '<span class="rating-stat-name">' + esc(player.name) + "</span>" +
+                    '<span class="rating-stat-value' + (isFinite(playerRating) ? ratingClass(playerRating) : "") + '">' +
+                      (isFinite(playerRating) ? playerRating.toFixed(2) : "—") +
+                    "</span>" +
+                  "</div>";
+                }).join("")
+              : '<p class="hint">Статистика игроков не добавлена.</p>';
+            return '<div class="rating-item">' +
+              '<div class="rating-row">' +
+                '<span class="rating-head">' +
+                  '<button class="rating-toggle" type="button" data-rating-toggle="' + index + '" aria-expanded="false" aria-label="Показать статистику игроков">▸</button>' +
+                  '<span class="rating-tournament">' + esc(entry.tournament || "Турнир") + "</span>" +
+                "</span>" +
+                '<span class="rating-value' + ratingClass(value) + '">' + value.toFixed(2) + "</span>" +
+              "</div>" +
+              '<div class="rating-stats" hidden>' +
+                '<div class="rating-stats-title">Статистика игроков</div>' +
+                statsRows +
+              "</div>" +
             "</div>";
           }).join("")
         : '<p class="hint">Пока нет оценок за турниры.</p>') +
@@ -2744,6 +2801,17 @@
   el("teamRatingList").addEventListener("click", function (event) {
     var row = event.target.closest("[data-team]");
     if (row) { openTeam(Number(row.getAttribute("data-team"))); }
+  });
+
+  el("teamContent").addEventListener("click", function (event) {
+    var toggle = event.target.closest("[data-rating-toggle]");
+    if (!toggle) { return; }
+    var item = toggle.closest(".rating-item");
+    var stats = item ? item.querySelector(".rating-stats") : null;
+    if (!stats) { return; }
+    var willOpen = stats.hidden;
+    stats.hidden = !willOpen;
+    toggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
   });
 
   el("btnBackToTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
