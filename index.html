@@ -1012,7 +1012,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-39";
+  var BUILD = "2026-12-13-40";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2570,25 +2570,73 @@
     if (caseSpinTimer) { clearTimeout(caseSpinTimer); caseSpinTimer = null; }
   }
 
+  var caseNoiseBuffer = null;
+
+  function getCaseNoise(ctx) {
+    if (caseNoiseBuffer) { return caseNoiseBuffer; }
+    var length = Math.max(1, Math.floor(ctx.sampleRate * 0.05));
+    var buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    var data = buffer.getChannelData(0);
+    for (var i = 0; i < length; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.2);
+    }
+    caseNoiseBuffer = buffer;
+    return buffer;
+  }
+
+  function playCaseTick(progress) {
+    var ctx = getCaseAudio();
+    if (!ctx) { return; }
+    try {
+      var now = ctx.currentTime;
+      var src = ctx.createBufferSource();
+      src.buffer = getCaseNoise(ctx);
+      var filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 1900 + (1 - progress) * 650 + Math.random() * 180;
+      filter.Q.value = 5;
+      var gain = ctx.createGain();
+      var vol = 0.2 + 0.08 * (1 - progress);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + 0.06);
+      var osc = ctx.createOscillator();
+      var og = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(185 + Math.random() * 25, now);
+      osc.frequency.exponentialRampToValueAtTime(90, now + 0.045);
+      og.gain.setValueAtTime(0.09, now);
+      og.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+      osc.connect(og);
+      og.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    } catch (e) {}
+  }
+
   function startCaseSpinSound(duration) {
     stopCaseSpinSound();
     var start = Date.now();
     function tick() {
       var elapsed = Date.now() - start;
       var progress = Math.min(1, elapsed / duration);
-      var freq = Math.round(760 - progress * 320);
-      playCaseTone(freq, 0.035, 0.06 + 0.03 * (1 - progress), "square");
+      playCaseTick(progress);
       if (progress >= 1) { caseSpinTimer = null; return; }
-      var delay = 45 + 190 * Math.pow(progress, 2.1);
+      var delay = 38 + 165 * Math.pow(progress, 2.6);
       caseSpinTimer = setTimeout(tick, delay);
     }
     tick();
   }
 
   function playCaseWinSound() {
-    [523, 659, 784, 1047].forEach(function (freq, index) {
-      setTimeout(function () { playCaseTone(freq, 0.22, 0.09, "triangle"); }, index * 95);
+    [1568, 2093, 2637].forEach(function (freq, index) {
+      setTimeout(function () { playCaseTone(freq, 0.26, 0.085, "sine"); }, index * 70);
     });
+    setTimeout(function () { playCaseTone(1047, 0.35, 0.06, "triangle"); }, 40);
   }
 
   function animateCase(def, prize, done) {
