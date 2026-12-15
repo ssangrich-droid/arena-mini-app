@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a14">
-<title>EPL LEAGUE — ставки</title>
+<title>EPL LEAGUE</title>
 <style>
   :root {
     --bg: #070a14;
@@ -374,6 +374,8 @@
   }
   .hub-title { display: block; font-size: 16px; font-weight: 800; letter-spacing: .04em; }
   .hub-sub { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .hub-group { margin-top: 16px; }
+  .hub-group-title { margin: 0 0 10px 4px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 
   .filters { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; }
   .filter-chip {
@@ -532,7 +534,7 @@
 
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px;
     padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
     background: rgba(6, 8, 12, .96); border-top: 1px solid var(--line);
     backdrop-filter: blur(12px);
@@ -791,7 +793,8 @@
 </header>
 
 <main>
-  <section class="screen" id="screenLeague" role="tabpanel" aria-labelledby="tabLeague">
+  <section class="screen" id="screenLeague" role="tabpanel" aria-labelledby="tabEpl" hidden>
+    <button class="back-btn" type="button" id="btnBackToEplFromLeague">← EPL LEAGUE</button>
     <div class="hero">
       <h1>Ставки на матчи</h1>
       <p>Выбирайте исход, ставьте EPL COINS и следите за результатами.</p>
@@ -809,7 +812,8 @@
     <div id="specialsList"></div>
   </section>
 
-  <section class="screen" id="screenMe" role="tabpanel" aria-labelledby="tabMe" hidden>
+  <section class="screen" id="screenMe" role="tabpanel" aria-labelledby="tabEpl" hidden>
+    <button class="back-btn" type="button" id="btnBackToEplFromMe">← EPL LEAGUE</button>
     <div class="hero">
       <h1>Me</h1>
       <p>Профиль, баланс EPL COINS и история ставок.</p>
@@ -818,7 +822,7 @@
     <div id="meContent"></div>
   </section>
 
-  <section class="screen" id="screenMatch" role="region" aria-labelledby="tabLeague" hidden>
+  <section class="screen" id="screenMatch" role="region" aria-labelledby="tabEpl" hidden>
     <button class="back-btn" type="button" id="btnBackToLeague">← Ставки</button>
     <div id="matchDetail"></div>
   </section>
@@ -831,7 +835,8 @@
     <div id="rankingContent"></div>
   </section>
 
-  <section class="screen" id="screenAdvent" role="tabpanel" aria-labelledby="tabAdvent" hidden>
+  <section class="screen" id="screenAdvent" role="tabpanel" aria-labelledby="tabEpl" hidden>
+    <button class="back-btn" type="button" id="btnBackToEplFromAdvent">← EPL LEAGUE</button>
     <div class="hero">
       <h1>Адвент-календарь</h1>
       <p>14 дней подарков. Новая ячейка открывается раз в 24 часа.</p>
@@ -840,7 +845,8 @@
     <div class="advent-grid" id="adventGrid"></div>
   </section>
 
-  <section class="screen" id="screenCases" role="tabpanel" aria-labelledby="tabCases" hidden>
+  <section class="screen" id="screenCases" role="tabpanel" aria-labelledby="tabEpl" hidden>
+    <button class="back-btn" type="button" id="btnBackToEplFromCases">← EPL LEAGUE</button>
     <div class="hero">
       <h1>Кейсы</h1>
       <p>Крутите кейс и забирайте EPL COINS. Шанс выпадения приза указан на странице кейса.</p>
@@ -848,29 +854,53 @@
     <div id="casesList"></div>
   </section>
 
-  <section class="screen" id="screenCase" role="region" aria-labelledby="tabCases" hidden>
+  <section class="screen" id="screenCase" role="region" aria-labelledby="tabEpl" hidden>
     <button class="back-btn" type="button" id="btnBackToCases">← Кейсы</button>
     <div id="caseContent"></div>
   </section>
 
-  <section class="screen" id="screenEpl" role="tabpanel" aria-labelledby="tabEpl" hidden>
+  <section class="screen" id="screenEpl" role="tabpanel" aria-labelledby="tabEpl">
     <div class="hero">
       <h1>EPL LEAGUE</h1>
-      <p>Командный рейтинг и турниры лиги в одном месте.</p>
+      <p>Все разделы лиги в одном месте.</p>
     </div>
-    <div class="hub-list">
-      <button class="hub-card" type="button" id="hubTeamRating">
-        <span class="hub-badge">TR</span>
-        <span><span class="hub-title">TEAM RATING</span></span>
-      </button>
-      <button class="hub-card" type="button" id="hubTournaments">
-        <span class="hub-badge">TRN</span>
-        <span><span class="hub-title">Турниры</span></span>
-      </button>
-      <button class="hub-card" type="button" id="hubPlayers">
-        <span class="hub-badge">PL</span>
-        <span><span class="hub-title">Игроки</span></span>
-      </button>
+    <div class="hub-group">
+      <div class="hub-group-title">Разделы</div>
+      <div class="hub-list">
+        <button class="hub-card" type="button" id="hubLeague">
+          <span class="hub-badge">ST</span>
+          <span><span class="hub-title">Ставки</span></span>
+        </button>
+        <button class="hub-card" type="button" id="hubAdvent">
+          <span class="hub-badge">ADV</span>
+          <span><span class="hub-title">Адвент</span></span>
+        </button>
+        <button class="hub-card" type="button" id="hubCases">
+          <span class="hub-badge">CS</span>
+          <span><span class="hub-title">Кейсы</span></span>
+        </button>
+        <button class="hub-card" type="button" id="hubMe">
+          <span class="hub-badge">ME</span>
+          <span><span class="hub-title">Me</span></span>
+        </button>
+      </div>
+    </div>
+    <div class="hub-group">
+      <div class="hub-group-title">Лига</div>
+      <div class="hub-list">
+        <button class="hub-card" type="button" id="hubTeamRating">
+          <span class="hub-badge">TR</span>
+          <span><span class="hub-title">TEAM RATING</span></span>
+        </button>
+        <button class="hub-card" type="button" id="hubTournaments">
+          <span class="hub-badge">TRN</span>
+          <span><span class="hub-title">Турниры</span></span>
+        </button>
+        <button class="hub-card" type="button" id="hubPlayers">
+          <span class="hub-badge">PL</span>
+          <span><span class="hub-title">Игроки</span></span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -923,29 +953,13 @@
 </main>
 
 <nav class="tabbar" role="tablist" aria-label="Разделы">
-  <button class="tab" type="button" id="tabLeague" role="tab" aria-selected="true" aria-controls="screenLeague">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V7l8-4 8 4v12"/><path d="M4 19h16M8 19v-6h8v6"/></svg>
-    Ставки
-  </button>
-  <button class="tab" type="button" id="tabAdvent" role="tab" aria-selected="false" aria-controls="screenAdvent">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2.5 0-4-1-4-2.5S9 3 10.5 3 12 4.5 12 8zM12 8c2.5 0 4-1 4-2.5S15 3 13.5 3 12 4.5 12 8z"/></svg>
-    Адвент
-  </button>
-  <button class="tab" type="button" id="tabCases" role="tab" aria-selected="false" aria-controls="screenCases">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
-    Кейсы
-  </button>
-  <button class="tab" type="button" id="tabEpl" role="tab" aria-selected="false" aria-controls="screenEpl">
+  <button class="tab" type="button" id="tabEpl" role="tab" aria-selected="true" aria-controls="screenEpl">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 4h8v3a4 4 0 0 1-8 0V4z"/><path d="M8 5H5.5A2.5 2.5 0 0 0 8 7.5M16 5h2.5A2.5 2.5 0 0 1 16 7.5"/><path d="M12 11v5M9 20h6M10 16h4"/></svg>
     EPL
   </button>
   <button class="tab" type="button" id="tabRanking" role="tab" aria-selected="false" aria-controls="screenRanking">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
     Рейтинг
-  </button>
-  <button class="tab" type="button" id="tabMe" role="tab" aria-selected="false" aria-controls="screenMe">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-    Me
   </button>
 </nav>
 
@@ -1013,7 +1027,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-44";
+  var BUILD = "2026-12-13-45";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1031,7 +1045,7 @@
   })();
   var currentMatchId = null;
   var selectedSide = null;
-  var currentTab = "league";
+  var currentTab = "epl";
   var rankingBusy = false;
   var rankingAutoTimer = null;
   var matchOrigin = "league";
@@ -1400,7 +1414,7 @@
       return;
     }
     var profile = loadProfile();
-    if (!profile) { toast("Сначала зарегистрируйтесь во вкладке Me"); switchTab("me"); return; }
+    if (!profile) { toast("Сначала зарегистрируйтесь в разделе Me"); switchTab("me"); return; }
     var match = matchById(currentMatchId);
     if (!match || match.status !== "open") { toast("Ставки на этот матч закрыты"); return; }
     if (!selectedSide) { toast("Выберите исход"); return; }
@@ -1470,7 +1484,7 @@
   function placeSpecialBet(specialId) {
     if (serverMode()) { toast("Спецставки пока доступны в локальном режиме"); return; }
     var profile = loadProfile();
-    if (!profile) { toast("Сначала зарегистрируйтесь во вкладке Me"); switchTab("me"); return; }
+    if (!profile) { toast("Сначала зарегистрируйтесь в разделе Me"); switchTab("me"); return; }
     var special = specials.find(function (item) { return item.id === specialId; });
     if (!special) { return; }
     var team = specialSelections[specialId] || "";
@@ -2480,7 +2494,7 @@
       node.textContent = text;
     }
     if (serverMode()) { show("Коды кейсов доступны в локальном режиме.", false); return; }
-    if (!profile) { show("Сначала зарегистрируйтесь во вкладке Me.", false); return; }
+    if (!profile) { show("Сначала зарегистрируйтесь в разделе Me.", false); return; }
     var code = ((input && input.value) || "").trim().toUpperCase();
     if (!code) { show("Введите промокод.", false); return; }
     var promos = data && Array.isArray(data.promos) ? data.promos : [];
@@ -2714,7 +2728,7 @@
     var def = CASES[currentCaseId];
     if (!def) { return; }
     var profile = loadProfile();
-    if (!profile) { toast("Сначала зарегистрируйтесь во вкладке Me"); switchTab("me"); return; }
+    if (!profile) { toast("Сначала зарегистрируйтесь в разделе Me"); switchTab("me"); return; }
     if (!serverMode()) {
       var free = profile.caseSpins ? Number(profile.caseSpins[def.id] || 0) : 0;
       if (free <= 0 && profile.balance < def.price) { toast("Недостаточно EPL COINS"); return; }
@@ -2838,12 +2852,9 @@
     el("screenPlayers").hidden = name !== "players";
     el("screenPlayer").hidden = name !== "player";
     el("screenTournament").hidden = name !== "tournament";
-    el("tabLeague").setAttribute("aria-selected", (name === "league" || name === "match") ? "true" : "false");
-    el("tabAdvent").setAttribute("aria-selected", name === "advent" ? "true" : "false");
-    el("tabCases").setAttribute("aria-selected", (name === "cases" || name === "case") ? "true" : "false");
-    el("tabEpl").setAttribute("aria-selected", (name === "epl" || name === "tournaments" || name === "teamrating" || name === "tournament" || name === "team" || name === "players" || name === "player") ? "true" : "false");
+    var eplSections = ["epl", "league", "match", "advent", "cases", "case", "me", "tournaments", "teamrating", "tournament", "team", "players", "player"];
+    el("tabEpl").setAttribute("aria-selected", eplSections.indexOf(name) !== -1 ? "true" : "false");
     el("tabRanking").setAttribute("aria-selected", name === "ranking" ? "true" : "false");
-    el("tabMe").setAttribute("aria-selected", name === "me" ? "true" : "false");
     if (name === "me") { renderMe(); }
     if (name === "league") { renderMatches(); renderSpecials(); }
     if (name === "match") { renderMatch(); }
@@ -2859,17 +2870,21 @@
     if (name === "tournament") { renderTournament(); }
   }
 
-  el("tabLeague").addEventListener("click", function () { switchTab("league"); });
-  el("tabAdvent").addEventListener("click", function () { switchTab("advent"); });
-  el("tabCases").addEventListener("click", function () { switchTab("cases"); });
   el("tabEpl").addEventListener("click", function () { switchTab("epl"); });
   el("tabRanking").addEventListener("click", function () { switchTab("ranking"); });
 
   el("rankingContent").addEventListener("click", function (event) {
     if (event.target.id === "btnRefreshRanking") { renderRanking(); }
   });
-  el("tabMe").addEventListener("click", function () { switchTab("me"); });
 
+  el("hubLeague").addEventListener("click", function () { switchTab("league"); });
+  el("hubAdvent").addEventListener("click", function () { switchTab("advent"); });
+  el("hubCases").addEventListener("click", function () { switchTab("cases"); });
+  el("hubMe").addEventListener("click", function () { switchTab("me"); });
+  el("btnBackToEplFromLeague").addEventListener("click", function () { switchTab("epl"); });
+  el("btnBackToEplFromAdvent").addEventListener("click", function () { switchTab("epl"); });
+  el("btnBackToEplFromCases").addEventListener("click", function () { switchTab("epl"); });
+  el("btnBackToEplFromMe").addEventListener("click", function () { switchTab("epl"); });
   el("hubTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
   el("hubTournaments").addEventListener("click", function () { switchTab("tournaments"); });
   el("hubPlayers").addEventListener("click", function () { switchTab("players"); });
