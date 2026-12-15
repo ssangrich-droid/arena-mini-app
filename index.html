@@ -1012,7 +1012,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-40";
+  var BUILD = "2026-12-13-41";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1565,7 +1565,10 @@
 
   function renderMatches() {
     var profile = loadProfile();
-    var sorted = matches.slice().sort(function (a, b) {
+    var activeMatches = matches.filter(function (match) {
+      return match.status !== "finished" && !match.result;
+    });
+    var sorted = activeMatches.slice().sort(function (a, b) {
       var aOpen = a.status === "open" ? 0 : 1;
       var bOpen = b.status === "open" ? 0 : 1;
       if (aOpen !== bOpen) { return aOpen - bOpen; }
