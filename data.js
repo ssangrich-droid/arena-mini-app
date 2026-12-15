@@ -199,7 +199,7 @@ window.ARENA_DATA = {
       "status": "open",
       "coefA": 2,
       "coefB": 2,
-      "result": ""
+      "result": "a"
     },
     {
       "id": "m2",
@@ -210,7 +210,7 @@ window.ARENA_DATA = {
       "status": "open",
       "coefA": 2,
       "coefB": 2,
-      "result": ""
+      "result": "b"
     },
     {
       "id": "m3",
@@ -265,7 +265,7 @@ window.ARENA_DATA = {
       "status": "open",
       "coefA": 2,
       "coefB": 2,
-      "result": ""
+      "result": "b"
     }
   ],
   "teams": [
