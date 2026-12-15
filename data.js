@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-15T08:56:13.172Z",
+  "updatedAt": "2026-12-15T08:58:59.020Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -803,7 +803,8 @@ window.ARENA_DATA = {
   ],
   "caseImages": {
     "major": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797323970108zrpf.png",
-    "league": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797324973173ggv9.png"
+    "league": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797324973173ggv9.png",
+    "case1797325056293": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797325139020h0fy.png"
   },
   "cases": [
     {
@@ -861,6 +862,44 @@ window.ARENA_DATA = {
         {
           "amount": 250,
           "chance": 5
+        }
+      ]
+    },
+    {
+      "id": "case1797325056293",
+      "name": "RED CASE",
+      "price": 300,
+      "prizes": [
+        {
+          "amount": 300,
+          "chance": 90
+        },
+        {
+          "amount": 200,
+          "chance": 7
+        },
+        {
+          "amount": 1000,
+          "chance": 2
+        },
+        {
+          "amount": 3000,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "case1797325132675",
+      "name": "Новый кейс",
+      "price": 100,
+      "prizes": [
+        {
+          "amount": 100,
+          "chance": 80
+        },
+        {
+          "amount": 200,
+          "chance": 20
         }
       ]
     }
