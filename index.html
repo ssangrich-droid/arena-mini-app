@@ -752,6 +752,14 @@
     color: var(--text);
   }
   .empty { border-radius: 16px; border: 1px dashed rgba(140, 170, 220, .25); }
+
+  .cases-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cases-grid .case-card { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; margin-bottom: 0; text-align: center; }
+  .cases-grid .case-media { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: linear-gradient(160deg, rgba(110, 231, 255, .14), rgba(139, 92, 246, .10)); border: 1px solid rgba(140, 170, 220, .18); }
+  .cases-grid .case-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cases-grid .case-info { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .cases-grid .case-name { font-size: 13px; }
+  .cases-grid .case-price { margin-left: 0; font-size: 12px; }
 </style>
 </head>
 <body>
@@ -977,7 +985,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-35";
+  var BUILD = "2026-12-13-36";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2463,14 +2471,19 @@
   function renderCases() {
     var list = el("casesList");
     if (!list) { return; }
-    list.innerHTML = Object.keys(CASES).map(function (key) {
+    var images = data && data.caseImages && typeof data.caseImages === "object" ? data.caseImages : {};
+    list.innerHTML = '<div class="cases-grid">' + Object.keys(CASES).map(function (key) {
       var def = CASES[key];
+      var image = images[def.id] ? String(images[def.id]) : "";
+      var media = image
+        ? '<span class="case-media"><img class="case-cover" src="' + esc(image) + '" alt=""></span>'
+        : '<span class="case-media"><span class="case-mark">' + (def.id === "major" ? "MAJOR" : "LEAGUE") + '</span></span>';
       return '<button class="case-card" type="button" data-case="' + esc(def.id) + '">' +
-        '<span class="case-mark">' + (def.id === "major" ? "MAJOR" : "LEAGUE") + '</span>' +
-        '<span><span class="case-name">' + esc(def.name) + '</span></span>' +
-        '<span class="case-price">' + def.price + ' EPL</span>' +
+        media +
+        '<span class="case-info"><span class="case-name">' + esc(def.name) + '</span>' +
+        '<span class="case-price">' + def.price + ' EPL</span></span>' +
       '</button>';
-    }).join("");
+    }).join("") + '</div>';
   }
 
   function buildTrack(def, winning) {
