@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-15T18:55:17.296Z",
+  "updatedAt": "2026-12-15T18:57:46.729Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -456,7 +456,29 @@ window.ARENA_DATA = {
         },
         {
           "tournament": "EPL FAST CUP",
-          "rating": 0.96
+          "rating": 1.7,
+          "players": [
+            {
+              "name": "Enchant",
+              "rating": 3.57
+            },
+            {
+              "name": "TON618",
+              "rating": 1.48
+            },
+            {
+              "name": "90",
+              "rating": 1.18
+            },
+            {
+              "name": "Chapp",
+              "rating": 1.15
+            },
+            {
+              "name": "Orbit",
+              "rating": 1.12
+            }
+          ]
         }
       ]
     },
@@ -914,6 +936,10 @@ window.ARENA_DATA = {
         {
           "tournament": "EPL FIRST EVENT",
           "rating": 3.57
+        },
+        {
+          "tournament": "EPL FAST CUP",
+          "rating": 3.57
         }
       ],
       "badges": []
@@ -932,6 +958,10 @@ window.ARENA_DATA = {
       "ratings": [
         {
           "tournament": "EPL FIRST EVENT",
+          "rating": 1.48
+        },
+        {
+          "tournament": "EPL FAST CUP",
           "rating": 1.48
         }
       ],
@@ -952,6 +982,10 @@ window.ARENA_DATA = {
         {
           "tournament": "EPL FIRST EVENT",
           "rating": 1.18
+        },
+        {
+          "tournament": "EPL FAST CUP",
+          "rating": 1.18
         }
       ],
       "badges": []
@@ -971,6 +1005,10 @@ window.ARENA_DATA = {
         {
           "tournament": "EPL FIRST EVENT",
           "rating": 1.15
+        },
+        {
+          "tournament": "EPL FAST CUP",
+          "rating": 1.15
         }
       ],
       "badges": []
@@ -989,6 +1027,10 @@ window.ARENA_DATA = {
       "ratings": [
         {
           "tournament": "EPL FIRST EVENT",
+          "rating": 1.12
+        },
+        {
+          "tournament": "EPL FAST CUP",
           "rating": 1.12
         }
       ],
