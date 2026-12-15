@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-15T09:02:33.787Z",
+  "updatedAt": "2026-12-15T09:56:35.000Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -266,6 +266,61 @@ window.ARENA_DATA = {
       "coefA": 2,
       "coefB": 2,
       "result": "b"
+    },
+    {
+      "id": "m8",
+      "teamA": "Команда 1",
+      "teamB": "Команда 2",
+      "date": "2026-12-20",
+      "time": "18:00",
+      "coefA": 2,
+      "coefB": 2,
+      "status": "open",
+      "result": ""
+    },
+    {
+      "id": "m9",
+      "teamA": "Команда 3",
+      "teamB": "Команда 4",
+      "date": "2026-12-21",
+      "time": "18:00",
+      "coefA": 2,
+      "coefB": 2,
+      "status": "open",
+      "result": ""
+    },
+    {
+      "id": "m10",
+      "teamA": "Команда 5",
+      "teamB": "Команда 6",
+      "date": "2026-12-22",
+      "time": "18:00",
+      "coefA": 2,
+      "coefB": 2,
+      "status": "open",
+      "result": ""
+    },
+    {
+      "id": "m11",
+      "teamA": "Команда 7",
+      "teamB": "Команда 8",
+      "date": "2026-12-23",
+      "time": "18:00",
+      "coefA": 2,
+      "coefB": 2,
+      "status": "open",
+      "result": ""
+    },
+    {
+      "id": "m12",
+      "teamA": "Команда 9",
+      "teamB": "Команда 10",
+      "date": "2026-12-24",
+      "time": "18:00",
+      "coefA": 2,
+      "coefB": 2,
+      "status": "open",
+      "result": ""
     }
   ],
   "teams": [
