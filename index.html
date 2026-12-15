@@ -980,6 +980,22 @@
   var MONTHS_FULL = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
 
   var data = window.ARENA_DATA && typeof window.ARENA_DATA === "object" ? window.ARENA_DATA : null;
+  if (data && Array.isArray(data.cases)) {
+    data.cases.forEach(function (item) {
+      if (!item || !item.id) { return; }
+      var key = String(item.id);
+      var base = CASES[key] || {};
+      var prizes = Array.isArray(item.prizes) ? item.prizes.map(function (pr) {
+        return { amount: Math.max(1, Number(pr && pr.amount) || 0), chance: Math.max(0, Number(pr && pr.chance) || 0) };
+      }).filter(function (pr) { return pr.amount > 0 && pr.chance > 0; }) : [];
+      CASES[key] = {
+        id: key,
+        name: String(item.name || base.name || key),
+        price: Math.max(1, Number(item.price) || Number(base.price) || 100),
+        prizes: prizes.length ? prizes : (Array.isArray(base.prizes) && base.prizes.length ? base.prizes : [{ amount: 100, chance: 100 }])
+      };
+    });
+  }
   var matches = data && Array.isArray(data.matches) ? data.matches : [];
   var banner = data && data.banner ? data.banner : null;
   var banner2 = data && data.banner2 ? data.banner2 : null;
@@ -990,7 +1006,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-37";
+  var BUILD = "2026-12-13-38";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
