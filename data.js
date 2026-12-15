@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-15T12:36:04.106Z",
+  "updatedAt": "2026-12-15T13:36:51.124Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -603,13 +603,103 @@ window.ARENA_DATA = {
     },
     {
       "id": "tmxomz9mnei",
-      "name": "EPL StarSeries",
+      "name": "EPL StarSeries 2027",
       "prize": 100000,
       "date": "2027-03-15",
       "status": "upcoming",
       "places": [],
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973381689773i5d.jpg",
       "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797338171316wcal.jpg"
+    },
+    {
+      "id": "tmxoqocr3vu",
+      "name": "EPL SPRING 2027",
+      "prize": 100000,
+      "date": "2027-04-12",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341811127rnse.jpg",
+      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341813778uysf.jpg"
+    },
+    {
+      "id": "tmxoqp7b25d",
+      "name": "EPL PRIVATE S1 2027",
+      "prize": 100000,
+      "date": "2027-05-20",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341816098c6od.jpg",
+      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973418185822zce.jpg"
+    },
+    {
+      "id": "tmxoqqrenmg",
+      "name": "EPL PLAYGROUND 2027",
+      "prize": 100000,
+      "date": "2027-06-10",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341820883rf6m.jpg",
+      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341823500y78o.jpg"
+    },
+    {
+      "id": "tmxoqrzlyy5",
+      "name": "EPL MAJOR 2027",
+      "prize": 500000,
+      "date": "2027-07-07",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341826060o3q9.jpg",
+      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973418288227h5c.jpg"
+    },
+    {
+      "id": "tmxoqsx5qj4",
+      "name": "EPL RIVALS 2027",
+      "prize": 100000,
+      "date": "2027-08-20",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973418310626bg9.jpg",
+      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341833740uokb.jpg"
+    },
+    {
+      "id": "tmxoqu0tawe",
+      "name": "EPL ADVANCED 2027",
+      "prize": 100000,
+      "date": "2027-09-15",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341836124hypn.jpg",
+      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t179734183833475s9.jpg"
+    },
+    {
+      "id": "tmxoqv4avxf",
+      "name": "EPL PRIVATE S2 2027",
+      "prize": 100000,
+      "date": "2027-10-15",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341840447nd0i.jpg",
+      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341843069jsfd.jpg"
+    },
+    {
+      "id": "tmxoqvsbq7c",
+      "name": "EPL RANKED 2027",
+      "prize": 100000,
+      "date": "2027-11-10",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341845562iw21.jpg",
+      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341848175m3nz.jpg"
+    },
+    {
+      "id": "tmxoqwfwo2c",
+      "name": "EPL MAJOR 2027",
+      "prize": 500000,
+      "date": "2027-12-12",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341850479k1f1.jpg",
+      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973418532775hyn.jpg"
     }
   ],
   "banner2": {
