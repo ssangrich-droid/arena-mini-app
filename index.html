@@ -1012,7 +1012,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-41";
+  var BUILD = "2026-12-13-42";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1031,6 +1031,8 @@
   var currentMatchId = null;
   var selectedSide = null;
   var currentTab = "league";
+  var rankingBusy = false;
+  var rankingAutoTimer = null;
   var matchOrigin = "league";
   var currentCaseId = null;
   var currentTournamentId = null;
@@ -2277,6 +2279,8 @@
     }
 
     if (url && el("screenRanking").hidden) { return; }
+    if (rankingBusy) { return; }
+    rankingBusy = true;
 
     function mergeProfile(list) {
       var out = Array.isArray(list) ? list.slice() : [];
@@ -2315,6 +2319,7 @@
           var list = mergeProfile(parseProfiles(payload));
           saveRankingCache(list);
           renderList(list, "");
+          rankingBusy = false;
         })
         .catch(function (error) {
           if (attempt < 2) {
@@ -2330,6 +2335,7 @@
           } else {
             renderList(mergeProfile([]), "Не удалось загрузить общий рейтинг — показан локальный баланс.");
           }
+          rankingBusy = false;
         });
     }
 
@@ -2803,6 +2809,17 @@
     if (currentMatchId) { renderMatch(); }
   }
 
+  function startRankingAutoRefresh() {
+    stopRankingAutoRefresh();
+    rankingAutoTimer = setInterval(function () {
+      if (currentTab === "ranking") { renderRanking(); }
+    }, 15000);
+  }
+
+  function stopRankingAutoRefresh() {
+    if (rankingAutoTimer) { clearInterval(rankingAutoTimer); rankingAutoTimer = null; }
+  }
+
   function switchTab(name) {
     currentTab = name;
     el("screenLeague").hidden = name !== "league";
@@ -2828,7 +2845,7 @@
     if (name === "me") { renderMe(); }
     if (name === "league") { renderMatches(); renderSpecials(); }
     if (name === "match") { renderMatch(); }
-    if (name === "ranking") { renderRanking(); }
+    if (name === "ranking") { startRankingAutoRefresh(); renderRanking(); } else { stopRankingAutoRefresh(); }
     if (name === "advent") { renderAdvent(); }
     if (name === "cases") { renderCases(); }
     if (name === "case") { renderCase(); }
@@ -3019,6 +3036,10 @@
 
   renderBanner();
   renderAll();
+  (function initialRankingSync() {
+    var initialProfile = loadProfile();
+    if (initialProfile && !serverMode()) { syncProfile(initialProfile); }
+  })();
   serverAuth();
 })();
 </script>
