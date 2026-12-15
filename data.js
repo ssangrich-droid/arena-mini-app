@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-15T09:56:35.000Z",
+  "updatedAt": "2026-12-15T11:47:08.359Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -119,12 +119,12 @@ window.ARENA_DATA = {
       "caseId": "major",
       "spins": 5,
       "maxUses": 1
-    },  
+    },
     {
       "code": "Esports",
       "amount": 15000,
       "maxUses": 50
-    },
+    }
   ],
   "ranking": {
     "url": "https://api.restful-api.dev/objects/ff808181a2289a8e01a266fb46b43ba0",
@@ -322,7 +322,7 @@ window.ARENA_DATA = {
       "teamB": "VANTOR",
       "date": "2026-12-15",
       "time": "18:00",
-      "coefA": 1.20,
+      "coefA": 1.2,
       "coefB": 1.43,
       "status": "open",
       "result": ""
@@ -590,6 +590,24 @@ window.ARENA_DATA = {
       "status": "live",
       "places": [],
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17970860962153tsp.jpg"
+    },
+    {
+      "id": "tmxomy7vjip",
+      "name": "EPL MASTERS 2027",
+      "prize": 100000,
+      "date": "2027-02-18",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797335228359en9n.jpg"
+    },
+    {
+      "id": "tmxomz9mnei",
+      "name": "EPL StarSeries",
+      "prize": 100000,
+      "date": "2027-03-15",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797335223219to93.jpg"
     }
   ],
   "banner2": {
