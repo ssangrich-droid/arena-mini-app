@@ -947,7 +947,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-49";
+  var BUILD = "2026-12-13-50";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1621,6 +1621,19 @@
     "</div>";
   }
 
+  function teamEntryRating(entry) {
+    var playersList = Array.isArray(entry && entry.players) ? entry.players : [];
+    var values = playersList.map(function (player) {
+      return Number(player && player.rating);
+    }).filter(function (value) { return isFinite(value); });
+    if (values.length) {
+      var sum = values.reduce(function (total, value) { return total + value; }, 0);
+      return Math.round((sum / values.length) * 100) / 100;
+    }
+    var value = Number(entry && entry.rating);
+    return isFinite(value) ? value : NaN;
+  }
+
   function renderTeam() {
     var box = el("teamContent");
     if (!box) { return; }
@@ -1651,10 +1664,10 @@
         }).join("") + "</section>"
       : "";
     var ratings = (Array.isArray(team.ratings) ? team.ratings : []).filter(function (entry) {
-      return entry && isFinite(Number(entry.rating));
+      return entry && isFinite(teamEntryRating(entry));
     });
     var average = ratings.length
-      ? ratings.reduce(function (sum, entry) { return sum + Number(entry.rating); }, 0) / ratings.length
+      ? ratings.reduce(function (sum, entry) { return sum + teamEntryRating(entry); }, 0) / ratings.length
       : null;
     var ratingChip = average === null
       ? ""
@@ -1669,7 +1682,7 @@
     var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
       (ratings.length
         ? ratings.map(function (entry, index) {
-            var value = Number(entry.rating);
+            var value = teamEntryRating(entry);
             var playerStats = (Array.isArray(entry.players) ? entry.players : []).map(function (player) {
               if (!player) { return null; }
               if (typeof player === "string") { return { name: player, rating: null }; }
