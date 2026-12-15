@@ -917,7 +917,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-46";
+  var BUILD = "2026-12-13-47";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1857,7 +1857,6 @@
     }
     box.innerHTML =
       (item.banner ? '<img class="tournament-banner" src="' + esc(item.banner) + '" alt="">' : "") +
-      (item.image ? '<img class="tournament-photo" src="' + esc(item.image) + '" alt="">' : "") +
       '<div class="match-hero"><h1>' + esc(item.name) + "</h1>" +
         '<span class="match-date">' + esc(tournamentStatusLabel(item.status)) + "</span></div>" +
       '<section class="panel"><h2>Призовой фонд</h2><p><b>' + Number(item.prize || 0) + " EPL</b></p></section>" +
