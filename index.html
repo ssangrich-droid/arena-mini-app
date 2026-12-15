@@ -765,6 +765,12 @@
   .cases-grid .case-card.has-image:hover { border: none; background: transparent; }
   .cases-grid .case-card.has-image .case-media { border: none; background: transparent; border-radius: 0; overflow: visible; aspect-ratio: auto; }
   .cases-grid .case-card.has-image .case-cover { width: 100%; height: auto; object-fit: contain; }
+
+  .cases-grid { align-items: stretch; }
+  .cases-grid .case-card.has-image { height: 100%; }
+  .cases-grid .case-card.has-image .case-media { aspect-ratio: 4 / 3; display: grid; place-items: center; }
+  .cases-grid .case-card.has-image .case-cover { width: 100%; height: 100%; object-fit: contain; }
+  .cases-grid .case-info { margin-top: auto; }
 </style>
 </head>
 <body>
@@ -1006,7 +1012,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-38";
+  var BUILD = "2026-12-13-39";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2530,25 +2536,85 @@
     return def.prizes[def.prizes.length - 1];
   }
 
+  var caseSpinTimer = null;
+  var caseAudioCtx = null;
+
+  function getCaseAudio() {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) { return null; }
+    if (!caseAudioCtx) { caseAudioCtx = new Ctx(); }
+    if (caseAudioCtx.state === "suspended") { caseAudioCtx.resume(); }
+    return caseAudioCtx;
+  }
+
+  function playCaseTone(freq, duration, volume, type) {
+    var ctx = getCaseAudio();
+    if (!ctx) { return; }
+    try {
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = type || "triangle";
+      osc.frequency.value = freq;
+      var now = ctx.currentTime;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume || 0.07, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + (duration || 0.05));
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + (duration || 0.05) + 0.02);
+    } catch (e) {}
+  }
+
+  function stopCaseSpinSound() {
+    if (caseSpinTimer) { clearTimeout(caseSpinTimer); caseSpinTimer = null; }
+  }
+
+  function startCaseSpinSound(duration) {
+    stopCaseSpinSound();
+    var start = Date.now();
+    function tick() {
+      var elapsed = Date.now() - start;
+      var progress = Math.min(1, elapsed / duration);
+      var freq = Math.round(760 - progress * 320);
+      playCaseTone(freq, 0.035, 0.06 + 0.03 * (1 - progress), "square");
+      if (progress >= 1) { caseSpinTimer = null; return; }
+      var delay = 45 + 190 * Math.pow(progress, 2.1);
+      caseSpinTimer = setTimeout(tick, delay);
+    }
+    tick();
+  }
+
+  function playCaseWinSound() {
+    [523, 659, 784, 1047].forEach(function (freq, index) {
+      setTimeout(function () { playCaseTone(freq, 0.22, 0.09, "triangle"); }, index * 95);
+    });
+  }
+
   function animateCase(def, prize, done) {
     var track = el("rouletteTrack");
     if (!track || !track.parentElement) { done(); return; }
     var viewport = track.parentElement;
     buildTrack(def, prize);
     var winIndex = 32;
-    var cellWidth = 104;
-    var offset = winIndex * cellWidth + 52 - viewport.clientWidth / 2;
+    var winCell = track.children[winIndex];
+    var cellCenter = winCell ? (winCell.offsetLeft + winCell.offsetWidth / 2) : (winIndex * 104 + 52);
+    var jitter = Math.round(Math.random() * 8 - 4);
+    var offset = Math.round(cellCenter - viewport.clientWidth / 2) + jitter;
     void track.offsetWidth;
     track.style.transition = "transform 4s cubic-bezier(.12, .72, .16, 1)";
-    track.style.transform = "translateX(" + (-offset + (Math.random() * 20 - 10)).toFixed(1) + "px)";
+    track.style.transform = "translateX(" + (-offset) + "px)";
+    startCaseSpinSound(4000);
     setTimeout(function () {
+      stopCaseSpinSound();
       var cells = track.children;
-      var winCell = cells[winIndex];
-      if (winCell) {
-        var amountNode = winCell.querySelector(".amount");
+      var resultCell = cells[winIndex];
+      if (resultCell) {
+        var amountNode = resultCell.querySelector(".amount");
         if (amountNode) { amountNode.textContent = prize.amount; }
-        winCell.className += " revealed";
+        resultCell.className += " revealed";
       }
+      playCaseWinSound();
       done();
     }, 4200);
   }
