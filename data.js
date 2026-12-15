@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-15T13:36:51.124Z",
+  "updatedAt": "2026-12-15T13:40:24.375Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -699,7 +699,7 @@ window.ARENA_DATA = {
       "status": "upcoming",
       "places": [],
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341850479k1f1.jpg",
-      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973418532775hyn.jpg"
+      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797342024375a4wf.jpg"
     }
   ],
   "banner2": {
