@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-15T18:58:49.007Z",
+  "updatedAt": "2026-12-16T12:14:23.548Z",
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
@@ -401,47 +401,57 @@ window.ARENA_DATA = {
     },
     {
       "name": "Wakatta",
-      "vrs": 25
+      "vrs": 25,
+      "rankDelta": -1
     },
     {
       "name": "Resstine",
-      "vrs": 20
+      "vrs": 20,
+      "rankDelta": -1
     },
     {
       "name": "FURIA",
-      "vrs": 20
+      "vrs": 20,
+      "rankDelta": -1
     },
     {
       "name": "YTKRONIX",
-      "vrs": 15
+      "vrs": 15,
+      "rankDelta": -1
     },
     {
       "name": "ClientMod",
-      "vrs": 10
+      "vrs": 10,
+      "rankDelta": -1
     },
     {
       "name": "Nexus Team",
-      "vrs": 10
+      "vrs": 10,
+      "rankDelta": -1
     },
     {
       "name": "VESUS Team",
-      "vrs": 0
+      "vrs": 0,
+      "rankDelta": -1
     },
     {
       "name": "Vitality",
-      "vrs": 0
+      "vrs": 0,
+      "rankDelta": -1
     },
     {
       "name": "VANTOR",
-      "vrs": 0
+      "vrs": 0,
+      "rankDelta": -1
     },
     {
       "name": "RIP",
-      "vrs": 0
+      "vrs": 0,
+      "rankDelta": -1
     },
     {
       "name": "BIG",
-      "vrs": 0,
+      "vrs": 35,
       "trophies": [
         {
           "title": "EPL FIRST EVENT",
@@ -481,35 +491,48 @@ window.ARENA_DATA = {
           "rating": 0.96,
           "players": []
         }
-      ]
+      ],
+      "avatar": "",
+      "badges": []
     },
     {
       "name": "Evolution",
-      "vrs": 0
+      "vrs": 0,
+      "rankDelta": -1
     },
     {
       "name": "Nursery",
-      "vrs": 0
+      "vrs": 0,
+      "rankDelta": -1
     },
     {
       "name": "Athleitc",
-      "vrs": 0
+      "vrs": 0,
+      "rankDelta": -1
     },
     {
       "name": "FORZE",
-      "vrs": 0
+      "vrs": 0,
+      "rankDelta": -1
     },
     {
       "name": "Falcons",
-      "vrs": 0
+      "vrs": 0,
+      "rankDelta": -1
     },
     {
       "name": "Heroic",
-      "vrs": 0
+      "vrs": 0,
+      "rankDelta": -1
     },
     {
       "name": "NAVI",
-      "vrs": 0
+      "vrs": 35,
+      "rankDelta": 21,
+      "avatar": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     },
     {
       "name": "Aliens",
@@ -521,11 +544,21 @@ window.ARENA_DATA = {
     },
     {
       "name": "GodLike",
-      "vrs": 0
+      "vrs": 35,
+      "rankDelta": -1,
+      "avatar": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     },
     {
       "name": "AMKAL",
-      "vrs": 0
+      "vrs": 35,
+      "avatar": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": [],
+      "rankDelta": -1
     },
     {
       "name": "Lykons",
@@ -537,11 +570,21 @@ window.ARENA_DATA = {
     },
     {
       "name": "HwN",
-      "vrs": 0
+      "vrs": 35,
+      "rankDelta": -1,
+      "avatar": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     },
     {
       "name": "PEEK",
-      "vrs": 0
+      "vrs": 35,
+      "avatar": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": [],
+      "rankDelta": -1
     },
     {
       "name": "VILYFILY",
@@ -553,7 +596,12 @@ window.ARENA_DATA = {
     },
     {
       "name": "TONUS",
-      "vrs": 0
+      "vrs": 35,
+      "avatar": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": [],
+      "rankDelta": -1
     },
     {
       "name": "E8 academy",
