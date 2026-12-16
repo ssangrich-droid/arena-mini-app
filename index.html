@@ -1111,7 +1111,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-63";
+  var BUILD = "2026-12-13-64";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3143,7 +3143,7 @@
     if (!box) { return; }
     var items = data && Array.isArray(data.hallOfFame) ? data.hallOfFame : [];
     if (!items.length) {
-      box.innerHTML = '<div class="hof-empty"><strong>Зал славы пока пуст</strong>Плашки победителей турниров появятся здесь после добавления в редакторе.</div>';
+      box.innerHTML = '<div class="hof-empty"><strong>Зал славы пока пуст</strong></div>';
       return;
     }
     box.innerHTML = items.map(function (item) {
