@@ -969,7 +969,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-53";
+  var BUILD = "2026-12-13-54";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1664,20 +1664,20 @@
     return isFinite(value) ? value : NaN;
   }
 
-  function teamVrsHistory(team) {
-    var raw = Array.isArray(team && team.vrsHistory) ? team.vrsHistory : [];
+  function teamRankHistory(team, currentRank) {
+    var raw = Array.isArray(team && team.rankHistory) ? team.rankHistory : [];
     var points = [];
     raw.forEach(function (item) {
       if (!item) { return; }
-      var value = Number(typeof item === "object" ? item.vrs : item);
-      if (!isFinite(value)) { return; }
+      var value = Number(typeof item === "object" ? item.rank : item);
+      if (!isFinite(value) || value < 1) { return; }
       points.push({
         at: typeof item === "object" && item.at ? String(item.at) : "",
-        vrs: value
+        rank: Math.round(value)
       });
     });
     if (!points.length) {
-      points.push({ at: "", vrs: Number(team && team.vrs || 0) });
+      points.push({ at: "", rank: Math.max(1, Math.round(Number(currentRank) || 1)) });
     }
     var allDated = points.length > 1 && points.every(function (point) {
       return point.at && isFinite(Date.parse(point.at));
@@ -1706,29 +1706,22 @@
     return date.getDate() + " " + months[date.getMonth()] + " " + date.getFullYear() + ", " + hh + ":" + mm;
   }
 
-  function formatVrsValue(value) {
-    var rounded = Math.round(Number(value) * 100) / 100;
-    if (!isFinite(rounded)) { return "0"; }
-    return String(rounded);
-  }
-
-  function vrsChartHtml(team) {
-    var points = teamVrsHistory(team);
+  function vrsChartHtml(team, rank, total) {
+    var points = teamRankHistory(team, rank);
     var W = 320, H = 150, padL = 40, padR = 16, padT = 14, padB = 26;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
-    var values = points.map(function (point) { return point.vrs; });
+    var values = points.map(function (point) { return point.rank; });
     var dataMin = Math.min.apply(null, values);
     var dataMax = Math.max.apply(null, values);
     var minV = dataMin;
     var maxV = dataMax;
     if (dataMax - dataMin <= 0) {
-      var pad = Math.max(1, Math.abs(dataMax) * 0.1);
-      minV = dataMin - pad;
-      maxV = dataMax + pad;
+      minV = Math.max(1, dataMin - 1);
+      maxV = dataMax + 1;
     } else {
-      var extra = (dataMax - dataMin) * 0.14;
-      minV = dataMin - extra;
+      var extra = Math.max(0.35, (dataMax - dataMin) * 0.14);
+      minV = Math.max(1, dataMin - extra);
       maxV = dataMax + extra;
     }
     var span = maxV - minV || 1;
@@ -1736,9 +1729,9 @@
       if (points.length === 1) { return padL + plotW / 2; }
       return padL + (plotW * index) / (points.length - 1);
     }
-    function yAt(value) { return padT + plotH - ((value - minV) / span) * plotH; }
+    function yAt(value) { return padT + ((value - minV) / span) * plotH; }
     var coords = points.map(function (point, index) {
-      return { x: xAt(index), y: yAt(point.vrs), at: point.at, vrs: point.vrs };
+      return { x: xAt(index), y: yAt(point.rank), at: point.at, rank: point.rank };
     });
     var baseY = padT + plotH;
     var grid = [0, 0.5, 1].map(function (ratio) {
@@ -1760,13 +1753,14 @@
     var dots = coords.map(function (point, index) {
       var isLast = index === coords.length - 1;
       var title = formatVrsFullDate(point.at);
-      var label = (title ? title + ": " : "") + formatVrsValue(point.vrs) + " VRS";
+      var label = (title ? title + ": " : "") + "место #" + point.rank;
       return (isLast ? '<circle cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="8" fill="rgba(255,209,102,.18)"/>' : "") +
         '<circle cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="' + (isLast ? 4.4 : 3) + '" fill="' + (isLast ? "#ffd166" : "#0b1424") + '" stroke="#ffd166" stroke-width="' + (isLast ? 1.5 : 1.6) + '"><title>' + esc(label) + "</title></circle>";
     }).join("");
-    var yLabels =
-      '<text x="' + (padL - 8) + '" y="' + (padT + 4) + '" text-anchor="end" font-size="10" font-weight="700" fill="' + (dataMax === dataMin ? "#8b9bb4" : "#8b9bb4") + '">' + esc(formatVrsValue(dataMax)) + "</text>" +
-      '<text x="' + (padL - 8) + '" y="' + (baseY) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8b9bb4">' + esc(formatVrsValue(dataMin)) + "</text>";
+    var yLabels = dataMin === dataMax
+      ? ""
+      : '<text x="' + (padL - 8) + '" y="' + (padT + 4) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8b9bb4">#' + dataMin + "</text>" +
+        '<text x="' + (padL - 8) + '" y="' + baseY + '" text-anchor="end" font-size="10" font-weight="700" fill="#8b9bb4">#' + dataMax + "</text>";
     var xLabels = "";
     if (coords.length > 1) {
       var firstDate = formatVrsShortDate(coords[0].at);
@@ -1778,7 +1772,7 @@
         xLabels += '<text x="' + (padL + plotW) + '" y="' + (H - 6) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8b9bb4">' + esc(lastDate) + "</text>";
       }
     }
-    var svg = '<svg class="vrs-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="График динамики рейтинга VRS команды ' + esc(team.name || "") + '">' +
+    var svg = '<svg class="vrs-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="График положения в рейтинге команды ' + esc(team.name || "") + '">' +
       "<defs>" +
         '<linearGradient id="vrsAreaFill" x1="0" y1="0" x2="0" y2="1">' +
           '<stop offset="0%" stop-color="#ffd166" stop-opacity=".34"/>' +
@@ -1792,24 +1786,23 @@
       yLabels +
       xLabels +
     "</svg>";
-    var current = Number(team.vrs || 0);
-    var delta = values.length > 1 ? values[values.length - 1] - values[0] : 0;
-    var deltaRounded = Math.round(delta * 100) / 100;
-    var deltaClass = deltaRounded > 0 ? "up" : (deltaRounded < 0 ? "down" : "flat");
-    var deltaText = deltaRounded > 0
-      ? "+" + formatVrsValue(deltaRounded)
-      : (deltaRounded < 0 ? "-" + formatVrsValue(Math.abs(deltaRounded)) : "0");
+    var current = Math.max(1, Math.round(Number(rank) || 1));
+    var delta = values.length > 1 ? values[0] - values[values.length - 1] : 0;
+    var deltaClass = delta > 0 ? "up" : (delta < 0 ? "down" : "flat");
+    var deltaText = delta > 0
+      ? "+" + delta + " поз."
+      : (delta < 0 ? "-" + Math.abs(delta) + " поз." : "0 поз.");
     var deltaChip = values.length > 1
-      ? '<span class="vrs-chart-delta ' + deltaClass + '">' + deltaText + " VRS за период</span>"
+      ? '<span class="vrs-chart-delta ' + deltaClass + '">' + deltaText + " за период</span>"
       : "";
     var hint = points.length > 1
-      ? '<p class="hint">Изменений: ' + (points.length - 1) + ". График обновляется после изменения VRS команды в редакторе.</p>"
-      : '<p class="hint">Пока одно значение VRS. Измените рейтинг команды в редакторе — график начнёт строиться.</p>';
+      ? '<p class="hint">Изменений позиции: ' + (points.length - 1) + ". График обновляется после изменения положения команды в рейтинге.</p>"
+      : '<p class="hint">Пока одна позиция. Измените VRS команды в редакторе — график положения в рейтинге начнёт строиться.</p>';
     return '<section class="panel vrs-chart-panel">' +
       "<h2>Динамика рейтинга</h2>" +
       '<div class="vrs-chart-head">' +
-        '<span class="vrs-chart-current">' + esc(formatVrsValue(current)) + "</span>" +
-        '<span class="vrs-chart-unit">VRS</span>' +
+        '<span class="vrs-chart-current">#' + current + "</span>" +
+        '<span class="vrs-chart-unit">место' + (total ? " из " + total : "") + "</span>" +
         deltaChip +
       "</div>" +
       svg +
@@ -1906,7 +1899,7 @@
         '<div class="team-hero-sub">#' + rank + " в рейтинге · " + Number(team.vrs || 0) + " VRS</div></div>" +
       "</div>" +
       '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + "</p></section>" +
-      vrsChartHtml(team) +
+      vrsChartHtml(team, rank, list.length) +
       trophies +
       ratingsPanel;
   }
