@@ -1,14 +1,6 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-16T17:29:01.280Z",
-  "hallOfFame": [
-    {
-      "id": "hofmxqem5j5",
-      "shield": "",
-      "tournament": "EPL MAJOR 2027",
-      "team": "R1nx",
-      "roster": []
-    }
-  ],
+  "updatedAt": "2026-12-16T17:57:52.269Z",
+  "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
     "url": "https://t.me/EPLcf",
