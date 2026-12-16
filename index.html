@@ -386,6 +386,7 @@
   .filter-chip[aria-pressed="true"] { color: var(--gold); border-color: rgba(255, 209, 102, .6); background: rgba(255, 209, 102, .08); }
 
   .team-row {
+    position: relative;
     display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 6px; width: 100%;
     border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
     color: var(--text); text-align: left; cursor: pointer; font: inherit;
@@ -502,9 +503,10 @@
   .player-gauge .gauge-caption { display: block; margin-top: 1px; font-size: 8px; letter-spacing: .12em; color: var(--muted); }
   .team-rank { width: 34px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--gold); }
   .rank-delta {
-    flex: none; min-width: 30px; text-align: center;
+    position: absolute; left: 32px; top: 50%; transform: translateY(-50%);
     font-family: ui-monospace, Consolas, monospace;
     font-size: 11px; font-weight: 800; letter-spacing: .02em;
+    pointer-events: none;
   }
   .rank-delta.rank-up { color: #4cd97b; }
   .rank-delta.rank-down { color: #ff6b6b; }
@@ -954,7 +956,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-51";
+  var BUILD = "2026-12-13-52";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
