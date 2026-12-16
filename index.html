@@ -404,11 +404,17 @@
   .team-hero-ranks { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 6px; }
   .team-hero-rank { font-size: 12px; color: var(--muted); line-height: 1.35; }
   .team-hero-rank b { font-family: ui-monospace, Consolas, monospace; font-weight: 800; color: var(--gold); font-size: 13px; }
-  .team-dynamics-row { display: flex; align-items: stretch; gap: 12px; margin-bottom: 12px; }
-  .team-dynamics-row > .panel { margin-bottom: 0; }
-  .team-dynamics-row > .vrs-chart-panel { flex: 1 1 auto; min-width: 0; }
-  .team-dynamics-row > .team-gauge-panel { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 12px; }
-  .team-dynamics-row .player-gauge { width: 128px; }
+  .team-hero .team-gauge-panel {
+    flex: 0 0 auto; margin: 0 0 0 auto; padding: 6px 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .team-hero .team-gauge-panel::before { left: 8px; right: 8px; }
+  .team-hero .team-gauge-panel .player-gauge { width: 112px; }
+  @media (max-width: 460px) {
+    .team-hero { gap: 10px; }
+    .team-hero .team-gauge-panel { padding: 4px 6px; }
+    .team-hero .team-gauge-panel .player-gauge { width: 92px; }
+  }
   .trophy-row {
     display: flex; align-items: center; gap: 8px; padding: 7px; margin-bottom: 6px;
     border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
@@ -982,7 +988,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-58";
+  var BUILD = "2026-12-13-59";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1915,9 +1921,6 @@
     var gaugePanel = average === null
       ? ""
       : '<section class="panel player-gauge-panel team-gauge-panel">' + playerGaugeHtml(average, "TEAM RATING") + "</section>";
-    var teamDynamics = gaugePanel
-      ? '<div class="team-dynamics-row">' + vrsChartHtml(team, rank, list.length, chartField, regionName) + gaugePanel + "</div>"
-      : vrsChartHtml(team, rank, list.length, chartField, regionName);
     var teamBadges = Array.isArray(team.badges) ? team.badges.filter(function (badge) {
       return badge && String(badge.label || "").trim();
     }) : [];
@@ -1967,8 +1970,9 @@
       '<div class="team-hero">' + logo +
         '<div><div class="team-hero-name"><span class="hero-name">' + esc(team.name) + '</span>' + (teamBadgeChips ? '<span class="hero-badges">' + teamBadgeChips + "</span>" : "") + "</div>" +
         '<div class="team-hero-ranks">' + heroRanks + "</div></div>" +
+        gaugePanel +
       "</div>" +
-      teamDynamics +
+      vrsChartHtml(team, rank, list.length, chartField, regionName) +
       trophies +
       ratingsPanel;
   }
