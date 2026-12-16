@@ -850,6 +850,11 @@
       <h1>TEAM RATING</h1>
       <p>Команды лиги по очкам VRS — у кого больше, тот выше.</p>
     </div>
+    <div class="filters" id="teamRegionFilters">
+      <button class="filter-chip" type="button" data-team-region="europe" aria-pressed="false">Europe</button>
+      <button class="filter-chip" type="button" data-team-region="asia" aria-pressed="false">Asia</button>
+      <button class="filter-chip" type="button" data-team-region="world" aria-pressed="true">World Rating</button>
+    </div>
     <div id="teamRatingList"></div>
   </section>
 
@@ -969,7 +974,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-54";
+  var BUILD = "2026-12-13-55";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -993,6 +998,7 @@
   var matchOrigin = "league";
   var currentCaseId = null;
   var currentTournamentId = null;
+  var teamRegion = "world";
   var currentTeamIndex = null;
   var currentPlayerIndex = null;
   var spinning = false;
@@ -1563,18 +1569,52 @@
     el("matchEmpty").hidden = sorted.length > 0;
   }
 
-  function teamRanking() {
-    return teams.slice().sort(function (a, b) {
+  function normalizeTeamRegion(value) {
+    var region = String(value || "").trim().toLowerCase();
+    if (region === "asia") { return "asia"; }
+    if (region === "world") { return "world"; }
+    return "europe";
+  }
+
+  function teamRegionLabel(region) {
+    var scope = normalizeTeamRegion(region);
+    if (scope === "asia") { return "Asia"; }
+    if (scope === "europe") { return "Europe"; }
+    return "World Rating";
+  }
+
+  function teamRanking(region) {
+    var scope = region === undefined ? teamRegion : normalizeTeamRegion(region);
+    var list = teams.slice();
+    if (scope === "europe" || scope === "asia") {
+      list = list.filter(function (team) {
+        return normalizeTeamRegion(team && team.region) === scope;
+      });
+    }
+    return list.sort(function (a, b) {
       return Number(b.vrs || 0) - Number(a.vrs || 0);
     }).slice(0, 60);
+  }
+
+  function renderRegionFilters() {
+    var box = el("teamRegionFilters");
+    if (!box) { return; }
+    Array.prototype.forEach.call(box.querySelectorAll("[data-team-region]"), function (chip) {
+      var scope = normalizeTeamRegion(chip.getAttribute("data-team-region"));
+      chip.setAttribute("aria-pressed", scope === teamRegion ? "true" : "false");
+    });
   }
 
   function renderTeamRating() {
     var box = el("teamRatingList");
     if (!box) { return; }
+    renderRegionFilters();
     var list = teamRanking();
     if (!list.length) {
-      box.innerHTML = '<div class="empty"><strong>Команд пока нет</strong>Список появится позже.</div>';
+      var emptyText = teamRegion === "world"
+        ? '<div class="empty"><strong>Команд пока нет</strong>Список появится позже.</div>'
+        : '<div class="empty"><strong>В регионе ' + esc(teamRegionLabel(teamRegion)) + ' пока нет команд</strong>Назначьте регион командам в редакторе.</div>';
+      box.innerHTML = emptyText;
       return;
     }
     var parts = [];
@@ -1590,7 +1630,8 @@
       var avatar = team.avatar
         ? '<img class="team-avatar" src="' + esc(team.avatar) + '" alt="">'
         : '<span class="team-avatar placeholder">' + esc(initials(team.name)) + "</span>";
-      var delta = Math.round(Number(team.rankDelta || 0));
+      var rawDelta = teamRegion === "world" ? team.rankDelta : team.regionRankDelta;
+      var delta = Math.round(Number(rawDelta || 0));
       var deltaHtml = "";
       if (isFinite(delta) && delta !== 0) {
         deltaHtml = '<span class="rank-delta ' + (delta > 0 ? "rank-up" : "rank-down") + '">' +
@@ -1664,8 +1705,9 @@
     return isFinite(value) ? value : NaN;
   }
 
-  function teamRankHistory(team, currentRank) {
-    var raw = Array.isArray(team && team.rankHistory) ? team.rankHistory : [];
+  function teamRankHistory(team, currentRank, field) {
+    var key = field || "rankHistory";
+    var raw = Array.isArray(team && team[key]) ? team[key] : [];
     var points = [];
     raw.forEach(function (item) {
       if (!item) { return; }
@@ -1706,8 +1748,8 @@
     return date.getDate() + " " + months[date.getMonth()] + " " + date.getFullYear() + ", " + hh + ":" + mm;
   }
 
-  function vrsChartHtml(team, rank, total) {
-    var points = teamRankHistory(team, rank);
+  function vrsChartHtml(team, rank, total, field) {
+    var points = teamRankHistory(team, rank, field);
     var W = 320, H = 150, padL = 40, padR = 16, padT = 14, padB = 26;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
@@ -1817,6 +1859,8 @@
     var team = list[currentTeamIndex];
     if (!team) { switchTab("teamrating"); return; }
     var rank = currentTeamIndex + 1;
+    var regionName = teamRegionLabel(teamRegion);
+    var chartField = teamRegion === "world" ? "rankHistory" : "regionRankHistory";
     var logo = team.avatar
       ? '<img class="team-logo" src="' + esc(team.avatar) + '" alt="">'
       : '<span class="team-logo placeholder">' + esc(initials(team.name)) + "</span>";
@@ -1896,10 +1940,10 @@
     box.innerHTML =
       '<div class="team-hero">' + logo +
         '<div><div class="team-hero-name"><span class="hero-name">' + esc(team.name) + ratingChip + '</span>' + (teamBadgeChips ? '<span class="hero-badges">' + teamBadgeChips + "</span>" : "") + "</div>" +
-        '<div class="team-hero-sub">#' + rank + " в рейтинге · " + Number(team.vrs || 0) + " VRS</div></div>" +
+        '<div class="team-hero-sub">#' + rank + " в рейтинге " + esc(regionName) + " · " + Number(team.vrs || 0) + " VRS</div></div>" +
       "</div>" +
-      '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + "</p></section>" +
-      vrsChartHtml(team, rank, list.length) +
+      '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + " (" + esc(regionName) + ")</p></section>" +
+      vrsChartHtml(team, rank, list.length, chartField) +
       trophies +
       ratingsPanel;
   }
@@ -2991,6 +3035,13 @@
   el("teamRatingList").addEventListener("click", function (event) {
     var row = event.target.closest("[data-team]");
     if (row) { openTeam(Number(row.getAttribute("data-team"))); }
+  });
+
+  el("teamRegionFilters").addEventListener("click", function (event) {
+    var chip = event.target.closest("[data-team-region]");
+    if (!chip) { return; }
+    teamRegion = normalizeTeamRegion(chip.getAttribute("data-team-region"));
+    renderTeamRating();
   });
 
   el("teamContent").addEventListener("click", function (event) {
