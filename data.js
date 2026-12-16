@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-    "updatedAt": "2026-12-16T12:46:50.114Z",
+    "updatedAt": "2026-12-16T14:19:53.876Z",
     "banner":  {
                    "image":  "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
                    "url":  "https://t.me/EPLcf",
@@ -331,14 +331,14 @@ window.ARENA_DATA = {
     "teams":  [
                   {
                       "name":  "Imperial esports",
-                      "vrs":  460, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 1}],
+                      "vrs":  460, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 1}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 1}],
                       "trophies":  [
 
                                    ]
                   },
                   {
                       "name":  "TRL",
-                      "vrs":  360, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 2}],
+                      "vrs":  360, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 2}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 2}],
                       "trophies":  [
                                        {
                                            "title":  "EPL FAST CUP",
@@ -385,72 +385,72 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "Toobisie",
-                      "vrs":  105, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 3}]},
+                      "vrs":  105, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 3}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 3}]},
                   {
                       "name":  "BUBAL",
-                      "vrs":  95, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 4}]},
+                      "vrs":  95, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 4}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 4}]},
                   {
                       "name":  "Team Spirit",
-                      "vrs":  95, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 5}]},
+                      "vrs":  95, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 5}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 5}]},
                   {
                       "name":  "NIP",
-                      "vrs":  90, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 6}]},
+                      "vrs":  90, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 6}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 6}]},
                   {
                       "name":  "Astralis",
-                      "vrs":  40, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 7}]},
+                      "vrs":  40, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 7}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 7}]},
                   {
                       "name":  "Wakatta",
-                      "vrs":  25, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 15}],
+                      "vrs":  25, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 15}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 15}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "Resstine",
-                      "vrs":  20, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 16}],
+                      "vrs":  20, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 16}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 16}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "FURIA",
-                      "vrs":  20, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 17}],
+                      "vrs":  20, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 17}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 17}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "YTKRONIX",
-                      "vrs":  15, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 18}],
+                      "vrs":  15, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 18}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 18}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "ClientMod",
-                      "vrs":  10, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 19}],
+                      "vrs":  10, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 19}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 19}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "Nexus Team",
-                      "vrs":  10, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 20}],
+                      "vrs":  10, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 20}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 20}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "VESUS Team",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 21}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 21}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 21}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "Vitality",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 22}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 22}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 22}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "VANTOR",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 23}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 23}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 23}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "RIP",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 24}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 24}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 24}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "BIG",
-                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 8}],
+                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 8}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 8}],
                       "trophies":  [
                                        {
                                            "title":  "EPL FIRST EVENT",
@@ -501,37 +501,37 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "Evolution",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 25}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 25}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 25}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "Nursery",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 26}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 26}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 26}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "Athleitc",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 27}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 27}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 27}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "FORZE",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 28}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 28}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 28}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "Falcons",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 29}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 29}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 29}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "Heroic",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 30}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 30}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 30}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "NAVI",
-                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 9}],
+                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 9}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 9}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -546,17 +546,17 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "Aliens",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 31}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 31}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 31}],
                       "rankDelta":  -5
                   },
                   {
                       "name":  "E8",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 32}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 32}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 32}],
                       "rankDelta":  -5
                   },
                   {
                       "name":  "GodLike",
-                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 10}],
+                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 10}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 10}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -571,7 +571,7 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "AMKAL",
-                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 11}],
+                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 11}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 11}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -586,17 +586,17 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "Lykons",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 33}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 33}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 33}],
                       "rankDelta":  -3
                   },
                   {
                       "name":  "AVENGER",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 34}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 34}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 34}],
                       "rankDelta":  -3
                   },
                   {
                       "name":  "HwN",
-                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 12}],
+                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 12}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 12}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -611,7 +611,7 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "PEEK",
-                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 13}],
+                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 13}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 13}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -626,17 +626,17 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "VILYFILY",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 35}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 35}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 35}],
                       "rankDelta":  -1
                   },
                   {
                       "name":  "FOCUS",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 36}],
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 36}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 36}],
                       "rankDelta":  -1
                   },
                   {
                       "name":  "TONUS",
-                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 14}],
+                      "vrs":  35, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 14}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 14}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -651,31 +651,31 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "E8 academy",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 37}]},
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 37}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 37}]},
                   {
                       "name":  "ELITE EMPIRE",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 38}]},
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 38}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 38}]},
                   {
                       "name":  "Forgotten",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 39}]},
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 39}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 39}]},
                   {
                       "name":  "FUT",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 40}]},
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 40}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 40}]},
                   {
                       "name":  "Enjoy",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 41}]},
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 41}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 41}]},
                   {
                       "name":  "gncd",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 42}]},
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 42}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 42}]},
                   {
                       "name":  "K27",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 43}]},
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 43}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 43}]},
                   {
                       "name":  "VANTOR academy",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 44}]},
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 44}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 44}]},
                   {
                       "name":  "Farizon Team",
-                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 45}]}
+                      "vrs":  0, "rankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 45}], "region": "europe", "regionRankHistory": [{"at": "2026-12-16T12:14:23.548Z", "rank": 45}]}
               ],
     "tournaments":  [
                         {
