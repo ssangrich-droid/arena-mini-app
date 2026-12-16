@@ -1,5 +1,6 @@
 window.ARENA_DATA = {
-    "updatedAt": "2026-12-16T14:19:53.876Z",
+    "updatedAt": "2026-12-16T15:55:23.800Z",
+    "hallOfFame":  [],
     "banner":  {
                    "image":  "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
                    "url":  "https://t.me/EPLcf",
