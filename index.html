@@ -401,6 +401,9 @@
   .team-hero-name .hero-badges { margin-left: auto; display: inline-flex; flex-direction: column; align-items: flex-end; gap: 4px; }
   .team-hero-name .hero-badges .player-badge { margin-left: 0; }
   .team-hero-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .team-hero-ranks { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 6px; }
+  .team-hero-rank { font-size: 12px; color: var(--muted); line-height: 1.35; }
+  .team-hero-rank b { font-family: ui-monospace, Consolas, monospace; font-weight: 800; color: var(--gold); font-size: 13px; }
   .trophy-row {
     display: flex; align-items: center; gap: 8px; padding: 7px; margin-bottom: 6px;
     border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
@@ -974,7 +977,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-56";
+  var BUILD = "2026-12-13-57";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1869,12 +1872,14 @@
     var homeList = ownRegion === "world" ? worldList : teamRanking(ownRegion);
     var homeIndex = homeList.indexOf(team);
     var homeRank = homeIndex >= 0 ? homeIndex + 1 : rank;
-    var rankingSummary = ownRegion === "world"
-      ? "место " + worldRank + " из " + worldList.length + " в World Rating"
-      : "место " + homeRank + " из " + homeList.length + " в " + ownRegionName + " · место " + worldRank + " из " + worldList.length + " в World Rating";
-    var heroRanking = ownRegion === "world"
-      ? "#" + worldRank + " в World Rating"
-      : "#" + homeRank + " в " + ownRegionName + " · #" + worldRank + " в World Rating";
+    var rankLines = ownRegion === "world"
+      ? ['<span class="team-hero-rank"><b>#' + worldRank + "</b> в World Rating</span>"]
+      : [
+          '<span class="team-hero-rank"><b>#' + homeRank + "</b> в " + esc(ownRegionName) + "</span>",
+          '<span class="team-hero-rank"><b>#' + worldRank + "</b> в World Rating</span>"
+        ];
+    rankLines.push('<span class="team-hero-rank">' + Number(team.vrs || 0) + " VRS</span>");
+    var heroRanks = rankLines.join("");
     var logo = team.avatar
       ? '<img class="team-logo" src="' + esc(team.avatar) + '" alt="">'
       : '<span class="team-logo placeholder">' + esc(initials(team.name)) + "</span>";
@@ -1954,9 +1959,8 @@
     box.innerHTML =
       '<div class="team-hero">' + logo +
         '<div><div class="team-hero-name"><span class="hero-name">' + esc(team.name) + ratingChip + '</span>' + (teamBadgeChips ? '<span class="hero-badges">' + teamBadgeChips + "</span>" : "") + "</div>" +
-        '<div class="team-hero-sub">' + esc(heroRanking) + " · " + Number(team.vrs || 0) + " VRS</div></div>" +
+        '<div class="team-hero-ranks">' + heroRanks + "</div></div>" +
       "</div>" +
-      '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · " + esc(rankingSummary) + "</p></section>" +
       vrsChartHtml(team, rank, list.length, chartField, regionName) +
       trophies +
       ratingsPanel;
