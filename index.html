@@ -1009,7 +1009,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.5l7.5 3.2v5.6c0 4.6-3.1 8.4-7.5 10.2-4.4-1.8-7.5-5.6-7.5-10.2V5.7L12 2.5z"/><path d="M12 8l1.25 2.55 2.8.4-2.03 1.98.48 2.8L12 14.4l-2.5 1.33.48-2.8L7.95 10.95l2.8-.4L12 8z" fill="#ffd166" stroke="none"/></svg>
       </div>
       <h1>Hall of Fame</h1>
-      <p>Зал славы EPL LEAGUE · победители турниров</p>
+      <p>Зал славы EPL LEAGUE · победители всех EPL MAJOR</p>
       <div class="hof-divider" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4L21 9.3l-4.8 4.2L17.7 20 12 16.5 6.3 20l1.5-6.5L3 9.3l6.4-.9L12 2z"/></svg></div>
     </div>
     <div class="hof-list" id="hofList"></div>
@@ -1111,7 +1111,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-64";
+  var BUILD = "2026-12-13-65";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
