@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-    "updatedAt":  "2026-12-16T12:14:23.548Z",
+    "updatedAt": "2026-12-16T12:39:13.677Z",
     "banner":  {
                    "image":  "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
                    "url":  "https://t.me/EPLcf",
@@ -331,14 +331,14 @@ window.ARENA_DATA = {
     "teams":  [
                   {
                       "name":  "Imperial esports",
-                      "vrs":  460,
+                      "vrs":  460, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 460}],
                       "trophies":  [
 
                                    ]
                   },
                   {
                       "name":  "TRL",
-                      "vrs":  360,
+                      "vrs":  360, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 360}],
                       "trophies":  [
                                        {
                                            "title":  "EPL FAST CUP",
@@ -385,77 +385,72 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "Toobisie",
-                      "vrs":  105
-                  },
+                      "vrs":  105, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 105}]},
                   {
                       "name":  "BUBAL",
-                      "vrs":  95
-                  },
+                      "vrs":  95, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 95}]},
                   {
                       "name":  "Team Spirit",
-                      "vrs":  95
-                  },
+                      "vrs":  95, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 95}]},
                   {
                       "name":  "NIP",
-                      "vrs":  90
-                  },
+                      "vrs":  90, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 90}]},
                   {
                       "name":  "Astralis",
-                      "vrs":  40
-                  },
+                      "vrs":  40, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 40}]},
                   {
                       "name":  "Wakatta",
-                      "vrs":  25,
+                      "vrs":  25, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 25}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "Resstine",
-                      "vrs":  20,
+                      "vrs":  20, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 20}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "FURIA",
-                      "vrs":  20,
+                      "vrs":  20, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 20}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "YTKRONIX",
-                      "vrs":  15,
+                      "vrs":  15, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 15}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "ClientMod",
-                      "vrs":  10,
+                      "vrs":  10, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 10}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "Nexus Team",
-                      "vrs":  10,
+                      "vrs":  10, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 10}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "VESUS Team",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "Vitality",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "VANTOR",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "RIP",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -7
                   },
                   {
                       "name":  "BIG",
-                      "vrs":  35,
+                      "vrs":  35, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 35}],
                       "trophies":  [
                                        {
                                            "title":  "EPL FIRST EVENT",
@@ -506,37 +501,37 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "Evolution",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "Nursery",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "Athleitc",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "FORZE",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "Falcons",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "Heroic",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -6
                   },
                   {
                       "name":  "NAVI",
-                      "vrs":  35,
+                      "vrs":  35, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 35}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -551,17 +546,17 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "Aliens",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -5
                   },
                   {
                       "name":  "E8",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -5
                   },
                   {
                       "name":  "GodLike",
-                      "vrs":  35,
+                      "vrs":  35, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 35}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -576,7 +571,7 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "AMKAL",
-                      "vrs":  35,
+                      "vrs":  35, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 35}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -591,17 +586,17 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "Lykons",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -3
                   },
                   {
                       "name":  "AVENGER",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -3
                   },
                   {
                       "name":  "HwN",
-                      "vrs":  35,
+                      "vrs":  35, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 35}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -616,7 +611,7 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "PEEK",
-                      "vrs":  35,
+                      "vrs":  35, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 35}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -631,17 +626,17 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "VILYFILY",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -1
                   },
                   {
                       "name":  "FOCUS",
-                      "vrs":  0,
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}],
                       "rankDelta":  -1
                   },
                   {
                       "name":  "TONUS",
-                      "vrs":  35,
+                      "vrs":  35, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 35}],
                       "avatar":  "",
                       "trophies":  [
 
@@ -656,40 +651,31 @@ window.ARENA_DATA = {
                   },
                   {
                       "name":  "E8 academy",
-                      "vrs":  0
-                  },
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}]},
                   {
                       "name":  "ELITE EMPIRE",
-                      "vrs":  0
-                  },
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}]},
                   {
                       "name":  "Forgotten",
-                      "vrs":  0
-                  },
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}]},
                   {
                       "name":  "FUT",
-                      "vrs":  0
-                  },
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}]},
                   {
                       "name":  "Enjoy",
-                      "vrs":  0
-                  },
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}]},
                   {
                       "name":  "gncd",
-                      "vrs":  0
-                  },
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}]},
                   {
                       "name":  "K27",
-                      "vrs":  0
-                  },
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}]},
                   {
                       "name":  "VANTOR academy",
-                      "vrs":  0
-                  },
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}]},
                   {
                       "name":  "Farizon Team",
-                      "vrs":  0
-                  }
+                      "vrs":  0, "vrsHistory": [{"at": "2026-12-16T12:14:23.548Z", "vrs": 0}]}
               ],
     "tournaments":  [
                         {
