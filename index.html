@@ -545,6 +545,14 @@
   .team-avatar { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
   .team-avatar.placeholder { display: grid; place-items: center; background: rgba(255, 209, 102, .12); color: var(--gold); font-size: 10px; font-weight: 800; }
   .team-name { flex: 1; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+  .team-region-tag {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 26px; padding: 2px 6px; border-radius: 6px;
+    font-family: ui-monospace, Consolas, monospace; font-size: 10px; font-weight: 800; letter-spacing: .06em;
+    border: 1px solid var(--line); color: var(--muted); background: rgba(140, 170, 220, .06);
+  }
+  .team-region-tag.team-region-eu { color: #6ee7ff; border-color: rgba(110, 231, 255, .45); background: rgba(110, 231, 255, .08); }
+  .team-region-tag.team-region-as { color: #ffd166; border-color: rgba(255, 209, 102, .5); background: rgba(255, 209, 102, .08); }
   .team-vrs { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
 
   .tournament-card {
@@ -993,7 +1001,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-61";
+  var BUILD = "2026-12-13-62";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1657,11 +1665,19 @@
           (delta > 0 ? "+" + delta : "-" + Math.abs(delta)) +
         "</span>";
       }
+      var regionTag = "";
+      if (teamRegion === "world") {
+        var teamRegionValue = normalizeTeamRegion(team.region);
+        var teamRegionShort = teamRegionValue === "asia" ? "AS" : "EU";
+        var teamRegionClass = teamRegionValue === "asia" ? " team-region-as" : " team-region-eu";
+        regionTag = '<span class="team-region-tag' + teamRegionClass + '" title="' + esc(teamRegionLabel(teamRegionValue)) + '">' + teamRegionShort + "</span>";
+      }
       parts.push('<button class="team-row" type="button" data-team="' + index + '">' +
         '<span class="team-rank">' + rank + "</span>" +
         deltaHtml +
         avatar +
         '<span class="team-name">' + esc(team.name) + "</span>" +
+        regionTag +
         '<span class="team-vrs">' + Number(team.vrs || 0) + " VRS</span>" +
       "</button>");
     });
