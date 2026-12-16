@@ -993,7 +993,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-60";
+  var BUILD = "2026-12-13-61";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3029,6 +3029,14 @@
     if (rankingAutoTimer) { clearInterval(rankingAutoTimer); rankingAutoTimer = null; }
   }
 
+  function scrollPageToTop() {
+    try { window.scrollTo(0, 0); } catch (error) { /* ignore */ }
+    var scroller = document.scrollingElement || document.documentElement;
+    if (scroller) { scroller.scrollTop = 0; }
+    if (document.documentElement) { document.documentElement.scrollTop = 0; }
+    if (document.body) { document.body.scrollTop = 0; }
+  }
+
   function switchTab(name) {
     currentTab = name;
     el("screenTeamRating").hidden = name !== "teamrating";
@@ -3046,6 +3054,7 @@
     if (name === "players") { renderPlayers(); }
     if (name === "player") { renderPlayer(); }
     if (name === "tournament") { renderTournament(); }
+    scrollPageToTop();
   }
 
   el("tabTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
