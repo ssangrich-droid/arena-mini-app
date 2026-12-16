@@ -501,6 +501,13 @@
   .player-gauge .gauge-score { font-size: 24px; font-weight: 900; line-height: 1; }
   .player-gauge .gauge-caption { display: block; margin-top: 1px; font-size: 8px; letter-spacing: .12em; color: var(--muted); }
   .team-rank { width: 34px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--gold); }
+  .rank-delta {
+    flex: none; min-width: 30px; text-align: center;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px; font-weight: 800; letter-spacing: .02em;
+  }
+  .rank-delta.rank-up { color: #4cd97b; }
+  .rank-delta.rank-down { color: #ff6b6b; }
   .team-avatar { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
   .team-avatar.placeholder { display: grid; place-items: center; background: rgba(255, 209, 102, .12); color: var(--gold); font-size: 10px; font-weight: 800; }
   .team-name { flex: 1; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
@@ -947,7 +954,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-50";
+  var BUILD = "2026-12-13-51";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1568,8 +1575,16 @@
       var avatar = team.avatar
         ? '<img class="team-avatar" src="' + esc(team.avatar) + '" alt="">'
         : '<span class="team-avatar placeholder">' + esc(initials(team.name)) + "</span>";
+      var delta = Math.round(Number(team.rankDelta || 0));
+      var deltaHtml = "";
+      if (isFinite(delta) && delta !== 0) {
+        deltaHtml = '<span class="rank-delta ' + (delta > 0 ? "rank-up" : "rank-down") + '">' +
+          (delta > 0 ? "+" + delta : "-" + Math.abs(delta)) +
+        "</span>";
+      }
       parts.push('<button class="team-row" type="button" data-team="' + index + '">' +
         '<span class="team-rank">' + rank + "</span>" +
+        deltaHtml +
         avatar +
         '<span class="team-name">' + esc(team.name) + "</span>" +
         '<span class="team-vrs">' + Number(team.vrs || 0) + " VRS</span>" +
