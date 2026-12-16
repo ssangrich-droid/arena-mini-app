@@ -421,6 +421,19 @@
   .trophy-roster { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 10px; color: var(--muted); text-align: right; max-width: 50%; overflow-wrap: anywhere; }
   .trophy-roster .roster-line { display: block; line-height: 1.35; }
 
+  .vrs-chart-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 2px; }
+  .vrs-chart-current { font-family: ui-monospace, Consolas, monospace; font-size: 28px; font-weight: 900; color: var(--gold); line-height: 1; }
+  .vrs-chart-unit { font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .vrs-chart-delta {
+    margin-left: auto; font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap;
+  }
+  .vrs-chart-delta.up { color: #4cd97b; border-color: rgba(76, 217, 123, .5); }
+  .vrs-chart-delta.down { color: #ff6b6b; border-color: rgba(255, 107, 107, .5); }
+  .vrs-chart-delta.flat { color: var(--muted); }
+  .vrs-chart { display: block; width: 100%; height: auto; margin-top: 8px; }
+  .vrs-chart-panel p { margin: 6px 0 0; }
+
   .team-rating-chip {
     display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 4px 10px;
     border-radius: 999px; border: 1px solid var(--line); vertical-align: middle;
@@ -956,7 +969,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-52";
+  var BUILD = "2026-12-13-53";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1651,6 +1664,159 @@
     return isFinite(value) ? value : NaN;
   }
 
+  function teamVrsHistory(team) {
+    var raw = Array.isArray(team && team.vrsHistory) ? team.vrsHistory : [];
+    var points = [];
+    raw.forEach(function (item) {
+      if (!item) { return; }
+      var value = Number(typeof item === "object" ? item.vrs : item);
+      if (!isFinite(value)) { return; }
+      points.push({
+        at: typeof item === "object" && item.at ? String(item.at) : "",
+        vrs: value
+      });
+    });
+    if (!points.length) {
+      points.push({ at: "", vrs: Number(team && team.vrs || 0) });
+    }
+    var allDated = points.length > 1 && points.every(function (point) {
+      return point.at && isFinite(Date.parse(point.at));
+    });
+    if (allDated) {
+      points = points.slice().sort(function (a, b) { return Date.parse(a.at) - Date.parse(b.at); });
+    }
+    return points;
+  }
+
+  function formatVrsShortDate(at) {
+    var date = new Date(at);
+    if (!at || isNaN(date.getTime())) { return ""; }
+    var months = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+    return date.getDate() + " " + months[date.getMonth()];
+  }
+
+  function formatVrsFullDate(at) {
+    var date = new Date(at);
+    if (!at || isNaN(date.getTime())) { return ""; }
+    var months = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+    var hh = String(date.getHours());
+    var mm = String(date.getMinutes());
+    if (hh.length < 2) { hh = "0" + hh; }
+    if (mm.length < 2) { mm = "0" + mm; }
+    return date.getDate() + " " + months[date.getMonth()] + " " + date.getFullYear() + ", " + hh + ":" + mm;
+  }
+
+  function formatVrsValue(value) {
+    var rounded = Math.round(Number(value) * 100) / 100;
+    if (!isFinite(rounded)) { return "0"; }
+    return String(rounded);
+  }
+
+  function vrsChartHtml(team) {
+    var points = teamVrsHistory(team);
+    var W = 320, H = 150, padL = 40, padR = 16, padT = 14, padB = 26;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var values = points.map(function (point) { return point.vrs; });
+    var dataMin = Math.min.apply(null, values);
+    var dataMax = Math.max.apply(null, values);
+    var minV = dataMin;
+    var maxV = dataMax;
+    if (dataMax - dataMin <= 0) {
+      var pad = Math.max(1, Math.abs(dataMax) * 0.1);
+      minV = dataMin - pad;
+      maxV = dataMax + pad;
+    } else {
+      var extra = (dataMax - dataMin) * 0.14;
+      minV = dataMin - extra;
+      maxV = dataMax + extra;
+    }
+    var span = maxV - minV || 1;
+    function xAt(index) {
+      if (points.length === 1) { return padL + plotW / 2; }
+      return padL + (plotW * index) / (points.length - 1);
+    }
+    function yAt(value) { return padT + plotH - ((value - minV) / span) * plotH; }
+    var coords = points.map(function (point, index) {
+      return { x: xAt(index), y: yAt(point.vrs), at: point.at, vrs: point.vrs };
+    });
+    var baseY = padT + plotH;
+    var grid = [0, 0.5, 1].map(function (ratio) {
+      var y = padT + plotH * ratio;
+      return '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (padL + plotW) + '" y2="' + y.toFixed(1) + '" stroke="rgba(140,170,220,.14)" stroke-width="1"/>';
+    }).join("");
+    var linePath = coords.map(function (point, index) {
+      return (index ? "L" : "M") + point.x.toFixed(1) + " " + point.y.toFixed(1);
+    }).join(" ");
+    var areaPath = coords.length > 1
+      ? linePath + " L" + coords[coords.length - 1].x.toFixed(1) + " " + baseY.toFixed(1) + " L" + coords[0].x.toFixed(1) + " " + baseY.toFixed(1) + " Z"
+      : "";
+    var area = coords.length > 1
+      ? '<path d="' + areaPath + '" fill="url(#vrsAreaFill)"/>'
+      : "";
+    var line = coords.length > 1
+      ? '<path d="' + linePath + '" fill="none" stroke="#ffd166" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
+      : '<line x1="' + (padL + plotW / 2 - 26) + '" y1="' + coords[0].y.toFixed(1) + '" x2="' + (padL + plotW / 2 + 26) + '" y2="' + coords[0].y.toFixed(1) + '" stroke="#ffd166" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>';
+    var dots = coords.map(function (point, index) {
+      var isLast = index === coords.length - 1;
+      var title = formatVrsFullDate(point.at);
+      var label = (title ? title + ": " : "") + formatVrsValue(point.vrs) + " VRS";
+      return (isLast ? '<circle cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="8" fill="rgba(255,209,102,.18)"/>' : "") +
+        '<circle cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="' + (isLast ? 4.4 : 3) + '" fill="' + (isLast ? "#ffd166" : "#0b1424") + '" stroke="#ffd166" stroke-width="' + (isLast ? 1.5 : 1.6) + '"><title>' + esc(label) + "</title></circle>";
+    }).join("");
+    var yLabels =
+      '<text x="' + (padL - 8) + '" y="' + (padT + 4) + '" text-anchor="end" font-size="10" font-weight="700" fill="' + (dataMax === dataMin ? "#8b9bb4" : "#8b9bb4") + '">' + esc(formatVrsValue(dataMax)) + "</text>" +
+      '<text x="' + (padL - 8) + '" y="' + (baseY) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8b9bb4">' + esc(formatVrsValue(dataMin)) + "</text>";
+    var xLabels = "";
+    if (coords.length > 1) {
+      var firstDate = formatVrsShortDate(coords[0].at);
+      var lastDate = formatVrsShortDate(coords[coords.length - 1].at);
+      if (firstDate) {
+        xLabels += '<text x="' + padL + '" y="' + (H - 6) + '" text-anchor="start" font-size="10" font-weight="700" fill="#8b9bb4">' + esc(firstDate) + "</text>";
+      }
+      if (lastDate) {
+        xLabels += '<text x="' + (padL + plotW) + '" y="' + (H - 6) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8b9bb4">' + esc(lastDate) + "</text>";
+      }
+    }
+    var svg = '<svg class="vrs-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="График динамики рейтинга VRS команды ' + esc(team.name || "") + '">' +
+      "<defs>" +
+        '<linearGradient id="vrsAreaFill" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#ffd166" stop-opacity=".34"/>' +
+          '<stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>' +
+        "</linearGradient>" +
+      "</defs>" +
+      grid +
+      area +
+      line +
+      dots +
+      yLabels +
+      xLabels +
+    "</svg>";
+    var current = Number(team.vrs || 0);
+    var delta = values.length > 1 ? values[values.length - 1] - values[0] : 0;
+    var deltaRounded = Math.round(delta * 100) / 100;
+    var deltaClass = deltaRounded > 0 ? "up" : (deltaRounded < 0 ? "down" : "flat");
+    var deltaText = deltaRounded > 0
+      ? "+" + formatVrsValue(deltaRounded)
+      : (deltaRounded < 0 ? "-" + formatVrsValue(Math.abs(deltaRounded)) : "0");
+    var deltaChip = values.length > 1
+      ? '<span class="vrs-chart-delta ' + deltaClass + '">' + deltaText + " VRS за период</span>"
+      : "";
+    var hint = points.length > 1
+      ? '<p class="hint">Изменений: ' + (points.length - 1) + ". График обновляется после изменения VRS команды в редакторе.</p>"
+      : '<p class="hint">Пока одно значение VRS. Измените рейтинг команды в редакторе — график начнёт строиться.</p>';
+    return '<section class="panel vrs-chart-panel">' +
+      "<h2>Динамика рейтинга</h2>" +
+      '<div class="vrs-chart-head">' +
+        '<span class="vrs-chart-current">' + esc(formatVrsValue(current)) + "</span>" +
+        '<span class="vrs-chart-unit">VRS</span>' +
+        deltaChip +
+      "</div>" +
+      svg +
+      hint +
+    "</section>";
+  }
+
   function renderTeam() {
     var box = el("teamContent");
     if (!box) { return; }
@@ -1740,6 +1906,7 @@
         '<div class="team-hero-sub">#' + rank + " в рейтинге · " + Number(team.vrs || 0) + " VRS</div></div>" +
       "</div>" +
       '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + "</p></section>" +
+      vrsChartHtml(team) +
       trophies +
       ratingsPanel;
   }
