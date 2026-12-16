@@ -404,16 +404,21 @@
   .team-hero-ranks { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 6px; }
   .team-hero-rank { font-size: 12px; color: var(--muted); line-height: 1.35; }
   .team-hero-rank b { font-family: ui-monospace, Consolas, monospace; font-weight: 800; color: var(--gold); font-size: 13px; }
-  .team-hero .team-gauge-panel {
-    flex: 0 0 auto; margin: 0 0 0 auto; padding: 6px 8px;
-    display: flex; align-items: center; justify-content: center;
+  .team-hero .team-gauge {
+    flex: 0 0 auto; margin: 0 0 0 auto; width: 124px;
   }
-  .team-hero .team-gauge-panel::before { left: 8px; right: 8px; }
-  .team-hero .team-gauge-panel .player-gauge { width: 112px; }
+  .team-hero .team-gauge .player-gauge { width: 100%; }
+  .team-hero .team-gauge .gauge-center { top: 22px; gap: 0; }
+  .team-hero .team-gauge .gauge-label { font-size: 8px; }
+  .team-hero .team-gauge .gauge-score { font-size: 17px; }
+  .team-hero .team-gauge .gauge-caption { font-size: 7px; }
   @media (max-width: 460px) {
     .team-hero { gap: 10px; }
-    .team-hero .team-gauge-panel { padding: 4px 6px; }
-    .team-hero .team-gauge-panel .player-gauge { width: 92px; }
+    .team-hero .team-gauge { width: 94px; }
+    .team-hero .team-gauge .gauge-center { top: 17px; }
+    .team-hero .team-gauge .gauge-label { font-size: 7px; }
+    .team-hero .team-gauge .gauge-score { font-size: 14px; }
+    .team-hero .team-gauge .gauge-caption { font-size: 6px; }
   }
   .trophy-row {
     display: flex; align-items: center; gap: 8px; padding: 7px; margin-bottom: 6px;
@@ -988,7 +993,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-59";
+  var BUILD = "2026-12-13-60";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1920,7 +1925,7 @@
       : null;
     var gaugePanel = average === null
       ? ""
-      : '<section class="panel player-gauge-panel team-gauge-panel">' + playerGaugeHtml(average, "TEAM RATING") + "</section>";
+      : '<div class="team-gauge">' + playerGaugeHtml(average, "TEAM RATING") + "</div>";
     var teamBadges = Array.isArray(team.badges) ? team.badges.filter(function (badge) {
       return badge && String(badge.label || "").trim();
     }) : [];
