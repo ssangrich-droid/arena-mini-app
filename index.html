@@ -851,9 +851,9 @@
       <p>Команды лиги по очкам VRS — у кого больше, тот выше.</p>
     </div>
     <div class="filters" id="teamRegionFilters">
+      <button class="filter-chip" type="button" data-team-region="world" aria-pressed="true">World Rating</button>
       <button class="filter-chip" type="button" data-team-region="europe" aria-pressed="false">Europe</button>
       <button class="filter-chip" type="button" data-team-region="asia" aria-pressed="false">Asia</button>
-      <button class="filter-chip" type="button" data-team-region="world" aria-pressed="true">World Rating</button>
     </div>
     <div id="teamRatingList"></div>
   </section>
@@ -974,7 +974,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-55";
+  var BUILD = "2026-12-13-56";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1748,7 +1748,7 @@
     return date.getDate() + " " + months[date.getMonth()] + " " + date.getFullYear() + ", " + hh + ":" + mm;
   }
 
-  function vrsChartHtml(team, rank, total, field) {
+  function vrsChartHtml(team, rank, total, field, scopeLabel) {
     var points = teamRankHistory(team, rank, field);
     var W = 320, H = 150, padL = 40, padR = 16, padT = 14, padB = 26;
     var plotW = W - padL - padR;
@@ -1844,7 +1844,7 @@
       "<h2>Динамика рейтинга</h2>" +
       '<div class="vrs-chart-head">' +
         '<span class="vrs-chart-current">#' + current + "</span>" +
-        '<span class="vrs-chart-unit">место' + (total ? " из " + total : "") + "</span>" +
+        '<span class="vrs-chart-unit">место' + (total ? " из " + total : "") + (scopeLabel ? " · " + esc(scopeLabel) : "") + "</span>" +
         deltaChip +
       "</div>" +
       svg +
@@ -1861,6 +1861,20 @@
     var rank = currentTeamIndex + 1;
     var regionName = teamRegionLabel(teamRegion);
     var chartField = teamRegion === "world" ? "rankHistory" : "regionRankHistory";
+    var ownRegion = normalizeTeamRegion(team.region);
+    var ownRegionName = teamRegionLabel(ownRegion);
+    var worldList = teamRanking("world");
+    var worldIndex = worldList.indexOf(team);
+    var worldRank = worldIndex >= 0 ? worldIndex + 1 : rank;
+    var homeList = ownRegion === "world" ? worldList : teamRanking(ownRegion);
+    var homeIndex = homeList.indexOf(team);
+    var homeRank = homeIndex >= 0 ? homeIndex + 1 : rank;
+    var rankingSummary = ownRegion === "world"
+      ? "место " + worldRank + " из " + worldList.length + " в World Rating"
+      : "место " + homeRank + " из " + homeList.length + " в " + ownRegionName + " · место " + worldRank + " из " + worldList.length + " в World Rating";
+    var heroRanking = ownRegion === "world"
+      ? "#" + worldRank + " в World Rating"
+      : "#" + homeRank + " в " + ownRegionName + " · #" + worldRank + " в World Rating";
     var logo = team.avatar
       ? '<img class="team-logo" src="' + esc(team.avatar) + '" alt="">'
       : '<span class="team-logo placeholder">' + esc(initials(team.name)) + "</span>";
@@ -1940,10 +1954,10 @@
     box.innerHTML =
       '<div class="team-hero">' + logo +
         '<div><div class="team-hero-name"><span class="hero-name">' + esc(team.name) + ratingChip + '</span>' + (teamBadgeChips ? '<span class="hero-badges">' + teamBadgeChips + "</span>" : "") + "</div>" +
-        '<div class="team-hero-sub">#' + rank + " в рейтинге " + esc(regionName) + " · " + Number(team.vrs || 0) + " VRS</div></div>" +
+        '<div class="team-hero-sub">' + esc(heroRanking) + " · " + Number(team.vrs || 0) + " VRS</div></div>" +
       "</div>" +
-      '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · место " + rank + " из " + list.length + " (" + esc(regionName) + ")</p></section>" +
-      vrsChartHtml(team, rank, list.length, chartField) +
+      '<section class="panel"><h2>Рейтинг VRS</h2><p><b>' + Number(team.vrs || 0) + "</b> очков · " + esc(rankingSummary) + "</p></section>" +
+      vrsChartHtml(team, rank, list.length, chartField, regionName) +
       trophies +
       ratingsPanel;
   }
