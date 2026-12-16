@@ -853,6 +853,100 @@
   .cases-grid .case-card.has-image .case-media { aspect-ratio: 4 / 3; display: grid; place-items: center; }
   .cases-grid .case-card.has-image .case-cover { width: 100%; height: 100%; object-fit: contain; }
   .cases-grid .case-info { margin-top: auto; }
+
+  /* ===== Hall of Fame ===== */
+  .tabbar { grid-template-columns: repeat(4, 1fr); }
+  .tab { line-height: 1.15; text-align: center; }
+  #screenHallOfFame {
+    position: relative;
+    margin: -6px -4px 0;
+    padding: 18px 14px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 209, 102, .4);
+    background:
+      radial-gradient(520px 260px at 50% -10%, rgba(255, 209, 102, .20), transparent 65%),
+      radial-gradient(420px 260px at 100% 100%, rgba(255, 166, 43, .10), transparent 70%),
+      linear-gradient(180deg, #171106 0%, #0a0804 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 226, 150, .1), 0 18px 46px rgba(0, 0, 0, .55);
+    overflow: hidden;
+  }
+  #screenHallOfFame::before {
+    content: "";
+    position: absolute; inset: 7px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 209, 102, .22);
+    pointer-events: none;
+  }
+  #screenHallOfFame::after {
+    content: "";
+    position: absolute; left: 10%; right: 10%; top: -70px; height: 150px;
+    background: radial-gradient(closest-side, rgba(255, 226, 150, .25), transparent 75%);
+    pointer-events: none;
+  }
+  .hof-hero { position: relative; z-index: 1; text-align: center; padding: 8px 6px 12px; }
+  .hof-crest { display: flex; justify-content: center; margin-bottom: 6px; }
+  .hof-crest svg { width: 46px; height: 46px; filter: drop-shadow(0 0 12px rgba(255, 209, 102, .5)); }
+  .hof-hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px; line-height: 1.05; letter-spacing: .06em; text-transform: uppercase;
+    background: linear-gradient(180deg, #fff7dd 0%, #ffe08a 38%, #d9a12b 68%, #fff0bf 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 4px 24px rgba(255, 209, 102, .22);
+  }
+  .hof-hero p { margin: 8px auto 0; max-width: 46ch; color: #e5c987; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .hof-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px auto 2px; max-width: 320px; }
+  .hof-divider::before, .hof-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 209, 102, .7)); }
+  .hof-divider::after { background: linear-gradient(90deg, rgba(255, 209, 102, .7), transparent); }
+  .hof-divider svg { width: 16px; height: 16px; color: var(--gold); }
+  .hof-list { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+  .hof-plaque {
+    position: relative;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 209, 102, .55);
+    background:
+      radial-gradient(280px 140px at 0% 0%, rgba(255, 226, 150, .16), transparent 70%),
+      linear-gradient(160deg, #2a1f0b 0%, #1a1307 42%, #0e0a04 100%);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 240, 190, .28), inset 0 0 0 1px rgba(255, 209, 102, .14);
+  }
+  .hof-plaque::before {
+    content: ""; position: absolute; inset: 5px; border-radius: 11px;
+    border: 1px solid rgba(255, 209, 102, .22); pointer-events: none;
+  }
+  .hof-plaque-main { position: relative; display: flex; align-items: center; gap: 14px; }
+  .hof-shield {
+    position: relative; flex: 0 0 auto; width: 92px; height: 104px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 14px 14px 24px 24px;
+    background: radial-gradient(circle at 50% 28%, rgba(255, 226, 150, .3), rgba(60, 42, 10, .85) 72%);
+    border: 1px solid rgba(255, 209, 102, .7);
+    box-shadow: 0 0 22px rgba(255, 209, 102, .22), inset 0 0 18px rgba(255, 209, 102, .16);
+  }
+  .hof-shield img { max-width: 82%; max-height: 88%; object-fit: contain; display: block; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .55)); }
+  .hof-shield.placeholder { font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-weight: 700; color: #ffe6a3; text-shadow: 0 2px 12px rgba(255, 209, 102, .5); }
+  .hof-plaque-body { flex: 1; min-width: 0; }
+  .hof-tournament {
+    margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.15;
+    letter-spacing: .04em; text-transform: uppercase; color: #ffe6a3; overflow-wrap: anywhere;
+  }
+  .hof-team {
+    display: inline-flex; align-items: center; margin-top: 6px; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid rgba(255, 209, 102, .6); background: rgba(255, 209, 102, .1);
+    color: #ffe6a3; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; overflow-wrap: anywhere;
+  }
+  .hof-roster { margin-top: 10px; }
+  .hof-roster-title { display: block; font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #b9924a; margin-bottom: 5px; }
+  .hof-roster-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+  .hof-roster-list li { padding: 3px 9px; border-radius: 8px; border: 1px solid rgba(255, 209, 102, .32); background: rgba(255, 209, 102, .07); color: #f2d792; font-size: 12px; font-weight: 600; }
+  .hof-roster-list li.hof-roster-empty { border-style: dashed; color: #8f7a4a; font-weight: 500; }
+  .hof-empty { padding: 26px 16px; text-align: center; border: 1px dashed rgba(255, 209, 102, .4); border-radius: 14px; color: #d9be83; background: rgba(255, 209, 102, .04); }
+  .hof-empty strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 18px; color: #ffe6a3; margin-bottom: 4px; }
+  @media (max-width: 420px) {
+    .hof-plaque-main { gap: 10px; }
+    .hof-shield { width: 76px; height: 88px; }
+    .hof-tournament { font-size: 15px; }
+    .hof-hero h1 { font-size: 25px; }
+  }
 </style>
 </head>
 <body>
@@ -909,6 +1003,18 @@
     <div id="tournamentContent"></div>
   </section>
 
+  <section class="screen" id="screenHallOfFame" role="tabpanel" aria-labelledby="tabHallOfFame" hidden>
+    <div class="hof-hero">
+      <div class="hof-crest" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.5l7.5 3.2v5.6c0 4.6-3.1 8.4-7.5 10.2-4.4-1.8-7.5-5.6-7.5-10.2V5.7L12 2.5z"/><path d="M12 8l1.25 2.55 2.8.4-2.03 1.98.48 2.8L12 14.4l-2.5 1.33.48-2.8L7.95 10.95l2.8-.4L12 8z" fill="#ffd166" stroke="none"/></svg>
+      </div>
+      <h1>Hall of Fame</h1>
+      <p>Зал славы EPL LEAGUE · победители турниров</p>
+      <div class="hof-divider" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4L21 9.3l-4.8 4.2L17.7 20 12 16.5 6.3 20l1.5-6.5L3 9.3l6.4-.9L12 2z"/></svg></div>
+    </div>
+    <div class="hof-list" id="hofList"></div>
+  </section>
+
   <section class="screen" id="screenPlayers" role="tabpanel" aria-labelledby="tabPlayers" hidden>
     <div class="hero">
       <h1>Игроки</h1>
@@ -930,6 +1036,10 @@
   <button class="tab" type="button" id="tabTournaments" role="tab" aria-selected="false" aria-controls="screenTournaments">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     Турниры
+  </button>
+  <button class="tab" type="button" id="tabHallOfFame" role="tab" aria-selected="false" aria-controls="screenHallOfFame">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.2-2.8 7.6-7 9-4.2-1.4-7-4.8-7-9V6l7-3z"/><path d="M12 8l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4L12 8z"/></svg>
+    Hall of Fame
   </button>
   <button class="tab" type="button" id="tabPlayers" role="tab" aria-selected="false" aria-controls="screenPlayers">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
@@ -1001,7 +1111,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-62";
+  var BUILD = "2026-12-13-63";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3028,9 +3138,46 @@
     });
   }
 
+  function renderHallOfFame() {
+    var box = el("hofList");
+    if (!box) { return; }
+    var items = data && Array.isArray(data.hallOfFame) ? data.hallOfFame : [];
+    if (!items.length) {
+      box.innerHTML = '<div class="hof-empty"><strong>Зал славы пока пуст</strong>Плашки победителей турниров появятся здесь после добавления в редакторе.</div>';
+      return;
+    }
+    box.innerHTML = items.map(function (item) {
+      if (!item) { return ""; }
+      var shield = item.shield ? String(item.shield) : "";
+      var shieldHtml = shield
+        ? '<span class="hof-shield"><img src="' + esc(shield) + '" alt="Щит турнира ' + esc(item.tournament || "") + '"></span>'
+        : '<span class="hof-shield placeholder">' + esc(initials(item.tournament || item.team || "HOF")) + "</span>";
+      var rosterRaw = Array.isArray(item.roster)
+        ? item.roster
+        : (typeof item.roster === "string" ? item.roster.split(/[\n,;]+/) : []);
+      var roster = rosterRaw.map(function (name) { return String(name || "").trim(); }).filter(Boolean);
+      var rosterHtml = roster.length
+        ? roster.map(function (name) { return "<li>" + esc(name) + "</li>"; }).join("")
+        : '<li class="hof-roster-empty">Состав не указан</li>';
+      return '<article class="hof-plaque">' +
+        '<div class="hof-plaque-main">' + shieldHtml +
+          '<div class="hof-plaque-body">' +
+            '<h2 class="hof-tournament">' + esc(item.tournament || "Турнир") + "</h2>" +
+            (item.team ? '<span class="hof-team">' + esc(item.team) + "</span>" : "") +
+            '<div class="hof-roster">' +
+              '<span class="hof-roster-title">Состав победителей</span>' +
+              '<ul class="hof-roster-list">' + rosterHtml + "</ul>" +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+      "</article>";
+    }).join("");
+  }
+
   function renderAll() {
     renderTournaments();
     renderTeamRating();
+    renderHallOfFame();
     renderPlayers();
   }
 
@@ -3059,14 +3206,17 @@
     el("screenTeam").hidden = name !== "team";
     el("screenTournaments").hidden = name !== "tournaments";
     el("screenTournament").hidden = name !== "tournament";
+    el("screenHallOfFame").hidden = name !== "halloffame";
     el("screenPlayers").hidden = name !== "players";
     el("screenPlayer").hidden = name !== "player";
     el("tabTeamRating").setAttribute("aria-selected", (name === "teamrating" || name === "team") ? "true" : "false");
     el("tabTournaments").setAttribute("aria-selected", (name === "tournaments" || name === "tournament") ? "true" : "false");
+    el("tabHallOfFame").setAttribute("aria-selected", name === "halloffame" ? "true" : "false");
     el("tabPlayers").setAttribute("aria-selected", (name === "players" || name === "player") ? "true" : "false");
     if (name === "tournaments") { renderTournaments(); }
     if (name === "teamrating") { renderTeamRating(); }
     if (name === "team") { renderTeam(); }
+    if (name === "halloffame") { renderHallOfFame(); }
     if (name === "players") { renderPlayers(); }
     if (name === "player") { renderPlayer(); }
     if (name === "tournament") { renderTournament(); }
@@ -3075,6 +3225,7 @@
 
   el("tabTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
   el("tabTournaments").addEventListener("click", function () { switchTab("tournaments"); });
+  el("tabHallOfFame").addEventListener("click", function () { switchTab("halloffame"); });
   el("tabPlayers").addEventListener("click", function () { switchTab("players"); });
 
   el("btnBackToTournaments").addEventListener("click", function () { switchTab("tournaments"); });
