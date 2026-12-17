@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-17T21:40:11.519Z",
+  "updatedAt": "2026-12-17T21:51:56.809Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -455,7 +455,13 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 5
         }
-      ]
+      ],
+      "avatar": "",
+      "jersey": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797544316812q5gf.png",
+      "roster": [],
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     },
     {
       "name": "NIP",
