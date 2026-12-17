@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-17T14:47:14.830Z",
+  "updatedAt": "2026-12-17T21:12:12.280Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -718,7 +718,14 @@ window.ARENA_DATA = {
         }
       ],
       "avatar": "",
-      "badges": []
+      "badges": [],
+      "roster": [
+        "pl1797184854028",
+        "pl1797184810924",
+        "pl1797184725733",
+        "pl1797184888477",
+        "pl1797541849352"
+      ]
     },
     {
       "name": "Evolution",
@@ -1648,6 +1655,15 @@ window.ARENA_DATA = {
           "rating": 1.12
         }
       ],
+      "badges": []
+    },
+    {
+      "id": "pl1797541849352",
+      "name": "Phys1c666",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
       "badges": []
     }
   ],
