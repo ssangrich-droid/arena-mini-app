@@ -588,6 +588,36 @@
     color: #ffe6a3; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
   }
   .pl-photo-role { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .player-hero {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 4px 0 14px; margin-bottom: 4px;
+  }
+  .player-hero-left {
+    flex: 1 1 48%; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .player-hero-mannequin {
+    display: flex; align-items: flex-end; justify-content: center;
+    width: 100%; height: clamp(170px, 42vw, 230px); overflow: visible;
+  }
+  .player-hero-mannequin .pl-photo-mannequin {
+    height: 100%; max-height: 100%; max-width: 100%; margin-bottom: 0;
+  }
+  .player-hero-name {
+    margin-top: 6px; font-size: 18px; font-weight: 900; letter-spacing: .04em;
+    text-transform: uppercase; color: #fff; overflow-wrap: anywhere;
+  }
+  .player-hero-role { margin-top: 2px; font-size: 10px; color: var(--muted); }
+  .player-hero-badges {
+    margin-top: 4px; font-size: 10px; font-weight: 700; color: #ffe6a3;
+    letter-spacing: .02em; overflow-wrap: anywhere;
+  }
+  .player-hero-right {
+    flex: 1 1 48%; min-width: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: none; border: 0; padding: 0;
+  }
+  .player-hero-right .player-gauge { width: min(150px, 100%); margin: 0; }
 
   .player-gauge { position: relative; width: 150px; max-width: 100%; margin: 0 auto; text-align: center; }
   .player-gauge svg { display: block; width: 100%; height: auto; }
@@ -1177,7 +1207,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-75";
+  var BUILD = "2026-12-13-76";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2370,14 +2400,19 @@
     var badges = Array.isArray(player.badges) ? player.badges.filter(function (badge) {
       return badge && String(badge.label || "").trim();
     }) : [];
-    var badgeChips = badges.map(function (badge) {
+    var badgeText = badges.map(function (badge) {
       var count = Math.max(1, Math.round(Number(badge.count) || 1));
-      return '<span class="player-badge">' + count + "x " + esc(String(badge.label).trim()) + "</span>";
-    }).join("");
-    var gaugePanel = average === null ? "" : '<section class="panel player-gauge-panel">' + playerGaugeHtml(average) + "</section>";
-    var photoCard = '<section class="pl-photo-card" aria-label="Фото игрока">' +
-      '<div class="pl-photo-stage">' + photoHtml + '<div class="pl-photo-shade"></div></div>' +
-      '<div class="pl-photo-caption"><span class="pl-photo-name">' + esc(player.name) + '</span><span class="pl-photo-role">Игрок лиги</span>' + (badgeChips ? '<span class="pl-photo-name-badge">' + badgeChips + "</span>" : "") + "</div>" +
+      return count + "x " + String(badge.label).trim();
+    }).join(" · ");
+    var gaugeHtml = average === null ? "" : playerGaugeHtml(average);
+    var playerHero = '<section class="player-hero" aria-label="Профиль игрока">' +
+      '<div class="player-hero-left">' +
+        '<div class="player-hero-mannequin">' + photoHtml + "</div>" +
+        '<div class="player-hero-name">' + esc(player.name) + "</div>" +
+        '<div class="player-hero-role">Игрок лиги</div>' +
+        (badgeText ? '<div class="player-hero-badges">' + esc(badgeText) + "</div>" : "") +
+      "</div>" +
+      (gaugeHtml ? '<div class="player-hero-right">' + gaugeHtml + "</div>" : "") +
     "</section>";
     var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
       (ratings.length
@@ -2390,7 +2425,7 @@
           }).join("")
         : '<p class="hint">Пока нет оценок за турниры.</p>') +
       "</section>";
-    box.innerHTML = photoCard + gaugePanel + trophies + ratingsPanel;
+    box.innerHTML = playerHero + trophies + ratingsPanel;
   }
 
   function tournamentStatusLabel(status) {
