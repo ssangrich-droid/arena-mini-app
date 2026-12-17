@@ -1177,7 +1177,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-74";
+  var BUILD = "2026-12-13-75";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2299,6 +2299,8 @@
     var torsoPath = "M46 72c-10 3-20 9-24 19-4 10-4 25-1 42 3 18 7 41 10 65h58c3-24 7-47 10-65 3-17 3-32-1-42-4-10-14-16-24-19z";
     var armLPath = "M37 77C25 80 15 91 12 107c-3 18-2 42 2 65 1 9 3 18 6 26h16c-3-12-6-30-8-48-2-20-1-38 5-54 1-5 3-12 6-16z";
     var armRPath = "M83 77c12 3 22 14 25 30 3 18 2 42-2 65-1 9-3 18-6 26H84c3-12 6-30 8-48 2-20 1-38-5-54-1-5-3-12-6-16z";
+    var sleeveLPath = "M37 77C25 80 15 91 12 107C11 115 10 123 10 132H28C27 123 27 113 29 104C31 95 34 85 38 80Z";
+    var sleeveRPath = "M83 77C95 80 105 91 108 107C109 115 110 123 110 132H92C93 123 93 113 91 104C89 95 86 85 82 80Z";
     return '<span class="pl-photo-mannequin" aria-hidden="true">' +
       '<svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">' +
       '<defs>' +
@@ -2309,15 +2311,15 @@
         '<linearGradient id="' + uid + 'armR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#99a8bc"/><stop offset="1" stop-color="#687a92"/></linearGradient>' +
         '<linearGradient id="' + uid + 'rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset=".7" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
         '<linearGradient id="' + uid + 'jerseyShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101f" stop-opacity=".04"/><stop offset=".6" stop-color="#07101f" stop-opacity=".08"/><stop offset="1" stop-color="#07101f" stop-opacity=".42"/></linearGradient>' +
-        '<clipPath id="' + uid + 'body"><path d="' + torsoPath + '"/><path d="' + armLPath + '"/><path d="' + armRPath + '"/></clipPath>' +
+        '<clipPath id="' + uid + 'jersey"><path d="' + torsoPath + '"/><path d="' + sleeveLPath + '"/><path d="' + sleeveRPath + '"/></clipPath>' +
       '</defs>' +
       '<ellipse cx="60" cy="196" rx="36" ry="4" fill="#000" opacity=".22"/>' +
       '<path d="' + armLPath + '" fill="url(#' + uid + 'armL)" stroke="#5a6d85" stroke-opacity=".28" stroke-width="1"/>' +
       '<path d="' + armRPath + '" fill="url(#' + uid + 'armR)" stroke="#42556e" stroke-opacity=".3" stroke-width="1"/>' +
       '<path d="' + torsoPath + '" fill="url(#' + uid + 'body)" stroke="#5a6d85" stroke-opacity=".24" stroke-width="1"/>' +
       (jersey
-        ? '<image href="' + esc(jersey) + '" x="-20" y="26" width="160" height="184" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + uid + 'body)"/>' +
-          '<g clip-path="url(#' + uid + 'body)"><rect x="4" y="58" width="112" height="142" fill="url(#' + uid + 'jerseyShade)"/></g>'
+        ? '<image href="' + esc(jersey) + '" x="-30" y="40" width="180" height="198" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + uid + 'jersey)"/>' +
+          '<g clip-path="url(#' + uid + 'jersey)"><rect x="4" y="58" width="112" height="142" fill="url(#' + uid + 'jerseyShade)"/></g>'
         : '') +
       '<path d="M31 91c6-9 15-15 25-17-9 5-17 13-21 25-2 7-3 15-3 24-2-12-2-23-1-32z" fill="url(#' + uid + 'rim)" opacity=".75"/>' +
       '<path d="M60 86c-6 10-8 24-6 40 1 8 3 18 6 30 3-12 5-22 6-30 2-16 0-30-6-40z" fill="#6f8199" opacity=".28"/>' +
