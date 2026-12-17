@@ -608,8 +608,15 @@
     text-transform: uppercase; color: #fff; overflow-wrap: anywhere;
   }
   .player-hero-badges {
-    margin-top: 0; font-size: 10px; font-weight: 700; color: #ffe6a3;
-    letter-spacing: .02em; overflow-wrap: anywhere; text-align: center;
+    margin-top: 0; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  }
+  .player-hero-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    max-width: 100%; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid rgba(255, 209, 102, .68);
+    background: rgba(255, 209, 102, .06);
+    color: #ffe6a3; font-size: 10px; font-weight: 800; line-height: 1.2;
+    letter-spacing: .04em; text-align: center; white-space: nowrap;
   }
   .player-hero-right {
     flex: 1 1 48%; min-width: 0;
@@ -1206,7 +1213,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-77";
+  var BUILD = "2026-12-13-78";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2398,15 +2405,15 @@
     var badges = Array.isArray(player.badges) ? player.badges.filter(function (badge) {
       return badge && String(badge.label || "").trim();
     }) : [];
-    var badgeText = badges.map(function (badge) {
+    var badgeHtml = badges.map(function (badge) {
       var count = Math.max(1, Math.round(Number(badge.count) || 1));
-      return count + "x " + String(badge.label).trim();
-    }).join(" · ");
+      return '<span class="player-hero-badge">' + esc(count + "x " + String(badge.label).trim()) + "</span>";
+    }).join("");
     var gaugeHtml = average === null ? "" : playerGaugeHtml(average);
     var heroRight = "";
-    if (gaugeHtml || badgeText) {
+    if (gaugeHtml || badgeHtml) {
       heroRight = '<div class="player-hero-right">' + gaugeHtml +
-        (badgeText ? '<div class="player-hero-badges">' + esc(badgeText) + "</div>" : "") +
+        (badgeHtml ? '<div class="player-hero-badges">' + badgeHtml + "</div>" : "") +
       "</div>";
     }
     var playerHero = '<section class="player-hero" aria-label="Профиль игрока">' +
