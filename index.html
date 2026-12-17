@@ -1177,7 +1177,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-71";
+  var BUILD = "2026-12-13-72";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2083,6 +2083,23 @@
     return result;
   }
 
+  function teamJerseyForPlayer(player) {
+    if (!player) { return ""; }
+    var id = String(player.id || "");
+    var name = String(player.name || "");
+    for (var i = 0; i < teams.length; i++) {
+      var team = teams[i];
+      if (!team || !team.jersey) { continue; }
+      var roster = Array.isArray(team.roster) ? team.roster : [];
+      for (var j = 0; j < roster.length; j++) {
+        var item = roster[j];
+        var key = item && typeof item === "object" ? String(item.playerId || item.id || item.name || "") : String(item || "");
+        if ((id && key === id) || (name && key === name)) { return String(team.jersey); }
+      }
+    }
+    return "";
+  }
+
   function teamRosterPanelHtml(team) {
     var roster = teamRosterPlayers(team);
     if (!roster.length) { return ""; }
@@ -2093,7 +2110,7 @@
           ? ""
           : '<span class="team-rating-chip team-roster-rating' + ratingClass(overall) + '"><span class="team-roster-rating-label">RATING</span><b>' + overall.toFixed(2) + "</b></span>";
         return '<button class="team-roster-card" type="button" data-team-player="' + esc(String(player.id || player.name || "")) + '">' +
-          '<span class="team-roster-photo">' + mannequinHtml().replace("pl-photo-mannequin", "pl-roster-mannequin") + "</span>" +
+          '<span class="team-roster-photo">' + mannequinHtml(team.jersey).replace("pl-photo-mannequin", "pl-roster-mannequin") + "</span>" +
           '<span class="team-roster-name">' + esc(player.name || "Игрок") + "</span>" +
           '<span class="team-roster-sub">Игрок лиги</span>' +
           ratingHtml +
@@ -2240,7 +2257,7 @@
     var list = playerRanking();
     box.innerHTML = list.length
       ? list.map(function (player, index) {
-          var avatar = '<span class="team-avatar placeholder">' + mannequinHtml().replace('pl-photo-mannequin', 'pl-list-mannequin') + "</span>";
+          var avatar = '<span class="team-avatar placeholder">' + mannequinHtml(teamJerseyForPlayer(player)).replace('pl-photo-mannequin', 'pl-list-mannequin') + "</span>";
           var overall = playerOverallRating(player);
           var chip = overall === null
             ? ""
@@ -2276,8 +2293,10 @@
   }
 
   var mannequinSeq = 0;
-  function mannequinHtml() {
+  function mannequinHtml(jerseyUrl) {
     var uid = "mq" + (++mannequinSeq) + "_";
+    var jersey = jerseyUrl ? String(jerseyUrl).trim() : "";
+    var torsoPath = "M46 72c-10 3-20 9-24 19-4 10-4 25-1 42 3 18 7 41 10 65h58c3-24 7-47 10-65 3-17 3-32-1-42-4-10-14-16-24-19z";
     return '<span class="pl-photo-mannequin" aria-hidden="true">' +
       '<svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">' +
       '<defs>' +
@@ -2287,9 +2306,15 @@
         '<linearGradient id="' + uid + 'armL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8eef4"/><stop offset="1" stop-color="#9fadc0"/></linearGradient>' +
         '<linearGradient id="' + uid + 'armR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#99a8bc"/><stop offset="1" stop-color="#687a92"/></linearGradient>' +
         '<linearGradient id="' + uid + 'rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset=".7" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'jerseyShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101f" stop-opacity="0"/><stop offset="1" stop-color="#07101f" stop-opacity=".38"/></linearGradient>' +
+        '<clipPath id="' + uid + 'torso"><path d="' + torsoPath + '"/></clipPath>' +
       '</defs>' +
       '<ellipse cx="60" cy="196" rx="36" ry="4" fill="#000" opacity=".22"/>' +
-      '<path d="M46 72c-10 3-20 9-24 19-4 10-4 25-1 42 3 18 7 41 10 65h58c3-24 7-47 10-65 3-17 3-32-1-42-4-10-14-16-24-19z" fill="url(#' + uid + 'body)"/>' +
+      '<path d="' + torsoPath + '" fill="url(#' + uid + 'body)"/>' +
+      (jersey
+        ? '<image href="' + esc(jersey) + '" x="12" y="64" width="96" height="138" preserveAspectRatio="xMidYMid meet" clip-path="url(#' + uid + 'torso)"/>' +
+          '<path d="' + torsoPath + '" fill="url(#' + uid + 'jerseyShade)"/>'
+        : '') +
       '<path d="M31 91c6-9 15-15 25-17-9 5-17 13-21 25-2 7-3 15-3 24-2-12-2-23-1-32z" fill="url(#' + uid + 'rim)" opacity=".75"/>' +
       '<path d="M60 86c-6 10-8 24-6 40 1 8 3 18 6 30 3-12 5-22 6-30 2-16 0-30-6-40z" fill="#6f8199" opacity=".28"/>' +
       '<path d="M39 79C28 84 20 99 18 116c-2 13 1 25 8 31 6 5 18 4 31 1l18-4c6-1 9-5 8-10-1-5-5-7-11-6l-17 4c-9 2-18 2-22-1-2-3-2-10 0-18 3-11 8-22 13-30z" fill="url(#' + uid + 'armL)" stroke="#5a6d85" stroke-opacity=".22" stroke-width="1"/>' +
@@ -2311,7 +2336,7 @@
     var list = playerRanking();
     var player = list[currentPlayerIndex];
     if (!player) { switchTab("players"); return; }
-    var photoHtml = mannequinHtml();
+    var photoHtml = mannequinHtml(teamJerseyForPlayer(player));
     var trophies = Array.isArray(player.trophies) && player.trophies.length
       ? '<section class="panel"><h2>Трофеи</h2>' + player.trophies.map(function (trophy) {
           var item = trophy && typeof trophy === "object" ? trophy : { title: String(trophy) };
