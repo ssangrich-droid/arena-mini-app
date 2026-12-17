@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-17T21:53:24.423Z",
+  "updatedAt": "2026-12-17T22:12:44.595Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -734,7 +734,7 @@ window.ARENA_DATA = {
         "pl1797184888477",
         "pl1797541849352"
       ],
-      "jersey": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t179754361152257nw.png"
+      "jersey": ""
     },
     {
       "name": "Evolution",
