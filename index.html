@@ -1177,7 +1177,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-73";
+  var BUILD = "2026-12-13-74";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2316,7 +2316,7 @@
       '<path d="' + armRPath + '" fill="url(#' + uid + 'armR)" stroke="#42556e" stroke-opacity=".3" stroke-width="1"/>' +
       '<path d="' + torsoPath + '" fill="url(#' + uid + 'body)" stroke="#5a6d85" stroke-opacity=".24" stroke-width="1"/>' +
       (jersey
-        ? '<image href="' + esc(jersey) + '" x="6" y="60" width="108" height="138" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + uid + 'body)"/>' +
+        ? '<image href="' + esc(jersey) + '" x="-20" y="26" width="160" height="184" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + uid + 'body)"/>' +
           '<g clip-path="url(#' + uid + 'body)"><rect x="4" y="58" width="112" height="142" fill="url(#' + uid + 'jerseyShade)"/></g>'
         : '') +
       '<path d="M31 91c6-9 15-15 25-17-9 5-17 13-21 25-2 7-3 15-3 24-2-12-2-23-1-32z" fill="url(#' + uid + 'rim)" opacity=".75"/>' +
