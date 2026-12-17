@@ -551,20 +551,21 @@
   }
   .pl-photo-mannequin { display: block; height: 96%; max-height: 96%; width: auto; max-width: 92%; margin-bottom: 10px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); }
   .pl-photo-mannequin svg { display: block; width: 100%; height: 100%; }
-  .team-roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+  .team-roster-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .team-roster-card {
-    display: flex; flex-direction: column; align-items: center; gap: 6px;
-    padding: 10px 8px 12px; border-radius: 14px; border: 1px solid rgba(110, 231, 255, .22);
+    display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0;
+    padding: 6px 4px 8px; border-radius: 12px; border: 1px solid rgba(110, 231, 255, .22);
     background: linear-gradient(165deg, rgba(22, 40, 63, .72), rgba(8, 15, 28, .9));
     color: #fff; font-family: inherit; text-align: center; cursor: pointer;
     transition: border-color .15s ease, transform .15s ease;
   }
   .team-roster-card:hover { border-color: rgba(255, 209, 102, .55); transform: translateY(-1px); }
-  .team-roster-photo { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 110px; overflow: hidden; }
+  .team-roster-photo { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: clamp(70px, 18vw, 104px); overflow: hidden; }
   .pl-roster-mannequin { display: block; height: 96%; max-width: 100%; }
   .pl-roster-mannequin svg { display: block; width: 100%; height: 100%; }
-  .team-roster-name { font-size: 14px; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; overflow-wrap: anywhere; }
-  .team-roster-sub { font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .team-roster-name { font-size: 10px; line-height: 1.15; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .team-roster-sub { font-size: 7px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .team-roster-card .team-rating-chip { margin-left: 0; padding: 2px 5px; font-size: 7px; letter-spacing: .02em; gap: 0; max-width: 100%; }
   .pl-photo-shade {
     position: absolute; left: 0; right: 0; bottom: 0; height: 88px; pointer-events: none;
     background: linear-gradient(180deg, transparent, rgba(6, 10, 18, .92) 72%);
@@ -1169,7 +1170,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-68";
+  var BUILD = "2026-12-13-69";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2200,8 +2201,8 @@
         '<div class="team-hero-ranks">' + heroRanks + "</div></div>" +
         gaugePanel +
       "</div>" +
-      vrsChartHtml(team, rank, list.length, chartField, regionName) +
       rosterPanel +
+      vrsChartHtml(team, rank, list.length, chartField, regionName) +
       trophies +
       ratingsPanel;
   }
