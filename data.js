@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-17T21:51:56.809Z",
+  "updatedAt": "2026-12-17T21:53:24.423Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -458,7 +458,9 @@ window.ARENA_DATA = {
       ],
       "avatar": "",
       "jersey": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797544316812q5gf.png",
-      "roster": [],
+      "roster": [
+        "pl1797180014092"
+      ],
       "trophies": [],
       "ratings": [],
       "badges": []
