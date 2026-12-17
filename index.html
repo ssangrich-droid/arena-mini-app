@@ -607,14 +607,13 @@
     margin-top: 6px; font-size: 18px; font-weight: 900; letter-spacing: .04em;
     text-transform: uppercase; color: #fff; overflow-wrap: anywhere;
   }
-  .player-hero-role { margin-top: 2px; font-size: 10px; color: var(--muted); }
   .player-hero-badges {
-    margin-top: 4px; font-size: 10px; font-weight: 700; color: #ffe6a3;
-    letter-spacing: .02em; overflow-wrap: anywhere;
+    margin-top: 0; font-size: 10px; font-weight: 700; color: #ffe6a3;
+    letter-spacing: .02em; overflow-wrap: anywhere; text-align: center;
   }
   .player-hero-right {
     flex: 1 1 48%; min-width: 0;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     background: none; border: 0; padding: 0;
   }
   .player-hero-right .player-gauge { width: min(150px, 100%); margin: 0; }
@@ -1207,7 +1206,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-76";
+  var BUILD = "2026-12-13-77";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2142,7 +2141,6 @@
         return '<button class="team-roster-card" type="button" data-team-player="' + esc(String(player.id || player.name || "")) + '">' +
           '<span class="team-roster-photo">' + mannequinHtml(team.jersey).replace("pl-photo-mannequin", "pl-roster-mannequin") + "</span>" +
           '<span class="team-roster-name">' + esc(player.name || "Игрок") + "</span>" +
-          '<span class="team-roster-sub">Игрок лиги</span>' +
           ratingHtml +
         "</button>";
       }).join("") + "</div></section>";
@@ -2405,14 +2403,18 @@
       return count + "x " + String(badge.label).trim();
     }).join(" · ");
     var gaugeHtml = average === null ? "" : playerGaugeHtml(average);
+    var heroRight = "";
+    if (gaugeHtml || badgeText) {
+      heroRight = '<div class="player-hero-right">' + gaugeHtml +
+        (badgeText ? '<div class="player-hero-badges">' + esc(badgeText) + "</div>" : "") +
+      "</div>";
+    }
     var playerHero = '<section class="player-hero" aria-label="Профиль игрока">' +
       '<div class="player-hero-left">' +
         '<div class="player-hero-mannequin">' + photoHtml + "</div>" +
         '<div class="player-hero-name">' + esc(player.name) + "</div>" +
-        '<div class="player-hero-role">Игрок лиги</div>' +
-        (badgeText ? '<div class="player-hero-badges">' + esc(badgeText) + "</div>" : "") +
       "</div>" +
-      (gaugeHtml ? '<div class="player-hero-right">' + gaugeHtml + "</div>" : "") +
+      heroRight +
     "</section>";
     var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
       (ratings.length
