@@ -549,13 +549,8 @@
     object-fit: contain; object-position: bottom center;
     filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .55));
   }
-  .pl-photo-placeholder {
-    width: 132px; height: 132px; margin-bottom: 14px; border-radius: 50%;
-    display: grid; place-items: center; font-size: 46px; font-weight: 900; letter-spacing: .04em;
-    color: #ffe6a3; background: rgba(8, 15, 28, .55);
-    border: 2px solid rgba(255, 209, 102, .55);
-    box-shadow: inset 0 0 26px rgba(255, 209, 102, .16);
-  }
+  .pl-photo-mannequin { display: block; height: 96%; max-height: 96%; width: auto; max-width: 92%; margin-bottom: 10px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); }
+  .pl-photo-mannequin svg { display: block; width: 100%; height: 100%; }
   .pl-photo-shade {
     position: absolute; left: 0; right: 0; bottom: 0; height: 88px; pointer-events: none;
     background: linear-gradient(180deg, transparent, rgba(6, 10, 18, .92) 72%);
@@ -571,13 +566,6 @@
     color: #ffe6a3; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
   }
   .pl-photo-role { font-size: 11px; color: var(--muted); white-space: nowrap; }
-  .pl-photo-stats { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 12px 12px; position: relative; z-index: 2; }
-  .pl-photo-stat {
-    display: flex; flex-direction: column; gap: 2px; min-width: 86px; padding: 7px 10px;
-    border-radius: 10px; border: 1px solid rgba(140, 170, 220, .18); background: rgba(6, 12, 22, .55);
-  }
-  .pl-photo-stat b { font-family: ui-monospace, Consolas, monospace; font-size: 15px; font-weight: 900; color: #ffe6a3; }
-  .pl-photo-stat span { font-size: 8px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 
   .player-gauge { position: relative; width: 150px; max-width: 100%; margin: 0 auto; text-align: center; }
   .player-gauge svg { display: block; width: 100%; height: auto; }
@@ -598,6 +586,8 @@
   .rank-delta.rank-down { color: #ff6b6b; }
   .team-avatar { width: 30px; height: 30px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
   .team-avatar.placeholder { display: grid; place-items: center; background: rgba(255, 209, 102, .12); color: var(--gold); font-size: 10px; font-weight: 800; }
+  .team-avatar.placeholder .pl-list-mannequin { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; overflow: hidden; }
+  .team-avatar.placeholder .pl-list-mannequin svg { width: 100%; height: 100%; }
   .team-name { flex: 1; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
   .team-region-tag {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
@@ -1165,7 +1155,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-66";
+  var BUILD = "2026-12-13-67";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2188,9 +2178,7 @@
     var list = playerRanking();
     box.innerHTML = list.length
       ? list.map(function (player, index) {
-          var avatar = player.avatar
-            ? '<img class="team-avatar" src="' + esc(player.avatar) + '" alt="">'
-            : '<span class="team-avatar placeholder">' + esc(initials(player.name)) + "</span>";
+          var avatar = '<span class="team-avatar placeholder">' + mannequinHtml().replace('pl-photo-mannequin', 'pl-list-mannequin') + "</span>";
           var overall = playerOverallRating(player);
           var chip = overall === null
             ? ""
@@ -2213,19 +2201,36 @@
     switchTab("player");
   }
 
+  function mannequinHtml() {
+    return '<span class="pl-photo-mannequin" aria-hidden="true">' +
+      '<svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs>' +
+      '<linearGradient id="mqBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4f6e"/><stop offset="1" stop-color="#1a283d"/></linearGradient>' +
+      '<linearGradient id="mqLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc4ee" stop-opacity=".55"/><stop offset="1" stop-color="#9fc4ee" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="60" cy="186" rx="46" ry="9" fill="#000" opacity=".38"/>' +
+      '<rect x="53" y="170" width="14" height="16" rx="4" fill="#22324a"/>' +
+      '<path d="M8 176c0-14 14-24 44-24s44 10 44 24c0 7-4 10-10 10H18c-6 0-10-3-10-10z" fill="url(#mqBody)"/>' +
+      '<path d="M22 176c0-8 12-14 36-14s36 6 36 14z" fill="#2c405d"/>' +
+      '<path d="M30 108l30 24 30-24 8 10-38 30-38-30z" fill="#2b3e58"/>' +
+      '<path d="M35 60c-4 16-6 34-6 50 0 8 12 16 30 16s30-8 30-16c0-16-2-34-6-50z" fill="url(#mqBody)"/>' +
+      '<path d="M40 64l-16 10-8 34 6 6 16-30z" fill="#33496a"/>' +
+      '<path d="M80 64l16 10 8 34-6 6-16-30z" fill="#1f2f46"/>' +
+      '<ellipse cx="60" cy="38" rx="21" ry="25" fill="#2f4565"/>' +
+      '<path d="M44 30c4-12 12-18 18-18s14 4 16 12c-10-4-24-2-34 6z" fill="url(#mqLight)"/>' +
+      '<path d="M39 32c-2 10 0 18 4 22-5-2-7-12-4-22z" fill="#3a5274"/>' +
+      '<path d="M81 32c2 10 0 18-4 22 5-2 7-12 4-22z" fill="#22324a"/>' +
+      '<path d="M42 52c10 10 26 10 36 0-6 12-30 12-36 0z" fill="#1f2f46"/>' +
+      '</svg></span>';
+  }
+
   function renderPlayer() {
     var box = el("playerContent");
     if (!box) { return; }
     var list = playerRanking();
     var player = list[currentPlayerIndex];
     if (!player) { switchTab("players"); return; }
-    var photo = player.photo ? String(player.photo) : "";
-    var avatar = player.avatar ? String(player.avatar) : "";
-    var photoSrc = photo || avatar;
-    var photoAlt = "Фото игрока " + String(player.name || "");
-    var photoHtml = photoSrc
-      ? '<img class="pl-photo-img" src="' + esc(photoSrc) + '" alt="' + esc(photoAlt) + '">'
-      : '<span class="pl-photo-placeholder">' + esc(initials(player.name)) + "</span>";
+    var photoHtml = mannequinHtml();
     var trophies = Array.isArray(player.trophies) && player.trophies.length
       ? '<section class="panel"><h2>Трофеи</h2>' + player.trophies.map(function (trophy) {
           var item = trophy && typeof trophy === "object" ? trophy : { title: String(trophy) };
@@ -2260,15 +2265,9 @@
       return '<span class="player-badge">' + count + "x " + esc(String(badge.label).trim()) + "</span>";
     }).join("");
     var gaugePanel = average === null ? "" : '<section class="panel player-gauge-panel">' + playerGaugeHtml(average) + "</section>";
-    var trophiesCount = Array.isArray(player.trophies) ? player.trophies.filter(Boolean).length : 0;
-    var statCards = [];
-    if (average !== null) { statCards.push('<span class="pl-photo-stat"><b>' + average.toFixed(2) + '</b><span>EPL RATING</span></span>'); }
-    statCards.push('<span class="pl-photo-stat"><b>' + ratings.length + '</b><span>Турниров</span></span>');
-    statCards.push('<span class="pl-photo-stat"><b>' + trophiesCount + '</b><span>Трофеев</span></span>');
     var photoCard = '<section class="pl-photo-card" aria-label="Фото игрока">' +
       '<div class="pl-photo-stage">' + photoHtml + '<div class="pl-photo-shade"></div></div>' +
       '<div class="pl-photo-caption"><span class="pl-photo-name">' + esc(player.name) + '</span><span class="pl-photo-role">Игрок лиги</span>' + (badgeChips ? '<span class="pl-photo-name-badge">' + badgeChips + "</span>" : "") + "</div>" +
-      '<div class="pl-photo-stats">' + statCards.join("") + "</div>" +
     "</section>";
     var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
       (ratings.length
