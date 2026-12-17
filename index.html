@@ -551,6 +551,20 @@
   }
   .pl-photo-mannequin { display: block; height: 96%; max-height: 96%; width: auto; max-width: 92%; margin-bottom: 10px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); }
   .pl-photo-mannequin svg { display: block; width: 100%; height: 100%; }
+  .team-roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+  .team-roster-card {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 10px 8px 12px; border-radius: 14px; border: 1px solid rgba(110, 231, 255, .22);
+    background: linear-gradient(165deg, rgba(22, 40, 63, .72), rgba(8, 15, 28, .9));
+    color: #fff; font-family: inherit; text-align: center; cursor: pointer;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .team-roster-card:hover { border-color: rgba(255, 209, 102, .55); transform: translateY(-1px); }
+  .team-roster-photo { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 110px; overflow: hidden; }
+  .pl-roster-mannequin { display: block; height: 96%; max-width: 100%; }
+  .pl-roster-mannequin svg { display: block; width: 100%; height: 100%; }
+  .team-roster-name { font-size: 14px; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .team-roster-sub { font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .pl-photo-shade {
     position: absolute; left: 0; right: 0; bottom: 0; height: 88px; pointer-events: none;
     background: linear-gradient(180deg, transparent, rgba(6, 10, 18, .92) 72%);
@@ -1155,7 +1169,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-67";
+  var BUILD = "2026-12-13-68";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2041,6 +2055,44 @@
     "</section>";
   }
 
+  function teamRosterPlayers(team) {
+    var raw = team && Array.isArray(team.roster) ? team.roster : [];
+    var result = [];
+    raw.forEach(function (item) {
+      var key = "";
+      if (item && typeof item === "object") { key = String(item.playerId || item.id || item.name || ""); }
+      else if (typeof item === "string") { key = item; }
+      key = key.trim();
+      if (!key) { return; }
+      var found = null;
+      for (var i = 0; i < players.length; i++) {
+        var player = players[i];
+        if (!player) { continue; }
+        if (String(player.id || "") === key || String(player.name || "") === key) { found = player; break; }
+      }
+      if (found && result.indexOf(found) === -1) { result.push(found); }
+    });
+    return result;
+  }
+
+  function teamRosterPanelHtml(team) {
+    var roster = teamRosterPlayers(team);
+    if (!roster.length) { return ""; }
+    return '<section class="panel team-roster-panel"><h2>Состав команды</h2>' +
+      '<div class="team-roster-grid">' + roster.map(function (player) {
+        var overall = playerOverallRating(player);
+        var ratingHtml = overall === null
+          ? ""
+          : '<span class="team-rating-chip' + ratingClass(overall) + '">RATING ' + overall.toFixed(2) + "</span>";
+        return '<button class="team-roster-card" type="button" data-team-player="' + esc(String(player.id || player.name || "")) + '">' +
+          '<span class="team-roster-photo">' + mannequinHtml().replace("pl-photo-mannequin", "pl-roster-mannequin") + "</span>" +
+          '<span class="team-roster-name">' + esc(player.name || "Игрок") + "</span>" +
+          '<span class="team-roster-sub">Игрок лиги</span>' +
+          ratingHtml +
+        "</button>";
+      }).join("") + "</div></section>";
+  }
+
   function renderTeam() {
     var box = el("teamContent");
     if (!box) { return; }
@@ -2141,6 +2193,7 @@
           }).join("")
         : '<p class="hint">Пока нет оценок за турниры.</p>') +
       "</section>";
+    var rosterPanel = teamRosterPanelHtml(team);
     box.innerHTML =
       '<div class="team-hero">' + logo +
         '<div><div class="team-hero-name"><span class="hero-name">' + esc(team.name) + '</span>' + (teamBadgeChips ? '<span class="hero-badges">' + teamBadgeChips + "</span>" : "") + "</div>" +
@@ -2148,6 +2201,7 @@
         gaugePanel +
       "</div>" +
       vrsChartHtml(team, rank, list.length, chartField, regionName) +
+      rosterPanel +
       trophies +
       ratingsPanel;
   }
@@ -2199,6 +2253,18 @@
     currentPlayerIndex = index;
     renderPlayer();
     switchTab("player");
+  }
+
+  function openPlayerById(id) {
+    var key = String(id || "");
+    if (!key) { return; }
+    var list = playerRanking();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && (String(list[i].id || "") === key || String(list[i].name || "") === key)) {
+        openPlayer(i);
+        return;
+      }
+    }
   }
 
   function mannequinHtml() {
@@ -3315,6 +3381,11 @@
   });
 
   el("teamContent").addEventListener("click", function (event) {
+    var playerCard = event.target.closest("[data-team-player]");
+    if (playerCard) {
+      openPlayerById(playerCard.getAttribute("data-team-player"));
+      return;
+    }
     var toggle = event.target.closest("[data-rating-toggle]");
     if (!toggle) { return; }
     var item = toggle.closest(".rating-item");
