@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-16T17:57:52.269Z",
+  "updatedAt": "2026-12-17T14:47:14.830Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -506,8 +506,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 15
         }
-      ],
-      "rankDelta": -7
+      ]
     },
     {
       "name": "Resstine",
@@ -524,8 +523,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 16
         }
-      ],
-      "rankDelta": -7
+      ]
     },
     {
       "name": "FURIA",
@@ -542,8 +540,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 17
         }
-      ],
-      "rankDelta": -7
+      ]
     },
     {
       "name": "YTKRONIX",
@@ -560,8 +557,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 18
         }
-      ],
-      "rankDelta": -7
+      ]
     },
     {
       "name": "ClientMod",
@@ -578,8 +574,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 19
         }
-      ],
-      "rankDelta": -7
+      ]
     },
     {
       "name": "Nexus Team",
@@ -596,8 +591,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 20
         }
-      ],
-      "rankDelta": -7
+      ]
     },
     {
       "name": "VESUS Team",
@@ -614,8 +608,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 21
         }
-      ],
-      "rankDelta": -7
+      ]
     },
     {
       "name": "Vitality",
@@ -632,8 +625,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 22
         }
-      ],
-      "rankDelta": -7
+      ]
     },
     {
       "name": "VANTOR",
@@ -650,8 +642,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 23
         }
-      ],
-      "rankDelta": -7
+      ]
     },
     {
       "name": "RIP",
@@ -668,8 +659,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 24
         }
-      ],
-      "rankDelta": -7
+      ]
     },
     {
       "name": "BIG",
@@ -728,8 +718,7 @@ window.ARENA_DATA = {
         }
       ],
       "avatar": "",
-      "badges": [],
-      "rankDelta": 10
+      "badges": []
     },
     {
       "name": "Evolution",
@@ -746,8 +735,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 25
         }
-      ],
-      "rankDelta": -6
+      ]
     },
     {
       "name": "Nursery",
@@ -764,8 +752,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 26
         }
-      ],
-      "rankDelta": -6
+      ]
     },
     {
       "name": "Athleitc",
@@ -782,8 +769,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 27
         }
-      ],
-      "rankDelta": -6
+      ]
     },
     {
       "name": "FORZE",
@@ -800,8 +786,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 28
         }
-      ],
-      "rankDelta": -6
+      ]
     },
     {
       "name": "Falcons",
@@ -818,8 +803,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 29
         }
-      ],
-      "rankDelta": -6
+      ]
     },
     {
       "name": "Heroic",
@@ -836,8 +820,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 30
         }
-      ],
-      "rankDelta": -6
+      ]
     },
     {
       "name": "NAVI",
@@ -858,8 +841,7 @@ window.ARENA_DATA = {
       "avatar": "",
       "trophies": [],
       "ratings": [],
-      "badges": [],
-      "rankDelta": 16
+      "badges": []
     },
     {
       "name": "Aliens",
@@ -876,8 +858,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 31
         }
-      ],
-      "rankDelta": -5
+      ]
     },
     {
       "name": "E8",
@@ -894,8 +875,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 32
         }
-      ],
-      "rankDelta": -5
+      ]
     },
     {
       "name": "GodLike",
@@ -916,8 +896,7 @@ window.ARENA_DATA = {
       "avatar": "",
       "trophies": [],
       "ratings": [],
-      "badges": [],
-      "rankDelta": 18
+      "badges": []
     },
     {
       "name": "AMKAL",
@@ -938,8 +917,7 @@ window.ARENA_DATA = {
       "avatar": "",
       "trophies": [],
       "ratings": [],
-      "badges": [],
-      "rankDelta": 18
+      "badges": []
     },
     {
       "name": "Lykons",
@@ -956,8 +934,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 33
         }
-      ],
-      "rankDelta": -3
+      ]
     },
     {
       "name": "AVENGER",
@@ -974,8 +951,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 34
         }
-      ],
-      "rankDelta": -3
+      ]
     },
     {
       "name": "HwN",
@@ -996,8 +972,7 @@ window.ARENA_DATA = {
       "avatar": "",
       "trophies": [],
       "ratings": [],
-      "badges": [],
-      "rankDelta": 20
+      "badges": []
     },
     {
       "name": "PEEK",
@@ -1018,8 +993,7 @@ window.ARENA_DATA = {
       "avatar": "",
       "trophies": [],
       "ratings": [],
-      "badges": [],
-      "rankDelta": 20
+      "badges": []
     },
     {
       "name": "VILYFILY",
@@ -1036,8 +1010,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 35
         }
-      ],
-      "rankDelta": -1
+      ]
     },
     {
       "name": "FOCUS",
@@ -1054,8 +1027,7 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 36
         }
-      ],
-      "rankDelta": -1
+      ]
     },
     {
       "name": "TONUS",
@@ -1076,8 +1048,7 @@ window.ARENA_DATA = {
       "avatar": "",
       "trophies": [],
       "ratings": [],
-      "badges": [],
-      "rankDelta": 22
+      "badges": []
     },
     {
       "name": "E8 academy",
@@ -1229,6 +1200,27 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 45
+        }
+      ]
+    },
+    {
+      "name": "Bug Hunters",
+      "vrs": 0,
+      "region": "europe",
+      "avatar": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": [],
+      "rankHistory": [
+        {
+          "at": "2026-12-17T14:46:13.517Z",
+          "rank": 46
+        }
+      ],
+      "regionRankHistory": [
+        {
+          "at": "2026-12-17T14:46:13.517Z",
+          "rank": 46
         }
       ]
     }
