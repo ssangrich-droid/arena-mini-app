@@ -408,6 +408,33 @@
     color: var(--text); text-align: left; cursor: pointer; font: inherit;
   }
   .team-row:hover { border-color: rgba(255, 209, 102, .5); }
+  .team-rating-item { margin-bottom: 6px; border-radius: 10px; }
+  .team-rating-item .team-row { margin-bottom: 0; border-radius: 10px; }
+  .team-rating-item.open .team-row { border-radius: 10px 10px 0 0; border-color: rgba(110, 231, 255, .35); }
+  .team-rating-item .team-name { cursor: pointer; }
+  .team-rating-item .team-name::after { content: " ▾"; font-size: 9px; color: var(--muted); }
+  .team-rating-item.open .team-name::after { content: " ▴"; color: var(--gold); }
+  .team-roster-slide {
+    max-height: 0; opacity: 0; overflow: hidden;
+    transition: max-height .28s ease, opacity .2s ease;
+    border: 1px solid transparent; border-top: 0; border-radius: 0 0 10px 10px;
+    background: linear-gradient(180deg, #0a1424, #081120);
+  }
+  .team-rating-item.open .team-roster-slide { max-height: 420px; opacity: 1; border-color: var(--line); }
+  .team-roster-slide-inner { padding: 10px; }
+  .team-slide-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px; font-size: 10px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .team-slide-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .team-slide-empty { padding: 14px 8px; text-align: center; color: var(--muted); font-size: 12px; }
+  .team-slide-actions {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(140, 170, 220, .14);
+  }
+  .team-slide-link { border: 0; background: none; color: var(--accent); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; padding: 2px 0; }
+  .team-slide-link:hover { color: var(--gold); }
   .team-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
   .team-hero > div { flex: 1; min-width: 0; }
   .team-logo { width: 76px; height: 76px; flex: none; border-radius: 18px; object-fit: cover; border: 1px solid rgba(255, 209, 102, .45); background: #0f1b2d; }
@@ -1235,7 +1262,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-80";
+  var BUILD = "2026-12-13-81";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1298,6 +1325,10 @@
       rankWorldSuffix: " в World Rating",
       rosterTitle: "Состав команды",
       rosterPlayerFallback: "Игрок",
+      rosterEmpty: "Состав не указан",
+      rosterPlayersWord: "игроков",
+      teamProfileLink: "Профиль команды →",
+      hideRoster: "Скрыть состав",
       trophiesTitle: "Трофеи",
       trophyFallback: "Трофей",
       tournamentRatingTitle: "TOURNAMENT RATING",
@@ -1386,6 +1417,10 @@
       rankWorldSuffix: " 世界排名",
       rosterTitle: "战队阵容",
       rosterPlayerFallback: "选手",
+      rosterEmpty: "未填写阵容",
+      rosterPlayersWord: "名选手",
+      teamProfileLink: "战队资料 →",
+      hideRoster: "收起阵容",
       trophiesTitle: "奖杯",
       trophyFallback: "奖杯",
       tournamentRatingTitle: "赛事评分",
@@ -1496,6 +1531,7 @@
   var currentTournamentId = null;
   var teamRegion = "world";
   var currentTeamIndex = null;
+  var expandedTeamIndex = null;
   var currentPlayerIndex = null;
   var spinning = false;
 
@@ -2149,16 +2185,52 @@
         var teamRegionClass = teamRegionValue === "asia" ? " team-region-as" : " team-region-eu";
         regionTag = '<span class="team-region-tag' + teamRegionClass + '" title="' + esc(teamRegionLabel(teamRegionValue)) + '">' + teamRegionShort + "</span>";
       }
-      parts.push('<button class="team-row" type="button" data-team="' + index + '">' +
-        '<span class="team-rank">' + rank + "</span>" +
-        deltaHtml +
-        avatar +
-        '<span class="team-name">' + esc(team.name) + "</span>" +
-        regionTag +
-        '<span class="team-vrs">' + Number(team.vrs || 0) + " VRS</span>" +
-      "</button>");
+      var roster = teamRosterPlayers(team);
+      var rosterRows = roster.length
+        ? '<div class="team-slide-grid">' + roster.map(function (player) { return teamRosterCardHtml(player, team); }).join("") + "</div>"
+        : '<div class="team-slide-empty">' + esc(tt("rosterEmpty")) + "</div>";
+      var slideHtml = '<div class="team-roster-slide">' +
+        '<div class="team-roster-slide-inner">' +
+          '<div class="team-slide-head"><span>' + esc(tt("rosterTitle")) + '</span><span>' + roster.length + ' ' + esc(tt("rosterPlayersWord")) + '</span></div>' +
+          rosterRows +
+          '<div class="team-slide-actions">' +
+            '<button class="team-slide-link" type="button" data-team-open="' + index + '">' + esc(tt("teamProfileLink")) + '</button>' +
+            '<button class="team-slide-link" type="button" data-team-close="' + index + '">' + esc(tt("hideRoster")) + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+      var isOpen = expandedTeamIndex === index;
+      parts.push('<div class="team-rating-item' + (isOpen ? " open" : "") + '" data-team-index="' + index + '">' +
+        '<button class="team-row" type="button" data-team="' + index + '" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+          '<span class="team-rank">' + rank + "</span>" +
+          deltaHtml +
+          avatar +
+          '<span class="team-name">' + esc(team.name) + "</span>" +
+          regionTag +
+          '<span class="team-vrs">' + Number(team.vrs || 0) + " VRS</span>" +
+        "</button>" +
+        slideHtml +
+      "</div>");
     });
     box.innerHTML = parts.join("");
+  }
+
+  function toggleTeamRoster(index, forceClose) {
+    var indexNum = Number(index);
+    var wrap = document.querySelector('#teamRatingList .team-rating-item[data-team-index="' + indexNum + '"]');
+    if (!wrap) { return; }
+    var willOpen = forceClose ? false : !wrap.classList.contains("open");
+    Array.prototype.forEach.call(document.querySelectorAll("#teamRatingList .team-rating-item.open"), function (item) {
+      if (item !== wrap) {
+        item.classList.remove("open");
+        var otherRow = item.querySelector(".team-row");
+        if (otherRow) { otherRow.setAttribute("aria-expanded", "false"); }
+      }
+    });
+    if (willOpen) { wrap.classList.add("open"); } else { wrap.classList.remove("open"); }
+    var row = wrap.querySelector(".team-row");
+    if (row) { row.setAttribute("aria-expanded", willOpen ? "true" : "false"); }
+    expandedTeamIndex = willOpen ? indexNum : null;
   }
 
   function openTeam(index) {
@@ -2409,20 +2481,24 @@
     return "";
   }
 
+  function teamRosterCardHtml(player, team) {
+    var overall = playerOverallRating(player);
+    var ratingHtml = overall === null
+      ? ""
+      : '<span class="team-rating-chip team-roster-rating' + ratingClass(overall) + '"><span class="team-roster-rating-label">RATING</span><b>' + overall.toFixed(2) + "</b></span>";
+    return '<button class="team-roster-card" type="button" data-team-player="' + esc(String(player.id || player.name || "")) + '">' +
+      '<span class="team-roster-photo">' + mannequinHtml(team.jersey).replace("pl-photo-mannequin", "pl-roster-mannequin") + "</span>" +
+      '<span class="team-roster-name">' + esc(player.name || tt("rosterPlayerFallback")) + "</span>" +
+      ratingHtml +
+    "</button>";
+  }
+
   function teamRosterPanelHtml(team) {
     var roster = teamRosterPlayers(team);
     if (!roster.length) { return ""; }
     return '<section class="panel team-roster-panel"><h2>' + tt("rosterTitle") + '</h2>' +
       '<div class="team-roster-grid">' + roster.map(function (player) {
-        var overall = playerOverallRating(player);
-        var ratingHtml = overall === null
-          ? ""
-          : '<span class="team-rating-chip team-roster-rating' + ratingClass(overall) + '"><span class="team-roster-rating-label">RATING</span><b>' + overall.toFixed(2) + "</b></span>";
-        return '<button class="team-roster-card" type="button" data-team-player="' + esc(String(player.id || player.name || "")) + '">' +
-          '<span class="team-roster-photo">' + mannequinHtml(team.jersey).replace("pl-photo-mannequin", "pl-roster-mannequin") + "</span>" +
-          '<span class="team-roster-name">' + esc(player.name || tt("rosterPlayerFallback")) + "</span>" +
-          ratingHtml +
-        "</button>";
+        return teamRosterCardHtml(player, team);
       }).join("") + "</div></section>";
   }
 
@@ -3763,14 +3839,36 @@
   });
 
   el("teamRatingList").addEventListener("click", function (event) {
+    var closeBtn = event.target.closest("[data-team-close]");
+    if (closeBtn) {
+      toggleTeamRoster(Number(closeBtn.getAttribute("data-team-close")), true);
+      return;
+    }
+    var openBtn = event.target.closest("[data-team-open]");
+    if (openBtn) {
+      openTeam(Number(openBtn.getAttribute("data-team-open")));
+      return;
+    }
+    var playerCard = event.target.closest("[data-team-player]");
+    if (playerCard) {
+      openPlayerById(playerCard.getAttribute("data-team-player"));
+      return;
+    }
     var row = event.target.closest("[data-team]");
-    if (row) { openTeam(Number(row.getAttribute("data-team"))); }
+    if (!row) { return; }
+    var index = Number(row.getAttribute("data-team"));
+    if (event.target.closest(".team-name")) {
+      toggleTeamRoster(index);
+      return;
+    }
+    openTeam(index);
   });
 
   el("teamRegionFilters").addEventListener("click", function (event) {
     var chip = event.target.closest("[data-team-region]");
     if (!chip) { return; }
     teamRegion = normalizeTeamRegion(chip.getAttribute("data-team-region"));
+    expandedTeamIndex = null;
     renderTeamRating();
   });
 
