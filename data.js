@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-17T22:12:44.595Z",
+  "updatedAt": "2026-12-18T12:20:00.478Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -1396,6 +1396,51 @@ window.ARENA_DATA = {
       "places": [],
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341850479k1f1.jpg",
       "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797342024375a4wf.jpg"
+    },
+    {
+      "id": "tmxsyd108yo",
+      "name": "EPL FIRST CHINA EVENT",
+      "prize": 50000,
+      "date": "2027-01-02",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596400481th3g.jpg"
+    },
+    {
+      "id": "tmxsydkt6f6",
+      "name": "EPL GLOBAL 2027",
+      "prize": 50000,
+      "date": "2027-02-05",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596404736rjon.jpg"
+    },
+    {
+      "id": "tmxsye0r67l",
+      "name": "EPL CHINA 2027",
+      "prize": 50000,
+      "date": "2027-04-10",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596408670ypth.jpg"
+    },
+    {
+      "id": "tmxsygf7qhr",
+      "name": "EPL CLOSED CUP 2027",
+      "prize": 50000,
+      "date": "2027-05-03",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596412941zt5q.jpg"
+    },
+    {
+      "id": "tmxsygt0uun",
+      "name": "EPL GRAND",
+      "prize": 50000,
+      "date": "2027-06-01",
+      "status": "upcoming",
+      "places": [],
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596420249nc3i.jpg"
     }
   ],
   "banner2": {
