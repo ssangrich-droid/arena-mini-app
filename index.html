@@ -671,6 +671,8 @@
   }
   .team-region-tag.team-region-eu { color: #6ee7ff; border-color: rgba(110, 231, 255, .45); background: rgba(110, 231, 255, .08); }
   .team-region-tag.team-region-as { color: #ffd166; border-color: rgba(255, 209, 102, .5); background: rgba(255, 209, 102, .08); }
+  .team-region-tag.team-region-world { color: #b8c8e0; border-color: rgba(160, 180, 215, .45); background: rgba(160, 180, 215, .08); }
+  .tournament-region-tag { flex: none; margin-left: 6px; vertical-align: middle; }
   .team-vrs { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
 
   .tournament-card {
@@ -1233,7 +1235,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-79";
+  var BUILD = "2026-12-13-80";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2724,6 +2726,19 @@
     return day + " " + months[month] + " " + parsed[1];
   }
 
+  function tournamentRegionValue(item) {
+    var raw = String(item && item.region ? item.region : "world").trim().toLowerCase();
+    if (raw === "europe" || raw === "asia") { return raw; }
+    return "world";
+  }
+
+  function tournamentRegionTagHtml(item) {
+    var value = tournamentRegionValue(item);
+    var label = value === "europe" ? tt("regionEurope") : (value === "asia" ? tt("regionAsia") : tt("regionWorld"));
+    var cls = value === "europe" ? " team-region-eu" : (value === "asia" ? " team-region-as" : " team-region-world");
+    return '<span class="team-region-tag tournament-region-tag' + cls + '" title="' + esc(label) + '">' + esc(label) + "</span>";
+  }
+
   function renderTournaments() {
     var box = el("tournamentList");
     if (!box) { return; }
@@ -2765,6 +2780,7 @@
         return '<button class="cal-item" type="button" data-tournament="' + esc(item.id) + '">' +
           logo +
           '<span class="cal-name">' + esc(item.name) + "</span>" +
+          tournamentRegionTagHtml(item) +
           '<span class="cal-date">' + day + (shortMonth ? " " + shortMonth : "") + "</span>" +
         "</button>";
       }).join("");
@@ -2800,7 +2816,8 @@
     box.innerHTML =
       (item.banner ? '<img class="tournament-banner" src="' + esc(item.banner) + '" alt="">' : "") +
       '<div class="match-hero"><h1>' + esc(item.name) + "</h1>" +
-        '<span class="match-date">' + esc(tournamentStatusLabel(item.status)) + "</span></div>" +
+        '<span class="match-date">' + esc(tournamentStatusLabel(item.status)) + "</span>" +
+        '<span class="match-date">' + tournamentRegionTagHtml(item) + "</span></div>" +
       '<section class="panel"><h2>' + tt("prizePoolTitle") + '</h2><p><b>' + Number(item.prize || 0) + " EPL</b></p></section>" +
       '<section class="panel"><h2>' + tt("tournamentDateTitle") + '</h2><p>' + esc(formatTournamentDate(item.date)) + "</p></section>" +
       '<section class="panel"><h2>' + tt("finalPlacesTitle") + '</h2>' + rows + "</section>";
