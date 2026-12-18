@@ -88,6 +88,22 @@
     color: transparent;
   }
   .hero p { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+  .hero { position: relative; }
+  .lang-switch {
+    position: absolute; top: -2px; right: 0; z-index: 3;
+    display: inline-flex; align-items: center; padding: 2px; gap: 2px;
+    border-radius: 999px; border: 1px solid rgba(140, 170, 220, .28);
+    background: rgba(8, 15, 28, .72);
+  }
+  .lang-switch button {
+    border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 10px; font-weight: 800; letter-spacing: .05em;
+    padding: 4px 8px; border-radius: 999px; cursor: pointer; line-height: 1.1;
+  }
+  .lang-switch button[aria-pressed="true"] {
+    color: #06101f; background: var(--gold);
+    box-shadow: 0 0 10px rgba(255, 209, 102, .35);
+  }
   .updated {
     margin: 8px 0 0; font-family: ui-monospace, Consolas, monospace;
     font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
@@ -1060,7 +1076,7 @@
     <div class="brand-mark" aria-hidden="true">EPL</div>
     <div>
       <div class="brand-name">EPL League</div>
-      <div class="brand-sub">esports professional league</div>
+      <div class="brand-sub" data-i18n="brandSub">esports professional league</div>
     </div>
   </div>
   <span class="balance-chip" id="balanceChip" hidden><span id="balanceChipValue">0</span> EPL</span>
@@ -1070,38 +1086,42 @@
 <main>
   <section class="screen" id="screenTeamRating" role="tabpanel" aria-labelledby="tabTeamRating">
     <div class="hero">
-      <h1>TEAM RATING</h1>
-      <p>Команды лиги по очкам VRS — у кого больше, тот выше.</p>
+      <div class="lang-switch" id="langSwitch" role="group" data-i18n-aria="langSwitchLabel" aria-label="Язык приложения">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <h1 data-i18n="teamRatingTitle">TEAM RATING</h1>
+      <p data-i18n="teamRatingSubtitle">Команды лиги по очкам VRS — у кого больше, тот выше.</p>
     </div>
     <div class="filters" id="teamRegionFilters">
-      <button class="filter-chip" type="button" data-team-region="world" aria-pressed="true">World Rating</button>
-      <button class="filter-chip" type="button" data-team-region="europe" aria-pressed="false">Europe</button>
-      <button class="filter-chip" type="button" data-team-region="asia" aria-pressed="false">Asia</button>
+      <button class="filter-chip" type="button" data-team-region="world" aria-pressed="true" data-i18n="regionWorld">World Rating</button>
+      <button class="filter-chip" type="button" data-team-region="europe" aria-pressed="false" data-i18n="regionEurope">Europe</button>
+      <button class="filter-chip" type="button" data-team-region="asia" aria-pressed="false" data-i18n="regionAsia">Asia</button>
     </div>
     <div id="teamRatingList"></div>
   </section>
 
   <section class="screen" id="screenTournaments" role="tabpanel" aria-labelledby="tabTournaments" hidden>
     <div class="hero">
-      <h1>Турниры</h1>
-      <p>Актуальные турниры лиги: призовые фонды и даты.</p>
+      <h1 data-i18n="tournamentsTitle">Турниры</h1>
+      <p data-i18n="tournamentsSubtitle">Актуальные турниры лиги: призовые фонды и даты.</p>
     </div>
     <div class="filters" id="tournamentFilters">
-      <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">Все</button>
-      <button class="filter-chip" type="button" data-filter="upcoming" aria-pressed="false">Будущие</button>
-      <button class="filter-chip" type="button" data-filter="live" aria-pressed="false">Текущие</button>
-      <button class="filter-chip" type="button" data-filter="finished" aria-pressed="false">Прошедшие</button>
+      <button class="filter-chip" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">Все</button>
+      <button class="filter-chip" type="button" data-filter="upcoming" aria-pressed="false" data-i18n="filterUpcoming">Будущие</button>
+      <button class="filter-chip" type="button" data-filter="live" aria-pressed="false" data-i18n="filterLive">Текущие</button>
+      <button class="filter-chip" type="button" data-filter="finished" aria-pressed="false" data-i18n="filterFinished">Прошедшие</button>
     </div>
     <div class="list" id="tournamentList"></div>
   </section>
 
   <section class="screen" id="screenTeam" role="region" aria-labelledby="tabTeamRating" hidden>
-    <button class="back-btn" type="button" id="btnBackToTeamRating">← TEAM RATING</button>
+    <button class="back-btn" type="button" id="btnBackToTeamRating" data-i18n="backTeamRating">← TEAM RATING</button>
     <div id="teamContent"></div>
   </section>
 
   <section class="screen" id="screenTournament" role="region" aria-labelledby="tabTournaments" hidden>
-    <button class="back-btn" type="button" id="btnBackToTournaments">← Турниры</button>
+    <button class="back-btn" type="button" id="btnBackToTournaments" data-i18n="backTournaments">← Турниры</button>
     <div id="tournamentContent"></div>
   </section>
 
@@ -1110,8 +1130,8 @@
       <div class="hof-crest" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.5l7.5 3.2v5.6c0 4.6-3.1 8.4-7.5 10.2-4.4-1.8-7.5-5.6-7.5-10.2V5.7L12 2.5z"/><path d="M12 8l1.25 2.55 2.8.4-2.03 1.98.48 2.8L12 14.4l-2.5 1.33.48-2.8L7.95 10.95l2.8-.4L12 8z" fill="#ffd166" stroke="none"/></svg>
       </div>
-      <h1>Hall of Fame</h1>
-      <p>Зал славы EPL LEAGUE · победители всех EPL MAJOR</p>
+      <h1 data-i18n="hallOfFameTitle">Hall of Fame</h1>
+      <p data-i18n="hofSubtitle">Зал славы EPL LEAGUE · победители всех EPL MAJOR</p>
       <div class="hof-divider" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4L21 9.3l-4.8 4.2L17.7 20 12 16.5 6.3 20l1.5-6.5L3 9.3l6.4-.9L12 2z"/></svg></div>
     </div>
     <div class="hof-list" id="hofList"></div>
@@ -1119,33 +1139,33 @@
 
   <section class="screen" id="screenPlayers" role="tabpanel" aria-labelledby="tabPlayers" hidden>
     <div class="hero">
-      <h1>Игроки</h1>
+      <h1 data-i18n="playersTitle">Игроки</h1>
     </div>
     <div id="playersList"></div>
   </section>
 
   <section class="screen" id="screenPlayer" role="region" aria-labelledby="tabPlayers" hidden>
-    <button class="back-btn" type="button" id="btnBackToPlayers">← Игроки</button>
+    <button class="back-btn" type="button" id="btnBackToPlayers" data-i18n="backPlayers">← Игроки</button>
     <div id="playerContent"></div>
   </section>
 </main>
 
-<nav class="tabbar" role="tablist" aria-label="Разделы">
+<nav class="tabbar" role="tablist" data-i18n-aria="navSections" aria-label="Разделы">
   <button class="tab" type="button" id="tabTeamRating" role="tab" aria-selected="true" aria-controls="screenTeamRating">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 4h8v3a4 4 0 0 1-8 0V4z"/><path d="M8 5H5.5A2.5 2.5 0 0 0 8 7.5M16 5h2.5A2.5 2.5 0 0 1 16 7.5"/><path d="M12 11v5M9 20h6M10 16h4"/></svg>
-    TEAM RATING
+    <span data-i18n="tabTeamRating">TEAM RATING</span>
   </button>
   <button class="tab" type="button" id="tabTournaments" role="tab" aria-selected="false" aria-controls="screenTournaments">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-    Турниры
+    <span data-i18n="tabTournaments">Турниры</span>
   </button>
   <button class="tab" type="button" id="tabHallOfFame" role="tab" aria-selected="false" aria-controls="screenHallOfFame">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.2-2.8 7.6-7 9-4.2-1.4-7-4.8-7-9V6l7-3z"/><path d="M12 8l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4L12 8z"/></svg>
-    Hall of Fame
+    <span data-i18n="tabHallOfFame">Hall of Fame</span>
   </button>
   <button class="tab" type="button" id="tabPlayers" role="tab" aria-selected="false" aria-controls="screenPlayers">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-    Игроки
+    <span data-i18n="tabPlayers">Игроки</span>
   </button>
 </nav>
 
@@ -1213,7 +1233,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-78";
+  var BUILD = "2026-12-13-79";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1232,6 +1252,241 @@
   var currentMatchId = null;
   var selectedSide = null;
   var currentTab = "teamrating";
+  var LANG_KEY = "epl-lang-v1";
+  var currentLang = "ru";
+  var LANG = {
+    ru: {
+      docTitle: "EPL LEAGUE",
+      brandSub: "esports professional league",
+      langSwitchLabel: "Язык приложения",
+      navSections: "Разделы",
+      tabTeamRating: "TEAM RATING",
+      tabTournaments: "Турниры",
+      tabHallOfFame: "Hall of Fame",
+      tabPlayers: "Игроки",
+      backTeamRating: "← TEAM RATING",
+      backTournaments: "← Турниры",
+      backPlayers: "← Игроки",
+      teamRatingTitle: "TEAM RATING",
+      teamRatingSubtitle: "Команды лиги по очкам VRS — у кого больше, тот выше.",
+      regionWorld: "World Rating",
+      regionEurope: "Europe",
+      regionAsia: "Asia",
+      tournamentsTitle: "Турниры",
+      tournamentsSubtitle: "Актуальные турниры лиги: призовые фонды и даты.",
+      filterAll: "Все",
+      filterUpcoming: "Будущие",
+      filterLive: "Текущие",
+      filterFinished: "Прошедшие",
+      hallOfFameTitle: "Hall of Fame",
+      hofSubtitle: "Зал славы EPL LEAGUE · победители всех EPL MAJOR",
+      playersTitle: "Игроки",
+      emptyTeamsTitle: "Команд пока нет",
+      emptyTeamsText: "Список появится позже.",
+      emptyRegionPrefix: "В регионе ",
+      emptyRegionSuffix: " пока нет команд",
+      emptyRegionHint: "Назначьте регион командам в редакторе.",
+      tierBelow: "ниже 32",
+      tierRange: "1-8",
+      tierRange2: "9-16",
+      tierRange3: "17-32",
+      placesWord: "места",
+      championRankPrefix: " в ",
+      championRankIn: " в ",
+      rankWorldSuffix: " в World Rating",
+      rosterTitle: "Состав команды",
+      rosterPlayerFallback: "Игрок",
+      trophiesTitle: "Трофеи",
+      trophyFallback: "Трофей",
+      tournamentRatingTitle: "TOURNAMENT RATING",
+      playersStatsTitle: "Статистика игроков",
+      playersStatsMissing: "Статистика игроков не добавлена.",
+      noTournamentRatings: "Пока нет оценок за турниры.",
+      showPlayersStats: "Показать статистику игроков",
+      emptyPlayersTitle: "Игроков пока нет",
+      emptyPlayersText: "Добавьте их в редакторе.",
+      playerProfileLabel: "Профиль игрока",
+      statusLive: "Текущий",
+      statusFinished: "Завершён",
+      statusUpcoming: "Предстоящий",
+      noTournamentsTitle: "Турниров нет",
+      noTournamentsText: "Попробуйте другой фильтр.",
+      noDate: "Без даты",
+      prizePoolTitle: "Призовой фонд",
+      tournamentDateTitle: "Дата проведения",
+      finalPlacesTitle: "Итоговые места",
+      chartTitle: "Динамика рейтинга",
+      chartPlaceUnit: "место",
+      chartPlaceOf: " из ",
+      chartScoreLabel: " места",
+      chartDeltaUp: " поз. за период",
+      chartDeltaDown: " поз. за период",
+      chartDeltaFlat: "0 поз.",
+      chartPeriodSuffix: " за период",
+      chartHintChanges: "Изменений позиции: ",
+      chartHintChanges2: ". График обновляется после изменения положения команды в рейтинге.",
+      chartHintSingle: "Пока одна позиция. Измените VRS команды в редакторе — график положения в рейтинге начнёт строиться.",
+      chartPointLabel: "место #",
+      chartAria: "График положения в рейтинге команды ",
+      chartMonthsShort: ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"],
+      chartMonthsFull: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+      monthsShort: ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"],
+      monthsFull: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
+      hofEmpty: "Зал славы пока пуст",
+      hofRosterEmpty: "Состав не указан",
+      hofRosterTitle: "Состав победителей",
+      hofTournamentFallback: "Турнир",
+      hofShieldAlt: "Щит турнира ",
+      tourNoData: "—",
+      rankings:
+        "LOW AVERAGE GOOD ELITE",
+      brandName: "EPL League",
+      consoleReady: "Язык: русский"
+    },
+    zh: {
+      docTitle: "EPL LEAGUE",
+      brandSub: "职业电竞联赛",
+      langSwitchLabel: "应用语言",
+      navSections: "栏目",
+      tabTeamRating: "战队排名",
+      tabTournaments: "赛事",
+      tabHallOfFame: "名人堂",
+      tabPlayers: "选手",
+      backTeamRating: "← 战队排名",
+      backTournaments: "← 赛事",
+      backPlayers: "← 选手",
+      teamRatingTitle: "战队排名",
+      teamRatingSubtitle: "按 VRS 积分排列的联赛战队——积分越高，排名越靠前。",
+      regionWorld: "世界排名",
+      regionEurope: "欧洲",
+      regionAsia: "亚洲",
+      tournamentsTitle: "赛事",
+      tournamentsSubtitle: "联赛最新赛事：奖金与日期。",
+      filterAll: "全部",
+      filterUpcoming: "即将开始",
+      filterLive: "进行中",
+      filterFinished: "已结束",
+      hallOfFameTitle: "名人堂",
+      hofSubtitle: "EPL LEAGUE 名人堂 · 所有 EPL MAJOR 冠军",
+      playersTitle: "选手",
+      emptyTeamsTitle: "暂无战队",
+      emptyTeamsText: "列表稍后出现。",
+      emptyRegionPrefix: "",
+      emptyRegionSuffix: " 地区暂无战队",
+      emptyRegionHint: "请在编辑器中为战队设置地区。",
+      tierBelow: "32名以后",
+      tierRange: "1-8",
+      tierRange2: "9-16",
+      tierRange3: "17-32",
+      placesWord: "名",
+      championRankPrefix: " 第 ",
+      championRankIn: " 在 ",
+      rankWorldSuffix: " 世界排名",
+      rosterTitle: "战队阵容",
+      rosterPlayerFallback: "选手",
+      trophiesTitle: "奖杯",
+      trophyFallback: "奖杯",
+      tournamentRatingTitle: "赛事评分",
+      playersStatsTitle: "选手数据",
+      playersStatsMissing: "暂未添加选手数据。",
+      noTournamentRatings: "暂无赛事评分。",
+      showPlayersStats: "显示选手数据",
+      emptyPlayersTitle: "暂无选手",
+      emptyPlayersText: "请在编辑器中添加。",
+      playerProfileLabel: "选手资料",
+      statusLive: "进行中",
+      statusFinished: "已结束",
+      statusUpcoming: "即将开始",
+      noTournamentsTitle: "暂无赛事",
+      noTournamentsText: "试试其他筛选。",
+      noDate: "无日期",
+      prizePoolTitle: "奖金池",
+      tournamentDateTitle: "比赛日期",
+      finalPlacesTitle: "最终名次",
+      chartTitle: "排名走势",
+      chartPlaceUnit: "名次",
+      chartPlaceOf: " / ",
+      chartScoreLabel: " 名",
+      chartDeltaUp: " 名（本期）",
+      chartDeltaDown: " 名（本期）",
+      chartDeltaFlat: "0 名",
+      chartPeriodSuffix: " 本期",
+      chartHintChanges: "名次变化：",
+      chartHintChanges2: " 次。排位变化后图表会自动更新。",
+      chartHintSingle: "目前只有一个名次。在编辑器中修改战队 VRS 后，排名走势图将开始生成。",
+      chartPointLabel: "第 #",
+      chartAria: "战队排名走势图 ",
+      chartMonthsShort: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+      chartMonthsFull: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+      monthsShort: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+      monthsFull: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+      hofEmpty: "名人堂暂时为空",
+      hofRosterEmpty: "未列阵容",
+      hofRosterTitle: "冠军阵容",
+      hofTournamentFallback: "赛事",
+      hofShieldAlt: "赛事盾牌 ",
+      tourNoData: "—",
+      rankings: "LOW AVERAGE GOOD ELITE",
+      brandName: "EPL League",
+      consoleReady: "语言：中文"
+    }
+  };
+  function tt(key) {
+    var dict = LANG[currentLang] || LANG.ru;
+    var value = dict[key];
+    if (value === undefined) { value = LANG.ru[key]; }
+    return value === undefined ? key : value;
+  }
+  function loadLang() {
+    var saved = "";
+    try { saved = localStorage.getItem(LANG_KEY) || ""; } catch (error) { saved = ""; }
+    currentLang = saved === "zh" ? "zh" : "ru";
+  }
+  function saveLang() {
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (error) { /* ignore */ }
+  }
+  function renderLangSwitch() {
+    var box = el("langSwitch");
+    if (!box) { return; }
+    var buttons = box.querySelectorAll("[data-lang]");
+    Array.prototype.forEach.call(buttons, function (button) {
+      var isActive = button.getAttribute("data-lang") === currentLang;
+      button.setAttribute("aria-pressed", isActive ? "true" : "false");
+      button.style.opacity = isActive ? "1" : ".62";
+    });
+    box.setAttribute("aria-label", tt("langSwitchLabel"));
+  }
+  function applyStaticI18n() {
+    document.documentElement.setAttribute("lang", currentLang === "zh" ? "zh-CN" : "ru");
+    document.title = tt("docTitle");
+    var nodes = document.querySelectorAll("[data-i18n]");
+    Array.prototype.forEach.call(nodes, function (node) {
+      var key = node.getAttribute("data-i18n");
+      if (key && tt(key) !== undefined) { node.textContent = tt(key); }
+    });
+    var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+    Array.prototype.forEach.call(ariaNodes, function (node) {
+      var key = node.getAttribute("data-i18n-aria");
+      if (key) { node.setAttribute("aria-label", tt(key)); }
+    });
+  }
+  function renderAllScreensForLang() {
+    renderTeamRating();
+    renderTournaments();
+    renderHallOfFame();
+    renderPlayers();
+    if (currentTab === "team") { renderTeam(); }
+    if (currentTab === "player") { renderPlayer(); }
+    if (currentTab === "tournament") { renderTournament(); }
+  }
+  function setLang(lang) {
+    currentLang = lang === "zh" ? "zh" : "ru";
+    saveLang();
+    applyStaticI18n();
+    renderLangSwitch();
+    renderAllScreensForLang();
+  }
+
   var rankingBusy = false;
   var rankingAutoTimer = null;
   var matchOrigin = "league";
@@ -1571,7 +1826,13 @@
 
   function formatDate(match) {
     var parsed = /^(\d{4})-(\d{2})-(\d{2})$/.exec(match.date || "");
-    var date = parsed ? parseInt(parsed[3], 10) + " " + MONTHS[Math.min(11, parseInt(parsed[2], 10) - 1)] : "";
+    var date = "";
+    if (parsed) {
+      var month = Math.min(11, parseInt(parsed[2], 10) - 1);
+      date = currentLang === "zh"
+        ? parsed[1] + "年" + (month + 1) + "月" + parseInt(parsed[3], 10) + "日"
+        : parseInt(parsed[3], 10) + " " + tt("monthsShort")[month];
+    }
     return [date, match.time].filter(Boolean).join(" · ");
   }
 
@@ -1817,9 +2078,9 @@
 
   function teamRegionLabel(region) {
     var scope = normalizeTeamRegion(region);
-    if (scope === "asia") { return "Asia"; }
-    if (scope === "europe") { return "Europe"; }
-    return "World Rating";
+    if (scope === "asia") { return tt("regionAsia"); }
+    if (scope === "europe") { return tt("regionEurope"); }
+    return tt("regionWorld");
   }
 
   function teamRanking(region) {
@@ -1847,12 +2108,14 @@
   function renderTeamRating() {
     var box = el("teamRatingList");
     if (!box) { return; }
+    applyStaticI18n();
+    renderLangSwitch();
     renderRegionFilters();
     var list = teamRanking();
     if (!list.length) {
       var emptyText = teamRegion === "world"
-        ? '<div class="empty"><strong>Команд пока нет</strong>Список появится позже.</div>'
-        : '<div class="empty"><strong>В регионе ' + esc(teamRegionLabel(teamRegion)) + ' пока нет команд</strong>Назначьте регион командам в редакторе.</div>';
+        ? '<div class="empty"><strong>' + tt("emptyTeamsTitle") + '</strong>' + tt("emptyTeamsText") + '</div>'
+        : '<div class="empty"><strong>' + tt("emptyRegionPrefix") + esc(teamRegionLabel(teamRegion)) + tt("emptyRegionSuffix") + '</strong>' + tt("emptyRegionHint") + '</div>';
       box.innerHTML = emptyText;
       return;
     }
@@ -1863,8 +2126,8 @@
       var tier = rank <= 8 ? 1 : rank <= 16 ? 2 : rank <= 32 ? 3 : 4;
       if (tier !== currentTier) {
         currentTier = tier;
-        var range = tier === 1 ? "1-8" : tier === 2 ? "9-16" : tier === 3 ? "17-32" : "ниже 32";
-        parts.push('<div class="tier-heading"><span class="tier-badge tier-' + tier + '">TIER-' + tier + '</span><span class="tier-count">' + range + " места</span></div>");
+        var range = tier === 1 ? tt("tierRange") : tier === 2 ? tt("tierRange2") : tier === 3 ? tt("tierRange3") : tt("tierBelow");
+        parts.push('<div class="tier-heading"><span class="tier-badge tier-' + tier + '">TIER-' + tier + '</span><span class="tier-count">' + range + " " + tt("placesWord") + "</span></div>");
       }
       var avatar = team.avatar
         ? '<img class="team-avatar" src="' + esc(team.avatar) + '" alt="">'
@@ -1920,9 +2183,13 @@
     var ratio = Math.max(0, Math.min(1, v / max));
     var cls = ratingClass(v).trim();
     var colors = { "rating-red": "#ff6b6b", "rating-default": "#c9d6ea", "rating-green": "#4cd97b", "rating-gold": "#ffd166" };
-    var labels = { "rating-red": "LOW", "rating-default": "AVERAGE", "rating-green": "GOOD", "rating-gold": "ELITE" };
+    var labels = currentLang === "zh"
+      ? { "rating-red": "低", "rating-default": "平均", "rating-green": "良好", "rating-gold": "精英" }
+      : { "rating-red": "LOW", "rating-default": "AVERAGE", "rating-green": "GOOD", "rating-gold": "ELITE" };
     var color = colors[cls] || "#c9d6ea";
     var label = labels[cls] || "RATING";
+    var captionText = caption || (currentLang === "zh" ? "EPL 评分" : "EPL RATING");
+    if (caption === "TEAM RATING" && currentLang === "zh") { captionText = "战队评分"; }
     var radius = 70;
     var length = Math.PI * radius;
     var dash = length * ratio;
@@ -1935,7 +2202,7 @@
         '<span class="gauge-label" style="color:' + color + '">' + label + "</span>" +
         '<span class="gauge-score">' + v.toFixed(2) + "</span>" +
       "</div>" +
-      '<span class="gauge-caption">' + esc(caption || "EPL RATING") + "</span>" +
+      '<span class="gauge-caption">' + esc(captionText) + "</span>" +
     "</div>";
   }
 
@@ -1980,18 +2247,22 @@
   function formatVrsShortDate(at) {
     var date = new Date(at);
     if (!at || isNaN(date.getTime())) { return ""; }
-    var months = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+    var months = currentLang === "zh" ? tt("chartMonthsShort") : tt("chartMonthsShort");
+    if (currentLang === "zh") { return months[date.getMonth()] + " " + date.getDate(); }
     return date.getDate() + " " + months[date.getMonth()];
   }
 
   function formatVrsFullDate(at) {
     var date = new Date(at);
     if (!at || isNaN(date.getTime())) { return ""; }
-    var months = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+    var months = tt("chartMonthsFull");
     var hh = String(date.getHours());
     var mm = String(date.getMinutes());
     if (hh.length < 2) { hh = "0" + hh; }
     if (mm.length < 2) { mm = "0" + mm; }
+    if (currentLang === "zh") {
+      return date.getFullYear() + "年" + months[date.getMonth()] + date.getDate() + "日, " + hh + ":" + mm;
+    }
     return date.getDate() + " " + months[date.getMonth()] + " " + date.getFullYear() + ", " + hh + ":" + mm;
   }
 
@@ -2042,7 +2313,7 @@
     var dots = coords.map(function (point, index) {
       var isLast = index === coords.length - 1;
       var title = formatVrsFullDate(point.at);
-      var label = (title ? title + ": " : "") + "место #" + point.rank;
+      var label = (title ? title + ": " : "") + tt("chartPointLabel") + point.rank;
       return (isLast ? '<circle cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="8" fill="rgba(255,209,102,.18)"/>' : "") +
         '<circle cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="' + (isLast ? 4.4 : 3) + '" fill="' + (isLast ? "#ffd166" : "#0b1424") + '" stroke="#ffd166" stroke-width="' + (isLast ? 1.5 : 1.6) + '"><title>' + esc(label) + "</title></circle>";
     }).join("");
@@ -2061,7 +2332,7 @@
         xLabels += '<text x="' + (padL + plotW) + '" y="' + (H - 6) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8b9bb4">' + esc(lastDate) + "</text>";
       }
     }
-    var svg = '<svg class="vrs-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="График положения в рейтинге команды ' + esc(team.name || "") + '">' +
+    var svg = '<svg class="vrs-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(tt("chartAria") + (team.name || "")) + '">' +
       "<defs>" +
         '<linearGradient id="vrsAreaFill" x1="0" y1="0" x2="0" y2="1">' +
           '<stop offset="0%" stop-color="#ffd166" stop-opacity=".34"/>' +
@@ -2079,19 +2350,19 @@
     var delta = values.length > 1 ? values[0] - values[values.length - 1] : 0;
     var deltaClass = delta > 0 ? "up" : (delta < 0 ? "down" : "flat");
     var deltaText = delta > 0
-      ? "+" + delta + " поз."
-      : (delta < 0 ? "-" + Math.abs(delta) + " поз." : "0 поз.");
+      ? "+" + delta + tt("chartDeltaUp")
+      : (delta < 0 ? "-" + Math.abs(delta) + tt("chartDeltaDown") : tt("chartDeltaFlat"));
     var deltaChip = values.length > 1
-      ? '<span class="vrs-chart-delta ' + deltaClass + '">' + deltaText + " за период</span>"
+      ? '<span class="vrs-chart-delta ' + deltaClass + '">' + deltaText + tt("chartPeriodSuffix") + "</span>"
       : "";
     var hint = points.length > 1
-      ? '<p class="hint">Изменений позиции: ' + (points.length - 1) + ". График обновляется после изменения положения команды в рейтинге.</p>"
-      : '<p class="hint">Пока одна позиция. Измените VRS команды в редакторе — график положения в рейтинге начнёт строиться.</p>';
+      ? '<p class="hint">' + tt("chartHintChanges") + (points.length - 1) + tt("chartHintChanges2") + "</p>"
+      : '<p class="hint">' + tt("chartHintSingle") + "</p>";
     return '<section class="panel vrs-chart-panel">' +
-      "<h2>Динамика рейтинга</h2>" +
+      "<h2>" + tt("chartTitle") + "</h2>" +
       '<div class="vrs-chart-head">' +
         '<span class="vrs-chart-current">#' + current + "</span>" +
-        '<span class="vrs-chart-unit">место' + (total ? " из " + total : "") + (scopeLabel ? " · " + esc(scopeLabel) : "") + "</span>" +
+        '<span class="vrs-chart-unit">' + tt("chartPlaceUnit") + (total ? tt("chartPlaceOf") + total : "") + (scopeLabel ? " · " + esc(scopeLabel) : "") + "</span>" +
         deltaChip +
       "</div>" +
       svg +
@@ -2139,7 +2410,7 @@
   function teamRosterPanelHtml(team) {
     var roster = teamRosterPlayers(team);
     if (!roster.length) { return ""; }
-    return '<section class="panel team-roster-panel"><h2>Состав команды</h2>' +
+    return '<section class="panel team-roster-panel"><h2>' + tt("rosterTitle") + '</h2>' +
       '<div class="team-roster-grid">' + roster.map(function (player) {
         var overall = playerOverallRating(player);
         var ratingHtml = overall === null
@@ -2147,7 +2418,7 @@
           : '<span class="team-rating-chip team-roster-rating' + ratingClass(overall) + '"><span class="team-roster-rating-label">RATING</span><b>' + overall.toFixed(2) + "</b></span>";
         return '<button class="team-roster-card" type="button" data-team-player="' + esc(String(player.id || player.name || "")) + '">' +
           '<span class="team-roster-photo">' + mannequinHtml(team.jersey).replace("pl-photo-mannequin", "pl-roster-mannequin") + "</span>" +
-          '<span class="team-roster-name">' + esc(player.name || "Игрок") + "</span>" +
+          '<span class="team-roster-name">' + esc(player.name || tt("rosterPlayerFallback")) + "</span>" +
           ratingHtml +
         "</button>";
       }).join("") + "</div></section>";
@@ -2171,17 +2442,17 @@
     var homeIndex = homeList.indexOf(team);
     var homeRank = homeIndex >= 0 ? homeIndex + 1 : rank;
     var rankLines = ownRegion === "world"
-      ? ['<span class="team-hero-rank"><b>#' + worldRank + "</b> в World Rating</span>"]
+      ? ['<span class="team-hero-rank"><b>#' + worldRank + "</b>" + tt("rankWorldSuffix") + "</span>"]
       : [
-          '<span class="team-hero-rank"><b>#' + homeRank + "</b> в " + esc(ownRegionName) + "</span>",
-          '<span class="team-hero-rank"><b>#' + worldRank + "</b> в World Rating</span>"
+          '<span class="team-hero-rank"><b>#' + homeRank + "</b>" + tt("championRankIn") + esc(ownRegionName) + "</span>",
+          '<span class="team-hero-rank"><b>#' + worldRank + "</b>" + tt("rankWorldSuffix") + "</span>"
         ];
     var heroRanks = rankLines.join("");
     var logo = team.avatar
       ? '<img class="team-logo" src="' + esc(team.avatar) + '" alt="">'
       : '<span class="team-logo placeholder">' + esc(initials(team.name)) + "</span>";
     var trophies = Array.isArray(team.trophies) && team.trophies.length
-      ? '<section class="panel"><h2>Трофеи</h2>' + team.trophies.map(function (trophy) {
+      ? '<section class="panel"><h2>' + tt("trophiesTitle") + '</h2>' + team.trophies.map(function (trophy) {
           var item = trophy && typeof trophy === "object" ? trophy : { title: String(trophy) };
           var photo = item.photo
             ? '<img class="trophy-photo" src="' + esc(item.photo) + '" alt="">'
@@ -2195,7 +2466,7 @@
               }).join("") + "</span>"
             : "";
           return '<div class="trophy-row">' + photo +
-            '<span class="trophy-main"><span class="trophy-title">' + esc(item.title || "Трофей") + "</span></span>" +
+            '<span class="trophy-main"><span class="trophy-title">' + esc(item.title || tt("trophyFallback")) + "</span></span>" +
             roster + "</div>";
         }).join("") + "</section>"
       : "";
@@ -2215,7 +2486,7 @@
       var count = Math.max(1, Math.round(Number(badge.count) || 1));
       return '<span class="player-badge">' + count + "x " + esc(String(badge.label).trim()) + "</span>";
     }).join("");
-    var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
+    var ratingsPanel = '<section class="panel"><h2>' + tt("tournamentRatingTitle") + '</h2>' +
       (ratings.length
         ? ratings.map(function (entry, index) {
             var value = teamEntryRating(entry);
@@ -2236,22 +2507,22 @@
                     "</span>" +
                   "</div>";
                 }).join("")
-              : '<p class="hint">Статистика игроков не добавлена.</p>';
+              : '<p class="hint">' + tt("playersStatsMissing") + "</p>";
             return '<div class="rating-item">' +
               '<div class="rating-row">' +
                 '<span class="rating-head">' +
-                  '<button class="rating-toggle" type="button" data-rating-toggle="' + index + '" aria-expanded="false" aria-label="Показать статистику игроков">▸</button>' +
-                  '<span class="rating-tournament">' + esc(entry.tournament || "Турнир") + "</span>" +
+                  '<button class="rating-toggle" type="button" data-rating-toggle="' + index + '" aria-expanded="false" aria-label="' + esc(tt("showPlayersStats")) + '">▸</button>' +
+                  '<span class="rating-tournament">' + esc(entry.tournament || tt("hofTournamentFallback")) + "</span>" +
                 "</span>" +
                 '<span class="rating-value' + ratingClass(value) + '">' + value.toFixed(2) + "</span>" +
               "</div>" +
               '<div class="rating-stats" hidden>' +
-                '<div class="rating-stats-title">Статистика игроков</div>' +
+                '<div class="rating-stats-title">' + tt("playersStatsTitle") + "</div>" +
                 statsRows +
               "</div>" +
             "</div>";
           }).join("")
-        : '<p class="hint">Пока нет оценок за турниры.</p>') +
+        : '<p class="hint">' + tt("noTournamentRatings") + "</p>") +
       "</section>";
     var rosterPanel = teamRosterPanelHtml(team);
     box.innerHTML =
@@ -2304,7 +2575,7 @@
             chip +
           "</button>";
         }).join("")
-      : '<div class="empty"><strong>Игроков пока нет</strong>Добавьте их в редакторе.</div>';
+      : '<div class="empty"><strong>' + tt("emptyPlayersTitle") + '</strong>' + tt("emptyPlayersText") + '</div>';
   }
 
   function openPlayer(index) {
@@ -2377,7 +2648,7 @@
     if (!player) { switchTab("players"); return; }
     var photoHtml = mannequinHtml(teamJerseyForPlayer(player));
     var trophies = Array.isArray(player.trophies) && player.trophies.length
-      ? '<section class="panel"><h2>Трофеи</h2>' + player.trophies.map(function (trophy) {
+      ? '<section class="panel"><h2>' + tt("trophiesTitle") + '</h2>' + player.trophies.map(function (trophy) {
           var item = trophy && typeof trophy === "object" ? trophy : { title: String(trophy) };
           var photo = item.photo
             ? '<img class="trophy-photo" src="' + esc(item.photo) + '" alt="">'
@@ -2391,7 +2662,7 @@
               }).join("") + "</span>"
             : "";
           return '<div class="trophy-row">' + photo +
-            '<span class="trophy-main"><span class="trophy-title">' + esc(item.title || "Трофей") + "</span>" + (item.place ? '<span class="trophy-place">' + esc(String(item.place)) + "</span>" : "") + (item.mvp ? '<span class="trophy-mvp">MVP</span>' : "") + "</span>" +
+            '<span class="trophy-main"><span class="trophy-title">' + esc(item.title || tt("trophyFallback")) + "</span>" + (item.place ? '<span class="trophy-place">' + esc(String(item.place)) + "</span>" : "") + (item.mvp ? '<span class="trophy-mvp">MVP</span>' : "") + "</span>" +
             roster + "</div>";
         }).join("") + "</section>"
       : "";
@@ -2416,37 +2687,41 @@
         (badgeHtml ? '<div class="player-hero-badges">' + badgeHtml + "</div>" : "") +
       "</div>";
     }
-    var playerHero = '<section class="player-hero" aria-label="Профиль игрока">' +
+    var playerHero = '<section class="player-hero" aria-label="' + esc(tt("playerProfileLabel")) + '">' +
       '<div class="player-hero-left">' +
         '<div class="player-hero-mannequin">' + photoHtml + "</div>" +
         '<div class="player-hero-name">' + esc(player.name) + "</div>" +
       "</div>" +
       heroRight +
     "</section>";
-    var ratingsPanel = '<section class="panel"><h2>TOURNAMENT RATING</h2>' +
+    var ratingsPanel = '<section class="panel"><h2>' + tt("tournamentRatingTitle") + '</h2>' +
       (ratings.length
         ? ratings.map(function (entry) {
             var value = Number(entry.rating);
             return '<div class="rating-row">' +
-              '<span class="rating-tournament">' + esc(entry.tournament || "Турнир") + "</span>" +
+              '<span class="rating-tournament">' + esc(entry.tournament || tt("hofTournamentFallback")) + "</span>" +
               '<span class="rating-value' + ratingClass(value) + '">' + value.toFixed(2) + "</span>" +
             "</div>";
           }).join("")
-        : '<p class="hint">Пока нет оценок за турниры.</p>') +
+        : '<p class="hint">' + tt("noTournamentRatings") + "</p>") +
       "</section>";
     box.innerHTML = playerHero + trophies + ratingsPanel;
   }
 
   function tournamentStatusLabel(status) {
-    if (status === "live") { return "Текущий"; }
-    if (status === "finished") { return "Завершён"; }
-    return "Предстоящий";
+    if (status === "live") { return tt("statusLive"); }
+    if (status === "finished") { return tt("statusFinished"); }
+    return tt("statusUpcoming");
   }
 
   function formatTournamentDate(value) {
     var parsed = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ""));
     if (!parsed) { return String(value || ""); }
-    return parseInt(parsed[3], 10) + " " + MONTHS[Math.min(11, parseInt(parsed[2], 10) - 1)] + " " + parsed[1];
+    var months = tt("monthsShort");
+    var day = parseInt(parsed[3], 10);
+    var month = Math.min(11, parseInt(parsed[2], 10) - 1);
+    if (currentLang === "zh") { return parsed[1] + "年" + (month + 1) + "月" + day + "日"; }
+    return day + " " + months[month] + " " + parsed[1];
   }
 
   function renderTournaments() {
@@ -2462,7 +2737,7 @@
       return String(a.date || "").localeCompare(String(b.date || ""));
     });
     if (!list.length) {
-      box.innerHTML = '<div class="empty"><strong>Турниров нет</strong>Попробуйте другой фильтр.</div>';
+      box.innerHTML = '<div class="empty"><strong>' + tt("noTournamentsTitle") + '</strong>' + tt("noTournamentsText") + '</div>';
       return;
     }
     var groups = [];
@@ -2477,11 +2752,13 @@
       groups[index[key]].items.push(item);
     });
     box.innerHTML = '<div class="cal-grid">' + groups.map(function (group) {
-      var title = group.month ? (MONTHS_FULL[group.month - 1] + (group.year ? " " + group.year : "")) : "Без даты";
+      var title = group.month
+        ? (currentLang === "zh" ? group.year + "年" + group.month + "月" : tt("monthsFull")[group.month - 1] + (group.year ? " " + group.year : ""))
+        : tt("noDate");
       var rows = group.items.map(function (item) {
         var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(item.date || ""));
         var day = m ? parseInt(m[3], 10) : "";
-        var shortMonth = m ? MONTHS[Number(m[2]) - 1] : "";
+        var shortMonth = m ? tt("monthsShort")[Number(m[2]) - 1] : "";
         var logo = item.image
           ? '<img class="cal-logo" src="' + esc(item.image) + '" alt="">'
           : '<span class="cal-logo placeholder">' + esc(initials(item.name)) + "</span>";
@@ -2524,9 +2801,9 @@
       (item.banner ? '<img class="tournament-banner" src="' + esc(item.banner) + '" alt="">' : "") +
       '<div class="match-hero"><h1>' + esc(item.name) + "</h1>" +
         '<span class="match-date">' + esc(tournamentStatusLabel(item.status)) + "</span></div>" +
-      '<section class="panel"><h2>Призовой фонд</h2><p><b>' + Number(item.prize || 0) + " EPL</b></p></section>" +
-      '<section class="panel"><h2>Дата проведения</h2><p>' + esc(formatTournamentDate(item.date)) + "</p></section>" +
-      '<section class="panel"><h2>Итоговые места</h2>' + rows + "</section>";
+      '<section class="panel"><h2>' + tt("prizePoolTitle") + '</h2><p><b>' + Number(item.prize || 0) + " EPL</b></p></section>" +
+      '<section class="panel"><h2>' + tt("tournamentDateTitle") + '</h2><p>' + esc(formatTournamentDate(item.date)) + "</p></section>" +
+      '<section class="panel"><h2>' + tt("finalPlacesTitle") + '</h2>' + rows + "</section>";
   }
 
   function openMatch(id) {
@@ -3357,14 +3634,14 @@
     if (!box) { return; }
     var items = data && Array.isArray(data.hallOfFame) ? data.hallOfFame : [];
     if (!items.length) {
-      box.innerHTML = '<div class="hof-empty"><strong>Зал славы пока пуст</strong></div>';
+      box.innerHTML = '<div class="hof-empty"><strong>' + tt("hofEmpty") + '</strong></div>';
       return;
     }
     box.innerHTML = items.map(function (item) {
       if (!item) { return ""; }
       var shield = item.shield ? String(item.shield) : "";
       var shieldHtml = shield
-        ? '<span class="hof-shield"><img src="' + esc(shield) + '" alt="Щит турнира ' + esc(item.tournament || "") + '"></span>'
+        ? '<span class="hof-shield"><img src="' + esc(shield) + '" alt="' + esc(tt("hofShieldAlt") + (item.tournament || "")) + '"></span>'
         : '<span class="hof-shield placeholder">' + esc(initials(item.tournament || item.team || "HOF")) + "</span>";
       var rosterRaw = Array.isArray(item.roster)
         ? item.roster
@@ -3372,14 +3649,14 @@
       var roster = rosterRaw.map(function (name) { return String(name || "").trim(); }).filter(Boolean);
       var rosterHtml = roster.length
         ? roster.map(function (name) { return "<li>" + esc(name) + "</li>"; }).join("")
-        : '<li class="hof-roster-empty">Состав не указан</li>';
+        : '<li class="hof-roster-empty">' + tt("hofRosterEmpty") + '</li>';
       return '<article class="hof-plaque">' +
         '<div class="hof-plaque-main">' + shieldHtml +
           '<div class="hof-plaque-body">' +
-            '<h2 class="hof-tournament">' + esc(item.tournament || "Турнир") + "</h2>" +
+            '<h2 class="hof-tournament">' + esc(item.tournament || tt("hofTournamentFallback")) + "</h2>" +
             (item.team ? '<span class="hof-team">' + esc(item.team) + "</span>" : "") +
             '<div class="hof-roster">' +
-              '<span class="hof-roster-title">Состав победителей</span>' +
+              '<span class="hof-roster-title">' + tt("hofRosterTitle") + '</span>' +
               '<ul class="hof-roster-list">' + rosterHtml + "</ul>" +
             "</div>" +
           "</div>" +
@@ -3389,6 +3666,8 @@
   }
 
   function renderAll() {
+    applyStaticI18n();
+    renderLangSwitch();
     renderTournaments();
     renderTeamRating();
     renderHallOfFame();
@@ -3436,6 +3715,16 @@
     if (name === "tournament") { renderTournament(); }
     scrollPageToTop();
   }
+
+  (function bindLangSwitch() {
+    var box = el("langSwitch");
+    if (!box) { return; }
+    box.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-lang]");
+      if (!button) { return; }
+      setLang(button.getAttribute("data-lang"));
+    });
+  })();
 
   el("tabTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
   el("tabTournaments").addEventListener("click", function () { switchTab("tournaments"); });
@@ -3490,6 +3779,10 @@
     var row = event.target.closest("[data-player]");
     if (row) { openPlayer(Number(row.getAttribute("data-player"))); }
   });
+
+  loadLang();
+  applyStaticI18n();
+  renderLangSwitch();
 
   (function makeSnow() {
     var layer = el("snow");
