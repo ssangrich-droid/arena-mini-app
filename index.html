@@ -1265,7 +1265,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-85";
+  var BUILD = "2026-12-13-86";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3850,12 +3850,7 @@
     }
     var row = event.target.closest("[data-team]");
     if (!row) { return; }
-    var index = Number(row.getAttribute("data-team"));
-    if (event.target.closest(".team-name")) {
-      toggleTeamRoster(index);
-      return;
-    }
-    openTeam(index);
+    toggleTeamRoster(Number(row.getAttribute("data-team")));
   });
 
   el("teamRegionFilters").addEventListener("click", function (event) {
