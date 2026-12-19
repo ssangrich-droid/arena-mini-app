@@ -811,6 +811,35 @@
   .tournament-bracket-item { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0a1422; cursor: zoom-in; }
   .tournament-bracket-item:hover { border-color: rgba(255, 209, 102, .55); }
   .tournament-bracket-img { display: block; width: 100%; height: auto; }
+  .tournament-matches-list { display: flex; flex-direction: column; gap: 5px; }
+  .tournament-match-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) 68px minmax(0, 1fr) 54px; align-items: center; gap: 8px;
+    min-height: 42px; padding: 7px 12px; border: 1px solid rgba(110, 231, 255, .10); border-radius: 4px;
+    background: linear-gradient(180deg, #1d2c3e 0%, #182637 100%);
+  }
+  .tournament-match-team { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .tournament-match-team-a { justify-content: flex-end; text-align: right; }
+  .tournament-match-team-b { justify-content: flex-start; text-align: left; }
+  .tournament-match-name { min-width: 0; color: #e8eff7; font-size: 12px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+  .tournament-match-logo { flex: none; width: 20px; height: 20px; object-fit: contain; display: block; }
+  .tournament-match-logo.placeholder { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 4px; background: rgba(255, 209, 102, .12); color: var(--gold); font-size: 7px; font-weight: 900; line-height: 1; }
+  .tournament-match-score { display: flex; align-items: center; justify-content: center; gap: 5px; font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 900; white-space: nowrap; }
+  .tournament-match-score-num.win { color: #4cd97b; }
+  .tournament-match-score-num.lose { color: #ff6b6b; }
+  .tournament-match-dash { color: var(--muted); font-weight: 700; }
+  .tournament-match-vs { color: var(--muted); font-size: 11px; font-weight: 800; }
+  .tournament-match-meta { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 2px; min-width: 0; }
+  .tournament-match-stars { color: #d7e2ef; font-size: 9px; line-height: 1; letter-spacing: 1px; white-space: nowrap; }
+  .tournament-match-format { color: var(--muted); font-size: 9px; line-height: 1; font-weight: 700; }
+  @media (max-width: 460px) {
+    .tournament-match-row { grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr) 42px; gap: 5px; padding: 7px 8px; }
+    .tournament-match-name { font-size: 10px; }
+    .tournament-match-score { font-size: 12px; gap: 3px; }
+    .tournament-match-logo { width: 16px; height: 16px; }
+    .tournament-match-logo.placeholder { width: 15px; height: 15px; font-size: 6px; }
+    .tournament-match-stars { font-size: 8px; letter-spacing: .5px; }
+    .tournament-match-format { font-size: 8px; }
+  }
   .bracket-lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-start; justify-content: center; padding: 52px 8px 16px; background: rgba(2, 6, 14, .96); overflow: auto; }
   .bracket-lightbox.open { display: flex; }
   .bracket-lightbox img { display: block; max-width: 100%; height: auto; border-radius: 8px; background: #0a1422; }
@@ -1373,7 +1402,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-103";
+  var BUILD = "2026-12-13-104";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1470,6 +1499,8 @@
       tournamentDateTitle: "Дата проведения",
       finalPlacesTitle: "Итоговые места",
       bracketsTitle: "Сетки турнира",
+      tournamentMatchesTitle: "Матчи турнира",
+      noTournamentMatches: "Матчи пока не добавлены.",
       chartTitle: "Динамика рейтинга",
       chartPlaceUnit: "место",
       chartPlaceOf: " из ",
@@ -1573,6 +1604,8 @@
       tournamentDateTitle: "比赛日期",
       finalPlacesTitle: "最终名次",
       bracketsTitle: "赛事对阵图",
+      tournamentMatchesTitle: "赛事比赛",
+      noTournamentMatches: "比赛暂未添加。",
       chartTitle: "排名走势",
       chartPlaceUnit: "名次",
       chartPlaceOf: " / ",
@@ -3119,6 +3152,57 @@
     switchTab("tournament");
   }
 
+  function matchTeamLogoHtml(name, customLogo) {
+    var logo = String(customLogo || "").trim();
+    if (!logo) {
+      var key = String(name || "").trim().toLowerCase();
+      for (var i = 0; i < teams.length; i++) {
+        var team = teams[i];
+        if (team && String(team.name || "").trim().toLowerCase() === key && team.avatar) {
+          logo = String(team.avatar);
+          break;
+        }
+      }
+    }
+    if (logo) { return '<img class="tournament-match-logo" src="' + esc(logo) + '" alt="">'; }
+    return '<span class="tournament-match-logo placeholder" aria-hidden="true">' + esc(initials(name || "?")) + '</span>';
+  }
+
+  function tournamentMatchesPanelHtml(item) {
+    var matchList = Array.isArray(item.matches) ? item.matches : [];
+    var rowsHtml = matchList.map(function (match) {
+      if (!match) { return ""; }
+      var teamA = String(match.teamA || match.team1 || "").trim();
+      var teamB = String(match.teamB || match.team2 || "").trim();
+      if (!teamA && !teamB) { return ""; }
+      var hasScoreA = match.scoreA !== null && typeof match.scoreA !== "undefined" && String(match.scoreA).trim() !== "" && isFinite(Number(match.scoreA));
+      var hasScoreB = match.scoreB !== null && typeof match.scoreB !== "undefined" && String(match.scoreB).trim() !== "" && isFinite(Number(match.scoreB));
+      var scoreA = hasScoreA ? Number(match.scoreA) : null;
+      var scoreB = hasScoreB ? Number(match.scoreB) : null;
+      var scoreHtml;
+      if (hasScoreA && hasScoreB) {
+        var aClass = scoreA > scoreB ? " win" : (scoreA < scoreB ? " lose" : "");
+        var bClass = scoreB > scoreA ? " win" : (scoreB < scoreA ? " lose" : "");
+        scoreHtml = '<span class="tournament-match-score-num' + aClass + '">' + scoreA + '</span><span class="tournament-match-dash">-</span><span class="tournament-match-score-num' + bClass + '">' + scoreB + '</span>';
+      } else {
+        scoreHtml = '<span class="tournament-match-vs">vs</span>';
+      }
+      var stars = Math.max(1, Math.min(5, Math.round(Number(match.stars) || 3)));
+      var starsText = "";
+      for (var s = 0; s < stars; s++) { starsText += "★"; }
+      var format = String(match.format || match.bo || "bo3").trim();
+      return '<div class="tournament-match-row">' +
+        '<div class="tournament-match-team tournament-match-team-a"><span class="tournament-match-name">' + esc(teamA || "—") + '</span>' + matchTeamLogoHtml(teamA, match.logoA) + '</div>' +
+        '<div class="tournament-match-score">' + scoreHtml + '</div>' +
+        '<div class="tournament-match-team tournament-match-team-b">' + matchTeamLogoHtml(teamB, match.logoB) + '<span class="tournament-match-name">' + esc(teamB || "—") + '</span></div>' +
+        '<div class="tournament-match-meta"><span class="tournament-match-stars" aria-label="' + stars + '">' + starsText + '</span><span class="tournament-match-format">' + esc(format) + '</span></div>' +
+      '</div>';
+    }).join("");
+    return '<section class="panel"><h2>' + tt("tournamentMatchesTitle") + '</h2>' +
+      (rowsHtml ? '<div class="tournament-matches-list">' + rowsHtml + '</div>' : '<p class="hint">' + tt("noTournamentMatches") + '</p>') +
+      '</section>';
+  }
+
   function renderTournament() {
     var box = el("tournamentContent");
     if (!box) { return; }
@@ -3181,6 +3265,7 @@
             return '<button class="tournament-bracket-item" type="button" data-bracket-src="' + esc(src) + '"><img class="tournament-bracket-img" src="' + esc(src) + '" alt="' + esc(item.name || "") + '"></button>';
           }).join("") + '</div></section>'
       : "";
+    var matchesHtml = tournamentMatchesPanelHtml(item);
     box.innerHTML =
       '<div class="match-hero tournament-hero"><h1>' + esc(item.name) + "</h1>" +
         '<div class="tournament-hero-meta">' +
@@ -3194,6 +3279,7 @@
       "</div>" +
       (item.banner ? '<img class="tournament-banner" src="' + esc(item.banner) + '" alt="">' : "") +
       bracketsHtml +
+      matchesHtml +
       '<section class="panel"><h2>' + tt("finalPlacesTitle") + '</h2>' + placesHtml + "</section>";
   }
 
