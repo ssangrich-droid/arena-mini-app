@@ -762,19 +762,26 @@
   }
   .special-place:hover { background: rgba(255, 209, 102, .18); }
 
-  .place-row {
-    display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 6px;
-    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  .places-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .place-card {
+    min-width: 0; min-height: 96px; padding: 12px 8px 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
+    border: 1px solid rgba(110, 231, 255, .10); border-radius: 6px;
+    background: linear-gradient(160deg, #1b2b43 0%, #101c2e 100%);
+    color: #fff; text-align: center;
   }
-  .place-row.gold { border-color: rgba(255, 209, 102, .7); background: linear-gradient(90deg, rgba(255, 209, 102, .16), transparent); }
-  .place-row.silver { border-color: rgba(203, 213, 225, .6); background: linear-gradient(90deg, rgba(203, 213, 225, .14), transparent); }
-  .place-row.bronze { border-color: rgba(205, 127, 50, .6); background: linear-gradient(90deg, rgba(205, 127, 50, .14), transparent); }
-  .place-num { width: 26px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--muted); }
-  .place-row.gold .place-num { color: var(--gold); }
-  .place-row.silver .place-num { color: #cbd5e1; }
-  .place-row.bronze .place-num { color: #cd7f32; }
-  .place-team { flex: 1; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
-  .place-team.empty { color: var(--muted); font-weight: 500; }
+  .place-card-wide { grid-column: span 2; }
+  .place-card-head { display: flex; align-items: center; justify-content: center; gap: 5px; max-width: 100%; min-width: 0; }
+  .place-card-logo { flex: none; width: 18px; height: 18px; object-fit: contain; display: block; }
+  .place-card-logo.placeholder { display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; background: rgba(255, 209, 102, .14); color: var(--gold); font-size: 7px; font-weight: 900; line-height: 1; }
+  .place-card-name { min-width: 0; font-size: 12px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+  .place-card-rank { font-size: 11px; font-weight: 800; line-height: 1.2; color: #cbd5e1; }
+  .place-card-sub { font-size: 9px; font-weight: 600; line-height: 1.2; color: var(--muted); }
+  .places-empty { padding: 16px 8px; text-align: center; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) {
+    .places-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .place-card-wide { grid-column: auto; }
+  }
 
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
@@ -1280,7 +1287,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-89";
+  var BUILD = "2026-12-13-90";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2891,15 +2898,47 @@
     var item = tournaments.find(function (entry) { return entry.id === currentTournamentId; });
     if (!item) { switchTab("tournaments"); return; }
     var places = Array.isArray(item.places) ? item.places.slice(0, 8) : [];
-    var rows = "";
-    for (var i = 0; i < 8; i++) {
-      var placeClass = i === 0 ? " gold" : (i === 1 ? " silver" : (i === 2 ? " bronze" : ""));
-      var team = places[i] ? String(places[i]) : "—";
-      rows += '<div class="place-row' + placeClass + '">' +
-        '<span class="place-num">' + (i + 1) + "</span>" +
-        '<span class="place-team' + (places[i] ? "" : " empty") + '">' + esc(team) + "</span>" +
-      "</div>";
-    }
+    var placeCards = "";
+    places.forEach(function (entry, index) {
+      if (entry === null || typeof entry === "undefined") { return; }
+      var entryName = "";
+      var entryPlace = "";
+      var entrySub = "";
+      if (typeof entry === "object") {
+        entryName = String(entry.name || entry.team || "").trim();
+        entryPlace = String(entry.place || entry.range || "").trim();
+        entrySub = String(entry.stage || entry.prize || entry.note || "").trim();
+      } else {
+        entryName = String(entry).trim();
+      }
+      if (!entryName) { return; }
+      var placeNumber = index + 1;
+      var suffix = "th";
+      if (placeNumber % 100 < 11 || placeNumber % 100 > 13) {
+        if (placeNumber % 10 === 1) { suffix = "st"; }
+        else if (placeNumber % 10 === 2) { suffix = "nd"; }
+        else if (placeNumber % 10 === 3) { suffix = "rd"; }
+      }
+      if (!entryPlace) { entryPlace = placeNumber + suffix; }
+      var teamInfo = null;
+      for (var ti = 0; ti < teams.length; ti++) {
+        if (teams[ti] && String(teams[ti].name || "").trim().toLowerCase() === entryName.toLowerCase()) {
+          teamInfo = teams[ti];
+          break;
+        }
+      }
+      var logoHtml = teamInfo && teamInfo.avatar
+        ? '<img class="place-card-logo" src="' + esc(teamInfo.avatar) + '" alt="">'
+        : '<span class="place-card-logo placeholder" aria-hidden="true">' + esc(initials(entryName)) + '</span>';
+      placeCards += '<div class="place-card' + (index < 2 ? " place-card-wide" : "") + '">' +
+        '<div class="place-card-head">' + logoHtml + '<span class="place-card-name">' + esc(entryName) + '</span></div>' +
+        '<div class="place-card-rank">' + esc(entryPlace) + '</div>' +
+        (entrySub ? '<div class="place-card-sub">' + esc(entrySub) + '</div>' : '') +
+      '</div>';
+    });
+    var placesHtml = placeCards
+      ? '<div class="places-grid">' + placeCards + '</div>'
+      : '<div class="places-empty">—</div>';
     var bracketImages = (Array.isArray(item.brackets) ? item.brackets : []).filter(function (src) {
       return typeof src === "string" && src.trim();
     });
@@ -2922,7 +2961,7 @@
       "</div>" +
       (item.banner ? '<img class="tournament-banner" src="' + esc(item.banner) + '" alt="">' : "") +
       bracketsHtml +
-      '<section class="panel"><h2>' + tt("finalPlacesTitle") + '</h2>' + rows + "</section>";
+      '<section class="panel"><h2>' + tt("finalPlacesTitle") + '</h2>' + placesHtml + "</section>";
   }
 
   function openBracketLightbox(src) {
