@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-18T12:29:28.280Z",
+  "updatedAt": "2026-12-19T10:18:16.125Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -457,10 +457,8 @@ window.ARENA_DATA = {
         }
       ],
       "avatar": "",
-      "jersey": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797544316812q5gf.png",
-      "roster": [
-        "pl1797180014092"
-      ],
+      "jersey": "",
+      "roster": [],
       "trophies": [],
       "ratings": [],
       "badges": []
@@ -1529,12 +1527,14 @@ window.ARENA_DATA = {
       "id": "pl1797180014092",
       "name": "extaZ",
       "avatar": "",
+      "photo": "",
       "trophies": [
         {
           "title": "EPL FAST CUP",
           "roster": "Ynchik\nextaZ\nNAIMIX\nMenami\nKluvert",
           "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797180222516gyze.png",
-          "mvp": true
+          "mvp": true,
+          "place": ""
         }
       ],
       "ratings": [
@@ -1543,16 +1543,7 @@ window.ARENA_DATA = {
           "rating": 1.32
         }
       ],
-      "badges": [
-        {
-          "label": "Major winner",
-          "count": 1
-        },
-        {
-          "label": "Major mvp",
-          "count": 1
-        }
-      ]
+      "badges": []
     },
     {
       "id": "pl1797180061707",
