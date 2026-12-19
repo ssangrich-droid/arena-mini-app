@@ -1280,7 +1280,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-88";
+  var BUILD = "2026-12-13-89";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2921,8 +2921,8 @@
         "</div>" +
       "</div>" +
       (item.banner ? '<img class="tournament-banner" src="' + esc(item.banner) + '" alt="">' : "") +
-      '<section class="panel"><h2>' + tt("finalPlacesTitle") + '</h2>' + rows + "</section>" +
-      bracketsHtml;
+      bracketsHtml +
+      '<section class="panel"><h2>' + tt("finalPlacesTitle") + '</h2>' + rows + "</section>";
   }
 
   function openBracketLightbox(src) {
