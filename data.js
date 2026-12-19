@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-19T10:18:16.125Z",
+  "updatedAt": "2026-12-19T10:32:55.325Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -910,7 +910,15 @@ window.ARENA_DATA = {
       "avatar": "",
       "trophies": [],
       "ratings": [],
-      "badges": []
+      "badges": [],
+      "jersey": "",
+      "roster": [
+        "pl1797675652406",
+        "pl1797675640390",
+        "pl1797675611662",
+        "pl1797675587390",
+        "pl1797675694886"
+      ]
     },
     {
       "name": "AMKAL",
@@ -986,7 +994,15 @@ window.ARENA_DATA = {
       "avatar": "",
       "trophies": [],
       "ratings": [],
-      "badges": []
+      "badges": [],
+      "jersey": "",
+      "roster": [
+        "pl1797676020326",
+        "pl1797676001974",
+        "pl1797675983758",
+        "pl1797675967687",
+        "pl1797675935358"
+      ]
     },
     {
       "name": "PEEK",
@@ -1044,7 +1060,7 @@ window.ARENA_DATA = {
       ]
     },
     {
-      "name": "TONUS",
+      "name": "F2D",
       "vrs": 35,
       "rankHistory": [
         {
@@ -1062,7 +1078,14 @@ window.ARENA_DATA = {
       "avatar": "",
       "trophies": [],
       "ratings": [],
-      "badges": []
+      "badges": [],
+      "jersey": "",
+      "roster": [
+        "pl1797676331157",
+        "pl1797676313533",
+        "pl1797676302062",
+        "pl1797676290966"
+      ]
     },
     {
       "name": "E8 academy",
@@ -1079,7 +1102,19 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 37
         }
-      ]
+      ],
+      "avatar": "",
+      "jersey": "",
+      "roster": [
+        "pl1797676152325",
+        "pl1797676142158",
+        "pl1797676132677",
+        "pl1797676114397",
+        "pl1797676092029"
+      ],
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     },
     {
       "name": "ELITE EMPIRE",
@@ -1167,7 +1202,7 @@ window.ARENA_DATA = {
       ]
     },
     {
-      "name": "K27",
+      "name": "Some reasons",
       "vrs": 0,
       "rankHistory": [
         {
@@ -1181,7 +1216,18 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 43
         }
-      ]
+      ],
+      "avatar": "",
+      "jersey": "",
+      "roster": [
+        "pl1797675841414",
+        "pl1797675829526",
+        "pl1797675812358",
+        "pl1797675801214"
+      ],
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     },
     {
       "name": "VANTOR academy",
@@ -1717,6 +1763,231 @@ window.ARENA_DATA = {
     {
       "id": "pl1797541849352",
       "name": "Phys1c666",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675587390",
+      "name": "ta1ni",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675611662",
+      "name": "Ki?e",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675640390",
+      "name": "godlikeme",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675652406",
+      "name": "Sekira",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675694886",
+      "name": "lil_an9el",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675782974",
+      "name": "xuzumka",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675801214",
+      "name": "СТАРЫЙ БОМЖ",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675812358",
+      "name": "AMG",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675829526",
+      "name": "meisho",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675841414",
+      "name": "ame",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675935358",
+      "name": "seviodize",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675967687",
+      "name": "ritsumeikan",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797675983758",
+      "name": "ebalosla",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676001974",
+      "name": "kotoridze",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676020326",
+      "name": "garmonia666",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676092029",
+      "name": "Bloodrage",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676114397",
+      "name": "W1nfoxyy",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676132677",
+      "name": "M4scottt",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676142158",
+      "name": "meh",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676152325",
+      "name": "frongoh",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676273437",
+      "name": "mr.Epik",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676290966",
+      "name": "Kamoe",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676302062",
+      "name": "Koshak",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676313533",
+      "name": "Luxxx",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797676331157",
+      "name": "0verload",
       "avatar": "",
       "photo": "",
       "trophies": [],
