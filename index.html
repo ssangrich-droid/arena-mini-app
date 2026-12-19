@@ -482,6 +482,11 @@
   .team-profile-region { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; color: #c7d5e6; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
   .team-profile-region-tag { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 16px; padding: 0 5px; border-radius: 3px; background: #1f8f5a; color: #fff; font-size: 8px; font-weight: 900; line-height: 1; }
   .team-profile-name { color: #f2f6fb; font-size: clamp(22px, 5vw, 28px); line-height: 1.05; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; overflow-wrap: anywhere; }
+  .team-profile-name-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+  .team-profile-name-row .team-profile-name { flex: 1; min-width: 0; }
+  .team-profile-vrs { flex: none; display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+  .team-profile-vrs b { font-family: ui-monospace, Consolas, monospace; font-size: clamp(18px, 4vw, 22px); font-weight: 900; line-height: 1; color: var(--gold); }
+  .team-profile-vrs span { font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .team-profile-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-left: auto; }
   .team-profile-badges .player-badge { margin-left: 0; }
   .team-profile-stats { margin-top: 12px; border-top: 1px solid rgba(190, 212, 240, .14); }
@@ -1335,7 +1340,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-93";
+  var BUILD = "2026-12-13-94";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2743,16 +2748,18 @@
         '<div class="team-profile-head">' + logo +
           '<div class="team-profile-title">' +
             '<div class="team-profile-region"><span class="team-profile-region-tag">' + regionShort + '</span><span>' + esc(ownRegionName) + '</span></div>' +
-            '<div class="team-profile-name">' + esc(team.name) + '</div>' +
+            '<div class="team-profile-name-row">' +
+              '<div class="team-profile-name">' + esc(team.name) + '</div>' +
+              '<div class="team-profile-vrs"><b>' + Number(team.vrs || 0) + '</b><span>VRS</span></div>' +
+            '</div>' +
           '</div>' +
           teamProfileBadges +
         '</div>' +
         '<div class="team-profile-stats">' +
           '<div class="team-profile-stat team-profile-stat-split">' +
-            '<div class="team-profile-stat-cell"><span class="team-profile-stat-label">' + tt("valveRankingTitle") + '</span><span class="team-profile-stat-value"><b>#' + worldRank + '</b><small>(' + esc(regionShort) + ' #' + homeRank + ')</small></span></div>' +
+            '<div class="team-profile-stat-cell"><span class="team-profile-stat-label">' + esc(ownRegionName) + '</span><span class="team-profile-stat-value"><b>#' + worldRank + '</b><small>(' + esc(regionShort) + ' #' + homeRank + ')</small></span></div>' +
             '<div class="team-profile-stat-cell"><span class="team-profile-stat-label">' + tt("worldRankingTitle") + '</span><span class="team-profile-stat-value"><b>#' + worldRank + '</b></span></div>' +
           '</div>' +
-          '<div class="team-profile-stat"><span class="team-profile-stat-label">' + tt("vrsPointsTitle") + '</span><span class="team-profile-stat-value"><b>' + Number(team.vrs || 0) + '</b><span>VRS</span></span></div>' +
           '<div class="team-profile-stat"><span class="team-profile-stat-label">' + tt("teamAverageRatingTitle") + '</span><span class="team-profile-stat-value' + averageClass + '">' + (average === null ? "—" : average.toFixed(2)) + '</span></div>' +
           '<div class="team-profile-stat"><span class="team-profile-stat-label">' + tt("teamTournamentsTitle") + '</span><span class="team-profile-stat-value"><b>' + ratings.length + '</b></span></div>' +
         '</div>' +
