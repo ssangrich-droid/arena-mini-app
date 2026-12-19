@@ -503,7 +503,7 @@
   .team-profile-stat-cell .team-profile-stat-label { font-size: 11px; }
   .team-profile-stat-cell .team-profile-stat-value { font-size: 12px; }
   .team-profile-stat-cell .team-profile-stat-value b { font-size: 13px; }
-  .team-profile-trophies { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(190, 212, 240, .14); }
+  .team-profile-trophies { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 8px; margin-top: 10px; padding-top: 0; }
   .team-profile-trophy-item { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; min-width: 0; }
   .team-profile-trophy { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; flex: none; border: 1px solid rgba(110, 231, 255, .16); border-radius: 5px; background: #162536; overflow: hidden; }
   .team-profile-trophy-caption { display: block; width: 100%; color: #c6d4e3; font-size: 8px; line-height: 1.15; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
@@ -1344,7 +1344,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-96";
+  var BUILD = "2026-12-13-97";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
