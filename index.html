@@ -599,6 +599,29 @@
   .rating-stat-value { font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 800; flex: none; }
   .rating-tournament { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
   .rating-value { font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; }
+  .tournament-rating-table { display: flex; flex-direction: column; gap: 6px; }
+  .tournament-rating-head {
+    display: grid; grid-template-columns: 58px minmax(0, 1.5fr) minmax(0, 1fr) 54px; gap: 8px; align-items: center;
+    padding: 0 12px 6px; font-size: 10px; font-weight: 800; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .tournament-rating-head span:last-child { text-align: right; }
+  .tournament-rating-row {
+    display: grid; grid-template-columns: 58px minmax(0, 1.5fr) minmax(0, 1fr) 54px; gap: 8px; align-items: center;
+    padding: 10px 12px; margin-bottom: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  }
+  .tournament-rating-cell { min-width: 0; font-size: 12px; overflow-wrap: anywhere; }
+  .tournament-rating-place { font-size: 11px; font-weight: 800; color: #cbd5e1; }
+  .team-rating-place-cell { display: flex; align-items: center; gap: 4px; }
+  .tournament-rating-event { font-weight: 700; color: #fff; }
+  .tournament-rating-team { font-size: 11px; font-weight: 700; color: #c6d4e3; }
+  .tournament-rating-value { text-align: right; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; }
+  @media (max-width: 460px) {
+    .tournament-rating-head, .tournament-rating-row { grid-template-columns: 46px minmax(0, 1.5fr) minmax(0, 1fr) 44px; gap: 6px; padding-left: 9px; padding-right: 9px; }
+    .tournament-rating-cell { font-size: 11px; }
+    .tournament-rating-team { font-size: 10px; }
+    .tournament-rating-value { font-size: 12px; }
+  }
   .rating-red { color: #ff6b6b; }
   .rating-default { color: var(--text); }
   .rating-green { color: #4cd97b; }
@@ -1348,7 +1371,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-101";
+  var BUILD = "2026-12-13-102";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1424,6 +1447,10 @@
       teamAverageRatingTitle: "Средний рейтинг команды",
       teamTournamentsTitle: "Турниров в рейтинге",
       tournamentRatingTitle: "TOURNAMENT RATING",
+      ratingPlaceColumn: "Место",
+      ratingTournamentColumn: "Турнир",
+      ratingTeamColumn: "Команда",
+      ratingValueColumn: "Рейтинг",
       playersStatsTitle: "Статистика игроков",
       playersStatsMissing: "Статистика игроков не добавлена.",
       noTournamentRatings: "Пока нет оценок за турниры.",
@@ -1523,6 +1550,10 @@
       teamAverageRatingTitle: "战队平均评分",
       teamTournamentsTitle: "已评分赛事",
       tournamentRatingTitle: "赛事评分",
+      ratingPlaceColumn: "名次",
+      ratingTournamentColumn: "赛事",
+      ratingTeamColumn: "战队",
+      ratingValueColumn: "评分",
       playersStatsTitle: "选手数据",
       playersStatsMissing: "暂未添加选手数据。",
       noTournamentRatings: "暂无赛事评分。",
@@ -2581,6 +2612,23 @@
     return "";
   }
 
+  function teamNameForPlayer(player) {
+    if (!player) { return ""; }
+    var id = String(player.id || "");
+    var name = String(player.name || "");
+    for (var i = 0; i < teams.length; i++) {
+      var team = teams[i];
+      if (!team) { continue; }
+      var roster = Array.isArray(team.roster) ? team.roster : [];
+      for (var j = 0; j < roster.length; j++) {
+        var item = roster[j];
+        var key = item && typeof item === "object" ? String(item.playerId || item.id || item.name || "") : String(item || "");
+        if ((id && key === id) || (name && key === name)) { return String(team.name || ""); }
+      }
+    }
+    return "";
+  }
+
   function placeholderRosterCardHtml() {
     return '<div class="team-roster-card team-roster-card-empty" aria-hidden="true">' +
       '<span class="team-roster-photo"><img class="pl-placeholder-silhouette" src="images/placeholder-silhouette.png" alt=""></span>' +
@@ -2645,6 +2693,15 @@
     if (link.charAt(0) === "@") { link = "https://t.me/" + link.slice(1); }
     else if (!/^https?:\/\//i.test(link)) { link = "https://" + link.replace(/^\/+/, ""); }
     return /^https?:\/\//i.test(link) ? link : "";
+  }
+
+  function ratingTableHeadHtml() {
+    return '<div class="tournament-rating-head">' +
+      '<span>' + esc(tt("ratingPlaceColumn")) + '</span>' +
+      '<span>' + esc(tt("ratingTournamentColumn")) + '</span>' +
+      '<span>' + esc(tt("ratingTeamColumn")) + '</span>' +
+      '<span>' + esc(tt("ratingValueColumn")) + '</span>' +
+    '</div>';
   }
 
   function renderTeam() {
@@ -2743,8 +2800,10 @@
       : "";
     var ratingsPanel = '<section class="panel"><h2>' + tt("tournamentRatingTitle") + '</h2>' +
       (ratings.length
-        ? ratings.map(function (entry, index) {
+        ? ratingTableHeadHtml() + '<div class="tournament-rating-table">' + ratings.map(function (entry, index) {
             var value = teamEntryRating(entry);
+            var placeText = String(entry.place || "").trim() || "—";
+            var entryTeam = String(entry.team || team.name || "").trim() || "—";
             var playerStats = (Array.isArray(entry.players) ? entry.players : []).map(function (player) {
               if (!player) { return null; }
               if (typeof player === "string") { return { name: player, rating: null }; }
@@ -2764,19 +2823,21 @@
                 }).join("")
               : '<p class="hint">' + tt("playersStatsMissing") + "</p>";
             return '<div class="rating-item">' +
-              '<div class="rating-row">' +
-                '<span class="rating-head">' +
+              '<div class="rating-row tournament-rating-row">' +
+                '<span class="tournament-rating-cell tournament-rating-place team-rating-place-cell">' +
                   '<button class="rating-toggle" type="button" data-rating-toggle="' + index + '" aria-expanded="false" aria-label="' + esc(tt("showPlayersStats")) + '">▸</button>' +
-                  '<span class="rating-tournament">' + esc(entry.tournament || tt("hofTournamentFallback")) + "</span>" +
-                "</span>" +
-                '<span class="rating-value' + ratingClass(value) + '">' + value.toFixed(2) + "</span>" +
+                  '<span>' + esc(placeText) + '</span>' +
+                '</span>' +
+                '<span class="tournament-rating-cell tournament-rating-event">' + esc(entry.tournament || tt("hofTournamentFallback")) + '</span>' +
+                '<span class="tournament-rating-cell tournament-rating-team">' + esc(entryTeam) + '</span>' +
+                '<span class="tournament-rating-cell tournament-rating-value rating-value' + ratingClass(value) + '">' + value.toFixed(2) + '</span>' +
               "</div>" +
               '<div class="rating-stats" hidden>' +
                 '<div class="rating-stats-title">' + tt("playersStatsTitle") + "</div>" +
                 statsRows +
               "</div>" +
             "</div>";
-          }).join("")
+          }).join("") + '</div>'
         : '<p class="hint">' + tt("noTournamentRatings") + "</p>") +
       "</section>";
     var lineupHtml = teamLineupHtml(team);
@@ -2949,15 +3010,20 @@
       "</div>" +
       heroRight +
     "</section>";
+    var playerTeamName = teamNameForPlayer(player);
     var ratingsPanel = '<section class="panel"><h2>' + tt("tournamentRatingTitle") + '</h2>' +
       (ratings.length
-        ? ratings.map(function (entry) {
+        ? ratingTableHeadHtml() + '<div class="tournament-rating-table">' + ratings.map(function (entry) {
             var value = Number(entry.rating);
-            return '<div class="rating-row">' +
-              '<span class="rating-tournament">' + esc(entry.tournament || tt("hofTournamentFallback")) + "</span>" +
-              '<span class="rating-value' + ratingClass(value) + '">' + value.toFixed(2) + "</span>" +
-            "</div>";
-          }).join("")
+            var placeText = String(entry.place || "").trim() || "—";
+            var entryTeam = String(entry.team || playerTeamName || "").trim() || "—";
+            return '<div class="tournament-rating-row">' +
+              '<span class="tournament-rating-cell tournament-rating-place">' + esc(placeText) + '</span>' +
+              '<span class="tournament-rating-cell tournament-rating-event">' + esc(entry.tournament || tt("hofTournamentFallback")) + '</span>' +
+              '<span class="tournament-rating-cell tournament-rating-team">' + esc(entryTeam) + '</span>' +
+              '<span class="tournament-rating-cell tournament-rating-value rating-value' + ratingClass(value) + '">' + value.toFixed(2) + '</span>' +
+            '</div>';
+          }).join("") + '</div>'
         : '<p class="hint">' + tt("noTournamentRatings") + "</p>") +
       "</section>";
     box.innerHTML = playerHero + trophies + ratingsPanel;
