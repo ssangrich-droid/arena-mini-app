@@ -463,6 +463,54 @@
     .team-hero .team-gauge .gauge-score { font-size: 14px; }
     .team-hero .team-gauge .gauge-caption { font-size: 6px; }
   }
+  .team-profile-card { border: 1px solid rgba(110, 231, 255, .14); border-radius: 14px; overflow: hidden; background: #243547; margin-bottom: 14px; box-shadow: 0 10px 26px rgba(0, 0, 0, .22); }
+  .team-lineup { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; background: #142131; }
+  .team-lineup-card { position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 0; border: 0; background: linear-gradient(180deg, #213247 0%, #172638 100%); color: #fff; font-family: inherit; text-align: center; cursor: pointer; overflow: hidden; }
+  .team-lineup-card:hover { background: linear-gradient(180deg, #293d55 0%, #1b2b40 100%); }
+  .team-lineup-card-empty { cursor: default; }
+  .team-lineup-card-empty:hover { background: linear-gradient(180deg, #213247 0%, #172638 100%); }
+  .team-lineup-photo { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: clamp(104px, 22vw, 150px); overflow: hidden; padding-top: 6px; box-sizing: border-box; }
+  .pl-lineup-mannequin { display: block; height: 100%; max-width: 100%; }
+  .pl-lineup-mannequin svg { display: block; width: 100%; height: 100%; }
+  .team-lineup-photo .pl-placeholder-silhouette { height: 86%; max-height: 86%; }
+  .team-lineup-name { display: flex; align-items: center; justify-content: center; min-height: 26px; padding: 4px 6px; background: rgba(3, 8, 15, .78); border-top: 1px solid rgba(255, 255, 255, .08); color: #fff; font-size: 10px; line-height: 1.15; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .team-profile-body { padding: 14px 16px 14px; }
+  .team-profile-head { display: flex; align-items: center; gap: 14px; }
+  .team-profile-head .team-logo { width: 58px; height: 58px; border-radius: 10px; object-fit: contain; border: 1px solid rgba(255, 255, 255, .12); background: rgba(8, 15, 28, .45); }
+  .team-profile-head .team-logo.placeholder { font-size: 18px; }
+  .team-profile-title { flex: 1; min-width: 0; }
+  .team-profile-region { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; color: #c7d5e6; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .team-profile-region-tag { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 16px; padding: 0 5px; border-radius: 3px; background: #1f8f5a; color: #fff; font-size: 8px; font-weight: 900; line-height: 1; }
+  .team-profile-name { color: #f2f6fb; font-size: clamp(22px, 5vw, 28px); line-height: 1.05; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; overflow-wrap: anywhere; }
+  .team-profile-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-left: auto; }
+  .team-profile-badges .player-badge { margin-left: 0; }
+  .team-profile-stats { margin-top: 12px; border-top: 1px solid rgba(190, 212, 240, .14); }
+  .team-profile-stat { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(190, 212, 240, .12); font-size: 13px; }
+  .team-profile-stat-label { color: #c6d4e3; font-weight: 700; }
+  .team-profile-stat-value { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: 6px; flex-wrap: wrap; color: #fff; font-weight: 800; text-align: right; }
+  .team-profile-stat-value b { font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 900; color: #fff; }
+  .team-profile-stat-value small { color: var(--muted); font-size: 10px; font-weight: 700; }
+  .team-profile-stat-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 0; }
+  .team-profile-stat-cell { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding: 10px 0; font-size: 12px; }
+  .team-profile-stat-cell + .team-profile-stat-cell { padding-left: 12px; margin-left: 12px; border-left: 1px solid rgba(190, 212, 240, .12); }
+  .team-profile-stat-cell .team-profile-stat-label { font-size: 11px; }
+  .team-profile-stat-cell .team-profile-stat-value { font-size: 12px; }
+  .team-profile-stat-cell .team-profile-stat-value b { font-size: 13px; }
+  .team-profile-trophies { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(190, 212, 240, .14); }
+  .team-profile-trophy { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; flex: none; border: 1px solid rgba(110, 231, 255, .16); border-radius: 5px; background: #162536; overflow: hidden; }
+  .team-profile-trophy img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .team-profile-trophy-text { color: var(--gold); font-size: 11px; font-weight: 900; letter-spacing: .04em; }
+  @media (max-width: 460px) {
+    .team-profile-body { padding: 12px 12px 12px; }
+    .team-profile-head { gap: 10px; }
+    .team-profile-head .team-logo { width: 48px; height: 48px; }
+    .team-profile-name { font-size: 20px; }
+    .team-lineup-name { font-size: 8.5px; padding: 4px 3px; min-height: 24px; }
+    .team-lineup-photo { height: clamp(92px, 23vw, 120px); }
+    .team-profile-stat { font-size: 12px; padding: 9px 0; }
+    .team-profile-stat-split { grid-template-columns: 1fr; }
+    .team-profile-stat-cell + .team-profile-stat-cell { padding-left: 0; margin-left: 0; border-left: 0; border-top: 1px solid rgba(190, 212, 240, .12); }
+  }
   .trophy-row {
     display: flex; align-items: center; gap: 8px; padding: 7px; margin-bottom: 6px;
     border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
@@ -1287,7 +1335,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-92";
+  var BUILD = "2026-12-13-93";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1356,6 +1404,11 @@
       hideRoster: "Скрыть состав",
       trophiesTitle: "Трофеи",
       trophyFallback: "Трофей",
+      valveRankingTitle: "Valve ranking",
+      worldRankingTitle: "World ranking",
+      vrsPointsTitle: "VRS",
+      teamAverageRatingTitle: "Средний рейтинг команды",
+      teamTournamentsTitle: "Турниров в рейтинге",
       tournamentRatingTitle: "TOURNAMENT RATING",
       playersStatsTitle: "Статистика игроков",
       playersStatsMissing: "Статистика игроков не добавлена.",
@@ -1449,6 +1502,11 @@
       hideRoster: "收起阵容",
       trophiesTitle: "奖杯",
       trophyFallback: "奖杯",
+      valveRankingTitle: "Valve 排名",
+      worldRankingTitle: "世界排名",
+      vrsPointsTitle: "VRS",
+      teamAverageRatingTitle: "战队平均评分",
+      teamTournamentsTitle: "已评分赛事",
       tournamentRatingTitle: "赛事评分",
       playersStatsTitle: "选手数据",
       playersStatsMissing: "暂未添加选手数据。",
@@ -2542,6 +2600,30 @@
       '<div class="team-roster-grid">' + cards + "</div></section>";
   }
 
+  function teamLineupCardHtml(player, team) {
+    return '<button class="team-lineup-card" type="button" data-team-player="' + esc(String(player.id || player.name || "")) + '">' +
+      '<span class="team-lineup-photo">' + mannequinHtml(team.jersey).replace("pl-photo-mannequin", "pl-lineup-mannequin") + '</span>' +
+      '<span class="team-lineup-name">' + esc(player.name || tt("rosterPlayerFallback")) + '</span>' +
+    '</button>';
+  }
+
+  function teamLineupHtml(team) {
+    var roster = teamRosterPlayers(team);
+    var cards = [];
+    for (var i = 0; i < 5; i++) {
+      var player = roster[i];
+      if (player) {
+        cards.push(teamLineupCardHtml(player, team));
+      } else {
+        cards.push('<div class="team-lineup-card team-lineup-card-empty" aria-hidden="true">' +
+          '<span class="team-lineup-photo"><img class="pl-placeholder-silhouette" src="images/placeholder-silhouette.png" alt=""></span>' +
+          '<span class="team-lineup-name">?</span>' +
+        '</div>');
+      }
+    }
+    return '<div class="team-lineup">' + cards.join("") + '</div>';
+  }
+
   function renderTeam() {
     var box = el("teamContent");
     if (!box) { return; }
@@ -2604,6 +2686,15 @@
       var count = Math.max(1, Math.round(Number(badge.count) || 1));
       return '<span class="player-badge">' + count + "x " + esc(String(badge.label).trim()) + "</span>";
     }).join("");
+    var teamTrophyStrip = Array.isArray(team.trophies) && team.trophies.length
+      ? '<div class="team-profile-trophies">' + team.trophies.map(function (trophy) {
+          var item = trophy && typeof trophy === "object" ? trophy : { title: String(trophy) };
+          var titleText = item.title || tt("trophyFallback");
+          return '<span class="team-profile-trophy" title="' + esc(titleText) + '">' +
+            (item.photo ? '<img src="' + esc(item.photo) + '" alt="">' : '<span class="team-profile-trophy-text">' + esc(initials(titleText)) + '</span>') +
+          '</span>';
+        }).join("") + '</div>'
+      : "";
     var ratingsPanel = '<section class="panel"><h2>' + tt("tournamentRatingTitle") + '</h2>' +
       (ratings.length
         ? ratings.map(function (entry, index) {
@@ -2642,14 +2733,34 @@
           }).join("")
         : '<p class="hint">' + tt("noTournamentRatings") + "</p>") +
       "</section>";
-    var rosterPanel = teamRosterPanelHtml(team);
+    var lineupHtml = teamLineupHtml(team);
+    var regionShort = ownRegion === "asia" ? "AS" : (ownRegion === "world" ? "WR" : "EU");
+    var averageClass = average === null ? "" : ratingClass(average);
+    var teamProfileBadges = teamBadgeChips ? '<div class="team-profile-badges">' + teamBadgeChips + '</div>' : "";
+    var teamProfileHtml = '<section class="team-profile-card">' +
+      lineupHtml +
+      '<div class="team-profile-body">' +
+        '<div class="team-profile-head">' + logo +
+          '<div class="team-profile-title">' +
+            '<div class="team-profile-region"><span class="team-profile-region-tag">' + regionShort + '</span><span>' + esc(ownRegionName) + '</span></div>' +
+            '<div class="team-profile-name">' + esc(team.name) + '</div>' +
+          '</div>' +
+          teamProfileBadges +
+        '</div>' +
+        '<div class="team-profile-stats">' +
+          '<div class="team-profile-stat team-profile-stat-split">' +
+            '<div class="team-profile-stat-cell"><span class="team-profile-stat-label">' + tt("valveRankingTitle") + '</span><span class="team-profile-stat-value"><b>#' + worldRank + '</b><small>(' + esc(regionShort) + ' #' + homeRank + ')</small></span></div>' +
+            '<div class="team-profile-stat-cell"><span class="team-profile-stat-label">' + tt("worldRankingTitle") + '</span><span class="team-profile-stat-value"><b>#' + worldRank + '</b></span></div>' +
+          '</div>' +
+          '<div class="team-profile-stat"><span class="team-profile-stat-label">' + tt("vrsPointsTitle") + '</span><span class="team-profile-stat-value"><b>' + Number(team.vrs || 0) + '</b><span>VRS</span></span></div>' +
+          '<div class="team-profile-stat"><span class="team-profile-stat-label">' + tt("teamAverageRatingTitle") + '</span><span class="team-profile-stat-value' + averageClass + '">' + (average === null ? "—" : average.toFixed(2)) + '</span></div>' +
+          '<div class="team-profile-stat"><span class="team-profile-stat-label">' + tt("teamTournamentsTitle") + '</span><span class="team-profile-stat-value"><b>' + ratings.length + '</b></span></div>' +
+        '</div>' +
+        teamTrophyStrip +
+      '</div>' +
+    '</section>';
     box.innerHTML =
-      '<div class="team-hero">' + logo +
-        '<div><div class="team-hero-name"><span class="hero-name">' + esc(team.name) + '</span>' + (teamBadgeChips ? '<span class="hero-badges">' + teamBadgeChips + "</span>" : "") + "</div>" +
-        '<div class="team-hero-ranks">' + heroRanks + "</div></div>" +
-        gaugePanel +
-      "</div>" +
-      rosterPanel +
+      teamProfileHtml +
       vrsChartHtml(team, rank, list.length, chartField, regionName) +
       trophies +
       ratingsPanel;
