@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-19T17:34:06.803Z",
+  "updatedAt": "2026-12-19T20:23:17.704Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -1305,7 +1305,18 @@ window.ARENA_DATA = {
         "TRL",
         "NAVI"
       ],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797086055012wbn0.jpg"
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797086055012wbn0.jpg",
+      "matches": [
+        {
+          "id": "tm1797711258798zsr",
+          "teamA": "PEEK",
+          "teamB": "Lykons",
+          "scoreA": 13,
+          "scoreB": 0,
+          "stars": 1,
+          "format": "bo1"
+        }
+      ]
     },
     {
       "id": "tmxkim1mfk4",
@@ -1336,6 +1347,188 @@ window.ARENA_DATA = {
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17970860962153tsp.jpg",
       "brackets": [
         "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797682762448yzcl.jpg"
+      ],
+      "matches": [
+        {
+          "id": "tm1797711286471772",
+          "teamA": "PEEK",
+          "teamB": "Lykons",
+          "scoreA": 13,
+          "scoreB": 0,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711332226fwy",
+          "teamA": "E8 academy",
+          "teamB": "AMKAL",
+          "scoreA": 7,
+          "scoreB": 13,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm17977113635774ph",
+          "teamA": "BIG",
+          "teamB": "AVENGER",
+          "scoreA": 13,
+          "scoreB": 11,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm17977114455471zr",
+          "teamA": "Forgotten",
+          "teamB": "F2D",
+          "scoreA": 17,
+          "scoreB": 19,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711466411gk2",
+          "teamA": "VILYFILY",
+          "teamB": "HwN",
+          "scoreA": 0,
+          "scoreB": 13,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711500163trz",
+          "teamA": "GodLike",
+          "teamB": "ELITE EMPIRE",
+          "scoreA": 13,
+          "scoreB": 0,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711520445y2a",
+          "teamA": "E8",
+          "teamB": "NAVI",
+          "scoreA": 0,
+          "scoreB": 13,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711538070mwj",
+          "teamA": "GodLike",
+          "teamB": "F2D",
+          "scoreA": 7,
+          "scoreB": 13,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711555820ecm",
+          "teamA": "AMKAL",
+          "teamB": "HwN",
+          "scoreA": 13,
+          "scoreB": 6,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711574830y3n",
+          "teamA": "Some reasons",
+          "teamB": "PEEK",
+          "scoreA": 13,
+          "scoreB": 0,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711594174snq",
+          "teamA": "BIG",
+          "teamB": "NAVI",
+          "scoreA": 13,
+          "scoreB": 0,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm17977116223347cj",
+          "teamA": "E8 academy",
+          "teamB": "Forgotten",
+          "scoreA": 13,
+          "scoreB": 0,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711634487yjn",
+          "teamA": "E8",
+          "teamB": "Lykons",
+          "scoreA": 13,
+          "scoreB": 0,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711668024c7g",
+          "teamA": "VANTOR",
+          "teamB": "AVENGER",
+          "scoreA": 0,
+          "scoreB": 13,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711691647y18",
+          "teamA": "BIG",
+          "teamB": "AMKAL",
+          "scoreA": 2,
+          "scoreB": 1,
+          "stars": 5,
+          "format": "bo3"
+        },
+        {
+          "id": "tm17977117056893ji",
+          "teamA": "Some reasons",
+          "teamB": "F2D",
+          "scoreA": 2,
+          "scoreB": 0,
+          "stars": 5,
+          "format": "bo3"
+        },
+        {
+          "id": "tm17977117210576gk",
+          "teamA": "GodLike",
+          "teamB": "E8 academy",
+          "scoreA": 13,
+          "scoreB": 0,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711739953668",
+          "teamA": "PEEK",
+          "teamB": "HwN",
+          "scoreA": 9,
+          "scoreB": 13,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm17977117671078in",
+          "teamA": "E8",
+          "teamB": "AVENGER",
+          "scoreA": 13,
+          "scoreB": 0,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1797711785594hbx",
+          "teamA": "Lykons",
+          "teamB": "VANTOR",
+          "scoreA": 0,
+          "scoreB": 13,
+          "stars": 1,
+          "format": "bo1"
+        }
       ]
     },
     {
