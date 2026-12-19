@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-19T20:23:17.704Z",
+  "updatedAt": "2026-12-19T21:57:08.071Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -1024,7 +1024,14 @@ window.ARENA_DATA = {
       "avatar": "",
       "trophies": [],
       "ratings": [],
-      "badges": []
+      "badges": [],
+      "roster": [
+        "pl1797717428091",
+        "pl1797717428092",
+        "pl1797717428093",
+        "pl1797717428094",
+        "pl1797717428095"
+      ]
     },
     {
       "name": "VILYFILY",
@@ -1133,6 +1140,13 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 38
         }
+      ],
+      "roster": [
+        "pl1797717428081",
+        "pl1797717428082",
+        "pl1797717428083",
+        "pl1797717428084",
+        "pl1797717428085"
       ]
     },
     {
@@ -1150,6 +1164,13 @@ window.ARENA_DATA = {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 39
         }
+      ],
+      "roster": [
+        "pl1797717428086",
+        "pl1797717428087",
+        "pl1797717428088",
+        "pl1797717428089",
+        "pl1797717428090"
       ]
     },
     {
@@ -1284,6 +1305,42 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-17T14:46:13.517Z",
           "rank": 46
+        }
+      ],
+      "roster": [
+        "pl1797717428071",
+        "pl1797717428072",
+        "pl1797717428073",
+        "pl1797717428074",
+        "pl1797717428075"
+      ]
+    },
+    {
+      "name": "MIR",
+      "vrs": 0,
+      "region": "europe",
+      "avatar": "",
+      "jersey": "",
+      "roster": [
+        "pl1797717428076",
+        "pl1797717428077",
+        "pl1797717428078",
+        "pl1797717428079",
+        "pl1797717428080"
+      ],
+      "trophies": [],
+      "ratings": [],
+      "badges": [],
+      "rankHistory": [
+        {
+          "at": "2026-12-19T21:57:08.071Z",
+          "rank": 47
+        }
+      ],
+      "regionRankHistory": [
+        {
+          "at": "2026-12-19T21:57:08.071Z",
+          "rank": 47
         }
       ]
     }
@@ -2213,6 +2270,231 @@ window.ARENA_DATA = {
     {
       "id": "pl1797676331157",
       "name": "0verload",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428071",
+      "name": "Dependent",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428072",
+      "name": "Ayanokoji",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428073",
+      "name": "la Junixchoy",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428074",
+      "name": "dxazeePRFMNCE",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428075",
+      "name": "m0R3NNNN",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428076",
+      "name": "NearsTon",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428077",
+      "name": "1hypnotize",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428078",
+      "name": "C1pher",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428079",
+      "name": "Yukora",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428080",
+      "name": "hav3n",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428081",
+      "name": "Mix",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428082",
+      "name": "SurrokWeak",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428083",
+      "name": "Vampire",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428084",
+      "name": "DraculaTT",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428085",
+      "name": "ПsихNEспNт",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428086",
+      "name": "Derotl",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428087",
+      "name": "Ge1er",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428088",
+      "name": "BlaZe",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428089",
+      "name": "Silence",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428090",
+      "name": "Nweysa",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428091",
+      "name": "tilt150",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428092",
+      "name": "Rozen",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428093",
+      "name": "Zanyda",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428094",
+      "name": "sqzzz",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797717428095",
+      "name": "raibak",
       "avatar": "",
       "photo": "",
       "trophies": [],
