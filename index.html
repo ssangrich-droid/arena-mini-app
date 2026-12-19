@@ -1262,7 +1262,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-81";
+  var BUILD = "2026-12-13-82";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2680,41 +2680,41 @@
   function mannequinHtml(jerseyUrl) {
     var uid = "mq" + (++mannequinSeq) + "_";
     var jersey = jerseyUrl ? String(jerseyUrl).trim() : "";
-    var torsoPath = "M46 72c-10 3-20 9-24 19-4 10-4 25-1 42 3 18 7 41 10 65h58c3-24 7-47 10-65 3-17 3-32-1-42-4-10-14-16-24-19z";
-    var armLPath = "M37 77C25 80 15 91 12 107c-3 18-2 42 2 65 1 9 3 18 6 26h16c-3-12-6-30-8-48-2-20-1-38 5-54 1-5 3-12 6-16z";
-    var armRPath = "M83 77c12 3 22 14 25 30 3 18 2 42-2 65-1 9-3 18-6 26H84c3-12 6-30 8-48 2-20 1-38-5-54-1-5-3-12-6-16z";
-    var sleeveLPath = "M37 77C25 80 15 91 12 107C11 115 10 123 10 132H28C27 123 27 113 29 104C31 95 34 85 38 80Z";
-    var sleeveRPath = "M83 77C95 80 105 91 108 107C109 115 110 123 110 132H92C93 123 93 113 91 104C89 95 86 85 82 80Z";
+    var torsoPath = "M42 70c-13 2-25 7-31 18-4 10-4 26-2 42 3 29 6 48 8 68h96c2-20 5-39 8-68 2-16 2-32-2-42-6-11-18-16-31-18z";
+    var armLPath = "M22 84c-7 3-12 10-14 20-2 13-1 28 2 40 2 10 5 20 8 26 5 8 15 8 30 5 9-2 19-5 27-9 6-3 9-8 7-13-3-5-9-5-16-3-9 3-18 6-25 7-7 0-11-6-12-16-1-10 0-21 1-29 1-9 2-18 1-28z";
+    var armRPath = "M98 84c7 3 12 10 14 20 2 13 1 28-2 40-2 10-5 20-8 26-5 8-15 8-30 5-9-2-19-5-27-9-6-3-9-8-7-13 3-5 9-5 16-3 9 3 18 6 25 7 7 0 11-6 12-16 1-10 0-21-1-29-1-9-2-18-1-28z";
+    var sleeveLPath = "M22 84c-7 3-12 10-14 20-2 13-1 25 1 35 1 4 2 8 3 11 8 4 17 2 23-2 2-13 1-28-2-42-2-11-5-20-11-22z";
+    var sleeveRPath = "M98 84c7 3 12 10 14 20 2 13 1 25-1 35-1 4-2 8-3 11-8 4-17 2-23-2-2-13-1-28 2-42 2-11 5-20 11-22z";
     return '<span class="pl-photo-mannequin" aria-hidden="true">' +
       '<svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">' +
       '<defs>' +
-        '<linearGradient id="' + uid + 'head" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2f7"/><stop offset=".55" stop-color="#c5cfdb"/><stop offset="1" stop-color="#8997aa"/></linearGradient>' +
-        '<linearGradient id="' + uid + 'neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e8ea3"/><stop offset="1" stop-color="#b6c2d1"/></linearGradient>' +
-        '<linearGradient id="' + uid + 'body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4eaf1"/><stop offset=".5" stop-color="#b8c4d2"/><stop offset="1" stop-color="#7f8ea2"/></linearGradient>' +
-        '<linearGradient id="' + uid + 'armL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8eef4"/><stop offset="1" stop-color="#9fadc0"/></linearGradient>' +
-        '<linearGradient id="' + uid + 'armR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#99a8bc"/><stop offset="1" stop-color="#687a92"/></linearGradient>' +
-        '<linearGradient id="' + uid + 'rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset=".7" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
-        '<linearGradient id="' + uid + 'jerseyShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07101f" stop-opacity=".04"/><stop offset=".6" stop-color="#07101f" stop-opacity=".08"/><stop offset="1" stop-color="#07101f" stop-opacity=".42"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'head" x1=".15" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#c3b0df"/><stop offset=".55" stop-color="#9783bf"/><stop offset="1" stop-color="#6d5d97"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b6aa6"/><stop offset="1" stop-color="#a795cf"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'body" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#b9a5db"/><stop offset=".5" stop-color="#927dbc"/><stop offset="1" stop-color="#6f5f99"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'armL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b0df"/><stop offset="1" stop-color="#8b76b4"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'armR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9380ba"/><stop offset="1" stop-color="#6a5a93"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".7" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'jerseyShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070f1f" stop-opacity=".02"/><stop offset=".6" stop-color="#070f1f" stop-opacity=".06"/><stop offset="1" stop-color="#070f1f" stop-opacity=".34"/></linearGradient>' +
         '<clipPath id="' + uid + 'jersey"><path d="' + torsoPath + '"/><path d="' + sleeveLPath + '"/><path d="' + sleeveRPath + '"/></clipPath>' +
       '</defs>' +
       '<ellipse cx="60" cy="196" rx="36" ry="4" fill="#000" opacity=".22"/>' +
-      '<path d="' + armLPath + '" fill="url(#' + uid + 'armL)" stroke="#5a6d85" stroke-opacity=".28" stroke-width="1"/>' +
-      '<path d="' + armRPath + '" fill="url(#' + uid + 'armR)" stroke="#42556e" stroke-opacity=".3" stroke-width="1"/>' +
-      '<path d="' + torsoPath + '" fill="url(#' + uid + 'body)" stroke="#5a6d85" stroke-opacity=".24" stroke-width="1"/>' +
+      '<path d="' + torsoPath + '" fill="url(#' + uid + 'body)"/>' +
       (jersey
-        ? '<image href="' + esc(jersey) + '" x="-30" y="40" width="180" height="198" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + uid + 'jersey)"/>' +
-          '<g clip-path="url(#' + uid + 'jersey)"><rect x="4" y="58" width="112" height="142" fill="url(#' + uid + 'jerseyShade)"/></g>'
+        ? '<image href="' + esc(jersey) + '" x="-26" y="42" width="172" height="190" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + uid + 'jersey)"/>' +
+          '<g clip-path="url(#' + uid + 'jersey)"><rect x="2" y="56" width="116" height="146" fill="url(#' + uid + 'jerseyShade)"/></g>'
         : '') +
-      '<path d="M31 91c6-9 15-15 25-17-9 5-17 13-21 25-2 7-3 15-3 24-2-12-2-23-1-32z" fill="url(#' + uid + 'rim)" opacity=".75"/>' +
-      '<path d="M60 86c-6 10-8 24-6 40 1 8 3 18 6 30 3-12 5-22 6-30 2-16 0-30-6-40z" fill="#6f8199" opacity=".28"/>' +
+      '<path d="M46 68c-8 6-10 18-8 30 1 8 3 16 6 23 2 6 6 9 12 10 6 1 12 0 18-2 7-2 12-5 10-9-2-4-8-4-16-2-8 2-17 4-22 0-4-4-5-13-4-23 1-10 3-20 4-26 0-3-2-5-4-4z" fill="url(#' + uid + 'armL)" stroke="#5b4a84" stroke-opacity=".3" stroke-width=".8" opacity=".96"/>' +
+      '<path d="M74 68c8 6 10 18 8 30-1 8-3 16-6 23-2 6-6 9-12 10-6 1-12 0-18-2-7-2-12-5-10-9 2-4 8-4 16-2 8 2 17 4 22 0 4-4 5-13 4-23-1-10-3-20-4-26 0-3 2-5 4-4z" fill="url(#' + uid + 'armR)" stroke="#4e3f73" stroke-opacity=".35" stroke-width=".8" opacity=".96"/>' +
+      '<path d="M31 91c6-9 15-15 25-17-9 5-17 13-21 25-2 7-3 15-3 24-2-12-2-23-1-32z" fill="url(#' + uid + 'rim)" opacity=".55"/>' +
+      '<path d="M60 86c-6 10-8 24-6 40 1 8 3 18 6 30 3-12 5-22 6-30 2-16 0-30-6-40z" fill="#6f8199" opacity=".2"/>' +
       '<path d="M50 55h20v15c0 7-4 12-10 12s-10-5-10-12z" fill="url(#' + uid + 'neck)"/>' +
-      '<path d="M50 58c3 6 6 8 10 8s7-2 10-8v8c-3 5-6 7-10 7s-7-2-10-7z" fill="#485a72" opacity=".4"/>' +
-      '<ellipse cx="37.5" cy="38" rx="3" ry="6" fill="#aebccd"/>' +
-      '<ellipse cx="82.5" cy="38" rx="3" ry="6" fill="#7c8da4"/>' +
+      '<path d="M50 58c3 6 6 8 10 8s7-2 10-8v8c-3 5-6 7-10 7s-7-2-10-7z" fill="#485a72" opacity=".35"/>' +
+      '<ellipse cx="37.5" cy="38" rx="3.2" ry="6.5" fill="#9d8bc6"/>' +
+      '<ellipse cx="82.5" cy="38" rx="3.2" ry="6.5" fill="#7a6aa3"/>' +
       '<path d="M60 8c-12 0-22 8-23 21-1 8 1 17 5 23 4 6 10 10 18 10s14-4 18-10c4-6 6-15 5-23-1-13-11-21-23-21z" fill="url(#' + uid + 'head)"/>' +
-      '<path d="M42 18c5-6 11-9 18-10-10 1-18 8-22 18-3 7-3 16-1 23-4-7-5-16-3-23 2-4 5-6 8-8z" fill="url(#' + uid + 'rim)" opacity=".85"/>' +
-      '<path d="M76 17c8 6 12 18 9 31-2 8-6 14-11 19 3-7 4-14 4-22 1-10 0-20-2-28z" fill="#6a7c94" opacity=".36"/>' +
-      '<path d="M60 8c-12 0-22 8-23 21 6-9 13-14 23-14s17 5 23 14c-1-13-11-21-23-21z" fill="#ffffff" opacity=".22"/>' +
+      '<path d="M60 8c-8 0-14 4-18 10 3-2 7-4 11-5 6-1 13 0 19 3-3-5-7-8-12-8z" fill="#ffffff" opacity=".22"/>' +
+      '<path d="M76 17c8 6 12 18 9 31-2 8-6 14-11 19 3-7 4-14 4-22 1-10 0-20-2-28z" fill="#5a4b80" opacity=".22"/>' +
+      '<path d="M42 26c4-9 10-14 18-14s14 5 18 14c-6-6-12-8-18-8s-12 2-18 8z" fill="#ffffff" opacity=".16"/>' +
       '</svg></span>';
   }
 
