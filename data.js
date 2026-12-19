@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-19T12:19:22.445Z",
+  "updatedAt": "2026-12-19T14:08:12.254Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -918,7 +918,8 @@ window.ARENA_DATA = {
         "pl1797675611662",
         "pl1797675587390",
         "pl1797675694886"
-      ]
+      ],
+      "telegram": "https://t.me/Godlikemeorg"
     },
     {
       "name": "AMKAL",
