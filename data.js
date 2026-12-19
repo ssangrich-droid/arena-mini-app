@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-19T14:08:12.254Z",
+  "updatedAt": "2026-12-19T17:34:06.803Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -1676,17 +1676,22 @@ window.ARENA_DATA = {
       "id": "pl1797184725733",
       "name": "Enchant",
       "avatar": "",
+      "photo": "",
       "trophies": [
         {
           "title": "EPL FIRST EVENT",
           "roster": "Enchant\nTON618\n90\nChapp\nOrbit",
-          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797185265511upu5.png"
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797185265511upu5.png",
+          "mvp": false,
+          "place": ""
         }
       ],
       "ratings": [
         {
           "tournament": "EPL FIRST EVENT",
-          "rating": 3.57
+          "rating": 3.57,
+          "place": "1",
+          "team": "BIG"
         }
       ],
       "badges": []
@@ -1695,17 +1700,22 @@ window.ARENA_DATA = {
       "id": "pl1797184810924",
       "name": "TON618",
       "avatar": "",
+      "photo": "",
       "trophies": [
         {
           "title": "EPL FIRST EVENT",
           "roster": "Enchant\nTON618\n90\nChapp\nOrbit",
-          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17971849818594j60.png"
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17971849818594j60.png",
+          "mvp": false,
+          "place": ""
         }
       ],
       "ratings": [
         {
           "tournament": "EPL FIRST EVENT",
-          "rating": 1.48
+          "rating": 1.48,
+          "place": "1",
+          "team": "BIG"
         }
       ],
       "badges": []
@@ -1714,17 +1724,22 @@ window.ARENA_DATA = {
       "id": "pl1797184854028",
       "name": "90",
       "avatar": "",
+      "photo": "",
       "trophies": [
         {
           "title": "EPL FIRST EVENT",
           "roster": "Enchant\nTON618\n90\nChapp\nOrbit",
-          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17971849818629fkc.png"
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17971849818629fkc.png",
+          "mvp": false,
+          "place": ""
         }
       ],
       "ratings": [
         {
           "tournament": "EPL FIRST EVENT",
-          "rating": 1.18
+          "rating": 1.18,
+          "place": "1",
+          "team": "BIG"
         }
       ],
       "badges": []
@@ -1733,17 +1748,22 @@ window.ARENA_DATA = {
       "id": "pl1797184888477",
       "name": "Chapp",
       "avatar": "",
+      "photo": "",
       "trophies": [
         {
           "title": "EPL FIRST EVENT",
           "roster": "Enchant\nTON618\n90\nChapp\nOrbit",
-          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797185074342xk7a.png"
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797185074342xk7a.png",
+          "mvp": false,
+          "place": ""
         }
       ],
       "ratings": [
         {
           "tournament": "EPL FIRST EVENT",
-          "rating": 1.15
+          "rating": 1.15,
+          "place": "1",
+          "team": "BIG"
         }
       ],
       "badges": []
@@ -1752,17 +1772,22 @@ window.ARENA_DATA = {
       "id": "pl1797184920188",
       "name": "Orbit",
       "avatar": "",
+      "photo": "",
       "trophies": [
         {
           "title": "EPL FIRST EVENT",
           "roster": "Enchant\nTON618\n90\nChapp\nOrbit",
-          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797185050436eenh.png"
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797185050436eenh.png",
+          "mvp": false,
+          "place": ""
         }
       ],
       "ratings": [
         {
           "tournament": "EPL FIRST EVENT",
-          "rating": 1.12
+          "rating": 1.12,
+          "place": "1",
+          "team": "BIG"
         }
       ],
       "badges": []
