@@ -616,6 +616,9 @@
   }
   .team-roster-rating-label { font-size: 6px; font-weight: 800; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
   .team-roster-card .team-rating-chip b { font-family: ui-monospace, Consolas, monospace; font-size: 9px; font-weight: 900; line-height: 1.1; color: inherit; }
+  .team-roster-card-empty { cursor: default; border-style: dashed; border-color: rgba(151, 132, 191, .38); }
+  .team-roster-card-empty:hover { border-color: rgba(151, 132, 191, .38); transform: none; }
+  .pl-placeholder-silhouette { display: block; width: 100%; height: 92%; max-height: 92%; object-fit: contain; object-position: bottom center; filter: brightness(0) invert(.78) sepia(.35) hue-rotate(202deg) saturate(2.4); opacity: .62; }
   .pl-photo-shade {
     position: absolute; left: 0; right: 0; bottom: 0; height: 88px; pointer-events: none;
     background: linear-gradient(180deg, transparent, rgba(6, 10, 18, .92) 72%);
@@ -1262,7 +1265,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-83";
+  var BUILD = "2026-12-13-84";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2188,7 +2191,7 @@
       var roster = teamRosterPlayers(team);
       var rosterRows = roster.length
         ? '<div class="team-slide-grid">' + roster.map(function (player) { return teamRosterCardHtml(player, team); }).join("") + "</div>"
-        : '<div class="team-slide-empty">' + esc(tt("rosterEmpty")) + "</div>";
+        : '<div class="team-slide-grid">' + placeholderRosterCardsHtml(5) + "</div>";
       var slideHtml = '<div class="team-roster-slide">' +
         '<div class="team-roster-slide-inner">' +
           '<div class="team-slide-head"><span>' + esc(tt("rosterTitle")) + '</span><span>' + roster.length + ' ' + esc(tt("rosterPlayersWord")) + '</span></div>' +
@@ -2481,6 +2484,19 @@
     return "";
   }
 
+  function placeholderRosterCardHtml() {
+    return '<div class="team-roster-card team-roster-card-empty" aria-hidden="true">' +
+      '<span class="team-roster-photo"><img class="pl-placeholder-silhouette" src="images/placeholder-silhouette.png" alt=""></span>' +
+      '<span class="team-roster-name">?</span>' +
+    "</div>";
+  }
+
+  function placeholderRosterCardsHtml(count) {
+    var html = [];
+    for (var i = 0; i < (count || 5); i++) { html.push(placeholderRosterCardHtml()); }
+    return html.join("");
+  }
+
   function teamRosterCardHtml(player, team) {
     var overall = playerOverallRating(player);
     var ratingHtml = overall === null
@@ -2495,11 +2511,11 @@
 
   function teamRosterPanelHtml(team) {
     var roster = teamRosterPlayers(team);
-    if (!roster.length) { return ""; }
+    var cards = roster.length
+      ? roster.map(function (player) { return teamRosterCardHtml(player, team); }).join("")
+      : placeholderRosterCardsHtml(5);
     return '<section class="panel team-roster-panel"><h2>' + tt("rosterTitle") + '</h2>' +
-      '<div class="team-roster-grid">' + roster.map(function (player) {
-        return teamRosterCardHtml(player, team);
-      }).join("") + "</div></section>";
+      '<div class="team-roster-grid">' + cards + "</div></section>";
   }
 
   function renderTeam() {
