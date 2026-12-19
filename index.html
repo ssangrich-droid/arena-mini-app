@@ -618,7 +618,7 @@
   .team-roster-card .team-rating-chip b { font-family: ui-monospace, Consolas, monospace; font-size: 9px; font-weight: 900; line-height: 1.1; color: inherit; }
   .team-roster-card-empty { cursor: default; border-style: dashed; border-color: rgba(151, 132, 191, .38); }
   .team-roster-card-empty:hover { border-color: rgba(151, 132, 191, .38); transform: none; }
-  .pl-placeholder-silhouette { display: block; width: 100%; height: 92%; max-height: 92%; object-fit: contain; object-position: bottom center; filter: brightness(0) invert(.78) sepia(.35) hue-rotate(202deg) saturate(2.4); opacity: .62; }
+  .pl-placeholder-silhouette { display: block; width: 100%; height: 92%; max-height: 92%; object-fit: contain; object-position: bottom center; filter: none; opacity: 1; }
   .pl-photo-shade {
     position: absolute; left: 0; right: 0; bottom: 0; height: 88px; pointer-events: none;
     background: linear-gradient(180deg, transparent, rgba(6, 10, 18, .92) 72%);
@@ -1265,7 +1265,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-84";
+  var BUILD = "2026-12-13-85";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
