@@ -495,6 +495,10 @@
   .team-profile-stat-value { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: 6px; flex-wrap: wrap; color: #fff; font-weight: 800; text-align: right; }
   .team-profile-stat-value b { font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 900; color: #fff; }
   .team-profile-stat-value small { color: var(--muted); font-size: 10px; font-weight: 700; }
+  .team-profile-stat-value.winrate-red { color: #ff6b6b; }
+  .team-profile-stat-value.winrate-normal { color: #fff; }
+  .team-profile-stat-value.winrate-green { color: #4cd97b; }
+  .team-profile-stat-value.winrate-none { color: var(--muted); }
   .team-profile-ranking-value { gap: 5px; flex-wrap: nowrap; white-space: nowrap; }
   .team-profile-rank-sep { color: var(--muted); font-weight: 700; margin: 0 1px; }
   .team-profile-stat-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 0; }
@@ -1402,7 +1406,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-104";
+  var BUILD = "2026-12-13-105";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2739,6 +2743,33 @@
     '</div>';
   }
 
+  function teamWinrateStats(teamName) {
+    var key = String(teamName || "").trim().toLowerCase();
+    var wins = 0;
+    var total = 0;
+    if (!key) { return { wins: 0, total: 0, percent: null }; }
+    (tournaments || []).forEach(function (tournament) {
+      var matches = tournament && Array.isArray(tournament.matches) ? tournament.matches : [];
+      matches.forEach(function (match) {
+        if (!match) { return; }
+        var teamA = String(match.teamA || match.team1 || "").trim().toLowerCase();
+        var teamB = String(match.teamB || match.team2 || "").trim().toLowerCase();
+        var isA = teamA === key;
+        var isB = teamB === key;
+        if (!isA && !isB) { return; }
+        var hasA = match.scoreA !== null && typeof match.scoreA !== "undefined" && String(match.scoreA).trim() !== "" && isFinite(Number(match.scoreA));
+        var hasB = match.scoreB !== null && typeof match.scoreB !== "undefined" && String(match.scoreB).trim() !== "" && isFinite(Number(match.scoreB));
+        if (!hasA || !hasB) { return; }
+        var scoreA = Number(match.scoreA);
+        var scoreB = Number(match.scoreB);
+        total += 1;
+        if (isA && scoreA > scoreB) { wins += 1; }
+        else if (isB && scoreB > scoreA) { wins += 1; }
+      });
+    });
+    return { wins: wins, total: total, percent: total ? Math.round(wins / total * 100) : null };
+  }
+
   function renderTeam() {
     var box = el("teamContent");
     if (!box) { return; }
@@ -2884,6 +2915,14 @@
     var telegramHtml = telegramLink
       ? '<a class="team-profile-tg" href="' + esc(telegramLink) + '" target="_blank" rel="noopener noreferrer" aria-label="Telegram">' + telegramSvg + '</a>'
       : "";
+    var winrateStats = teamWinrateStats(team.name);
+    var winratePercent = winrateStats.percent;
+    var winrateClass = "winrate-none";
+    if (winratePercent !== null) {
+      if (winratePercent <= 45) { winrateClass = "winrate-red"; }
+      else if (winratePercent <= 59) { winrateClass = "winrate-normal"; }
+      else { winrateClass = "winrate-green"; }
+    }
     var teamProfileHtml = '<section class="team-profile-card">' +
       lineupHtml +
       '<div class="team-profile-body">' +
@@ -2899,6 +2938,7 @@
         '</div>' +
         '<div class="team-profile-stats">' +
           '<div class="team-profile-stat"><span class="team-profile-stat-label">' + esc(tt("teamRankingTitle")) + '</span><span class="team-profile-stat-value team-profile-ranking-value"><b>#' + homeRank + '</b><small>(' + esc(ownRegionName) + ')</small><span class="team-profile-rank-sep">/</span><b>#' + worldRank + '</b><small>(World)</small></span></div>' +
+          '<div class="team-profile-stat"><span class="team-profile-stat-label">Winrate</span><span class="team-profile-stat-value ' + winrateClass + '">' + (winratePercent === null ? "—" : winratePercent + "%") + '</span></div>' +
           '<div class="team-profile-stat"><span class="team-profile-stat-label">' + tt("teamAverageRatingTitle") + '</span><span class="team-profile-stat-value' + averageClass + '">' + (average === null ? "—" : average.toFixed(2)) + '</span></div>' +
         '</div>' +
         teamTrophyStrip +
@@ -3169,7 +3209,13 @@
   }
 
   function tournamentMatchesPanelHtml(item) {
-    var matchList = Array.isArray(item.matches) ? item.matches : [];
+    var rawMatches = Array.isArray(item.matches) ? item.matches : [];
+    var matchList = rawMatches.map(function (match, idx) {
+      return { match: match, idx: idx, stars: Math.max(1, Math.min(5, Math.round(Number(match && match.stars) || 3))) };
+    }).sort(function (a, b) {
+      if (b.stars !== a.stars) { return b.stars - a.stars; }
+      return a.idx - b.idx;
+    }).map(function (entry) { return entry.match; });
     var rowsHtml = matchList.map(function (match) {
       if (!match) { return ""; }
       var teamA = String(match.teamA || match.team1 || "").trim();
