@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-19T10:39:37.049Z",
+  "updatedAt": "2026-12-19T12:19:22.445Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -1330,8 +1330,12 @@ window.ARENA_DATA = {
       "prize": 100000,
       "date": "2026-12-12",
       "status": "live",
+      "region": "world",
       "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17970860962153tsp.jpg"
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17970860962153tsp.jpg",
+      "brackets": [
+        "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797682762448yzcl.jpg"
+      ]
     },
     {
       "id": "tmxomy7vjip",
