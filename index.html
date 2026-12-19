@@ -495,6 +495,8 @@
   .team-profile-stat-value { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: 6px; flex-wrap: wrap; color: #fff; font-weight: 800; text-align: right; }
   .team-profile-stat-value b { font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 900; color: #fff; }
   .team-profile-stat-value small { color: var(--muted); font-size: 10px; font-weight: 700; }
+  .team-profile-ranking-value { gap: 5px; flex-wrap: nowrap; white-space: nowrap; }
+  .team-profile-rank-sep { color: var(--muted); font-weight: 700; margin: 0 1px; }
   .team-profile-stat-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 0; }
   .team-profile-stat-cell { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding: 10px 0; font-size: 12px; }
   .team-profile-stat-cell + .team-profile-stat-cell { padding-left: 12px; margin-left: 12px; border-left: 1px solid rgba(190, 212, 240, .12); }
@@ -1340,7 +1342,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-94";
+  var BUILD = "2026-12-13-95";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1411,6 +1413,7 @@
       trophyFallback: "Трофей",
       valveRankingTitle: "Valve ranking",
       worldRankingTitle: "World ranking",
+      teamRankingTitle: "Ranking",
       vrsPointsTitle: "VRS",
       teamAverageRatingTitle: "Средний рейтинг команды",
       teamTournamentsTitle: "Турниров в рейтинге",
@@ -1509,6 +1512,7 @@
       trophyFallback: "奖杯",
       valveRankingTitle: "Valve 排名",
       worldRankingTitle: "世界排名",
+      teamRankingTitle: "排名",
       vrsPointsTitle: "VRS",
       teamAverageRatingTitle: "战队平均评分",
       teamTournamentsTitle: "已评分赛事",
@@ -2756,10 +2760,7 @@
           teamProfileBadges +
         '</div>' +
         '<div class="team-profile-stats">' +
-          '<div class="team-profile-stat team-profile-stat-split">' +
-            '<div class="team-profile-stat-cell"><span class="team-profile-stat-label">' + esc(ownRegionName) + '</span><span class="team-profile-stat-value"><b>#' + worldRank + '</b><small>(' + esc(regionShort) + ' #' + homeRank + ')</small></span></div>' +
-            '<div class="team-profile-stat-cell"><span class="team-profile-stat-label">' + tt("worldRankingTitle") + '</span><span class="team-profile-stat-value"><b>#' + worldRank + '</b></span></div>' +
-          '</div>' +
+          '<div class="team-profile-stat"><span class="team-profile-stat-label">' + esc(tt("teamRankingTitle")) + '</span><span class="team-profile-stat-value team-profile-ranking-value"><b>#' + homeRank + '</b><small>(' + esc(ownRegionName) + ')</small><span class="team-profile-rank-sep">/</span><b>#' + worldRank + '</b><small>(World)</small></span></div>' +
           '<div class="team-profile-stat"><span class="team-profile-stat-label">' + tt("teamAverageRatingTitle") + '</span><span class="team-profile-stat-value' + averageClass + '">' + (average === null ? "—" : average.toFixed(2)) + '</span></div>' +
           '<div class="team-profile-stat"><span class="team-profile-stat-label">' + tt("teamTournamentsTitle") + '</span><span class="team-profile-stat-value"><b>' + ratings.length + '</b></span></div>' +
         '</div>' +
