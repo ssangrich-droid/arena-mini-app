@@ -773,7 +773,7 @@
   .place-card-wide { grid-column: span 2; }
   .place-card-head { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; max-width: 100%; min-width: 0; }
   .place-card-logo { flex: none; width: 18px; height: 18px; object-fit: contain; display: block; }
-  .place-card-logo.placeholder { display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; background: rgba(255, 209, 102, .14); color: var(--gold); font-size: 7px; font-weight: 900; line-height: 1; }
+  .place-card-region { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 6px; border-radius: 999px; background: rgba(255, 209, 102, .14); color: var(--gold); font-size: 8px; font-weight: 900; letter-spacing: .04em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
   .place-card-name { display: block; max-width: 100%; min-width: 0; font-size: 12px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; text-align: center; }
   .place-card-rank { font-size: 11px; font-weight: 800; line-height: 1.2; color: #cbd5e1; }
   .place-card-sub { font-size: 9px; font-weight: 600; line-height: 1.2; color: var(--muted); }
@@ -1287,7 +1287,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-91";
+  var BUILD = "2026-12-13-92";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2927,9 +2927,15 @@
           break;
         }
       }
+      var regionLabel = "";
+      if (teamInfo && teamInfo.region) {
+        regionLabel = teamRegionLabel(teamInfo.region);
+      } else if (entry && typeof entry === "object" && entry.region) {
+        regionLabel = teamRegionLabel(entry.region);
+      }
       var logoHtml = teamInfo && teamInfo.avatar
         ? '<img class="place-card-logo" src="' + esc(teamInfo.avatar) + '" alt="">'
-        : '<span class="place-card-logo placeholder" aria-hidden="true">' + esc(initials(entryName)) + '</span>';
+        : (regionLabel ? '<span class="place-card-region">' + esc(regionLabel) + '</span>' : "");
       placeCards += '<div class="place-card' + (index < 2 ? " place-card-wide" : "") + '">' +
         '<div class="place-card-head">' + logoHtml + '<span class="place-card-name">' + esc(entryName) + '</span></div>' +
         '<div class="place-card-rank">' + esc(entryPlace) + '</div>' +
