@@ -504,7 +504,11 @@
   .team-profile-stat-cell .team-profile-stat-value { font-size: 12px; }
   .team-profile-stat-cell .team-profile-stat-value b { font-size: 13px; }
   .team-profile-trophies { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 8px; margin-top: 10px; padding-top: 0; }
-  .team-profile-trophy-item { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; min-width: 0; }
+  .team-profile-trophy-item { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font-family: inherit; text-align: center; cursor: default; }
+  .team-profile-trophy-link { cursor: pointer; }
+  .team-profile-trophy-link:hover .team-profile-trophy { border-color: rgba(255, 209, 102, .75); background: #1b2d45; }
+  .team-profile-trophy-link:hover .team-profile-trophy-caption { color: #fff; }
+  .team-profile-trophy-link:focus-visible { outline: 2px solid rgba(255, 209, 102, .7); outline-offset: 2px; border-radius: 6px; }
   .team-profile-trophy { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; flex: none; border: 1px solid rgba(110, 231, 255, .16); border-radius: 5px; background: #162536; overflow: hidden; }
   .team-profile-trophy-caption { display: block; width: 100%; color: #c6d4e3; font-size: 8px; line-height: 1.15; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
   .team-profile-trophy img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -1344,7 +1348,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-100";
+  var BUILD = "2026-12-13-101";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2709,12 +2713,32 @@
       ? '<div class="team-profile-trophies">' + team.trophies.map(function (trophy) {
           var item = trophy && typeof trophy === "object" ? trophy : { title: String(trophy) };
           var titleText = item.title || tt("trophyFallback");
-          return '<div class="team-profile-trophy-item">' +
-            '<span class="team-profile-trophy" title="' + esc(titleText) + '">' +
-              (item.photo ? '<img src="' + esc(item.photo) + '" alt="">' : '<span class="team-profile-trophy-text">' + esc(initials(titleText)) + '</span>') +
+          var trophyTournamentId = "";
+          for (var tIdx = 0; tIdx < tournaments.length; tIdx++) {
+            var tournamentEntry = tournaments[tIdx];
+            if (tournamentEntry && String(tournamentEntry.name || "").trim().toLowerCase() === String(titleText).trim().toLowerCase()) {
+              trophyTournamentId = String(tournamentEntry.id || "");
+              break;
+            }
+          }
+          if (!trophyTournamentId && item.tournamentId) { trophyTournamentId = String(item.tournamentId); }
+          if (!trophyTournamentId && item.tournament) {
+            for (var tRefIdx = 0; tRefIdx < tournaments.length; tRefIdx++) {
+              var tournamentRef = tournaments[tRefIdx];
+              if (tournamentRef && (String(tournamentRef.id || "") === String(item.tournament) || String(tournamentRef.name || "").trim().toLowerCase() === String(item.tournament).trim().toLowerCase())) {
+                trophyTournamentId = String(tournamentRef.id || "");
+                break;
+              }
+            }
+          }
+          var trophyInner = '<span class="team-profile-trophy">' +
+            (item.photo ? '<img src="' + esc(item.photo) + '" alt="">' : '<span class="team-profile-trophy-text">' + esc(initials(titleText)) + '</span>') +
             '</span>' +
-            '<span class="team-profile-trophy-caption">' + esc(titleText) + '</span>' +
-          '</div>';
+            '<span class="team-profile-trophy-caption">' + esc(titleText) + '</span>';
+          if (trophyTournamentId) {
+            return '<button class="team-profile-trophy-item team-profile-trophy-link" type="button" data-trophy-tournament="' + esc(trophyTournamentId) + '" title="' + esc(titleText) + '">' + trophyInner + '</button>';
+          }
+          return '<div class="team-profile-trophy-item" title="' + esc(titleText) + '">' + trophyInner + '</div>';
         }).join("") + '</div>'
       : "";
     var ratingsPanel = '<section class="panel"><h2>' + tt("tournamentRatingTitle") + '</h2>' +
@@ -4110,6 +4134,12 @@
   });
 
   el("teamContent").addEventListener("click", function (event) {
+    var trophyBtn = event.target.closest("[data-trophy-tournament]");
+    if (trophyBtn) {
+      var trophyTournamentId = trophyBtn.getAttribute("data-trophy-tournament");
+      if (trophyTournamentId) { openTournament(trophyTournamentId); }
+      return;
+    }
     var playerCard = event.target.closest("[data-team-player]");
     if (playerCard) {
       openPlayerById(playerCard.getAttribute("data-team-player"));
