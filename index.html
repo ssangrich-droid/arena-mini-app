@@ -602,7 +602,7 @@
   .tournament-rating-table { display: flex; flex-direction: column; gap: 6px; }
   .tournament-rating-head {
     display: grid; grid-template-columns: 58px minmax(0, 1.5fr) minmax(0, 1fr) 54px; gap: 8px; align-items: center;
-    padding: 0 12px 6px; font-size: 10px; font-weight: 800; letter-spacing: .06em;
+    padding: 0 13px 6px; font-size: 10px; font-weight: 800; letter-spacing: .06em;
     text-transform: uppercase; color: var(--muted);
   }
   .tournament-rating-head span:last-child { text-align: right; }
@@ -617,7 +617,9 @@
   .tournament-rating-team { font-size: 11px; font-weight: 700; color: #c6d4e3; }
   .tournament-rating-value { text-align: right; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 800; }
   @media (max-width: 460px) {
-    .tournament-rating-head, .tournament-rating-row { grid-template-columns: 46px minmax(0, 1.5fr) minmax(0, 1fr) 44px; gap: 6px; padding-left: 9px; padding-right: 9px; }
+    .tournament-rating-head, .tournament-rating-row { grid-template-columns: 56px minmax(0, 1.5fr) minmax(0, 1fr) 42px; gap: 6px; }
+    .tournament-rating-head { padding-left: 10px; padding-right: 10px; }
+    .tournament-rating-row { padding-left: 9px; padding-right: 9px; }
     .tournament-rating-cell { font-size: 11px; }
     .tournament-rating-team { font-size: 10px; }
     .tournament-rating-value { font-size: 12px; }
@@ -1371,7 +1373,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-102";
+  var BUILD = "2026-12-13-103";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2825,8 +2827,8 @@
             return '<div class="rating-item">' +
               '<div class="rating-row tournament-rating-row">' +
                 '<span class="tournament-rating-cell tournament-rating-place team-rating-place-cell">' +
-                  '<button class="rating-toggle" type="button" data-rating-toggle="' + index + '" aria-expanded="false" aria-label="' + esc(tt("showPlayersStats")) + '">▸</button>' +
                   '<span>' + esc(placeText) + '</span>' +
+                  '<button class="rating-toggle" type="button" data-rating-toggle="' + index + '" aria-expanded="false" aria-label="' + esc(tt("showPlayersStats")) + '">▸</button>' +
                 '</span>' +
                 '<span class="tournament-rating-cell tournament-rating-event">' + esc(entry.tournament || tt("hofTournamentFallback")) + '</span>' +
                 '<span class="tournament-rating-cell tournament-rating-team">' + esc(entryTeam) + '</span>' +
