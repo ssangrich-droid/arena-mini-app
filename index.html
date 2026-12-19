@@ -844,6 +844,79 @@
     .tournament-match-stars { font-size: 8px; letter-spacing: .5px; }
     .tournament-match-format { font-size: 8px; }
   }
+  .tournament-match-row { width: 100%; color: inherit; font: inherit; text-align: inherit; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+  .tournament-match-row:hover { border-color: rgba(110, 231, 255, .45); background: linear-gradient(180deg, #24374d 0%, #1c2d42 100%); }
+  .tournament-match-row:active { transform: scale(.995); }
+  .tournament-match-row:focus-visible { outline: 2px solid rgba(110, 231, 255, .75); outline-offset: 2px; }
+  .match-preview-card { border: 1px solid rgba(110, 231, 255, .16); border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #243547 0%, #152334 100%); box-shadow: 0 14px 34px rgba(0, 0, 0, .34); margin-bottom: 14px; }
+  .match-preview-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; background: #132134; border-bottom: 1px solid rgba(190, 212, 240, .12); }
+  .match-preview-event { flex: 1 1 160px; min-width: 0; color: var(--gold); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .match-preview-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .match-preview-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 22px; padding: 2px 8px; border: 1px solid rgba(140, 170, 220, .28); border-radius: 999px; background: rgba(140, 170, 220, .07); color: #cbd8e8; font-size: 10px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+  .match-preview-pill.match-preview-stars { color: #ffd166; border-color: rgba(255, 209, 102, .35); background: rgba(255, 209, 102, .07); letter-spacing: 1px; padding: 2px 7px; }
+  .match-preview-pill.is-preview { color: #ffd166; border-color: rgba(255, 209, 102, .35); background: rgba(255, 209, 102, .08); }
+  .match-preview-pill.is-played { color: #9fe7b5; border-color: rgba(76, 217, 123, .35); background: rgba(76, 217, 123, .08); }
+  .match-preview-result { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 9px; border: 1px solid rgba(140, 170, 220, .28); border-radius: 999px; background: rgba(8, 15, 28, .45); font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 900; line-height: 1.2; white-space: nowrap; }
+  .match-preview-result .win { color: #4cd97b; }
+  .match-preview-result .lose { color: #ff6b6b; }
+  .match-preview-result-vs { color: var(--muted); font-size: 11px; }
+  .match-preview-team { background: linear-gradient(180deg, rgba(33, 50, 71, .55), rgba(18, 31, 47, .65)); }
+  .match-preview-team + .match-preview-team { border-top: 1px solid rgba(190, 212, 240, .12); }
+  .match-preview-team-head { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 8px 12px 7px; background: rgba(15, 27, 43, .78); border-bottom: 1px solid rgba(190, 212, 240, .08); }
+  .match-preview-team-logo { width: 26px; height: 26px; flex: none; object-fit: contain; border-radius: 5px; background: rgba(8, 15, 28, .35); }
+  .match-preview-team-logo.placeholder { display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 209, 102, .28); color: var(--gold); font-size: 9px; font-weight: 900; }
+  .match-preview-team-name { flex: 1; min-width: 0; color: #fff; font-size: 14px; line-height: 1.1; font-weight: 900; letter-spacing: .02em; overflow-wrap: anywhere; }
+  .match-preview-team-badges { display: flex; align-items: center; gap: 5px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+  .match-preview-badge { display: inline-flex; align-items: center; min-height: 20px; padding: 2px 7px; border: 1px solid rgba(140, 170, 220, .32); border-radius: 4px; background: rgba(105, 126, 160, .25); color: #dbe6f3; font-size: 9px; font-weight: 900; letter-spacing: .03em; white-space: nowrap; }
+  .match-preview-badge.is-vrs { border-color: rgba(255, 209, 102, .55); background: rgba(255, 209, 102, .12); color: #ffd166; }
+  .match-preview-lineup { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; background: #142131; }
+  .match-preview-player { display: flex; flex-direction: column; min-width: 0; background: linear-gradient(180deg, #2a3e56 0%, #1b2d42 100%); overflow: hidden; }
+  .match-preview-player-photo { display: flex; align-items: flex-end; justify-content: center; height: clamp(104px, 21vw, 154px); padding-top: 4px; overflow: hidden; }
+  .match-preview-player-photo .pl-photo-mannequin { height: 96%; max-height: 96%; max-width: 92%; width: auto; margin-bottom: 0; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .45)); }
+  .match-preview-player-photo .pl-photo-mannequin svg { display: block; width: 100%; height: 100%; }
+  .match-preview-player-photo .pl-placeholder-silhouette { height: 84%; max-height: 84%; opacity: .85; }
+  .match-preview-player-name { display: flex; align-items: center; justify-content: center; min-height: 28px; padding: 4px 4px; border-top: 1px solid rgba(255, 255, 255, .08); background: rgba(7, 14, 25, .82); color: #fff; font-size: 10px; line-height: 1.15; font-weight: 900; letter-spacing: .02em; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .match-preview-highlight { padding: 12px 12px 14px; background: radial-gradient(560px 180px at 50% 0%, rgba(110, 231, 255, .08), transparent 70%), linear-gradient(180deg, #223347 0%, #1a2a3c 100%); }
+  .match-preview-highlight-title { text-align: center; color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .match-preview-highlight-sub { margin-top: 2px; text-align: center; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .match-preview-compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(112px, 1.15fr) minmax(0, 1fr); gap: 8px; align-items: stretch; margin-top: 8px; }
+  .match-preview-feature { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; text-align: center; }
+  .match-preview-feature-photo { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: clamp(116px, 26vw, 170px); overflow: hidden; }
+  .match-preview-feature-photo .pl-photo-mannequin { height: 98%; max-height: 98%; max-width: 100%; width: auto; margin-bottom: 0; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); }
+  .match-preview-feature-photo .pl-photo-mannequin svg { display: block; width: 100%; height: 100%; }
+  .match-preview-feature-photo .pl-placeholder-silhouette { height: 82%; max-height: 82%; opacity: .9; }
+  .match-preview-feature-name { width: 100%; margin-top: 5px; color: #fff; font-size: 12px; line-height: 1.15; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .match-preview-feature-team { width: 100%; margin-top: 2px; color: var(--muted); font-size: 9px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+  .match-preview-stat-box { align-self: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; padding: 12px 8px; border: 1px solid rgba(140, 170, 220, .22); border-radius: 10px; background: rgba(8, 15, 28, .36); text-align: center; }
+  .match-preview-stat-kicker { color: #cbd8e8; font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+  .match-preview-stat-duel { display: flex; align-items: baseline; justify-content: center; gap: 7px; flex-wrap: nowrap; }
+  .match-preview-stat-value { font-family: ui-monospace, Consolas, monospace; font-size: clamp(18px, 4vw, 24px); line-height: 1; font-weight: 900; color: #fff; }
+  .match-preview-stat-value.rating-red { color: #ff6b6b; }
+  .match-preview-stat-value.rating-default { color: var(--text); }
+  .match-preview-stat-value.rating-green { color: #4cd97b; }
+  .match-preview-stat-value.rating-gold { color: var(--gold); }
+  .match-preview-stat-value.is-missing { color: var(--muted); }
+  .match-preview-stat-vs { color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; }
+  .match-preview-stat-note { color: var(--muted); font-size: 8px; line-height: 1.2; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .match-preview-note { margin: 8px 2px 0; color: var(--muted); font-size: 11px; text-align: center; }
+  @media (max-width: 460px) {
+    .match-preview-top { padding: 9px 10px; }
+    .match-preview-team-head { padding: 7px 9px; gap: 7px; }
+    .match-preview-team-name { font-size: 12px; }
+    .match-preview-badge { font-size: 8px; padding: 2px 5px; }
+    .match-preview-player-photo { height: clamp(88px, 24vw, 120px); }
+    .match-preview-player-name { font-size: 8.5px; min-height: 25px; padding: 4px 2px; }
+    .match-preview-highlight { padding: 10px 8px 12px; }
+    .match-preview-compare { gap: 5px; }
+    .match-preview-feature-photo { height: clamp(104px, 31vw, 142px); }
+    .match-preview-feature-name { font-size: 10px; }
+    .match-preview-feature-team { font-size: 8px; }
+    .match-preview-stat-box { padding: 10px 5px; gap: 4px; }
+    .match-preview-stat-duel { gap: 4px; }
+    .match-preview-stat-value { font-size: 16px; }
+    .match-preview-stat-kicker { font-size: 9px; letter-spacing: .08em; }
+    .match-preview-stat-note { font-size: 7px; }
+  }
   .bracket-lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-start; justify-content: center; padding: 52px 8px 16px; background: rgba(2, 6, 14, .96); overflow: auto; }
   .bracket-lightbox.open { display: flex; }
   .bracket-lightbox img { display: block; max-width: 100%; height: auto; border-radius: 8px; background: #0a1422; }
@@ -1298,6 +1371,11 @@
     <div id="tournamentContent"></div>
   </section>
 
+  <section class="screen" id="screenTournamentMatch" role="region" aria-labelledby="tabTournaments" hidden>
+    <button class="back-btn" type="button" id="btnBackToTournamentMatch" data-i18n="backTournamentMatch">← Турнир</button>
+    <div id="tournamentMatchContent"></div>
+  </section>
+
   <section class="screen" id="screenHallOfFame" role="tabpanel" aria-labelledby="tabHallOfFame" hidden>
     <div class="hof-hero">
       <div class="hof-crest" aria-hidden="true">
@@ -1406,7 +1484,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-105";
+  var BUILD = "2026-12-13-106";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1424,6 +1502,8 @@
   })();
   var currentMatchId = null;
   var selectedSide = null;
+  var currentTournamentMatchTournamentId = null;
+  var currentTournamentMatchIndex = null;
   var currentTab = "teamrating";
   var LANG_KEY = "epl-lang-v1";
   var currentLang = "ru";
@@ -1439,6 +1519,7 @@
       tabPlayers: "Игроки",
       backTeamRating: "← TEAM RATING",
       backTournaments: "← Турниры",
+      backTournamentMatch: "← Турнир",
       backPlayers: "← Игроки",
       teamRatingTitle: "TEAM RATING",
       teamRatingSubtitle: "Команды лиги по очкам VRS — у кого больше, тот выше.",
@@ -1505,6 +1586,14 @@
       bracketsTitle: "Сетки турнира",
       tournamentMatchesTitle: "Матчи турнира",
       noTournamentMatches: "Матчи пока не добавлены.",
+      matchPreviewStatus: "Матч ещё не сыгран",
+      matchPlayedStatus: "Матч сыгран",
+      matchCompareTitle: "Сравнение рейтинга",
+      matchCompareSubtitle: "Средний рейтинг игроков за турниры",
+      matchRatingNote: "средний рейтинг",
+      matchNoPlayer: "Нет игрока",
+      matchWorldRankBadge: "WORLD",
+      matchRosterEmptyHint: "В составе одной из команд пока нет игроков — заполните состав в редакторе.",
       chartTitle: "Динамика рейтинга",
       chartPlaceUnit: "место",
       chartPlaceOf: " из ",
@@ -1544,6 +1633,7 @@
       tabPlayers: "选手",
       backTeamRating: "← 战队排名",
       backTournaments: "← 赛事",
+      backTournamentMatch: "← 赛事",
       backPlayers: "← 选手",
       teamRatingTitle: "战队排名",
       teamRatingSubtitle: "按 VRS 积分排列的联赛战队——积分越高，排名越靠前。",
@@ -1610,6 +1700,14 @@
       bracketsTitle: "赛事对阵图",
       tournamentMatchesTitle: "赛事比赛",
       noTournamentMatches: "比赛暂未添加。",
+      matchPreviewStatus: "比赛尚未进行",
+      matchPlayedStatus: "比赛已结束",
+      matchCompareTitle: "评分对比",
+      matchCompareSubtitle: "选手赛事平均评分",
+      matchRatingNote: "平均评分",
+      matchNoPlayer: "暂无选手",
+      matchWorldRankBadge: "世界",
+      matchRosterEmptyHint: "其中一支战队暂无选手，请在编辑器中填写阵容。",
       chartTitle: "排名走势",
       chartPlaceUnit: "名次",
       chartPlaceOf: " / ",
@@ -1685,6 +1783,7 @@
     if (currentTab === "team") { renderTeam(); }
     if (currentTab === "player") { renderPlayer(); }
     if (currentTab === "tournament") { renderTournament(); }
+    if (currentTab === "tournamentmatch") { renderTournamentMatch(); }
   }
   function setLang(lang) {
     currentLang = lang === "zh" ? "zh" : "ru";
@@ -3192,6 +3291,129 @@
     switchTab("tournament");
   }
 
+  function openTournamentMatch(tournamentId, matchIndex) {
+    var tournament = tournaments.find(function (entry) { return entry.id === tournamentId; });
+    var list = tournament && Array.isArray(tournament.matches) ? tournament.matches : [];
+    var idx = Number(matchIndex);
+    if (!tournament || !isFinite(idx) || !list[idx]) { switchTab("tournament"); return; }
+    currentTournamentId = tournamentId;
+    currentTournamentMatchTournamentId = tournamentId;
+    currentTournamentMatchIndex = idx;
+    renderTournamentMatch();
+    switchTab("tournamentmatch");
+  }
+
+  function findTeamByName(name) {
+    var key = String(name || "").trim().toLowerCase();
+    if (!key) { return null; }
+    for (var i = 0; i < teams.length; i++) {
+      if (teams[i] && String(teams[i].name || "").trim().toLowerCase() === key) { return teams[i]; }
+    }
+    return null;
+  }
+
+  function matchPreviewLogoHtml(teamName, customLogo, teamInfo) {
+    var logo = String(customLogo || (teamInfo && teamInfo.avatar) || "").trim();
+    if (logo) { return '<img class="match-preview-team-logo" src="' + esc(logo) + '" alt="">'; }
+    return '<span class="match-preview-team-logo placeholder" aria-hidden="true">' + esc(initials(teamName || "?")) + '</span>';
+  }
+
+  function matchPreviewTeamBadgesHtml(teamInfo) {
+    if (!teamInfo) { return ""; }
+    var badges = [];
+    var list = teams.slice().sort(function (a, b) {
+      return Number(b && b.vrs || 0) - Number(a && a.vrs || 0);
+    });
+    var rank = list.indexOf(teamInfo);
+    if (rank >= 0) {
+      badges.push('<span class="match-preview-badge">' + esc(tt("matchWorldRankBadge")) + ' #' + (rank + 1) + '</span>');
+    }
+    var rawVrs = teamInfo.vrs;
+    if (rawVrs !== null && typeof rawVrs !== "undefined" && String(rawVrs).trim() !== "" && isFinite(Number(rawVrs))) {
+      badges.push('<span class="match-preview-badge is-vrs">VRS ' + Number(rawVrs) + '</span>');
+    }
+    return badges.length ? '<span class="match-preview-team-badges">' + badges.join("") + '</span>' : "";
+  }
+
+  function matchPreviewFeaturePlayer(roster) {
+    var list = Array.isArray(roster) ? roster.slice(0, 5) : [];
+    if (!list.length) { return null; }
+    var best = null;
+    var bestRating = -Infinity;
+    list.forEach(function (player) {
+      if (!player) { return; }
+      var rating = playerOverallRating(player);
+      if (rating !== null && rating > bestRating) { best = player; bestRating = rating; }
+    });
+    return best || list[0] || null;
+  }
+
+  function matchPreviewTeamSectionHtml(teamName, customLogo, teamInfo) {
+    var roster = teamInfo ? teamRosterPlayers(teamInfo).slice(0, 5) : [];
+    var jersey = teamInfo && teamInfo.jersey ? teamInfo.jersey : "";
+    var cards = [];
+    for (var i = 0; i < 5; i++) {
+      var player = roster[i];
+      if (player) {
+        cards.push('<div class="match-preview-player">' +
+          '<span class="match-preview-player-photo">' + mannequinHtml(jersey) + '</span>' +
+          '<span class="match-preview-player-name">' + esc(player.name || tt("rosterPlayerFallback")) + '</span>' +
+        '</div>');
+      } else {
+        cards.push('<div class="match-preview-player match-preview-player-empty" aria-hidden="true">' +
+          '<span class="match-preview-player-photo"><img class="pl-placeholder-silhouette" src="images/placeholder-silhouette.png" alt=""></span>' +
+          '<span class="match-preview-player-name">?</span>' +
+        '</div>');
+      }
+    }
+    return '<section class="match-preview-team">' +
+      '<div class="match-preview-team-head">' +
+        matchPreviewLogoHtml(teamName, customLogo, teamInfo) +
+        '<span class="match-preview-team-name">' + esc(teamName || "—") + '</span>' +
+        matchPreviewTeamBadgesHtml(teamInfo) +
+      '</div>' +
+      '<div class="match-preview-lineup">' + cards.join("") + '</div>' +
+    '</section>';
+  }
+
+  function matchPreviewCompareHtml(teamAName, teamAInfo, teamBName, teamBInfo) {
+    var rosterA = teamAInfo ? teamRosterPlayers(teamAInfo).slice(0, 5) : [];
+    var rosterB = teamBInfo ? teamRosterPlayers(teamBInfo).slice(0, 5) : [];
+    var playerA = matchPreviewFeaturePlayer(rosterA);
+    var playerB = matchPreviewFeaturePlayer(rosterB);
+    var ratingA = playerA ? playerOverallRating(playerA) : null;
+    var ratingB = playerB ? playerOverallRating(playerB) : null;
+    function sideHtml(player, info, teamName) {
+      var photo = player
+        ? mannequinHtml(info && info.jersey ? info.jersey : "")
+        : '<img class="pl-placeholder-silhouette" src="images/placeholder-silhouette.png" alt="">';
+      return '<div class="match-preview-feature">' +
+        '<span class="match-preview-feature-photo">' + photo + '</span>' +
+        '<span class="match-preview-feature-name">' + esc(player ? (player.name || tt("rosterPlayerFallback")) : tt("matchNoPlayer")) + '</span>' +
+        '<span class="match-preview-feature-team">' + esc(teamName || (info ? info.name : "") || "—") + '</span>' +
+      '</div>';
+    }
+    var classA = ratingA === null ? " is-missing" : ratingClass(ratingA);
+    var classB = ratingB === null ? " is-missing" : ratingClass(ratingB);
+    return '<section class="match-preview-highlight">' +
+      '<div class="match-preview-highlight-title">' + esc(tt("matchCompareTitle")) + '</div>' +
+      '<div class="match-preview-highlight-sub">' + esc(tt("matchCompareSubtitle")) + '</div>' +
+      '<div class="match-preview-compare">' +
+        sideHtml(playerA, teamAInfo, teamAName) +
+        '<div class="match-preview-stat-box">' +
+          '<span class="match-preview-stat-kicker">RATING</span>' +
+          '<div class="match-preview-stat-duel">' +
+            '<b class="match-preview-stat-value' + classA + '">' + (ratingA === null ? "—" : ratingA.toFixed(2)) + '</b>' +
+            '<span class="match-preview-stat-vs">vs</span>' +
+            '<b class="match-preview-stat-value' + classB + '">' + (ratingB === null ? "—" : ratingB.toFixed(2)) + '</b>' +
+          '</div>' +
+          '<span class="match-preview-stat-note">' + esc(tt("matchRatingNote")) + '</span>' +
+        '</div>' +
+        sideHtml(playerB, teamBInfo, teamBName) +
+      '</div>' +
+    '</section>';
+  }
+
   function matchTeamLogoHtml(name, customLogo) {
     var logo = String(customLogo || "").trim();
     if (!logo) {
@@ -3215,8 +3437,9 @@
     }).sort(function (a, b) {
       if (b.stars !== a.stars) { return b.stars - a.stars; }
       return a.idx - b.idx;
-    }).map(function (entry) { return entry.match; });
-    var rowsHtml = matchList.map(function (match) {
+    });
+    var rowsHtml = matchList.map(function (entry) {
+      var match = entry.match;
       if (!match) { return ""; }
       var teamA = String(match.teamA || match.team1 || "").trim();
       var teamB = String(match.teamB || match.team2 || "").trim();
@@ -3237,16 +3460,66 @@
       var starsText = "";
       for (var s = 0; s < stars; s++) { starsText += "★"; }
       var format = String(match.format || match.bo || "bo3").trim();
-      return '<div class="tournament-match-row">' +
-        '<div class="tournament-match-team tournament-match-team-a"><span class="tournament-match-name">' + esc(teamA || "—") + '</span>' + matchTeamLogoHtml(teamA, match.logoA) + '</div>' +
-        '<div class="tournament-match-score">' + scoreHtml + '</div>' +
-        '<div class="tournament-match-team tournament-match-team-b">' + matchTeamLogoHtml(teamB, match.logoB) + '<span class="tournament-match-name">' + esc(teamB || "—") + '</span></div>' +
-        '<div class="tournament-match-meta"><span class="tournament-match-stars" aria-label="' + stars + '">' + starsText + '</span><span class="tournament-match-format">' + esc(format) + '</span></div>' +
-      '</div>';
+      return '<button class="tournament-match-row" type="button" data-tournament-match="' + entry.idx + '" aria-label="' + esc((teamA || "—") + " — " + (teamB || "—")) + '">' +
+        '<span class="tournament-match-team tournament-match-team-a"><span class="tournament-match-name">' + esc(teamA || "—") + '</span>' + matchTeamLogoHtml(teamA, match.logoA) + '</span>' +
+        '<span class="tournament-match-score">' + scoreHtml + '</span>' +
+        '<span class="tournament-match-team tournament-match-team-b">' + matchTeamLogoHtml(teamB, match.logoB) + '<span class="tournament-match-name">' + esc(teamB || "—") + '</span></span>' +
+        '<span class="tournament-match-meta"><span class="tournament-match-stars" aria-label="' + stars + '">' + starsText + '</span><span class="tournament-match-format">' + esc(format) + '</span></span>' +
+      '</button>';
     }).join("");
     return '<section class="panel"><h2>' + tt("tournamentMatchesTitle") + '</h2>' +
       (rowsHtml ? '<div class="tournament-matches-list">' + rowsHtml + '</div>' : '<p class="hint">' + tt("noTournamentMatches") + '</p>') +
       '</section>';
+  }
+
+  function renderTournamentMatch() {
+    var box = el("tournamentMatchContent");
+    if (!box) { return; }
+    var tournament = tournaments.find(function (entry) { return entry.id === currentTournamentMatchTournamentId; });
+    if (!tournament) { switchTab("tournaments"); return; }
+    var list = Array.isArray(tournament.matches) ? tournament.matches : [];
+    var match = list[currentTournamentMatchIndex];
+    if (!match) { switchTab("tournament"); return; }
+    var teamAName = String(match.teamA || match.team1 || "").trim();
+    var teamBName = String(match.teamB || match.team2 || "").trim();
+    var teamAInfo = findTeamByName(teamAName);
+    var teamBInfo = findTeamByName(teamBName);
+    var hasScoreA = match.scoreA !== null && typeof match.scoreA !== "undefined" && String(match.scoreA).trim() !== "" && isFinite(Number(match.scoreA));
+    var hasScoreB = match.scoreB !== null && typeof match.scoreB !== "undefined" && String(match.scoreB).trim() !== "" && isFinite(Number(match.scoreB));
+    var played = hasScoreA && hasScoreB;
+    var scoreA = hasScoreA ? Number(match.scoreA) : null;
+    var scoreB = hasScoreB ? Number(match.scoreB) : null;
+    var format = String(match.format || match.bo || "bo3").trim();
+    var stars = Math.max(1, Math.min(5, Math.round(Number(match.stars) || 3)));
+    var starsText = "";
+    for (var s = 0; s < stars; s++) { starsText += "★"; }
+    var resultPill;
+    if (played) {
+      var aClass = scoreA > scoreB ? "win" : (scoreA < scoreB ? "lose" : "");
+      var bClass = scoreB > scoreA ? "win" : (scoreB < scoreA ? "lose" : "");
+      resultPill = '<span class="match-preview-result"><b class="' + aClass + '">' + scoreA + '</b><span>:</span><b class="' + bClass + '">' + scoreB + '</b></span>';
+    } else {
+      resultPill = '<span class="match-preview-result match-preview-result-vs">VS</span>';
+    }
+    var rosterA = teamAInfo ? teamRosterPlayers(teamAInfo).slice(0, 5) : [];
+    var rosterB = teamBInfo ? teamRosterPlayers(teamBInfo).slice(0, 5) : [];
+    var emptyNote = (!rosterA.length || !rosterB.length)
+      ? '<p class="match-preview-note">' + esc(tt("matchRosterEmptyHint")) + '</p>'
+      : "";
+    box.innerHTML = '<div class="match-preview-card">' +
+      '<div class="match-preview-top">' +
+        '<span class="match-preview-event">' + esc(tournament.name || tt("tournamentMatchesTitle")) + '</span>' +
+        '<span class="match-preview-pills">' +
+          resultPill +
+          '<span class="match-preview-pill">' + esc(format) + '</span>' +
+          '<span class="match-preview-pill match-preview-stars" aria-label="' + stars + '">' + starsText + '</span>' +
+          '<span class="match-preview-pill ' + (played ? "is-played" : "is-preview") + '">' + esc(tt(played ? "matchPlayedStatus" : "matchPreviewStatus")) + '</span>' +
+        '</span>' +
+      '</div>' +
+      matchPreviewTeamSectionHtml(teamAName, match.logoA, teamAInfo) +
+      matchPreviewCompareHtml(teamAName, teamAInfo, teamBName, teamBInfo) +
+      matchPreviewTeamSectionHtml(teamBName, match.logoB, teamBInfo) +
+    '</div>' + emptyNote;
   }
 
   function renderTournament() {
@@ -4253,11 +4526,12 @@
     el("screenTeam").hidden = name !== "team";
     el("screenTournaments").hidden = name !== "tournaments";
     el("screenTournament").hidden = name !== "tournament";
+    el("screenTournamentMatch").hidden = name !== "tournamentmatch";
     el("screenHallOfFame").hidden = name !== "halloffame";
     el("screenPlayers").hidden = name !== "players";
     el("screenPlayer").hidden = name !== "player";
     el("tabTeamRating").setAttribute("aria-selected", (name === "teamrating" || name === "team") ? "true" : "false");
-    el("tabTournaments").setAttribute("aria-selected", (name === "tournaments" || name === "tournament") ? "true" : "false");
+    el("tabTournaments").setAttribute("aria-selected", (name === "tournaments" || name === "tournament" || name === "tournamentmatch") ? "true" : "false");
     el("tabHallOfFame").setAttribute("aria-selected", name === "halloffame" ? "true" : "false");
     el("tabPlayers").setAttribute("aria-selected", (name === "players" || name === "player") ? "true" : "false");
     if (name === "tournaments") { renderTournaments(); }
@@ -4267,6 +4541,7 @@
     if (name === "players") { renderPlayers(); }
     if (name === "player") { renderPlayer(); }
     if (name === "tournament") { renderTournament(); }
+    if (name === "tournamentmatch") { renderTournamentMatch(); }
     scrollPageToTop();
   }
 
@@ -4286,10 +4561,17 @@
   el("tabPlayers").addEventListener("click", function () { switchTab("players"); });
 
   el("btnBackToTournaments").addEventListener("click", function () { switchTab("tournaments"); });
+  el("btnBackToTournamentMatch").addEventListener("click", function () { switchTab("tournament"); });
   el("tournamentContent").addEventListener("click", function (event) {
     var bracketBtn = event.target.closest("[data-bracket-src]");
-    if (!bracketBtn) { return; }
-    openBracketLightbox(bracketBtn.getAttribute("data-bracket-src"));
+    if (bracketBtn) {
+      openBracketLightbox(bracketBtn.getAttribute("data-bracket-src"));
+      return;
+    }
+    var matchBtn = event.target.closest("[data-tournament-match]");
+    if (matchBtn) {
+      openTournamentMatch(currentTournamentId, Number(matchBtn.getAttribute("data-tournament-match")));
+    }
   });
 
   el("tournamentFilters").addEventListener("click", function (event) {
