@@ -765,16 +765,16 @@
   .places-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .place-card {
     min-width: 0; min-height: 96px; padding: 12px 8px 10px;
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     border: 1px solid rgba(110, 231, 255, .10); border-radius: 6px;
     background: linear-gradient(160deg, #1b2b43 0%, #101c2e 100%);
     color: #fff; text-align: center;
   }
   .place-card-wide { grid-column: span 2; }
-  .place-card-head { display: flex; align-items: center; justify-content: center; gap: 5px; max-width: 100%; min-width: 0; }
+  .place-card-head { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; max-width: 100%; min-width: 0; }
   .place-card-logo { flex: none; width: 18px; height: 18px; object-fit: contain; display: block; }
   .place-card-logo.placeholder { display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; background: rgba(255, 209, 102, .14); color: var(--gold); font-size: 7px; font-weight: 900; line-height: 1; }
-  .place-card-name { min-width: 0; font-size: 12px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+  .place-card-name { display: block; max-width: 100%; min-width: 0; font-size: 12px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; text-align: center; }
   .place-card-rank { font-size: 11px; font-weight: 800; line-height: 1.2; color: #cbd5e1; }
   .place-card-sub { font-size: 9px; font-weight: 600; line-height: 1.2; color: var(--muted); }
   .places-empty { padding: 16px 8px; text-align: center; color: var(--muted); font-size: 12px; }
@@ -1287,7 +1287,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-90";
+  var BUILD = "2026-12-13-91";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
