@@ -893,9 +893,6 @@
   .match-preview-feature-photo .pl-photo-mannequin svg { display: block; width: 100%; height: 100%; }
   .match-preview-feature-photo .pl-placeholder-silhouette { height: 82%; max-height: 82%; opacity: .9; }
   .match-preview-feature-name { width: 100%; margin-top: 5px; color: #fff; font-size: 12px; line-height: 1.15; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere; }
-  .match-preview-feature-select { width: 100%; max-width: 100%; min-width: 0; margin-top: 5px; padding: 4px 18px 4px 6px; border: 1px solid rgba(255, 209, 102, .32); border-radius: 7px; background-color: #0d1929; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffd166' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 6px center; background-size: 9px 6px; color: #fff; font-family: inherit; font-size: 12px; font-weight: 900; line-height: 1.15; letter-spacing: .02em; text-transform: uppercase; text-align: center; text-align-last: center; text-overflow: ellipsis; cursor: pointer; appearance: none; -webkit-appearance: none; }
-  .match-preview-feature-select:hover, .match-preview-feature-select:focus-visible { border-color: rgba(255, 209, 102, .8); outline: none; box-shadow: 0 0 0 2px rgba(255, 209, 102, .15); }
-  .match-preview-feature-select option { background: #0d1929; color: #fff; }
   .match-preview-feature-team { width: 100%; margin-top: 2px; color: var(--muted); font-size: 9px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
   .match-preview-stat-box { align-self: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; padding: 12px 8px; border: 1px solid rgba(140, 170, 220, .22); border-radius: 10px; background: rgba(8, 15, 28, .36); text-align: center; }
   .match-preview-stat-kicker { color: #cbd8e8; font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
@@ -920,7 +917,6 @@
     .match-preview-compare { gap: 5px; }
     .match-preview-feature-photo { height: clamp(104px, 31vw, 142px); }
     .match-preview-feature-name { font-size: 10px; }
-    .match-preview-feature-select { font-size: 10px; padding: 4px 15px 4px 4px; background-position: right 4px center; }
     .match-preview-feature-team { font-size: 8px; }
     .match-preview-highlight-hint { font-size: 7px; }
     .match-preview-player-selected { top: 4px; right: 4px; min-width: 18px; height: 14px; padding: 0 3px; font-size: 7px; }
@@ -1497,7 +1493,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-107";
+  var BUILD = "2026-12-13-108";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1609,9 +1605,8 @@
       matchNoPlayer: "Нет игрока",
       matchWorldRankBadge: "WORLD",
       matchRosterEmptyHint: "В составе одной из команд пока нет игроков — заполните состав в редакторе.",
-      matchCompareHint: "Нажмите на игрока в составе или выберите его в списке",
+      matchCompareHint: "Нажмите на игрока в составе, чтобы выбрать его для сравнения",
       matchComparePickLabel: "выбрать для сравнения",
-      matchCompareSelectLabel: "Игрок для сравнения:",
       chartTitle: "Динамика рейтинга",
       chartPlaceUnit: "место",
       chartPlaceOf: " из ",
@@ -1726,9 +1721,8 @@
       matchNoPlayer: "暂无选手",
       matchWorldRankBadge: "世界",
       matchRosterEmptyHint: "其中一支战队暂无选手，请在编辑器中填写阵容。",
-      matchCompareHint: "点击阵容中的选手或从列表选择",
+      matchCompareHint: "点击阵容中的选手，将其选为对比对象",
       matchComparePickLabel: "选择用于对比",
-      matchCompareSelectLabel: "对比选手：",
       chartTitle: "排名走势",
       chartPlaceUnit: "名次",
       chartPlaceOf: " / ",
@@ -3333,7 +3327,11 @@
     else if (side === "b") { currentTournamentMatchCompareB = key; }
     else { return; }
     renderTournamentMatch();
-    var focusTarget = document.querySelector('#tournamentMatchContent [data-match-compare-select="' + side + '"]');
+    var focusTarget = null;
+    var buttons = document.querySelectorAll('#tournamentMatchContent [data-match-compare-pick="' + side + '"]');
+    for (var i = 0; i < buttons.length; i++) {
+      if (buttons[i].getAttribute("data-match-compare-player") === key) { focusTarget = buttons[i]; break; }
+    }
     if (focusTarget) {
       try { focusTarget.focus({ preventScroll: true }); }
       catch (error) { try { focusTarget.focus(); } catch (ignore) { /* ignore */ } }
@@ -3432,26 +3430,16 @@
     '</section>';
   }
 
-  function matchPreviewCompareHtml(teamAName, teamAInfo, teamBName, teamBInfo, rosterA, rosterB, playerA, playerB) {
+  function matchPreviewCompareHtml(teamAName, teamAInfo, teamBName, teamBInfo, playerA, playerB) {
     var ratingA = playerA ? playerOverallRating(playerA) : null;
     var ratingB = playerB ? playerOverallRating(playerB) : null;
-    function sideHtml(side, player, roster, info, teamName) {
-      var list = Array.isArray(roster) ? roster : [];
+    function sideHtml(player, info, teamName) {
       var photo = player
         ? mannequinHtml(info && info.jersey ? info.jersey : "")
         : '<img class="pl-placeholder-silhouette" src="images/placeholder-silhouette.png" alt="">';
-      var selectedKey = matchPreviewPlayerKey(player);
-      var nameHtml = list.length
-        ? '<select class="match-preview-feature-select" data-match-compare-select="' + side + '" aria-label="' + esc(tt("matchCompareSelectLabel") + " " + (teamName || "")) + '">' +
-            list.map(function (item) {
-              var key = matchPreviewPlayerKey(item);
-              return '<option value="' + esc(key) + '"' + (key && key === selectedKey ? " selected" : "") + '>' + esc(item.name || tt("rosterPlayerFallback")) + '</option>';
-            }).join("") +
-          '</select>'
-        : '<span class="match-preview-feature-name">' + esc(tt("matchNoPlayer")) + '</span>';
       return '<div class="match-preview-feature">' +
         '<span class="match-preview-feature-photo">' + photo + '</span>' +
-        nameHtml +
+        '<span class="match-preview-feature-name">' + esc(player ? (player.name || tt("rosterPlayerFallback")) : tt("matchNoPlayer")) + '</span>' +
         '<span class="match-preview-feature-team">' + esc(teamName || (info ? info.name : "") || "—") + '</span>' +
       '</div>';
     }
@@ -3462,7 +3450,7 @@
       '<div class="match-preview-highlight-sub">' + esc(tt("matchCompareSubtitle")) + '</div>' +
       '<div class="match-preview-highlight-hint">' + esc(tt("matchCompareHint")) + '</div>' +
       '<div class="match-preview-compare">' +
-        sideHtml("a", playerA, rosterA, teamAInfo, teamAName) +
+        sideHtml(playerA, teamAInfo, teamAName) +
         '<div class="match-preview-stat-box">' +
           '<span class="match-preview-stat-kicker">RATING</span>' +
           '<div class="match-preview-stat-duel">' +
@@ -3472,7 +3460,7 @@
           '</div>' +
           '<span class="match-preview-stat-note">' + esc(tt("matchRatingNote")) + '</span>' +
         '</div>' +
-        sideHtml("b", playerB, rosterB, teamBInfo, teamBName) +
+        sideHtml(playerB, teamBInfo, teamBName) +
       '</div>' +
     '</section>';
   }
@@ -3584,7 +3572,7 @@
         '</span>' +
       '</div>' +
       matchPreviewTeamSectionHtml(teamAName, match.logoA, teamAInfo, rosterA, selectedKeyA, "a") +
-      matchPreviewCompareHtml(teamAName, teamAInfo, teamBName, teamBInfo, rosterA, rosterB, selectedA, selectedB) +
+      matchPreviewCompareHtml(teamAName, teamAInfo, teamBName, teamBInfo, selectedA, selectedB) +
       matchPreviewTeamSectionHtml(teamBName, match.logoB, teamBInfo, rosterB, selectedKeyB, "b") +
     '</div>' + emptyNote;
   }
@@ -4645,12 +4633,6 @@
     if (!pick) { return; }
     setMatchComparePlayer(pick.getAttribute("data-match-compare-pick"), pick.getAttribute("data-match-compare-player"));
   });
-  el("tournamentMatchContent").addEventListener("change", function (event) {
-    var select = event.target.closest("[data-match-compare-select]");
-    if (!select) { return; }
-    setMatchComparePlayer(select.getAttribute("data-match-compare-select"), select.value);
-  });
-
   el("tournamentFilters").addEventListener("click", function (event) {
     var chip = event.target.closest("[data-filter]");
     if (!chip) { return; }
