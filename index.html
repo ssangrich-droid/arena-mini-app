@@ -714,6 +714,14 @@
   .tournament-img { display: block; width: 100%; height: 130px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--line); }
   .tournament-photo { display: block; width: 100%; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--line); }
   .tournament-banner { display: block; width: 100%; max-width: 1280px; aspect-ratio: 1280 / 218; height: auto; object-fit: cover; border-radius: 12px; margin: 0 auto 12px; border: 1px solid var(--line); }
+  .tournament-brackets { display: flex; flex-direction: column; gap: 12px; }
+  .tournament-bracket-item { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0a1422; cursor: zoom-in; }
+  .tournament-bracket-item:hover { border-color: rgba(255, 209, 102, .55); }
+  .tournament-bracket-img { display: block; width: 100%; height: auto; }
+  .bracket-lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-start; justify-content: center; padding: 52px 8px 16px; background: rgba(2, 6, 14, .96); overflow: auto; }
+  .bracket-lightbox.open { display: flex; }
+  .bracket-lightbox img { display: block; max-width: 100%; height: auto; border-radius: 8px; background: #0a1422; }
+  .bracket-lightbox-close { position: fixed; top: 12px; right: 12px; z-index: 101; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: rgba(8, 15, 28, .94); color: #fff; font-size: 24px; line-height: 34px; cursor: pointer; }
   .tournament-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .tournament-name { font-size: 15px; font-weight: 800; }
   .tournament-meta { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
@@ -1265,7 +1273,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-86";
+  var BUILD = "2026-12-13-87";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -1351,6 +1359,7 @@
       prizePoolTitle: "Призовой фонд",
       tournamentDateTitle: "Дата проведения",
       finalPlacesTitle: "Итоговые места",
+      bracketsTitle: "Сетки турнира",
       chartTitle: "Динамика рейтинга",
       chartPlaceUnit: "место",
       chartPlaceOf: " из ",
@@ -1443,6 +1452,7 @@
       prizePoolTitle: "奖金池",
       tournamentDateTitle: "比赛日期",
       finalPlacesTitle: "最终名次",
+      bracketsTitle: "赛事对阵图",
       chartTitle: "排名走势",
       chartPlaceUnit: "名次",
       chartPlaceOf: " / ",
@@ -2883,6 +2893,15 @@
         '<span class="place-team' + (places[i] ? "" : " empty") + '">' + esc(team) + "</span>" +
       "</div>";
     }
+    var bracketImages = (Array.isArray(item.brackets) ? item.brackets : []).filter(function (src) {
+      return typeof src === "string" && src.trim();
+    });
+    var bracketsHtml = bracketImages.length
+      ? '<section class="panel"><h2>' + tt("bracketsTitle") + '</h2>' +
+          '<div class="tournament-brackets">' + bracketImages.map(function (src) {
+            return '<button class="tournament-bracket-item" type="button" data-bracket-src="' + esc(src) + '"><img class="tournament-bracket-img" src="' + esc(src) + '" alt="' + esc(item.name || "") + '"></button>';
+          }).join("") + '</div></section>'
+      : "";
     box.innerHTML =
       (item.banner ? '<img class="tournament-banner" src="' + esc(item.banner) + '" alt="">' : "") +
       '<div class="match-hero"><h1>' + esc(item.name) + "</h1>" +
@@ -2890,7 +2909,39 @@
         '<span class="match-date">' + tournamentRegionTagHtml(item) + "</span></div>" +
       '<section class="panel"><h2>' + tt("prizePoolTitle") + '</h2><p><b>' + Number(item.prize || 0) + " EPL</b></p></section>" +
       '<section class="panel"><h2>' + tt("tournamentDateTitle") + '</h2><p>' + esc(formatTournamentDate(item.date)) + "</p></section>" +
-      '<section class="panel"><h2>' + tt("finalPlacesTitle") + '</h2>' + rows + "</section>";
+      '<section class="panel"><h2>' + tt("finalPlacesTitle") + '</h2>' + rows + "</section>" +
+      bracketsHtml;
+  }
+
+  function openBracketLightbox(src) {
+    if (!src) { return; }
+    var overlay = document.getElementById("bracketLightbox");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "bracketLightbox";
+      overlay.className = "bracket-lightbox";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.innerHTML = '<button class="bracket-lightbox-close" type="button" aria-label="Закрыть">×</button><img alt="">';
+      document.body.appendChild(overlay);
+      overlay.addEventListener("click", function (event) {
+        if (event.target === overlay || event.target.closest(".bracket-lightbox-close")) {
+          overlay.classList.remove("open");
+          var preview = overlay.querySelector("img");
+          if (preview) { preview.removeAttribute("src"); }
+        }
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && overlay.classList.contains("open")) {
+          overlay.classList.remove("open");
+          var preview = overlay.querySelector("img");
+          if (preview) { preview.removeAttribute("src"); }
+        }
+      });
+    }
+    var image = overlay.querySelector("img");
+    if (image) { image.src = src; }
+    overlay.classList.add("open");
   }
 
   function openMatch(id) {
@@ -3819,6 +3870,11 @@
   el("tabPlayers").addEventListener("click", function () { switchTab("players"); });
 
   el("btnBackToTournaments").addEventListener("click", function () { switchTab("tournaments"); });
+  el("tournamentContent").addEventListener("click", function (event) {
+    var bracketBtn = event.target.closest("[data-bracket-src]");
+    if (!bracketBtn) { return; }
+    openBracketLightbox(bracketBtn.getAttribute("data-bracket-src"));
+  });
 
   el("tournamentFilters").addEventListener("click", function (event) {
     var chip = event.target.closest("[data-filter]");
