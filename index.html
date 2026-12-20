@@ -2013,7 +2013,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-121";
+  var BUILD = "2026-12-13-122";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2099,7 +2099,6 @@
       winrateMapPlayed: "Сыграно",
       winrateMapWins: "Победы",
       winrateMapLosses: "Поражения",
-      winrateMapRounds: "Раунды",
       winrateMapWinrate: "Винрейт",
       teamTournamentsTitle: "Турниров в рейтинге",
       tournamentRatingTitle: "TOURNAMENT RATING",
@@ -2233,7 +2232,6 @@
       winrateMapPlayed: "场次",
       winrateMapWins: "胜",
       winrateMapLosses: "负",
-      winrateMapRounds: "回合",
       winrateMapWinrate: "胜率",
       teamTournamentsTitle: "已评分赛事",
       tournamentRatingTitle: "赛事评分",
@@ -2366,7 +2364,6 @@
       winrateMapPlayed: "Played",
       winrateMapWins: "Wins",
       winrateMapLosses: "Losses",
-      winrateMapRounds: "Rounds",
       winrateMapWinrate: "Winrate",
       teamTournamentsTitle: "Tournaments rated",
       tournamentRatingTitle: "TOURNAMENT RATING",
@@ -3654,15 +3651,13 @@
             var mapKey = mapName.toLowerCase().replace(/\s+/g, " ");
             var entry = byMap[mapKey];
             if (!entry) {
-              entry = { name: mapName, played: 0, wins: 0, losses: 0, roundsFor: 0, roundsAgainst: 0, percent: null, image: "" };
+              entry = { name: mapName, played: 0, wins: 0, losses: 0, percent: null, image: "" };
               byMap[mapKey] = entry;
               maps.push(entry);
             }
             var own = isA ? scoreA : scoreB;
             var opp = isA ? scoreB : scoreA;
             entry.played += 1;
-            entry.roundsFor += own;
-            entry.roundsAgainst += opp;
             if (own > opp) { entry.wins += 1; }
             else if (own < opp) { entry.losses += 1; }
             if (!entry.image) {
@@ -3672,14 +3667,12 @@
         });
       });
     }
-    var totals = { played: 0, wins: 0, losses: 0, roundsFor: 0, roundsAgainst: 0, percent: null };
+    var totals = { played: 0, wins: 0, losses: 0, percent: null };
     maps.forEach(function (entry) {
       entry.percent = entry.played ? Math.round(entry.wins / entry.played * 100) : null;
       totals.played += entry.played;
       totals.wins += entry.wins;
       totals.losses += entry.losses;
-      totals.roundsFor += entry.roundsFor;
-      totals.roundsAgainst += entry.roundsAgainst;
     });
     totals.percent = totals.played ? Math.round(totals.wins / totals.played * 100) : null;
     maps.sort(function (a, b) {
@@ -3692,7 +3685,7 @@
 
   function teamMapStatsPanelHtml(stats) {
     var maps = stats && Array.isArray(stats.maps) ? stats.maps : [];
-    var totals = stats && stats.totals ? stats.totals : { played: 0, wins: 0, losses: 0, roundsFor: 0, roundsAgainst: 0, percent: null };
+    var totals = stats && stats.totals ? stats.totals : { played: 0, wins: 0, losses: 0, percent: null };
     var content;
     if (!maps.length) {
       content = '<p class="team-winrate-empty">' + esc(tt("winrateMapsEmpty")) + '</p>';
@@ -3713,7 +3706,6 @@
               '<span>' + esc(tt("winrateMapPlayed")) + ': <b>' + mp.played + '</b></span>' +
               '<span>' + esc(tt("winrateMapWins")) + ': <b>' + mp.wins + '</b></span>' +
               '<span>' + esc(tt("winrateMapLosses")) + ': <b>' + mp.losses + '</b></span>' +
-              '<span>' + esc(tt("winrateMapRounds")) + ': <b>' + mp.roundsFor + ':' + mp.roundsAgainst + '</b></span>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -3722,7 +3714,6 @@
         '<span>' + esc(tt("winrateMapTotal")) + ': <b>' + totals.played + '</b></span>' +
         '<span>' + esc(tt("winrateMapWins")) + ': <b>' + totals.wins + '</b></span>' +
         '<span>' + esc(tt("winrateMapLosses")) + ': <b>' + totals.losses + '</b></span>' +
-        '<span>' + esc(tt("winrateMapRounds")) + ': <b>' + totals.roundsFor + ':' + totals.roundsAgainst + '</b></span>' +
         '<span>' + esc(tt("winrateMapWinrate")) + ': <b class="team-map-stat-rate ' + winrateClassForPercent(totals.percent) + '">' + (totals.percent === null ? "—" : totals.percent + "%") + '</b></span>' +
       '</div>';
       content = summary + '<div class="team-winrate-map-list">' + rows + '</div>';
@@ -3880,10 +3871,11 @@
     var telegramHtml = telegramLink
       ? '<a class="team-profile-tg" href="' + esc(telegramLink) + '" target="_blank" rel="noopener noreferrer" aria-label="Telegram">' + telegramSvg + '</a>'
       : "";
+    var winrateMapStats = teamMapStats(team.name);
     var winrateStats = teamWinrateStats(team.name);
-    var winratePercent = winrateStats.percent;
+    var winratePercent = winrateMapStats.totals.played ? winrateMapStats.totals.percent : winrateStats.percent;
     var winrateClass = winrateClassForPercent(winratePercent);
-    var winrateMapPanel = teamMapStatsPanelHtml(teamMapStats(team.name));
+    var winrateMapPanel = teamMapStatsPanelHtml(winrateMapStats);
     var teamProfileHtml = '<section class="team-profile-card">' +
       lineupHtml +
       '<div class="team-profile-body">' +
