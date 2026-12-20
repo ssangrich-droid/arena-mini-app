@@ -1761,6 +1761,7 @@
     <div class="hero">
       <div class="lang-switch" id="langSwitch" role="group" data-i18n-aria="langSwitchLabel" aria-label="Язык приложения">
         <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
         <button type="button" data-lang="zh" aria-pressed="false">中文</button>
       </div>
       <h1 data-i18n="teamRatingTitle">TEAM RATING</h1>
@@ -1911,7 +1912,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-109";
+  var BUILD = "2026-12-13-110";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2022,6 +2023,7 @@
       matchRatingNote: "средний рейтинг",
       matchNoPlayer: "Нет игрока",
       matchWorldRankBadge: "WORLD",
+      worldLabel: "World",
       matchRosterEmptyHint: "В составе одной из команд пока нет игроков — заполните состав в редакторе.",
       matchCompareHint: "Нажмите на игрока в составе, чтобы выбрать его для сравнения",
       matchComparePickLabel: "выбрать для сравнения",
@@ -2029,8 +2031,8 @@
       chartPlaceUnit: "место",
       chartPlaceOf: " из ",
       chartScoreLabel: " места",
-      chartDeltaUp: " поз. за период",
-      chartDeltaDown: " поз. за период",
+      chartDeltaUp: " поз.",
+      chartDeltaDown: " поз.",
       chartDeltaFlat: "0 поз.",
       chartPeriodSuffix: " за период",
       chartHintChanges: "Изменений позиции: ",
@@ -2048,6 +2050,7 @@
       hofTournamentFallback: "Турнир",
       hofShieldAlt: "Щит турнира ",
       tourNoData: "—",
+      closeLabel: "Закрыть",
       rankings:
         "LOW AVERAGE GOOD ELITE",
       brandName: "EPL League",
@@ -2138,6 +2141,7 @@
       matchRatingNote: "平均评分",
       matchNoPlayer: "暂无选手",
       matchWorldRankBadge: "世界",
+      worldLabel: "世界",
       matchRosterEmptyHint: "其中一支战队暂无选手，请在编辑器中填写阵容。",
       matchCompareHint: "点击阵容中的选手，将其选为对比对象",
       matchComparePickLabel: "选择用于对比",
@@ -2145,10 +2149,10 @@
       chartPlaceUnit: "名次",
       chartPlaceOf: " / ",
       chartScoreLabel: " 名",
-      chartDeltaUp: " 名（本期）",
-      chartDeltaDown: " 名（本期）",
+      chartDeltaUp: " 名",
+      chartDeltaDown: " 名",
       chartDeltaFlat: "0 名",
-      chartPeriodSuffix: " 本期",
+      chartPeriodSuffix: "（本期）",
       chartHintChanges: "名次变化：",
       chartHintChanges2: " 次。排位变化后图表会自动更新。",
       chartHintSingle: "目前只有一个名次。在编辑器中修改战队 VRS 后，排名走势图将开始生成。",
@@ -2164,9 +2168,127 @@
       hofTournamentFallback: "赛事",
       hofShieldAlt: "赛事盾牌 ",
       tourNoData: "—",
+      closeLabel: "关闭",
       rankings: "LOW AVERAGE GOOD ELITE",
       brandName: "EPL League",
       consoleReady: "语言：中文"
+    },
+    en: {
+      docTitle: "EPL LEAGUE",
+      brandSub: "esports professional league",
+      langSwitchLabel: "Application language",
+      navSections: "Sections",
+      tabTeamRating: "TEAM RATING",
+      tabTournaments: "Tournaments",
+      tabHallOfFame: "Hall of Fame",
+      tabPlayers: "Players",
+      backTeamRating: "← TEAM RATING",
+      backTournaments: "← Tournaments",
+      backTournamentMatch: "← Tournament",
+      backPlayers: "← Players",
+      teamRatingTitle: "TEAM RATING",
+      teamRatingSubtitle: "League teams ranked by VRS points — the higher the score, the higher the rank.",
+      regionWorld: "World Rating",
+      regionEurope: "Europe",
+      regionAsia: "Asia",
+      tournamentsTitle: "Tournaments",
+      tournamentsSubtitle: "Current league tournaments: prize pools and dates.",
+      filterAll: "All",
+      filterUpcoming: "Upcoming",
+      filterLive: "Live",
+      filterFinished: "Finished",
+      hallOfFameTitle: "Hall of Fame",
+      hofSubtitle: "EPL LEAGUE Hall of Fame · winners of every EPL MAJOR",
+      playersTitle: "Players",
+      emptyTeamsTitle: "No teams yet",
+      emptyTeamsText: "The list will appear here later.",
+      emptyRegionPrefix: "No teams in ",
+      emptyRegionSuffix: " yet",
+      emptyRegionHint: "Assign regions to teams in the editor.",
+      tierBelow: "below 32",
+      tierRange: "1-8",
+      tierRange2: "9-16",
+      tierRange3: "17-32",
+      placesWord: "places",
+      championRankPrefix: " in ",
+      championRankIn: " in ",
+      rankWorldSuffix: " in World Rating",
+      rosterTitle: "Team roster",
+      rosterPlayerFallback: "Player",
+      rosterEmpty: "Roster not specified",
+      rosterPlayersWord: "players",
+      teamProfileLink: "Team profile →",
+      hideRoster: "Hide roster",
+      trophiesTitle: "Trophies",
+      trophyFallback: "Trophy",
+      valveRankingTitle: "Valve ranking",
+      worldRankingTitle: "World ranking",
+      teamRankingTitle: "Ranking",
+      vrsPointsTitle: "VRS",
+      teamAverageRatingTitle: "Average team rating",
+      teamTournamentsTitle: "Tournaments rated",
+      tournamentRatingTitle: "TOURNAMENT RATING",
+      ratingPlaceColumn: "Place",
+      ratingTournamentColumn: "Tournament",
+      ratingTeamColumn: "Team",
+      ratingValueColumn: "Rating",
+      playersStatsTitle: "Player stats",
+      playersStatsMissing: "Player stats have not been added.",
+      noTournamentRatings: "No tournament ratings yet.",
+      showPlayersStats: "Show player stats",
+      emptyPlayersTitle: "No players yet",
+      emptyPlayersText: "Add them in the editor.",
+      playerProfileLabel: "Player profile",
+      statusLive: "Live",
+      statusFinished: "Finished",
+      statusUpcoming: "Upcoming",
+      noTournamentsTitle: "No tournaments",
+      noTournamentsText: "Try another filter.",
+      noDate: "No date",
+      prizePoolTitle: "Prize pool",
+      tournamentDateTitle: "Tournament date",
+      finalPlacesTitle: "Final placements",
+      bracketsTitle: "Tournament brackets",
+      tournamentMatchesTitle: "Tournament matches",
+      noTournamentMatches: "No matches have been added yet.",
+      matchPreviewStatus: "Match not played yet",
+      matchPlayedStatus: "Match played",
+      matchCompareTitle: "Rating comparison",
+      matchCompareSubtitle: "Average player rating across tournaments",
+      matchRatingNote: "average rating",
+      matchNoPlayer: "No player",
+      matchWorldRankBadge: "WORLD",
+      worldLabel: "World",
+      matchRosterEmptyHint: "One of the teams has no players yet — fill in the roster in the editor.",
+      matchCompareHint: "Click a player in the lineup to select them for comparison",
+      matchComparePickLabel: "select for comparison",
+      chartTitle: "Rating history",
+      chartPlaceUnit: "place",
+      chartPlaceOf: " of ",
+      chartScoreLabel: " places",
+      chartDeltaUp: " places",
+      chartDeltaDown: " places",
+      chartDeltaFlat: "0 places",
+      chartPeriodSuffix: " this period",
+      chartHintChanges: "Position changes: ",
+      chartHintChanges2: ". The chart updates after the team's position in the ranking changes.",
+      chartHintSingle: "One position so far. Change the team's VRS in the editor and the ranking history chart will start building.",
+      chartPointLabel: "place #",
+      chartAria: "Ranking history chart for ",
+      chartMonthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      chartMonthsFull: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      monthsFull: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      hofEmpty: "Hall of Fame is empty for now",
+      hofRosterEmpty: "Roster not specified",
+      hofRosterTitle: "Winning roster",
+      hofTournamentFallback: "Tournament",
+      hofShieldAlt: "Tournament shield ",
+      tourNoData: "—",
+      closeLabel: "Close",
+      rankings: "LOW AVERAGE GOOD ELITE",
+      brandName: "EPL League",
+      consoleReady: "Language: English"
     }
   };
   function tt(key) {
@@ -2175,10 +2297,13 @@
     if (value === undefined) { value = LANG.ru[key]; }
     return value === undefined ? key : value;
   }
+  function normalizeLang(lang) {
+    return lang === "zh" ? "zh" : (lang === "en" ? "en" : "ru");
+  }
   function loadLang() {
     var saved = "";
     try { saved = localStorage.getItem(LANG_KEY) || ""; } catch (error) { saved = ""; }
-    currentLang = saved === "zh" ? "zh" : "ru";
+    currentLang = normalizeLang(saved);
   }
   function saveLang() {
     try { localStorage.setItem(LANG_KEY, currentLang); } catch (error) { /* ignore */ }
@@ -2195,7 +2320,7 @@
     box.setAttribute("aria-label", tt("langSwitchLabel"));
   }
   function applyStaticI18n() {
-    document.documentElement.setAttribute("lang", currentLang === "zh" ? "zh-CN" : "ru");
+    document.documentElement.setAttribute("lang", currentLang === "zh" ? "zh-CN" : (currentLang === "en" ? "en" : "ru"));
     document.title = tt("docTitle");
     var nodes = document.querySelectorAll("[data-i18n]");
     Array.prototype.forEach.call(nodes, function (node) {
@@ -2219,7 +2344,7 @@
     if (currentTab === "tournamentmatch") { renderTournamentMatch(); }
   }
   function setLang(lang) {
-    currentLang = lang === "zh" ? "zh" : "ru";
+    currentLang = normalizeLang(lang);
     saveLang();
     applyStaticI18n();
     renderLangSwitch();
@@ -3469,7 +3594,7 @@
           teamProfileBadges +
         '</div>' +
         '<div class="team-profile-stats">' +
-          '<div class="team-profile-stat"><span class="team-profile-stat-label">' + esc(tt("teamRankingTitle")) + '</span><span class="team-profile-stat-value team-profile-ranking-value"><b>#' + homeRank + '</b><small>(' + esc(ownRegionName) + ')</small><span class="team-profile-rank-sep">/</span><b>#' + worldRank + '</b><small>(World)</small></span></div>' +
+          '<div class="team-profile-stat"><span class="team-profile-stat-label">' + esc(tt("teamRankingTitle")) + '</span><span class="team-profile-stat-value team-profile-ranking-value"><b>#' + homeRank + '</b><small>(' + esc(ownRegionName) + ')</small><span class="team-profile-rank-sep">/</span><b>#' + worldRank + '</b><small>(' + esc(tt("worldLabel")) + ')</small></span></div>' +
           '<div class="team-profile-stat"><span class="team-profile-stat-label">Winrate</span><span class="team-profile-stat-value ' + winrateClass + '">' + (winratePercent === null ? "—" : winratePercent + "%") + '</span></div>' +
           '<div class="team-profile-stat"><span class="team-profile-stat-label">' + tt("teamAverageRatingTitle") + '</span><span class="team-profile-stat-value' + averageClass + '">' + (average === null ? "—" : average.toFixed(2)) + '</span></div>' +
         '</div>' +
@@ -4084,7 +4209,7 @@
       overlay.className = "bracket-lightbox";
       overlay.setAttribute("role", "dialog");
       overlay.setAttribute("aria-modal", "true");
-      overlay.innerHTML = '<button class="bracket-lightbox-close" type="button" aria-label="Закрыть">×</button><img alt="">';
+      overlay.innerHTML = '<button class="bracket-lightbox-close" type="button" aria-label="' + esc(tt("closeLabel")) + '">×</button><img alt="">';
       document.body.appendChild(overlay);
       overlay.addEventListener("click", function (event) {
         if (event.target === overlay || event.target.closest(".bracket-lightbox-close")) {
