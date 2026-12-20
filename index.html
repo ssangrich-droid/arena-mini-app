@@ -1763,9 +1763,12 @@
   .match-maps-panel > h2 { margin: 0 0 10px; color: #d6dde5; font-size: 11px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
   .match-maps-list { display: flex; flex-direction: column; gap: 10px; }
   .match-map-card { border: 1px solid #2c3643; border-radius: 6px; overflow: hidden; background: #121a23; }
-  .match-map-header { position: relative; min-height: 64px; display: flex; align-items: center; justify-content: center; padding: 12px 12px 24px; text-align: center; background: linear-gradient(135deg, #2a3440 0%, #1a232e 55%, #10171f 100%); }
-  .match-map-title { color: #f0f2f5; font-size: clamp(15px, 4vw, 20px); font-weight: 900; letter-spacing: .09em; text-transform: uppercase; overflow-wrap: anywhere; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
-  .match-map-picked { position: absolute; right: 9px; bottom: 6px; display: inline-flex; align-items: center; min-height: 18px; max-width: 75%; padding: 2px 6px; border: 1px solid #5b4d31; border-radius: 3px; background: rgba(24, 23, 17, .9); color: #d2b36c; font-size: 8.5px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .match-map-header { position: relative; min-height: 64px; display: flex; align-items: center; justify-content: center; padding: 12px 12px 24px; text-align: center; overflow: hidden; background: linear-gradient(135deg, #2a3440 0%, #1a232e 55%, #10171f 100%); }
+  .match-map-header.has-image { min-height: 132px; padding: 16px 12px 28px; }
+  .match-map-header.has-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 16, 22, .28) 0%, rgba(11, 16, 22, .62) 60%, rgba(11, 16, 22, .9) 100%); pointer-events: none; }
+  .match-map-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .match-map-title { position: relative; z-index: 1; color: #f0f2f5; font-size: clamp(15px, 4vw, 20px); font-weight: 900; letter-spacing: .09em; text-transform: uppercase; overflow-wrap: anywhere; text-shadow: 0 1px 8px rgba(0, 0, 0, .65); }
+  .match-map-picked { position: absolute; right: 9px; bottom: 6px; z-index: 1; display: inline-flex; align-items: center; min-height: 18px; max-width: 75%; padding: 2px 6px; border: 1px solid #5b4d31; border-radius: 3px; background: rgba(24, 23, 17, .9); color: #d2b36c; font-size: 8.5px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .match-map-body { padding: 14px 12px 12px; background: #111820; }
   .match-map-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
   .match-map-side { display: flex; align-items: center; gap: 7px; min-width: 0; color: #e6e9ed; font-size: clamp(11px, 2.8vw, 14px); line-height: 1.15; font-weight: 800; }
@@ -1788,6 +1791,7 @@
     .match-map-row { gap: 5px; }
     .match-map-body { padding: 12px 8px 10px; }
     .match-map-header { min-height: 58px; padding: 10px 10px 23px; }
+    .match-map-header.has-image { min-height: 112px; padding: 14px 10px 26px; }
   }
 </style>
 </head>
@@ -1964,7 +1968,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-114";
+  var BUILD = "2026-12-13-115";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -4209,6 +4213,7 @@
       maps.push({
         name: String(item.name || item.map || "").trim() || (tt("mapFallbackName") + " " + (maps.length + 1)),
         pickedBy: String(item.pickedBy || "").trim(),
+        image: String(item.image || "").trim(),
         scoreA: scoreA,
         scoreB: scoreB,
         half1: half1A !== null && half1B !== null ? { a: half1A, b: half1B } : null,
@@ -4264,8 +4269,10 @@
       halves.push('<span class="match-map-half"><span class="match-map-half-label">' + esc(tt("mapSecondHalf")) + '</span> ' +
         '<b class="match-map-half-a">' + map.half2.a + '</b> <span class="match-map-half-colon">:</span> <b class="match-map-half-b">' + map.half2.b + '</b></span>');
     }
+    var mapImageHtml = map.image ? '<img class="match-map-bg" src="' + esc(map.image) + '" alt="">' : "";
     return '<article class="match-map-card" data-match-map-index="' + index + '">' +
-      '<div class="match-map-header">' +
+      '<div class="match-map-header' + (map.image ? " has-image" : "") + '">' +
+        mapImageHtml +
         '<span class="match-map-title">' + esc(map.name) + '</span>' +
         pickedHtml +
       '</div>' +
