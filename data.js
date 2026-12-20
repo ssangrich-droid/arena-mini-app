@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-20T19:36:26.903Z",
+  "updatedAt": "2026-12-20T19:49:32.447Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3100,6 +3100,17 @@ window.ARENA_DATA = {
           "chance": 1
         }
       ]
+    }
+  ],
+  "banners": [
+    {
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
+      "url": "https://t.me/EPLcf",
+      "text": "Официальный канал EPL LEAGUE, подписывайся и следи за турнирами!"
+    },
+    {
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797796172454qtip.jpg",
+      "url": "https://cfcase.pro/"
     }
   ]
 };
