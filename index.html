@@ -1369,7 +1369,7 @@
   .brand-sub { font-size: 8.5px; letter-spacing: .17em; color: #84919f; margin-top: 2px; }
   .balance-chip { border-radius: 4px; border: 1px solid #354150; background: #151c25; color: #d2b672; box-shadow: none; }
 
-  .rating-banner-wrap { margin: 0 0 14px; }
+  .rating-banner-wrap { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; }
   .rating-banner-wrap[hidden] { display: none; }
   .rating-banner { display: block; width: 100%; border: 1px solid #27313d; border-radius: 6px; overflow: hidden; background: #11171f; text-decoration: none; transition: border-color .15s ease; }
   .rating-banner:hover { border-color: #6b5a37; }
@@ -1919,7 +1919,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-111";
+  var BUILD = "2026-12-13-112";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2886,28 +2886,36 @@
   function renderRatingBanner() {
     var wrap = el("ratingBannerWrap");
     if (!wrap) { return; }
-    var item = banner && typeof banner === "object" ? banner : null;
-    var image = item && item.image ? String(item.image).trim() : "";
-    var link = normalizeBannerUrl(item && item.url);
-    if (!image || !link) {
+    var source = data && Array.isArray(data.banners) ? data.banners : (banner ? [banner] : []);
+    var items = [];
+    source.forEach(function (item) {
+      if (!item || typeof item !== "object") { return; }
+      var image = item.image ? String(item.image).trim() : "";
+      var link = normalizeBannerUrl(item.url);
+      if (image && link) { items.push({ image: image, link: link }); }
+    });
+    if (!items.length) {
       wrap.hidden = true;
       wrap.innerHTML = "";
       return;
     }
     wrap.hidden = false;
-    wrap.innerHTML = '<a class="rating-banner" id="ratingBannerLink" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(tt("brandName")) + '">' +
-      '<img class="rating-banner-img" src="' + esc(image) + '" alt="' + esc(tt("brandName")) + '">' +
-    '</a>';
-    var anchor = el("ratingBannerLink");
-    if (anchor) {
+    wrap.innerHTML = items.map(function (item, index) {
+      var anchorId = index === 0 ? "ratingBannerLink" : "ratingBannerLink" + (index + 1);
+      return '<a class="rating-banner" id="' + anchorId + '" data-rating-banner-index="' + index + '" href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(tt("brandName")) + '">' +
+        '<img class="rating-banner-img" src="' + esc(item.image) + '" alt="' + esc(tt("brandName")) + '">' +
+      '</a>';
+    }).join("");
+    var anchors = wrap.querySelectorAll(".rating-banner");
+    Array.prototype.forEach.call(anchors, function (anchor, index) {
       anchor.addEventListener("click", function (event) {
         var tg = window.Telegram && window.Telegram.WebApp;
         if (tg && typeof tg.openLink === "function") {
           event.preventDefault();
-          tg.openLink(link);
+          tg.openLink(items[index].link);
         }
       });
-    }
+    });
   }
 
   function bannerBlock(item, wrapId, linkId) {
