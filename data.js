@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-20T15:02:41.558Z",
+  "updatedAt": "2026-12-20T17:04:30.087Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
@@ -1753,6 +1753,35 @@ window.ARENA_DATA = {
       ],
       "rankDelta": 36,
       "regionRankDelta": 36
+    },
+    {
+      "name": "Eternal Fire",
+      "vrs": 0,
+      "region": "asia",
+      "avatar": "",
+      "jersey": "",
+      "roster": [
+        "pl1797786270087",
+        "pl1797786270088",
+        "pl1797786270089",
+        "pl1797786270090",
+        "pl1797786270091"
+      ],
+      "trophies": [],
+      "ratings": [],
+      "badges": [],
+      "rankHistory": [
+        {
+          "at": "2026-12-20T17:04:30.087Z",
+          "rank": 48
+        }
+      ],
+      "regionRankHistory": [
+        {
+          "at": "2026-12-20T17:04:30.087Z",
+          "rank": 1
+        }
+      ]
     }
   ],
   "tournaments": [
@@ -2905,6 +2934,51 @@ window.ARENA_DATA = {
     {
       "id": "pl1797717428095",
       "name": "raibak",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797786270087",
+      "name": "YagxxGod",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797786270088",
+      "name": "Dvsyl",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797786270089",
+      "name": "MuslimPeek",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797786270090",
+      "name": "MournungVM",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797786270091",
+      "name": "VraiAim",
       "avatar": "",
       "photo": "",
       "trophies": [],
