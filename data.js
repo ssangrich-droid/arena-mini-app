@@ -1,8 +1,8 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-20T17:04:30.087Z",
+  "updatedAt": "2026-12-20T19:36:26.903Z",
   "hallOfFame": [],
   "banner": {
-    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797085548577jui2.jpg",
+    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
     "url": "https://t.me/EPLcf",
     "text": "Официальный канал EPL LEAGUE, подписывайся и следи за турнирами!"
   },
@@ -2197,8 +2197,8 @@ window.ARENA_DATA = {
   ],
   "banner2": {
     "url": "https://cfcase.pro/bonus",
-    "text": "CF Case - получи 249 коинов за регистрацию и +249 коинов по промо EPL",
-    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797110162709bx1n.jpg"
+    "text": "",
+    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795389149x82x.jpg"
   },
   "specials": [
     {
