@@ -1754,8 +1754,8 @@
   .match-result-team-name { min-width: 0; overflow-wrap: anywhere; }
   .match-summary-logo { width: 28px; height: 28px; flex: none; object-fit: contain; border-radius: 3px; border: 1px solid #344150; background: #0e141b; }
   .match-summary-logo.placeholder { display: inline-flex; align-items: center; justify-content: center; color: #c5a35a; font-size: 9px; font-weight: 800; }
-  .match-result-score, .match-map-score { display: flex; align-items: baseline; justify-content: center; gap: 7px; white-space: nowrap; font-family: ui-monospace, Consolas, monospace; line-height: 1; font-weight: 900; }
-  .match-result-score { font-size: clamp(28px, 7vw, 38px); }
+  .match-result-score, .match-map-score { display: flex; align-items: baseline; justify-content: center; gap: 3px; white-space: nowrap; font-family: ui-monospace, Consolas, monospace; line-height: 1; font-weight: 900; letter-spacing: -.04em; }
+  .match-result-score { font-size: clamp(20px, 5vw, 26px); }
   .match-result-score .win, .match-map-score .win { color: #7fc79a; }
   .match-result-score .lose, .match-map-score .lose { color: #df8b8b; }
   .match-result-score > span, .match-map-colon { color: #dfe3e8; }
@@ -1775,7 +1775,7 @@
   .match-map-side-a { justify-content: flex-end; text-align: right; }
   .match-map-side-b { justify-content: flex-start; text-align: left; }
   .match-map-team-name { min-width: 0; overflow-wrap: anywhere; }
-  .match-map-score { padding: 0 4px; font-size: clamp(26px, 7.5vw, 36px); }
+  .match-map-score { padding: 0 2px; font-size: clamp(20px, 5.2vw, 26px); }
   .match-map-halves { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 10px; color: #8d99a7; font-size: 10px; font-weight: 700; }
   .match-map-half { white-space: nowrap; }
   .match-map-half-label { color: #b9c3ce; }
@@ -1968,7 +1968,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-116";
+  var BUILD = "2026-12-13-117";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
