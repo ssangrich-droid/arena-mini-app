@@ -1968,7 +1968,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-115";
+  var BUILD = "2026-12-13-116";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -4198,6 +4198,33 @@
     return isFinite(num) ? num : null;
   }
 
+  function normalizeMapLookupKey(value) {
+    return String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function tournamentMapCatalogImage(name) {
+    var key = normalizeMapLookupKey(name);
+    if (!key) { return ""; }
+    if (data && Array.isArray(data.mapLibrary)) {
+      for (var i = 0; i < data.mapLibrary.length; i++) {
+        var libItem = data.mapLibrary[i];
+        if (libItem && normalizeMapLookupKey(libItem.name) === key && libItem.image) {
+          return String(libItem.image).trim();
+        }
+      }
+    }
+    if (data && data.mapImages && typeof data.mapImages === "object") {
+      if (data.mapImages[key]) { return String(data.mapImages[key]).trim(); }
+      var keys = Object.keys(data.mapImages);
+      for (var j = 0; j < keys.length; j++) {
+        if (normalizeMapLookupKey(keys[j]) === key && data.mapImages[keys[j]]) {
+          return String(data.mapImages[keys[j]]).trim();
+        }
+      }
+    }
+    return "";
+  }
+
   function tournamentMatchMaps(match) {
     var raw = match && Array.isArray(match.maps) ? match.maps : [];
     var maps = [];
@@ -4210,10 +4237,11 @@
       var half1B = tournamentMatchOptionalScore(item.half1B);
       var half2A = tournamentMatchOptionalScore(item.half2A);
       var half2B = tournamentMatchOptionalScore(item.half2B);
+      var mapName = String(item.name || item.map || "").trim();
       maps.push({
-        name: String(item.name || item.map || "").trim() || (tt("mapFallbackName") + " " + (maps.length + 1)),
+        name: mapName || (tt("mapFallbackName") + " " + (maps.length + 1)),
         pickedBy: String(item.pickedBy || "").trim(),
-        image: String(item.image || "").trim(),
+        image: String(item.image || "").trim() || tournamentMapCatalogImage(mapName),
         scoreA: scoreA,
         scoreB: scoreB,
         half1: half1A !== null && half1B !== null ? { a: half1A, b: half1B } : null,
