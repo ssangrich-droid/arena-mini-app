@@ -1744,6 +1744,51 @@
     .hof-shield { width: 76px; height: 88px; }
     .player-hero-right { padding-left: 10px; }
   }
+
+  .match-result-board { border: 1px solid #2c3643; border-radius: 6px; overflow: hidden; background: #111820; margin-bottom: 12px; }
+  .match-result-board-label { padding: 7px 12px; text-align: center; background: #151d26; border-bottom: 1px solid #27313d; color: #c5a35a; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .match-result-board-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 14px 12px; }
+  .match-result-side { display: flex; align-items: center; gap: 8px; min-width: 0; color: #e6e9ed; font-size: clamp(12px, 2.8vw, 15px); line-height: 1.15; font-weight: 800; }
+  .match-result-side-a { justify-content: flex-end; text-align: right; }
+  .match-result-side-b { justify-content: flex-start; text-align: left; }
+  .match-result-team-name { min-width: 0; overflow-wrap: anywhere; }
+  .match-summary-logo { width: 28px; height: 28px; flex: none; object-fit: contain; border-radius: 3px; border: 1px solid #344150; background: #0e141b; }
+  .match-summary-logo.placeholder { display: inline-flex; align-items: center; justify-content: center; color: #c5a35a; font-size: 9px; font-weight: 800; }
+  .match-result-score, .match-map-score { display: flex; align-items: baseline; justify-content: center; gap: 7px; white-space: nowrap; font-family: ui-monospace, Consolas, monospace; line-height: 1; font-weight: 900; }
+  .match-result-score { font-size: clamp(28px, 7vw, 38px); }
+  .match-result-score .win, .match-map-score .win { color: #7fc79a; }
+  .match-result-score .lose, .match-map-score .lose { color: #df8b8b; }
+  .match-result-score > span, .match-map-colon { color: #dfe3e8; }
+  .match-maps-panel { margin-bottom: 12px; padding: 12px; border: 1px solid #27313d; border-radius: 6px; background: #111820; }
+  .match-maps-panel > h2 { margin: 0 0 10px; color: #d6dde5; font-size: 11px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+  .match-maps-list { display: flex; flex-direction: column; gap: 10px; }
+  .match-map-card { border: 1px solid #2c3643; border-radius: 6px; overflow: hidden; background: #121a23; }
+  .match-map-header { position: relative; min-height: 64px; display: flex; align-items: center; justify-content: center; padding: 12px 12px 24px; text-align: center; background: linear-gradient(135deg, #2a3440 0%, #1a232e 55%, #10171f 100%); }
+  .match-map-title { color: #f0f2f5; font-size: clamp(15px, 4vw, 20px); font-weight: 900; letter-spacing: .09em; text-transform: uppercase; overflow-wrap: anywhere; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+  .match-map-picked { position: absolute; right: 9px; bottom: 6px; display: inline-flex; align-items: center; min-height: 18px; max-width: 75%; padding: 2px 6px; border: 1px solid #5b4d31; border-radius: 3px; background: rgba(24, 23, 17, .9); color: #d2b36c; font-size: 8.5px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .match-map-body { padding: 14px 12px 12px; background: #111820; }
+  .match-map-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+  .match-map-side { display: flex; align-items: center; gap: 7px; min-width: 0; color: #e6e9ed; font-size: clamp(11px, 2.8vw, 14px); line-height: 1.15; font-weight: 800; }
+  .match-map-side-a { justify-content: flex-end; text-align: right; }
+  .match-map-side-b { justify-content: flex-start; text-align: left; }
+  .match-map-team-name { min-width: 0; overflow-wrap: anywhere; }
+  .match-map-score { padding: 0 4px; font-size: clamp(26px, 7.5vw, 36px); }
+  .match-map-halves { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 10px; color: #8d99a7; font-size: 10px; font-weight: 700; }
+  .match-map-half { white-space: nowrap; }
+  .match-map-half-label { color: #b9c3ce; }
+  .match-map-half-a { color: #8ab4e8; }
+  .match-map-half-b { color: #d2b36c; }
+  .match-map-half-colon { color: #7f8c9a; }
+  .match-maps-empty { margin: 0; color: #8a97a5; font-size: 11px; line-height: 1.45; }
+
+  @media (max-width: 520px) {
+    .match-result-board-row { padding: 12px 9px; gap: 6px; }
+    .match-result-side { gap: 5px; font-size: 11.5px; }
+    .match-summary-logo { width: 24px; height: 24px; }
+    .match-map-row { gap: 5px; }
+    .match-map-body { padding: 12px 8px 10px; }
+    .match-map-header { min-height: 58px; padding: 10px 10px 23px; }
+  }
 </style>
 </head>
 <body>
@@ -1919,7 +1964,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-112";
+  var BUILD = "2026-12-13-113";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2025,6 +2070,13 @@
       noTournamentMatches: "Матчи пока не добавлены.",
       matchPreviewStatus: "Матч ещё не сыгран",
       matchPlayedStatus: "Матч сыгран",
+      matchFinalScore: "Итоговый счёт встречи",
+      matchMapsTitle: "Статистика карт",
+      matchMapsEmpty: "Счёт по картам пока не добавлен — заполните карты в редакторе.",
+      mapPickedBy: "Выбрана:",
+      mapFirstHalf: "1-я половина",
+      mapSecondHalf: "2-я половина",
+      mapFallbackName: "Карта",
       matchCompareTitle: "Сравнение рейтинга",
       matchCompareSubtitle: "Средний рейтинг игроков за турниры",
       matchRatingNote: "средний рейтинг",
@@ -2143,6 +2195,13 @@
       noTournamentMatches: "比赛暂未添加。",
       matchPreviewStatus: "比赛尚未进行",
       matchPlayedStatus: "比赛已结束",
+      matchFinalScore: "比赛总比分",
+      matchMapsTitle: "地图比分",
+      matchMapsEmpty: "暂未添加地图比分——请在编辑器中填写。",
+      mapPickedBy: "选择方",
+      mapFirstHalf: "上半场",
+      mapSecondHalf: "下半场",
+      mapFallbackName: "地图",
       matchCompareTitle: "评分对比",
       matchCompareSubtitle: "选手赛事平均评分",
       matchRatingNote: "平均评分",
@@ -2260,6 +2319,13 @@
       noTournamentMatches: "No matches have been added yet.",
       matchPreviewStatus: "Match not played yet",
       matchPlayedStatus: "Match played",
+      matchFinalScore: "Match result",
+      matchMapsTitle: "Map scores",
+      matchMapsEmpty: "Map scores have not been added yet — fill in the maps in the editor.",
+      mapPickedBy: "Picked by",
+      mapFirstHalf: "1st half",
+      mapSecondHalf: "2nd half",
+      mapFallbackName: "Map",
       matchCompareTitle: "Rating comparison",
       matchCompareSubtitle: "Average player rating across tournaments",
       matchRatingNote: "average rating",
@@ -4120,6 +4186,119 @@
       '</section>';
   }
 
+  function tournamentMatchOptionalScore(value) {
+    if (value === null || typeof value === "undefined") { return null; }
+    var raw = String(value).trim();
+    if (!raw) { return null; }
+    var num = Number(raw);
+    return isFinite(num) ? num : null;
+  }
+
+  function tournamentMatchMaps(match) {
+    var raw = match && Array.isArray(match.maps) ? match.maps : [];
+    var maps = [];
+    raw.forEach(function (item) {
+      if (!item || typeof item !== "object") { return; }
+      var scoreA = tournamentMatchOptionalScore(item.scoreA);
+      var scoreB = tournamentMatchOptionalScore(item.scoreB);
+      if (scoreA === null || scoreB === null) { return; }
+      var half1A = tournamentMatchOptionalScore(item.half1A);
+      var half1B = tournamentMatchOptionalScore(item.half1B);
+      var half2A = tournamentMatchOptionalScore(item.half2A);
+      var half2B = tournamentMatchOptionalScore(item.half2B);
+      maps.push({
+        name: String(item.name || item.map || "").trim() || (tt("mapFallbackName") + " " + (maps.length + 1)),
+        pickedBy: String(item.pickedBy || "").trim(),
+        scoreA: scoreA,
+        scoreB: scoreB,
+        half1: half1A !== null && half1B !== null ? { a: half1A, b: half1B } : null,
+        half2: half2A !== null && half2B !== null ? { a: half2A, b: half2B } : null
+      });
+    });
+    return maps;
+  }
+
+  function matchScoreSideClass(score, otherScore) {
+    if (score > otherScore) { return "win"; }
+    if (score < otherScore) { return "lose"; }
+    return "";
+  }
+
+  function matchSummaryLogoHtml(teamName, customLogo, teamInfo) {
+    var logo = String(customLogo || (teamInfo && teamInfo.avatar) || "").trim();
+    if (logo) { return '<img class="match-summary-logo" src="' + esc(logo) + '" alt="">'; }
+    return '<span class="match-summary-logo placeholder" aria-hidden="true">' + esc(initials(teamName || "?")) + '</span>';
+  }
+
+  function matchResultBoardHtml(teamAName, teamBName, match, teamAInfo, teamBInfo, scoreA, scoreB) {
+    return '<section class="match-result-board" aria-label="' + esc(tt("matchFinalScore")) + '">' +
+      '<div class="match-result-board-label">' + esc(tt("matchFinalScore")) + '</div>' +
+      '<div class="match-result-board-row">' +
+        '<div class="match-result-side match-result-side-a">' +
+          '<span class="match-result-team-name">' + esc(teamAName || "—") + '</span>' +
+          matchSummaryLogoHtml(teamAName, match.logoA, teamAInfo) +
+        '</div>' +
+        '<div class="match-result-score">' +
+          '<b class="' + matchScoreSideClass(scoreA, scoreB) + '">' + scoreA + '</b>' +
+          '<span>:</span>' +
+          '<b class="' + matchScoreSideClass(scoreB, scoreA) + '">' + scoreB + '</b>' +
+        '</div>' +
+        '<div class="match-result-side match-result-side-b">' +
+          matchSummaryLogoHtml(teamBName, match.logoB, teamBInfo) +
+          '<span class="match-result-team-name">' + esc(teamBName || "—") + '</span>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function matchMapCardHtml(map, index, match, teamAName, teamBName, teamAInfo, teamBInfo) {
+    var pickedHtml = map.pickedBy
+      ? '<span class="match-map-picked">' + esc(tt("mapPickedBy")) + ' ' + esc(map.pickedBy) + '</span>'
+      : "";
+    var halves = [];
+    if (map.half1) {
+      halves.push('<span class="match-map-half"><span class="match-map-half-label">' + esc(tt("mapFirstHalf")) + '</span> ' +
+        '<b class="match-map-half-a">' + map.half1.a + '</b> <span class="match-map-half-colon">:</span> <b class="match-map-half-b">' + map.half1.b + '</b></span>');
+    }
+    if (map.half2) {
+      halves.push('<span class="match-map-half"><span class="match-map-half-label">' + esc(tt("mapSecondHalf")) + '</span> ' +
+        '<b class="match-map-half-a">' + map.half2.a + '</b> <span class="match-map-half-colon">:</span> <b class="match-map-half-b">' + map.half2.b + '</b></span>');
+    }
+    return '<article class="match-map-card" data-match-map-index="' + index + '">' +
+      '<div class="match-map-header">' +
+        '<span class="match-map-title">' + esc(map.name) + '</span>' +
+        pickedHtml +
+      '</div>' +
+      '<div class="match-map-body">' +
+        '<div class="match-map-row">' +
+          '<div class="match-map-side match-map-side-a">' +
+            '<span class="match-map-team-name">' + esc(teamAName || "—") + '</span>' +
+            matchSummaryLogoHtml(teamAName, match.logoA, teamAInfo) +
+          '</div>' +
+          '<div class="match-map-score">' +
+            '<b class="' + matchScoreSideClass(map.scoreA, map.scoreB) + '">' + map.scoreA + '</b>' +
+            '<span class="match-map-colon">:</span>' +
+            '<b class="' + matchScoreSideClass(map.scoreB, map.scoreA) + '">' + map.scoreB + '</b>' +
+          '</div>' +
+          '<div class="match-map-side match-map-side-b">' +
+            matchSummaryLogoHtml(teamBName, match.logoB, teamBInfo) +
+            '<span class="match-map-team-name">' + esc(teamBName || "—") + '</span>' +
+          '</div>' +
+        '</div>' +
+        (halves.length ? '<div class="match-map-halves">' + halves.join("") + '</div>' : "") +
+      '</div>' +
+    '</article>';
+  }
+
+  function matchMapsSectionHtml(maps, match, teamAName, teamBName, teamAInfo, teamBInfo) {
+    var content = maps.length
+      ? '<div class="match-maps-list">' + maps.map(function (map, index) {
+          return matchMapCardHtml(map, index, match, teamAName, teamBName, teamAInfo, teamBInfo);
+        }).join("") + '</div>'
+      : '<p class="match-maps-empty">' + esc(tt("matchMapsEmpty")) + '</p>';
+    return '<section class="match-maps-panel"><h2>' + esc(tt("matchMapsTitle")) + '</h2>' + content + '</section>';
+  }
+
   function renderTournamentMatch() {
     var box = el("tournamentMatchContent");
     if (!box) { return; }
@@ -4158,7 +4337,13 @@
     var emptyNote = (!rosterA.length || !rosterB.length)
       ? '<p class="match-preview-note">' + esc(tt("matchRosterEmptyHint")) + '</p>'
       : "";
-    box.innerHTML = '<div class="match-preview-card">' +
+    var resultBoard = played
+      ? matchResultBoardHtml(teamAName, teamBName, match, teamAInfo, teamBInfo, scoreA, scoreB)
+      : "";
+    var mapsSection = played
+      ? matchMapsSectionHtml(tournamentMatchMaps(match), match, teamAName, teamBName, teamAInfo, teamBInfo)
+      : "";
+    box.innerHTML = resultBoard + mapsSection + '<div class="match-preview-card">' +
       '<div class="match-preview-top">' +
         '<span class="match-preview-event">' + esc(tournament.name || tt("tournamentMatchesTitle")) + '</span>' +
         '<span class="match-preview-pills">' +
