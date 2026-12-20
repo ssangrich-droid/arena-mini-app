@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-20T20:45:54.864Z",
+  "updatedAt": "2026-12-20T21:25:01.770Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3132,5 +3132,34 @@ window.ARENA_DATA = {
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797796172454qtip.jpg",
       "url": "https://cfcase.pro/"
     }
-  ]
+  ],
+  "mapLibrary": [
+    {
+      "name": "Mirage",
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797801901773ip3x.jpg"
+    },
+    {
+      "name": "Dust2",
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797801904002ff4x.webp"
+    },
+    {
+      "name": "Anubis",
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797801906204gpqk.webp"
+    },
+    {
+      "name": "Vertigo",
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797801908223z7x8.jpg"
+    },
+    {
+      "name": "Cobblestone",
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17978019103219p6q.webp"
+    }
+  ],
+  "mapImages": {
+    "mirage": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797801901773ip3x.jpg",
+    "dust2": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797801904002ff4x.webp",
+    "anubis": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797801906204gpqk.webp",
+    "vertigo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797801908223z7x8.jpg",
+    "cobblestone": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17978019103219p6q.webp"
+  }
 };
