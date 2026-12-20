@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-20T19:49:32.447Z",
+  "updatedAt": "2026-12-20T20:45:54.864Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -1978,7 +1978,27 @@ window.ARENA_DATA = {
           "scoreA": 2,
           "scoreB": 1,
           "stars": 5,
-          "format": "bo3"
+          "format": "bo3",
+          "maps": [
+            {
+              "name": "Mirage",
+              "scoreA": 10,
+              "scoreB": 13,
+              "pickedBy": "AMKAL"
+            },
+            {
+              "name": "Dust2",
+              "scoreA": 13,
+              "scoreB": 6,
+              "pickedBy": "BIG"
+            },
+            {
+              "name": "Anubis",
+              "scoreA": 13,
+              "scoreB": 11,
+              "pickedBy": "Decider"
+            }
+          ]
         },
         {
           "id": "tm17977117056893ji",
