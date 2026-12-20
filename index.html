@@ -1964,7 +1964,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-113";
+  var BUILD = "2026-12-13-114";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -4343,20 +4343,22 @@
     var mapsSection = played
       ? matchMapsSectionHtml(tournamentMatchMaps(match), match, teamAName, teamBName, teamAInfo, teamBInfo)
       : "";
-    box.innerHTML = resultBoard + mapsSection + '<div class="match-preview-card">' +
-      '<div class="match-preview-top">' +
-        '<span class="match-preview-event">' + esc(tournament.name || tt("tournamentMatchesTitle")) + '</span>' +
-        '<span class="match-preview-pills">' +
-          resultPill +
-          '<span class="match-preview-pill">' + esc(format) + '</span>' +
-          '<span class="match-preview-pill match-preview-stars" aria-label="' + stars + '">' + starsText + '</span>' +
-          '<span class="match-preview-pill ' + (played ? "is-played" : "is-preview") + '">' + esc(tt(played ? "matchPlayedStatus" : "matchPreviewStatus")) + '</span>' +
-        '</span>' +
-      '</div>' +
-      matchPreviewTeamSectionHtml(teamAName, match.logoA, teamAInfo, rosterA, selectedKeyA, "a") +
-      matchPreviewCompareHtml(teamAName, teamAInfo, teamBName, teamBInfo, selectedA, selectedB) +
-      matchPreviewTeamSectionHtml(teamBName, match.logoB, teamBInfo, rosterB, selectedKeyB, "b") +
-    '</div>' + emptyNote;
+    box.innerHTML = played
+      ? resultBoard + mapsSection
+      : '<div class="match-preview-card">' +
+          '<div class="match-preview-top">' +
+            '<span class="match-preview-event">' + esc(tournament.name || tt("tournamentMatchesTitle")) + '</span>' +
+            '<span class="match-preview-pills">' +
+              resultPill +
+              '<span class="match-preview-pill">' + esc(format) + '</span>' +
+              '<span class="match-preview-pill match-preview-stars" aria-label="' + stars + '">' + starsText + '</span>' +
+              '<span class="match-preview-pill match-preview-status">' + esc(tt("matchPreviewStatus")) + '</span>' +
+            '</span>' +
+          '</div>' +
+          matchPreviewTeamSectionHtml(teamAName, match.logoA, teamAInfo, rosterA, selectedKeyA, "a") +
+          matchPreviewCompareHtml(teamAName, teamAInfo, teamBName, teamBInfo, selectedA, selectedB) +
+          matchPreviewTeamSectionHtml(teamBName, match.logoB, teamBInfo, rosterB, selectedKeyB, "b") +
+        '</div>' + emptyNote;
   }
 
   function renderTournament() {
