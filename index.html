@@ -1961,6 +1961,139 @@
     .search-trigger { width: 26px; height: 26px; }
     .app-bar { gap: 8px; }
   }
+
+  /* ===== HLTV-style bottom navigation ===== */
+  .tabbar {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    padding: 0 0 env(safe-area-inset-bottom, 0px);
+    background: #111820;
+    border-top: 1px solid #27313d;
+    border-radius: 0;
+    backdrop-filter: none;
+    box-shadow: 0 -5px 18px rgba(0, 0, 0, .28);
+  }
+  .tab {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; min-width: 0; min-height: 58px;
+    margin: 0; padding: 6px 2px 6px;
+    border: 0; border-top: 2px solid transparent; border-right: 1px solid rgba(255, 255, 255, .045);
+    border-radius: 0; background: transparent;
+    color: #84919f; font-size: 8px; font-weight: 800; line-height: 1.1;
+    letter-spacing: .045em; text-align: center; text-transform: uppercase;
+    transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+  }
+  .tab:last-child { border-right: 0; }
+  .tab span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tab svg { width: 19px; height: 19px; color: #788694; transition: color .15s ease; }
+  .tab:hover { color: #dbe3eb; background: #151f2a; }
+  .tab:hover svg { color: #c5d1dd; }
+  .tab[aria-selected="true"] {
+    color: #ffffff;
+    background: linear-gradient(180deg, #1a2736 0%, #141d27 100%);
+    border-top-color: #3b82f6;
+    border-left-color: transparent; border-right-color: rgba(255, 255, 255, .055);
+    box-shadow: inset 0 12px 20px -16px rgba(59, 130, 246, .9);
+  }
+  .tab[aria-selected="true"] svg { color: #66aaff; }
+  @media (min-width: 720px) {
+    .tabbar { max-width: 860px; margin: 0 auto 14px; border: 1px solid #27313d; border-radius: 4px; overflow: hidden; }
+  }
+  @media (max-width: 380px) {
+    .tab { font-size: 7px; letter-spacing: .015em; gap: 3px; min-height: 56px; }
+    .tab svg { width: 18px; height: 18px; }
+  }
+
+  /* ===== News home ===== */
+  .news-hero {
+    position: relative; padding: 2px 0 14px; margin-bottom: 12px;
+    border-bottom: 1px solid #27313d;
+  }
+  .news-hero .lang-switch { top: -2px; right: 0; }
+  .news-kicker {
+    display: inline-flex; align-items: center; gap: 7px; margin-bottom: 8px;
+    color: #66aaff; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .news-kicker::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3b82f6;
+    box-shadow: 0 0 9px rgba(59, 130, 246, .8);
+  }
+  .news-hero h1 {
+    margin: 0; color: #f3f6fa; font-size: clamp(24px, 5vw, 32px); line-height: 1.04;
+    font-weight: 800; letter-spacing: .02em;
+  }
+  .news-hero p { margin: 8px 0 0; color: #8e9aa8; font-size: 12.5px; line-height: 1.45; max-width: 70ch; }
+  .news-filters { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 0 0 12px; scrollbar-width: none; }
+  .news-filters::-webkit-scrollbar { display: none; }
+  .news-chip {
+    flex: none; padding: 7px 11px; border: 1px solid #2b3542; border-radius: 3px;
+    background: #121820; color: #8c99a7; font-size: 9.5px; font-weight: 800;
+    letter-spacing: .05em; text-transform: uppercase; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+  }
+  .news-chip:hover { color: #e3e7eb; border-color: #526273; background: #17202a; }
+  .news-chip[aria-pressed="true"] { color: #ffffff; border-color: #3b82f6; background: #16263a; box-shadow: inset 0 -2px 0 #3b82f6; }
+  .news-feed { display: flex; flex-direction: column; gap: 8px; }
+  .news-card {
+    display: block; width: 100%; margin: 0; padding: 0; border: 1px solid #27313d; border-radius: 5px;
+    background: #111820; color: #e7eaee; font: inherit; text-align: left; cursor: pointer; overflow: hidden;
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+  .news-card:hover { border-color: #4f8fd9; background: #141e2a; }
+  .news-card:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+  .news-card-featured { position: relative; display: block; min-height: 220px; border-color: #2d4563; background: #0d141c; }
+  .news-feature-img { display: block; width: 100%; height: 240px; object-fit: cover; background: #0d141c; }
+  .news-feature-fallback {
+    display: flex; align-items: center; justify-content: center; width: 100%; height: 220px;
+    background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, .35), transparent 55%), linear-gradient(135deg, #16263a, #0f1722);
+    color: #dce9f8; font-size: 48px; font-weight: 900; letter-spacing: .04em;
+  }
+  .news-feature-shade {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 82%; pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, rgba(7, 12, 19, .80) 52%, rgba(7, 12, 19, .98) 100%);
+  }
+  .news-feature-body { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: 14px; }
+  .news-feature-title { color: #ffffff; font-size: clamp(16px, 4vw, 21px); line-height: 1.16; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .news-feature-excerpt { color: #c7d3df; font-size: 11px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .news-more { color: #66aaff; font-size: 9.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+  .news-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px; }
+  .news-thumb {
+    flex: 0 0 86px; width: 86px; height: 64px; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; border: 1px solid #2b3a4b; border-radius: 4px; background: #0d141c;
+  }
+  .news-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .news-thumb-fallback {
+    background: radial-gradient(circle at 25% 20%, rgba(59, 130, 246, .32), transparent 60%), linear-gradient(135deg, #182a3e, #101a26);
+    color: #e7f1fb; font-size: 18px; font-weight: 900; letter-spacing: .02em;
+  }
+  .news-thumb-fallback.news-cat-match { background: radial-gradient(circle at 25% 20%, rgba(240, 200, 107, .28), transparent 60%), linear-gradient(135deg, #2b2415, #17130d); }
+  .news-thumb-fallback.news-cat-team { background: radial-gradient(circle at 25% 20%, rgba(183, 200, 220, .26), transparent 60%), linear-gradient(135deg, #202c3a, #111820); }
+  .news-thumb-fallback.news-cat-player { background: radial-gradient(circle at 25% 20%, rgba(77, 217, 123, .26), transparent 60%), linear-gradient(135deg, #16291f, #101a16); }
+  .news-row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .news-row-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .news-tag {
+    display: inline-flex; align-items: center; min-height: 17px; padding: 1px 6px; border: 1px solid #35516f; border-radius: 2px;
+    background: #132235; color: #7fb8f5; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  }
+  .news-tag.news-cat-match { color: #f0c86b; border-color: #5c4b2d; background: #1d1810; }
+  .news-tag.news-cat-team { color: #b7c8dc; border-color: #44556a; background: #151e29; }
+  .news-tag.news-cat-player { color: #8ed9a8; border-color: #315b43; background: #111f17; }
+  .news-time { color: #8794a2; font-size: 8.5px; font-weight: 600; letter-spacing: .02em; }
+  .news-row-title { color: #eef2f6; font-size: 13px; line-height: 1.25; font-weight: 800; overflow-wrap: anywhere; }
+  .news-row-excerpt { color: #8e9aa8; font-size: 10.5px; line-height: 1.38; overflow-wrap: anywhere; }
+  .news-arrow { flex: none; align-self: center; color: #65788e; font-size: 20px; line-height: 1; }
+  .news-empty { padding: 26px 14px; text-align: center; border: 1px dashed #344150; border-radius: 5px; background: #11171f; color: #8a97a5; font-size: 11px; line-height: 1.45; }
+  .news-empty strong { display: block; margin-bottom: 4px; color: #e0e6ed; font-size: 13px; }
+  @media (max-width: 460px) {
+    .news-feature-img { height: 210px; }
+    .news-card-featured { min-height: 205px; }
+    .news-feature-fallback { height: 205px; }
+    .news-thumb { flex-basis: 72px; width: 72px; height: 56px; }
+    .news-row { gap: 8px; padding: 8px; }
+    .news-row-title { font-size: 12px; }
+    .news-row-excerpt { font-size: 10px; }
+  }
 </style>
 </head>
 <body>
@@ -1995,14 +2128,30 @@
 </section>
 
 <main>
-  <section class="screen" id="screenTeamRating" role="tabpanel" aria-labelledby="tabTeamRating">
-    <div class="rating-banner-wrap" id="ratingBannerWrap" hidden></div>
-    <div class="hero">
+  <section class="screen" id="screenNews" role="tabpanel" aria-labelledby="tabNews">
+    <div class="news-hero">
       <div class="lang-switch" id="langSwitch" role="group" data-i18n-aria="langSwitchLabel" aria-label="Язык приложения">
         <button type="button" data-lang="ru" aria-pressed="true">RU</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
         <button type="button" data-lang="zh" aria-pressed="false">中文</button>
       </div>
+      <div class="news-kicker">EPL LEAGUE · NEWSROOM</div>
+      <h1 data-i18n="newsTitle">Новости</h1>
+      <p data-i18n="newsSubtitle">Турниры, матчи, рейтинги и составы лиги — в одной ленте.</p>
+    </div>
+    <div class="news-filters" id="newsFilters" role="group" data-i18n-aria="newsFilterLabel" aria-label="Категории новостей">
+      <button class="news-chip" type="button" data-news-filter="all" aria-pressed="true" data-i18n="newsFilterAll">Все</button>
+      <button class="news-chip" type="button" data-news-filter="tournament" aria-pressed="false" data-i18n="newsFilterTournaments">Турниры</button>
+      <button class="news-chip" type="button" data-news-filter="match" aria-pressed="false" data-i18n="newsFilterMatches">Матчи</button>
+      <button class="news-chip" type="button" data-news-filter="team" aria-pressed="false" data-i18n="newsFilterTeams">Команды</button>
+      <button class="news-chip" type="button" data-news-filter="player" aria-pressed="false" data-i18n="newsFilterPlayers">Игроки</button>
+    </div>
+    <div class="news-feed" id="newsFeed" aria-live="polite"></div>
+  </section>
+
+  <section class="screen" id="screenTeamRating" role="tabpanel" aria-labelledby="tabTeamRating" hidden>
+    <div class="rating-banner-wrap" id="ratingBannerWrap" hidden></div>
+    <div class="hero">
       <h1 data-i18n="teamRatingTitle">TEAM RATING</h1>
       <p data-i18n="teamRatingSubtitle">Команды лиги по очкам VRS — у кого больше, тот выше.</p>
     </div>
@@ -2069,7 +2218,11 @@
 </main>
 
 <nav class="tabbar" role="tablist" data-i18n-aria="navSections" aria-label="Разделы">
-  <button class="tab" type="button" id="tabTeamRating" role="tab" aria-selected="true" aria-controls="screenTeamRating">
+  <button class="tab" type="button" id="tabNews" role="tab" aria-selected="true" aria-controls="screenNews">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H5a1 1 0 0 1-1-1V5z"/><path d="M17 8h3v10a1 1 0 0 1-1 1h-2"/><path d="M7 9h6M7 12h6M7 15h4"/></svg>
+    <span data-i18n="tabNews">Новости</span>
+  </button>
+  <button class="tab" type="button" id="tabTeamRating" role="tab" aria-selected="false" aria-controls="screenTeamRating">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 4h8v3a4 4 0 0 1-8 0V4z"/><path d="M8 5H5.5A2.5 2.5 0 0 0 8 7.5M16 5h2.5A2.5 2.5 0 0 1 16 7.5"/><path d="M12 11v5M9 20h6M10 16h4"/></svg>
     <span data-i18n="tabTeamRating">TEAM RATING</span>
   </button>
@@ -2151,7 +2304,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-130";
+  var BUILD = "2026-12-13-131";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2173,7 +2326,8 @@
   var currentTournamentMatchIndex = null;
   var currentTournamentMatchCompareA = null;
   var currentTournamentMatchCompareB = null;
-  var currentTab = "teamrating";
+  var currentTab = "news";
+  var newsFilter = "all";
   var LANG_KEY = "epl-lang-v1";
   var currentLang = "ru";
   var LANG = {
@@ -2182,6 +2336,7 @@
       brandSub: "esports professional league",
       langSwitchLabel: "Язык приложения",
       navSections: "Разделы",
+      tabNews: "Новости",
       tabTeamRating: "TEAM RATING",
       tabTournaments: "Турниры",
       tabHallOfFame: "Hall of Fame",
@@ -2328,6 +2483,35 @@
       searchNothingTitle: "Ничего не найдено",
       searchNothingText: "Проверьте название или попробуйте другой запрос.",
       searchNoRating: "Без рейтинга",
+      newsTitle: "Новости",
+      newsSubtitle: "Турниры, матчи, рейтинги и составы лиги — в одной ленте.",
+      newsFilterLabel: "Категории новостей",
+      newsFilterAll: "Все",
+      newsFilterTournaments: "Турниры",
+      newsFilterMatches: "Матчи",
+      newsFilterTeams: "Команды",
+      newsFilterPlayers: "Игроки",
+      newsEmptyTitle: "Новостей пока нет",
+      newsEmptyText: "Загляните позже — лента обновится автоматически.",
+      newsReadMore: "Подробнее",
+      newsTournamentLiveTitle: "Турнир в эфире: {name}",
+      newsTournamentUpcomingTitle: "В расписании: {name}",
+      newsTournamentFinishedTitle: "Итоги: {name}",
+      newsTournamentPrize: "Призовой фонд — {prize} EPL · {region}",
+      newsTournamentFinishedInfo: "Победитель — {winner}. Призовой фонд — {prize} EPL.",
+      newsTournamentFinishedInfoEmpty: "Турнир завершён. Призовой фонд — {prize} EPL.",
+      newsMatchResultTitle: "{winner} обыгрывает {loser} — {scoreA}:{scoreB}",
+      newsMatchDrawTitle: "{teamA} и {teamB} сыграли вничью — {scoreA}:{scoreB}",
+      newsMatchResultText: "Матч турнира {tournament}. Открыть страницу встречи и статистику карт.",
+      newsMatchPreviewTitle: "Анонс матча: {teamA} — {teamB}",
+      newsMatchPreviewText: "Турнир {tournament} · {date}",
+      newsTeamRankTitle: "Рейтинг команд: {name} — №1",
+      newsTeamRankText: "{vrs} VRS · регион {region}. В топ-3: {second}, {third}.",
+      newsRosterTitle: "Состав команды {team}",
+      newsRosterText: "В составе: {names}.",
+      newsPlayerRatingTitle: "Рейтинг игрока: {name} — {rating}",
+      newsPlayerRatingText: "Средний рейтинг {rating} · турниров: {count}. {delta}",
+      newsPlayerRatingDelta: "Изменение: {delta}.",
       rankings:
         "LOW AVERAGE GOOD ELITE",
       brandName: "EPL League",
@@ -2338,6 +2522,7 @@
       brandSub: "职业电竞联赛",
       langSwitchLabel: "应用语言",
       navSections: "栏目",
+      tabNews: "新闻",
       tabTeamRating: "战队排名",
       tabTournaments: "赛事",
       tabHallOfFame: "名人堂",
@@ -2484,6 +2669,35 @@
       searchNothingTitle: "未找到结果",
       searchNothingText: "请检查名称或尝试其他关键词。",
       searchNoRating: "暂无评分",
+      newsTitle: "新闻",
+      newsSubtitle: "赛事、比赛、排名与阵容动态，一站掌握。",
+      newsFilterLabel: "新闻分类",
+      newsFilterAll: "全部",
+      newsFilterTournaments: "赛事",
+      newsFilterMatches: "比赛",
+      newsFilterTeams: "战队",
+      newsFilterPlayers: "选手",
+      newsEmptyTitle: "暂无新闻",
+      newsEmptyText: "请稍后再来，新闻会自动更新。",
+      newsReadMore: "查看详情",
+      newsTournamentLiveTitle: "赛事进行中：{name}",
+      newsTournamentUpcomingTitle: "赛程预告：{name}",
+      newsTournamentFinishedTitle: "赛事回顾：{name}",
+      newsTournamentPrize: "奖金池：{prize} EPL · {region}",
+      newsTournamentFinishedInfo: "冠军：{winner}。奖金池：{prize} EPL。",
+      newsTournamentFinishedInfoEmpty: "赛事已结束。奖金池：{prize} EPL。",
+      newsMatchResultTitle: "{winner} 以 {scoreA}:{scoreB} 战胜 {loser}",
+      newsMatchDrawTitle: "{teamA} 与 {teamB} 战平 — {scoreA}:{scoreB}",
+      newsMatchResultText: "赛事 {tournament} 的比赛。打开比赛页面查看地图数据。",
+      newsMatchPreviewTitle: "比赛前瞻：{teamA} — {teamB}",
+      newsMatchPreviewText: "{tournament} · {date}",
+      newsTeamRankTitle: "战队排名：{name} 位列第一",
+      newsTeamRankText: "{vrs} VRS · {region}。前三：{second}、{third}。",
+      newsRosterTitle: "战队阵容：{team}",
+      newsRosterText: "选手：{names}。",
+      newsPlayerRatingTitle: "选手评分：{name} — {rating}",
+      newsPlayerRatingText: "平均评分 {rating} · 赛事数：{count}。{delta}",
+      newsPlayerRatingDelta: "变化：{delta}。",
       rankings: "LOW AVERAGE GOOD ELITE",
       brandName: "EPL League",
       consoleReady: "语言：中文"
@@ -2493,6 +2707,7 @@
       brandSub: "esports professional league",
       langSwitchLabel: "Application language",
       navSections: "Sections",
+      tabNews: "News",
       tabTeamRating: "TEAM RATING",
       tabTournaments: "Tournaments",
       tabHallOfFame: "Hall of Fame",
@@ -2639,6 +2854,35 @@
       searchNothingTitle: "Nothing found",
       searchNothingText: "Check the name or try another query.",
       searchNoRating: "No rating",
+      newsTitle: "News",
+      newsSubtitle: "Tournaments, matches, ratings and rosters — all in one feed.",
+      newsFilterLabel: "News categories",
+      newsFilterAll: "All",
+      newsFilterTournaments: "Tournaments",
+      newsFilterMatches: "Matches",
+      newsFilterTeams: "Teams",
+      newsFilterPlayers: "Players",
+      newsEmptyTitle: "No news yet",
+      newsEmptyText: "Check back later — the feed updates automatically.",
+      newsReadMore: "Read more",
+      newsTournamentLiveTitle: "Live now: {name}",
+      newsTournamentUpcomingTitle: "Upcoming: {name}",
+      newsTournamentFinishedTitle: "Results: {name}",
+      newsTournamentPrize: "Prize pool — {prize} EPL · {region}",
+      newsTournamentFinishedInfo: "Winner — {winner}. Prize pool — {prize} EPL.",
+      newsTournamentFinishedInfoEmpty: "The tournament is finished. Prize pool — {prize} EPL.",
+      newsMatchResultTitle: "{winner} defeats {loser} — {scoreA}:{scoreB}",
+      newsMatchDrawTitle: "{teamA} and {teamB} draw — {scoreA}:{scoreB}",
+      newsMatchResultText: "Match at {tournament}. Open the match page and map stats.",
+      newsMatchPreviewTitle: "Match preview: {teamA} — {teamB}",
+      newsMatchPreviewText: "{tournament} · {date}",
+      newsTeamRankTitle: "Team rating: {name} at #1",
+      newsTeamRankText: "{vrs} VRS · {region}. Top 3: {second}, {third}.",
+      newsRosterTitle: "Roster update: {team}",
+      newsRosterText: "Players: {names}.",
+      newsPlayerRatingTitle: "Player rating: {name} — {rating}",
+      newsPlayerRatingText: "Average rating {rating} · tournaments: {count}. {delta}",
+      newsPlayerRatingDelta: "Change: {delta}.",
       rankings: "LOW AVERAGE GOOD ELITE",
       brandName: "EPL League",
       consoleReady: "Language: English"
@@ -2692,6 +2936,7 @@
     });
   }
   function renderAllScreensForLang() {
+    renderNews();
     renderTeamRating();
     renderTournaments();
     renderHallOfFame();
@@ -6115,9 +6360,330 @@
     if (type === "tournament") { openTournament(key); }
   }
 
+  function newsTemplate(key, vars) {
+    return String(tt(key) == null ? "" : tt(key)).replace(/\{(\w+)\}/g, function (match, name) {
+      return vars && vars[name] !== undefined && vars[name] !== null ? String(vars[name]) : "";
+    });
+  }
+
+  function newsPlaceName(value) {
+    if (value === null || typeof value === "undefined") { return ""; }
+    if (typeof value === "object") { return String(value.name || value.team || "").trim(); }
+    return String(value).trim();
+  }
+
+  function newsTargetAttrs(item) {
+    var attrs = ' data-news-target="' + esc(item.target || "") + '" data-news-id="' + esc(item.targetId || "") + '"';
+    if (item.matchIndex !== null && typeof item.matchIndex !== "undefined") {
+      attrs += ' data-news-match-index="' + esc(item.matchIndex) + '"';
+    }
+    return attrs;
+  }
+
+  function buildNewsItems() {
+    var items = [];
+    var seq = 0;
+    function add(item) {
+      if (!item) { return; }
+      item.order = typeof item.order === "number" ? item.order : 0;
+      item.seq = seq++;
+      items.push(item);
+    }
+    function tournamentExcerpt(t) {
+      var region = teamRegionLabel(tournamentRegionValue(t));
+      return newsTemplate("newsTournamentPrize", { prize: Number(t.prize || 0), region: region });
+    }
+    var sortedTournaments = tournaments.slice().sort(function (a, b) {
+      return String((a && a.date) || "").localeCompare(String((b && b.date) || ""));
+    });
+    var liveList = sortedTournaments.filter(function (t) { return t && t.status === "live"; }).slice(0, 2);
+    liveList.forEach(function (t, index) {
+      add({
+        category: "tournament",
+        tag: tt("newsFilterTournaments"),
+        title: newsTemplate("newsTournamentLiveTitle", { name: t.name || tt("hofTournamentFallback") }),
+        excerpt: tournamentExcerpt(t),
+        meta: tt("statusLive") + (t.date ? " · " + formatTournamentDate(t.date) : ""),
+        image: String(t.image || ""),
+        featureImage: String(t.banner || t.image || ""),
+        fallback: initials(t.name || "EPL"),
+        target: "tournament",
+        targetId: String(t.id || ""),
+        order: 100 - index
+      });
+    });
+    var upcomingOrders = [90, 82, 74, 68];
+    sortedTournaments.filter(function (t) { return t && t.status === "upcoming"; }).slice(0, 4).forEach(function (t, index) {
+      add({
+        category: "tournament",
+        tag: tt("newsFilterTournaments"),
+        title: newsTemplate("newsTournamentUpcomingTitle", { name: t.name || tt("hofTournamentFallback") }),
+        excerpt: tournamentExcerpt(t),
+        meta: formatTournamentDate(t.date) || tt("noDate"),
+        image: String(t.image || ""),
+        featureImage: String(t.banner || t.image || ""),
+        fallback: initials(t.name || "EPL"),
+        target: "tournament",
+        targetId: String(t.id || ""),
+        order: upcomingOrders[index] || 60
+      });
+    });
+    var finishedOrders = [84, 66];
+    sortedTournaments.filter(function (t) { return t && t.status === "finished"; }).sort(function (a, b) {
+      return String((b && b.date) || "").localeCompare(String((a && a.date) || ""));
+    }).slice(0, 2).forEach(function (t, index) {
+      var winner = Array.isArray(t.places) && t.places.length ? newsPlaceName(t.places[0]) : "";
+      var excerpt = winner
+        ? newsTemplate("newsTournamentFinishedInfo", { winner: winner, prize: Number(t.prize || 0) })
+        : newsTemplate("newsTournamentFinishedInfoEmpty", { prize: Number(t.prize || 0) });
+      add({
+        category: "tournament",
+        tag: tt("newsFilterTournaments"),
+        title: newsTemplate("newsTournamentFinishedTitle", { name: t.name || tt("hofTournamentFallback") }),
+        excerpt: excerpt,
+        meta: formatTournamentDate(t.date) || tt("noDate"),
+        image: String(t.image || ""),
+        featureImage: String(t.banner || t.image || ""),
+        fallback: initials(t.name || "EPL"),
+        target: "tournament",
+        targetId: String(t.id || ""),
+        order: finishedOrders[index] || 60
+      });
+    });
+
+    var playedMatches = [];
+    var previewMatches = [];
+    tournaments.forEach(function (t) {
+      if (!t || !Array.isArray(t.matches)) { return; }
+      t.matches.forEach(function (m, matchIndex) {
+        if (!m) { return; }
+        var teamA = String(m.teamA || "—").trim() || "—";
+        var teamB = String(m.teamB || "—").trim() || "—";
+        var rawA = m.scoreA;
+        var rawB = m.scoreB;
+        var hasA = rawA !== null && typeof rawA !== "undefined" && String(rawA).trim() !== "" && isFinite(Number(rawA));
+        var hasB = rawB !== null && typeof rawB !== "undefined" && String(rawB).trim() !== "" && isFinite(Number(rawB));
+        var base = {
+          tournament: t,
+          tournamentName: String(t.name || tt("hofTournamentFallback")),
+          date: String(t.date || ""),
+          matchIndex: matchIndex,
+          teamA: teamA,
+          teamB: teamB
+        };
+        if (hasA && hasB) {
+          base.scoreA = Number(rawA);
+          base.scoreB = Number(rawB);
+          base.mapCount = Array.isArray(m.maps) ? m.maps.length : 0;
+          playedMatches.push(base);
+        } else {
+          previewMatches.push(base);
+        }
+      });
+    });
+    playedMatches.sort(function (a, b) {
+      return b.date.localeCompare(a.date) || (b.matchIndex - a.matchIndex);
+    });
+    var matchOrders = [96, 88, 78, 70];
+    playedMatches.slice(0, 4).forEach(function (m, index) {
+      var title;
+      if (m.scoreA === m.scoreB) {
+        title = newsTemplate("newsMatchDrawTitle", { teamA: m.teamA, teamB: m.teamB, scoreA: m.scoreA, scoreB: m.scoreB });
+      } else {
+        var winner = m.scoreA > m.scoreB ? m.teamA : m.teamB;
+        var loser = m.scoreA > m.scoreB ? m.teamB : m.teamA;
+        title = newsTemplate("newsMatchResultTitle", { winner: winner, loser: loser, scoreA: m.scoreA, scoreB: m.scoreB });
+      }
+      add({
+        category: "match",
+        tag: tt("newsFilterMatches"),
+        title: title,
+        excerpt: newsTemplate("newsMatchResultText", { tournament: m.tournamentName }),
+        meta: formatTournamentDate(m.date) || tt("noDate"),
+        image: String(m.tournament.image || ""),
+        featureImage: String(m.tournament.banner || m.tournament.image || ""),
+        fallback: initials(m.tournamentName || m.teamA),
+        target: "match",
+        targetId: String(m.tournament.id || ""),
+        matchIndex: m.matchIndex,
+        order: matchOrders[index] || 60
+      });
+    });
+    previewMatches.slice(0, 2).forEach(function (m, index) {
+      var dateText = formatTournamentDate(m.date) || tt("noDate");
+      add({
+        category: "match",
+        tag: tt("newsFilterMatches"),
+        title: newsTemplate("newsMatchPreviewTitle", { teamA: m.teamA, teamB: m.teamB }),
+        excerpt: newsTemplate("newsMatchPreviewText", { tournament: m.tournamentName, date: dateText }),
+        meta: dateText,
+        image: String(m.tournament.image || ""),
+        featureImage: String(m.tournament.banner || m.tournament.image || ""),
+        fallback: initials(m.tournamentName || m.teamA),
+        target: "match",
+        targetId: String(m.tournament.id || ""),
+        matchIndex: m.matchIndex,
+        order: 60 - index
+      });
+    });
+
+    var rankedTeams = teamRanking("world");
+    if (rankedTeams.length) {
+      var leader = rankedTeams[0];
+      var second = rankedTeams[1] ? rankedTeams[1].name : "—";
+      var third = rankedTeams[2] ? rankedTeams[2].name : "—";
+      add({
+        category: "team",
+        tag: tt("newsFilterTeams"),
+        title: newsTemplate("newsTeamRankTitle", { name: leader.name }),
+        excerpt: newsTemplate("newsTeamRankText", {
+          vrs: Number(leader.vrs || 0),
+          region: teamRegionLabel(leader.region),
+          second: second,
+          third: third
+        }),
+        meta: tt("tabTeamRating"),
+        image: String(leader.avatar || ""),
+        featureImage: String(leader.avatar || ""),
+        fallback: initials(leader.name),
+        target: "team",
+        targetId: String(leader.name || ""),
+        order: 94
+      });
+    }
+
+    var rosterTeams = teams.filter(function (t) { return t && teamRosterPlayers(t).length; });
+    var rosterPicks = [];
+    var naviTeam = null;
+    for (var ni = 0; ni < rosterTeams.length; ni++) {
+      if (String(rosterTeams[ni].name || "").trim().toLowerCase() === "navi") { naviTeam = rosterTeams[ni]; break; }
+    }
+    if (naviTeam) { rosterPicks.push(naviTeam); }
+    for (var ri = rosterTeams.length - 1; ri >= 0 && rosterPicks.length < 2; ri--) {
+      if (rosterPicks.indexOf(rosterTeams[ri]) === -1) { rosterPicks.push(rosterTeams[ri]); }
+    }
+    var rosterOrders = [86, 76];
+    rosterPicks.forEach(function (t, index) {
+      var rosterNames = teamRosterPlayers(t).slice(0, 5).map(function (p) { return String(p.name || "").trim(); }).filter(Boolean).join(", ");
+      if (!rosterNames) { return; }
+      add({
+        category: "team",
+        tag: tt("newsFilterTeams"),
+        title: newsTemplate("newsRosterTitle", { team: t.name }),
+        excerpt: newsTemplate("newsRosterText", { names: rosterNames }),
+        meta: teamRegionLabel(t.region),
+        image: String(t.avatar || ""),
+        featureImage: String(t.avatar || ""),
+        fallback: initials(t.name),
+        target: "team",
+        targetId: String(t.name || ""),
+        order: rosterOrders[index] || 70
+      });
+    });
+
+    var ratedPlayers = [];
+    players.forEach(function (p) {
+      if (!p) { return; }
+      var nums = (Array.isArray(p.ratings) ? p.ratings : []).map(function (entry) {
+        return Number(entry && entry.rating);
+      }).filter(function (value) { return isFinite(value); });
+      if (!nums.length) { return; }
+      var sum = nums.reduce(function (total, value) { return total + value; }, 0);
+      ratedPlayers.push({
+        player: p,
+        average: sum / nums.length,
+        count: nums.length,
+        delta: nums.length > 1 ? nums[nums.length - 1] - nums[0] : 0
+      });
+    });
+    ratedPlayers.sort(function (a, b) { return b.average - a.average; });
+    var playerPicks = ratedPlayers.slice(0, 2);
+    var multiPick = ratedPlayers.filter(function (entry) { return entry.count > 1; }).sort(function (a, b) {
+      return Math.abs(b.delta) - Math.abs(a.delta);
+    })[0];
+    if (multiPick && playerPicks.indexOf(multiPick) === -1) { playerPicks.push(multiPick); }
+    var playerOrders = [92, 80, 72];
+    playerPicks.forEach(function (entry, index) {
+      var p = entry.player;
+      var deltaText = entry.count > 1
+        ? newsTemplate("newsPlayerRatingDelta", { delta: (entry.delta > 0 ? "+" : "") + entry.delta.toFixed(2) })
+        : "";
+      var excerpt = newsTemplate("newsPlayerRatingText", {
+        rating: entry.average.toFixed(2),
+        count: entry.count,
+        delta: deltaText
+      }).replace(/\s+$/, "");
+      add({
+        category: "player",
+        tag: tt("newsFilterPlayers"),
+        title: newsTemplate("newsPlayerRatingTitle", { name: p.name, rating: entry.average.toFixed(2) }),
+        excerpt: excerpt,
+        meta: tt("tabPlayers"),
+        image: String(p.avatar || p.photo || ""),
+        featureImage: String(p.avatar || p.photo || ""),
+        fallback: initials(p.name),
+        target: "player",
+        targetId: String(p.id || p.name || ""),
+        order: playerOrders[index] || 66
+      });
+    });
+
+    items.sort(function (a, b) {
+      return (b.order || 0) - (a.order || 0) || (a.seq - b.seq);
+    });
+    return items;
+  }
+
+  function renderNews() {
+    var box = el("newsFeed");
+    if (!box) { return; }
+    var chips = document.querySelectorAll("#newsFilters [data-news-filter]");
+    Array.prototype.forEach.call(chips, function (chip) {
+      chip.setAttribute("aria-pressed", chip.getAttribute("data-news-filter") === newsFilter ? "true" : "false");
+    });
+    var list = buildNewsItems().filter(function (item) {
+      return newsFilter === "all" || item.category === newsFilter;
+    });
+    if (!list.length) {
+      box.innerHTML = '<div class="news-empty"><strong>' + esc(tt("newsEmptyTitle")) + "</strong>" + esc(tt("newsEmptyText")) + "</div>";
+      return;
+    }
+    var first = list[0];
+    var featureImage = first.featureImage || first.image || "";
+    var featureMedia = featureImage
+      ? '<img class="news-feature-img" src="' + esc(featureImage) + '" alt="" loading="eager">'
+      : '<span class="news-feature-fallback" aria-hidden="true">' + esc(first.fallback || initials(first.title || "EPL")) + "</span>";
+    var html = '<button class="news-card news-card-featured" type="button"' + newsTargetAttrs(first) + ">" +
+      featureMedia +
+      '<span class="news-feature-shade" aria-hidden="true"></span>' +
+      '<span class="news-feature-body">' +
+        '<span class="news-row-top"><span class="news-tag news-cat-' + esc(first.category) + '">' + esc(first.tag) + '</span><span class="news-time">' + esc(first.meta) + "</span></span>" +
+        '<span class="news-feature-title">' + esc(first.title) + "</span>" +
+        '<span class="news-feature-excerpt">' + esc(first.excerpt) + "</span>" +
+        '<span class="news-more">' + esc(tt("newsReadMore")) + ' <span aria-hidden="true">→</span></span>' +
+      "</span>" +
+    "</button>";
+    html += list.slice(1).map(function (item) {
+      var thumb = item.image
+        ? '<span class="news-thumb"><img src="' + esc(item.image) + '" alt="" loading="lazy"></span>'
+        : '<span class="news-thumb news-thumb-fallback news-cat-' + esc(item.category) + '" aria-hidden="true">' + esc(item.fallback || initials(item.title || "EPL")) + "</span>";
+      return '<button class="news-card news-row" type="button"' + newsTargetAttrs(item) + ">" +
+        thumb +
+        '<span class="news-row-body">' +
+          '<span class="news-row-top"><span class="news-tag news-cat-' + esc(item.category) + '">' + esc(item.tag) + '</span><span class="news-time">' + esc(item.meta) + "</span></span>" +
+          '<span class="news-row-title">' + esc(item.title) + "</span>" +
+          '<span class="news-row-excerpt">' + esc(item.excerpt) + "</span>" +
+        "</span>" +
+        '<span class="news-arrow" aria-hidden="true">›</span>' +
+      "</button>";
+    }).join("");
+    box.innerHTML = html;
+  }
+
   function renderAll() {
     applyStaticI18n();
     renderLangSwitch();
+    renderNews();
     renderTournaments();
     renderTeamRating();
     renderHallOfFame();
@@ -6145,6 +6711,7 @@
 
   function switchTab(name) {
     currentTab = name;
+    el("screenNews").hidden = name !== "news";
     el("screenTeamRating").hidden = name !== "teamrating";
     el("screenTeam").hidden = name !== "team";
     el("screenTournaments").hidden = name !== "tournaments";
@@ -6153,10 +6720,12 @@
     el("screenHallOfFame").hidden = name !== "halloffame";
     el("screenPlayers").hidden = name !== "players";
     el("screenPlayer").hidden = name !== "player";
+    el("tabNews").setAttribute("aria-selected", name === "news" ? "true" : "false");
     el("tabTeamRating").setAttribute("aria-selected", (name === "teamrating" || name === "team") ? "true" : "false");
     el("tabTournaments").setAttribute("aria-selected", (name === "tournaments" || name === "tournament" || name === "tournamentmatch") ? "true" : "false");
     el("tabHallOfFame").setAttribute("aria-selected", name === "halloffame" ? "true" : "false");
     el("tabPlayers").setAttribute("aria-selected", (name === "players" || name === "player") ? "true" : "false");
+    if (name === "news") { renderNews(); }
     if (name === "tournaments") { renderTournaments(); }
     if (name === "teamrating") { renderTeamRating(); }
     if (name === "team") { renderTeam(); }
@@ -6178,6 +6747,26 @@
     });
   })();
 
+  el("tabNews").addEventListener("click", function () { switchTab("news"); });
+  el("newsFilters").addEventListener("click", function (event) {
+    var chip = event.target.closest("[data-news-filter]");
+    if (!chip) { return; }
+    newsFilter = chip.getAttribute("data-news-filter") || "all";
+    renderNews();
+  });
+  el("newsFeed").addEventListener("click", function (event) {
+    var card = event.target.closest("[data-news-target]");
+    if (!card) { return; }
+    var target = card.getAttribute("data-news-target");
+    var id = card.getAttribute("data-news-id");
+    if (!target || !id) { return; }
+    if (target === "match") {
+      var matchIndex = Number(card.getAttribute("data-news-match-index"));
+      if (isFinite(matchIndex)) { openTournamentMatch(id, matchIndex); }
+      return;
+    }
+    openSearchResult(target, id);
+  });
   el("tabTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
   el("tabTournaments").addEventListener("click", function () { switchTab("tournaments"); });
   el("tabHallOfFame").addEventListener("click", function () { switchTab("halloffame"); });
