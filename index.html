@@ -1675,8 +1675,8 @@
   .player-hero-badges { align-items: flex-end; }
   .player-hero-right { align-items: flex-end; border-left: 1px solid #232d38; padding-left: 12px; }
   .player-hero-right.has-gauge { align-self: flex-start; margin-top: clamp(58px, 14.4vw, 78px); }
-  .player-trophies-panel { padding: 12px 13px; }
-  .player-trophies-panel .team-profile-trophies { margin-top: 0; padding-top: 0; }
+  .player-trophies { margin: 0 0 14px; }
+  .player-trophies .team-profile-trophies { margin-top: 0; padding-top: 0; }
   .player-badge { border-radius: 3px; border: 1px solid #5b4d31; background: #181711; color: #d2b36c; font-size: 9px; letter-spacing: .04em; padding: 3px 7px; }
 
   .trophy-row { border-radius: 4px; border: 1px solid #27313d; background: #121820; padding: 8px; margin-bottom: 5px; }
@@ -2143,7 +2143,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-126";
+  var BUILD = "2026-12-13-127";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -4234,7 +4234,7 @@
     var photoHtml = mannequinHtml(teamJerseyForPlayer(player));
     var playerTrophyStrip = profileTrophyStripHtml(player.trophies);
     var trophies = playerTrophyStrip
-      ? '<section class="panel player-trophies-panel" aria-label="' + esc(tt("trophiesTitle")) + '">' + playerTrophyStrip + "</section>"
+      ? '<section class="player-trophies" aria-label="' + esc(tt("trophiesTitle")) + '">' + playerTrophyStrip + "</section>"
       : "";
     var ratings = (Array.isArray(player.ratings) ? player.ratings : []).filter(function (entry) {
       return entry && isFinite(Number(entry.rating));
