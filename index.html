@@ -1674,6 +1674,9 @@
   }
   .player-hero-badges { align-items: flex-end; }
   .player-hero-right { align-items: flex-end; border-left: 1px solid #232d38; padding-left: 12px; }
+  .player-hero-right.has-gauge { align-self: flex-start; margin-top: clamp(58px, 14.4vw, 78px); }
+  .player-trophies-panel { padding: 12px 13px; }
+  .player-trophies-panel .team-profile-trophies { margin-top: 0; padding-top: 0; }
   .player-badge { border-radius: 3px; border: 1px solid #5b4d31; background: #181711; color: #d2b36c; font-size: 9px; letter-spacing: .04em; padding: 3px 7px; }
 
   .trophy-row { border-radius: 4px; border: 1px solid #27313d; background: #121820; padding: 8px; margin-bottom: 5px; }
@@ -2140,7 +2143,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-125";
+  var BUILD = "2026-12-13-126";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3954,6 +3957,40 @@
     '</div>';
   }
 
+  function profileTrophyStripHtml(trophies) {
+    if (!Array.isArray(trophies) || !trophies.length) { return ""; }
+    return '<div class="team-profile-trophies">' + trophies.map(function (trophy) {
+      var item = trophy && typeof trophy === "object" ? trophy : { title: String(trophy) };
+      var titleText = item.title || tt("trophyFallback");
+      var trophyTournamentId = "";
+      for (var tIdx = 0; tIdx < tournaments.length; tIdx++) {
+        var tournamentEntry = tournaments[tIdx];
+        if (tournamentEntry && String(tournamentEntry.name || "").trim().toLowerCase() === String(titleText).trim().toLowerCase()) {
+          trophyTournamentId = String(tournamentEntry.id || "");
+          break;
+        }
+      }
+      if (!trophyTournamentId && item.tournamentId) { trophyTournamentId = String(item.tournamentId); }
+      if (!trophyTournamentId && item.tournament) {
+        for (var tRefIdx = 0; tRefIdx < tournaments.length; tRefIdx++) {
+          var tournamentRef = tournaments[tRefIdx];
+          if (tournamentRef && (String(tournamentRef.id || "") === String(item.tournament) || String(tournamentRef.name || "").trim().toLowerCase() === String(item.tournament).trim().toLowerCase())) {
+            trophyTournamentId = String(tournamentRef.id || "");
+            break;
+          }
+        }
+      }
+      var trophyInner = '<span class="team-profile-trophy">' +
+        (item.photo ? '<img src="' + esc(item.photo) + '" alt="">' : '<span class="team-profile-trophy-text">' + esc(initials(titleText)) + '</span>') +
+        '</span>' +
+        '<span class="team-profile-trophy-caption">' + esc(titleText) + '</span>';
+      if (trophyTournamentId) {
+        return '<button class="team-profile-trophy-item team-profile-trophy-link" type="button" data-trophy-tournament="' + esc(trophyTournamentId) + '" title="' + esc(titleText) + '">' + trophyInner + '</button>';
+      }
+      return '<div class="team-profile-trophy-item" title="' + esc(titleText) + '">' + trophyInner + '</div>';
+    }).join("") + '</div>';
+  }
+
   function renderTeam() {
     var box = el("teamContent");
     if (!box) { return; }
@@ -4016,38 +4053,7 @@
       var count = Math.max(1, Math.round(Number(badge.count) || 1));
       return '<span class="player-badge">' + count + "x " + esc(String(badge.label).trim()) + "</span>";
     }).join("");
-    var teamTrophyStrip = Array.isArray(team.trophies) && team.trophies.length
-      ? '<div class="team-profile-trophies">' + team.trophies.map(function (trophy) {
-          var item = trophy && typeof trophy === "object" ? trophy : { title: String(trophy) };
-          var titleText = item.title || tt("trophyFallback");
-          var trophyTournamentId = "";
-          for (var tIdx = 0; tIdx < tournaments.length; tIdx++) {
-            var tournamentEntry = tournaments[tIdx];
-            if (tournamentEntry && String(tournamentEntry.name || "").trim().toLowerCase() === String(titleText).trim().toLowerCase()) {
-              trophyTournamentId = String(tournamentEntry.id || "");
-              break;
-            }
-          }
-          if (!trophyTournamentId && item.tournamentId) { trophyTournamentId = String(item.tournamentId); }
-          if (!trophyTournamentId && item.tournament) {
-            for (var tRefIdx = 0; tRefIdx < tournaments.length; tRefIdx++) {
-              var tournamentRef = tournaments[tRefIdx];
-              if (tournamentRef && (String(tournamentRef.id || "") === String(item.tournament) || String(tournamentRef.name || "").trim().toLowerCase() === String(item.tournament).trim().toLowerCase())) {
-                trophyTournamentId = String(tournamentRef.id || "");
-                break;
-              }
-            }
-          }
-          var trophyInner = '<span class="team-profile-trophy">' +
-            (item.photo ? '<img src="' + esc(item.photo) + '" alt="">' : '<span class="team-profile-trophy-text">' + esc(initials(titleText)) + '</span>') +
-            '</span>' +
-            '<span class="team-profile-trophy-caption">' + esc(titleText) + '</span>';
-          if (trophyTournamentId) {
-            return '<button class="team-profile-trophy-item team-profile-trophy-link" type="button" data-trophy-tournament="' + esc(trophyTournamentId) + '" title="' + esc(titleText) + '">' + trophyInner + '</button>';
-          }
-          return '<div class="team-profile-trophy-item" title="' + esc(titleText) + '">' + trophyInner + '</div>';
-        }).join("") + '</div>'
-      : "";
+    var teamTrophyStrip = profileTrophyStripHtml(team.trophies);
     var ratingsPanel = '<section class="panel"><h2>' + tt("tournamentRatingTitle") + '</h2>' +
       (ratings.length
         ? ratingTableHeadHtml() + '<div class="tournament-rating-table">' + ratings.map(function (entry, index) {
@@ -4226,24 +4232,9 @@
     var player = list[currentPlayerIndex];
     if (!player) { switchTab("players"); return; }
     var photoHtml = mannequinHtml(teamJerseyForPlayer(player));
-    var trophies = Array.isArray(player.trophies) && player.trophies.length
-      ? '<section class="panel"><h2>' + tt("trophiesTitle") + '</h2>' + player.trophies.map(function (trophy) {
-          var item = trophy && typeof trophy === "object" ? trophy : { title: String(trophy) };
-          var photo = item.photo
-            ? '<img class="trophy-photo" src="' + esc(item.photo) + '" alt="">'
-            : '<span class="trophy-photo"></span>';
-          var rosterNames = item.roster
-            ? String(item.roster).split(/[\n,;]+/).map(function (name) { return name.trim(); }).filter(Boolean)
-            : [];
-          var roster = rosterNames.length
-            ? '<span class="trophy-roster">' + rosterNames.map(function (name) {
-                return '<span class="roster-line">' + esc(name) + "</span>";
-              }).join("") + "</span>"
-            : "";
-          return '<div class="trophy-row">' + photo +
-            '<span class="trophy-main"><span class="trophy-title">' + esc(item.title || tt("trophyFallback")) + "</span>" + (item.place ? '<span class="trophy-place">' + esc(String(item.place)) + "</span>" : "") + (item.mvp ? '<span class="trophy-mvp">MVP</span>' : "") + "</span>" +
-            roster + "</div>";
-        }).join("") + "</section>"
+    var playerTrophyStrip = profileTrophyStripHtml(player.trophies);
+    var trophies = playerTrophyStrip
+      ? '<section class="panel player-trophies-panel" aria-label="' + esc(tt("trophiesTitle")) + '">' + playerTrophyStrip + "</section>"
       : "";
     var ratings = (Array.isArray(player.ratings) ? player.ratings : []).filter(function (entry) {
       return entry && isFinite(Number(entry.rating));
@@ -4262,7 +4253,7 @@
     var gaugeHtml = average === null ? "" : playerGaugeHtml(average);
     var heroRight = "";
     if (gaugeHtml || badgeHtml) {
-      heroRight = '<div class="player-hero-right">' + gaugeHtml +
+      heroRight = '<div class="player-hero-right' + (gaugeHtml ? " has-gauge" : "") + '">' + gaugeHtml +
         (badgeHtml ? '<div class="player-hero-badges">' + badgeHtml + "</div>" : "") +
       "</div>";
     }
@@ -6138,6 +6129,12 @@
   el("playersList").addEventListener("click", function (event) {
     var row = event.target.closest("[data-player]");
     if (row) { openPlayer(Number(row.getAttribute("data-player"))); }
+  });
+  el("playerContent").addEventListener("click", function (event) {
+    var trophyBtn = event.target.closest("[data-trophy-tournament]");
+    if (!trophyBtn) { return; }
+    var trophyTournamentId = trophyBtn.getAttribute("data-trophy-tournament");
+    if (trophyTournamentId) { openTournament(trophyTournamentId); }
   });
 
   (function bindSearch() {
