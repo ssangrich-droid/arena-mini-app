@@ -1869,6 +1869,87 @@
     .team-map-match-opponent { font-size: 9.5px; gap: 5px; }
     .team-map-match-score { font-size: 11px; }
   }
+
+  /* ===== Header search ===== */
+  body.search-open { overflow: hidden; }
+  .brand-copy { min-width: 0; }
+  .brand-title-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .search-trigger {
+    width: 28px; height: 28px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+    margin: -4px 0; padding: 0; border: 1px solid transparent; border-radius: 4px;
+    background: transparent; color: #8e9aa8; cursor: pointer;
+    transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+  }
+  .search-trigger svg { width: 17px; height: 17px; display: block; }
+  .search-trigger:hover { color: #ecd9aa; border-color: #3a4756; background: #151c25; }
+  .search-trigger[aria-expanded="true"] { color: #ecd9aa; border-color: #75633e; background: #191811; }
+  .search-trigger:focus-visible { outline: 2px solid #c5a35a; outline-offset: 1px; }
+  .search-scrim {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(3, 6, 10, .68); backdrop-filter: blur(2px);
+  }
+  .search-scrim[hidden] { display: none; }
+  .search-popover {
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+    width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 90px);
+    z-index: 50; display: flex; flex-direction: column;
+    background: #0f151d; border: 1px solid #3a4756; border-radius: 6px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, .6); overflow: hidden;
+  }
+  .search-popover[hidden] { display: none; }
+  .search-input-wrap {
+    display: flex; align-items: center; gap: 8px; flex: none;
+    padding: 8px 10px; border-bottom: 1px solid #27313d; background: #11171f;
+  }
+  .search-input-icon { width: 17px; height: 17px; flex: none; color: #c5a35a; }
+  .search-input {
+    flex: 1; min-width: 0; height: 34px; padding: 0; border: 0; outline: none;
+    background: transparent; color: #eef1f4; font-size: 13px; line-height: 1.3;
+  }
+  .search-input::placeholder { color: #7f8c9a; }
+  .search-input::-webkit-search-cancel-button { display: none; }
+  .search-clear {
+    width: 27px; height: 27px; flex: none; padding: 0;
+    border: 1px solid #344150; border-radius: 4px; background: #151c25;
+    color: #aab5c1; font-size: 17px; line-height: 1; cursor: pointer;
+  }
+  .search-clear:hover { color: #fff; border-color: #566779; }
+  .search-clear[hidden] { display: none; }
+  .search-results { overflow-y: auto; overscroll-behavior: contain; padding: 6px; }
+  .search-group { margin-bottom: 8px; }
+  .search-group:last-child { margin-bottom: 0; }
+  .search-group-title {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px 6px 4px; color: #8e9aa8; font-size: 9px; font-weight: 800;
+    letter-spacing: .1em; text-transform: uppercase;
+  }
+  .search-group-count { color: #c5a35a; }
+  .search-result {
+    display: flex; align-items: center; gap: 9px; width: 100%;
+    padding: 7px 8px; border: 1px solid transparent; border-radius: 4px;
+    background: transparent; color: #e7eaee; text-align: left; font: inherit; cursor: pointer;
+  }
+  .search-result:hover, .search-result:focus-visible { background: #151e28; border-color: #3a4756; outline: none; }
+  .search-result-icon {
+    width: 28px; height: 28px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid #303b48; border-radius: 4px; background: #121923;
+    color: #c5a35a; font-size: 9px; font-weight: 800; overflow: hidden;
+  }
+  .search-result-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .search-result-icon svg { width: 16px; height: 16px; display: block; }
+  .search-result-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .search-result-name { color: #eef1f4; font-size: 12px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+  .search-result-meta { color: #8592a0; font-size: 9.5px; line-height: 1.25; overflow-wrap: anywhere; }
+  .search-result-arrow { flex: none; color: #7f8c9a; font-size: 16px; line-height: 1; }
+  .search-hint, .search-empty { padding: 18px 12px; text-align: center; color: #8e9aa8; font-size: 10.5px; line-height: 1.45; }
+  .search-hint strong, .search-empty strong { display: block; margin-bottom: 4px; color: #dfe3e8; font-size: 12px; }
+  @media (max-width: 360px) {
+    .brand { gap: 8px; }
+    .brand-mark { width: 30px; height: 30px; }
+    .brand-name { font-size: 13.5px; letter-spacing: .08em; }
+    .search-trigger { width: 26px; height: 26px; }
+    .app-bar { gap: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -1878,14 +1959,29 @@
 <header class="app-bar">
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">EPL</div>
-    <div>
-      <div class="brand-name">EPL League</div>
+    <div class="brand-copy">
+      <div class="brand-title-row">
+        <div class="brand-name">EPL League</div>
+        <button class="search-trigger" id="searchTrigger" type="button" aria-label="Поиск" data-i18n-aria="searchOpenLabel" aria-expanded="false" aria-controls="searchPopover">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+        </button>
+      </div>
       <div class="brand-sub" data-i18n="brandSub">esports professional league</div>
     </div>
   </div>
   <span class="balance-chip" id="balanceChip" hidden><span id="balanceChipValue">0</span> EPL</span>
   <div class="garland garland-header" id="garlandHeader" aria-hidden="true"></div>
 </header>
+
+<div class="search-scrim" id="searchScrim" hidden></div>
+<section class="search-popover" id="searchPopover" role="dialog" aria-modal="false" aria-label="Поиск" data-i18n-aria="searchDialogLabel" hidden>
+  <div class="search-input-wrap">
+    <svg class="search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    <input class="search-input" id="searchInput" type="search" placeholder="Команда, игрок или турнир…" data-i18n-placeholder="searchPlaceholder" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="searchResults">
+    <button class="search-clear" id="searchClear" type="button" aria-label="Очистить поиск" data-i18n-aria="searchClearLabel" hidden>×</button>
+  </div>
+  <div class="search-results" id="searchResults" aria-live="polite"></div>
+</section>
 
 <main>
   <section class="screen" id="screenTeamRating" role="tabpanel" aria-labelledby="tabTeamRating">
@@ -2044,7 +2140,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-124";
+  var BUILD = "2026-12-13-125";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2203,6 +2299,18 @@
       hofShieldAlt: "Щит турнира ",
       tourNoData: "—",
       closeLabel: "Закрыть",
+      searchOpenLabel: "Поиск",
+      searchDialogLabel: "Поиск по командам, игрокам и турнирам",
+      searchPlaceholder: "Команда, игрок или турнир…",
+      searchClearLabel: "Очистить поиск",
+      searchHintTitle: "Начните вводить название",
+      searchHintText: "Поиск по названию команды, игрока или турнира.",
+      searchTeamsGroup: "Команды",
+      searchPlayersGroup: "Игроки",
+      searchTournamentsGroup: "Турниры",
+      searchNothingTitle: "Ничего не найдено",
+      searchNothingText: "Проверьте название или попробуйте другой запрос.",
+      searchNoRating: "Без рейтинга",
       rankings:
         "LOW AVERAGE GOOD ELITE",
       brandName: "EPL League",
@@ -2341,6 +2449,18 @@
       hofShieldAlt: "赛事盾牌 ",
       tourNoData: "—",
       closeLabel: "关闭",
+      searchOpenLabel: "搜索",
+      searchDialogLabel: "搜索战队、选手和赛事",
+      searchPlaceholder: "战队、选手或赛事…",
+      searchClearLabel: "清除搜索",
+      searchHintTitle: "输入名称开始搜索",
+      searchHintText: "可按战队、选手或赛事名称搜索。",
+      searchTeamsGroup: "战队",
+      searchPlayersGroup: "选手",
+      searchTournamentsGroup: "赛事",
+      searchNothingTitle: "未找到结果",
+      searchNothingText: "请检查名称或尝试其他关键词。",
+      searchNoRating: "暂无评分",
       rankings: "LOW AVERAGE GOOD ELITE",
       brandName: "EPL League",
       consoleReady: "语言：中文"
@@ -2478,6 +2598,18 @@
       hofShieldAlt: "Tournament shield ",
       tourNoData: "—",
       closeLabel: "Close",
+      searchOpenLabel: "Search",
+      searchDialogLabel: "Search teams, players and tournaments",
+      searchPlaceholder: "Team, player or tournament…",
+      searchClearLabel: "Clear search",
+      searchHintTitle: "Start typing a name",
+      searchHintText: "Search by team, player or tournament name.",
+      searchTeamsGroup: "Teams",
+      searchPlayersGroup: "Players",
+      searchTournamentsGroup: "Tournaments",
+      searchNothingTitle: "Nothing found",
+      searchNothingText: "Check the name or try another query.",
+      searchNoRating: "No rating",
       rankings: "LOW AVERAGE GOOD ELITE",
       brandName: "EPL League",
       consoleReady: "Language: English"
@@ -2524,6 +2656,11 @@
       var key = node.getAttribute("data-i18n-aria");
       if (key) { node.setAttribute("aria-label", tt(key)); }
     });
+    var placeholderNodes = document.querySelectorAll("[data-i18n-placeholder]");
+    Array.prototype.forEach.call(placeholderNodes, function (node) {
+      var key = node.getAttribute("data-i18n-placeholder");
+      if (key) { node.setAttribute("placeholder", tt(key)); }
+    });
   }
   function renderAllScreensForLang() {
     renderTeamRating();
@@ -2534,6 +2671,7 @@
     if (currentTab === "player") { renderPlayer(); }
     if (currentTab === "tournament") { renderTournament(); }
     if (currentTab === "tournamentmatch") { renderTournamentMatch(); }
+    if (isSearchOpen()) { renderSearchResults(); }
   }
   function setLang(lang) {
     currentLang = normalizeLang(lang);
@@ -4017,13 +4155,13 @@
       if (rb === null) { return -1; }
       if (rb !== ra) { return rb - ra; }
       return String(a.name || "").localeCompare(String(b.name || ""), "ru");
-    }).slice(0, 50);
+    });
   }
 
   function renderPlayers() {
     var box = el("playersList");
     if (!box) { return; }
-    var list = playerRanking();
+    var list = playerRanking().slice(0, 50);
     box.innerHTML = list.length
       ? list.map(function (player, index) {
           var avatar = '<span class="team-avatar placeholder">' + mannequinHtml(teamJerseyForPlayer(player)).replace('pl-photo-mannequin', 'pl-list-mannequin') + "</span>";
@@ -5635,6 +5773,185 @@
     }).join("");
   }
 
+  function normalizeSearchText(value) {
+    return String(value == null ? "" : value).toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
+  }
+
+  function searchSortByQuery(list, query, getName) {
+    var matched = [];
+    (Array.isArray(list) ? list : []).forEach(function (item, index) {
+      var name = normalizeSearchText(getName(item));
+      if (!name) { return; }
+      var pos = name.indexOf(query);
+      if (pos === -1) { return; }
+      matched.push({ item: item, rank: pos === 0 ? 0 : 1, index: index });
+    });
+    matched.sort(function (a, b) { return a.rank - b.rank || a.index - b.index; });
+    return matched.map(function (entry) { return entry.item; });
+  }
+
+  function searchResultIconHtml(item, fallback) {
+    var image = "";
+    if (item && item.avatar) { image = String(item.avatar).trim(); }
+    if (!image && item && item.image) { image = String(item.image).trim(); }
+    if (image) {
+      return '<span class="search-result-icon"><img src="' + esc(image) + '" alt=""></span>';
+    }
+    return '<span class="search-result-icon">' + esc(fallback || "?") + "</span>";
+  }
+
+  function searchPlayerIconHtml() {
+    return '<span class="search-result-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span>';
+  }
+
+  function searchResultButtonHtml(type, id, iconHtml, name, meta) {
+    return '<button class="search-result" type="button" data-search-type="' + esc(type) + '" data-search-id="' + esc(id) + '">' +
+      iconHtml +
+      '<span class="search-result-body">' +
+        '<span class="search-result-name">' + esc(name || "—") + "</span>" +
+        (meta ? '<span class="search-result-meta">' + esc(meta) + "</span>" : "") +
+      "</span>" +
+      '<span class="search-result-arrow" aria-hidden="true">›</span>' +
+    "</button>";
+  }
+
+  function searchGroupHtml(key, title, count, rows) {
+    return '<div class="search-group" data-search-group="' + esc(key) + '">' +
+      '<div class="search-group-title"><span>' + esc(title) + '</span><span class="search-group-count">' + count + "</span></div>" +
+      rows +
+    "</div>";
+  }
+
+  function renderSearchResults() {
+    var input = el("searchInput");
+    var results = el("searchResults");
+    var clear = el("searchClear");
+    if (!input || !results) { return; }
+    var raw = input.value || "";
+    if (clear) { clear.hidden = raw.length === 0; }
+    var query = normalizeSearchText(raw);
+    if (!query) {
+      results.innerHTML = '<div class="search-hint"><strong>' + esc(tt("searchHintTitle")) + "</strong>" + esc(tt("searchHintText")) + "</div>";
+      return;
+    }
+    var teamList = teamRanking("world");
+    var playerList = playerRanking();
+    var tournamentList = tournaments.slice().sort(function (a, b) {
+      return String((a && a.date) || "").localeCompare(String((b && b.date) || ""));
+    });
+    var foundTeams = searchSortByQuery(teamList, query, function (team) { return team && team.name; });
+    var foundPlayers = searchSortByQuery(playerList, query, function (player) { return player && player.name; });
+    var foundTournaments = searchSortByQuery(tournamentList, query, function (item) { return item && item.name; });
+    if (!foundTeams.length && !foundPlayers.length && !foundTournaments.length) {
+      results.innerHTML = '<div class="search-empty"><strong>' + esc(tt("searchNothingTitle")) + "</strong>" + esc(tt("searchNothingText")) + "</div>";
+      return;
+    }
+    var html = "";
+    if (foundTeams.length) {
+      html += searchGroupHtml("teams", tt("searchTeamsGroup"), foundTeams.length, foundTeams.map(function (team) {
+        var rank = teamList.indexOf(team) + 1;
+        var meta = "#" + rank + " · " + Number(team.vrs || 0) + " " + tt("vrsPointsTitle");
+        return searchResultButtonHtml("team", team.name, searchResultIconHtml(team, initials(team.name)), team.name, meta);
+      }).join(""));
+    }
+    if (foundPlayers.length) {
+      html += searchGroupHtml("players", tt("searchPlayersGroup"), foundPlayers.length, foundPlayers.map(function (player) {
+        var teamName = teamNameForPlayer(player);
+        var overall = playerOverallRating(player);
+        var parts = [];
+        if (teamName) { parts.push(teamName); }
+        parts.push(overall === null ? tt("searchNoRating") : "RATING " + overall.toFixed(2));
+        return searchResultButtonHtml("player", String(player.id || player.name || ""), searchPlayerIconHtml(), player.name, parts.join(" · "));
+      }).join(""));
+    }
+    if (foundTournaments.length) {
+      html += searchGroupHtml("tournaments", tt("searchTournamentsGroup"), foundTournaments.length, foundTournaments.map(function (item) {
+        var parts = [tournamentStatusLabel(item.status)];
+        if (item.date) { parts.push(formatTournamentDate(item.date)); }
+        return searchResultButtonHtml("tournament", String(item.id || ""), searchResultIconHtml(item, initials(item.name)), item.name, parts.join(" · "));
+      }).join(""));
+    }
+    results.innerHTML = html;
+  }
+
+  function positionSearchPopover() {
+    var bar = document.querySelector(".app-bar");
+    var popover = el("searchPopover");
+    var scrim = el("searchScrim");
+    if (!popover || !scrim) { return; }
+    var bottom = bar ? Math.ceil(bar.getBoundingClientRect().bottom) : 60;
+    if (!isFinite(bottom) || bottom < 0) { bottom = 60; }
+    scrim.style.top = bottom + "px";
+    popover.style.top = (bottom + 8) + "px";
+  }
+
+  function isSearchOpen() {
+    var popover = el("searchPopover");
+    return !!(popover && !popover.hidden);
+  }
+
+  function openSearch() {
+    var popover = el("searchPopover");
+    var scrim = el("searchScrim");
+    var trigger = el("searchTrigger");
+    var input = el("searchInput");
+    if (!popover || !scrim || !trigger || !input) { return; }
+    positionSearchPopover();
+    renderSearchResults();
+    popover.hidden = false;
+    scrim.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+    document.body.classList.add("search-open");
+    try { input.focus({ preventScroll: true }); }
+    catch (error) { try { input.focus(); } catch (ignore) { /* ignore */ } }
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch (error) { /* ignore */ }
+  }
+
+  function closeSearch(resetQuery, restoreFocus) {
+    var popover = el("searchPopover");
+    var scrim = el("searchScrim");
+    var trigger = el("searchTrigger");
+    var input = el("searchInput");
+    if (!popover || !scrim || !trigger) { return; }
+    popover.hidden = true;
+    scrim.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("search-open");
+    if (resetQuery && input) {
+      input.value = "";
+      renderSearchResults();
+    }
+    if (restoreFocus) {
+      try { trigger.focus({ preventScroll: true }); }
+      catch (error) { try { trigger.focus(); } catch (ignore) { /* ignore */ } }
+    }
+  }
+
+  function toggleSearch() {
+    if (isSearchOpen()) { closeSearch(false, true); }
+    else { openSearch(); }
+  }
+
+  function openSearchResult(type, id) {
+    var key = String(id || "");
+    if (!key) { return; }
+    if (type === "team") {
+      var worldList = teamRanking("world");
+      var teamIndex = -1;
+      for (var i = 0; i < worldList.length; i++) {
+        if (worldList[i] && String(worldList[i].name) === key) { teamIndex = i; break; }
+      }
+      if (teamIndex < 0) { return; }
+      teamRegion = "world";
+      expandedTeamIndex = null;
+      renderRegionFilters();
+      openTeam(teamIndex);
+      return;
+    }
+    if (type === "player") { openPlayerById(key); return; }
+    if (type === "tournament") { openTournament(key); }
+  }
+
   function renderAll() {
     applyStaticI18n();
     renderLangSwitch();
@@ -5822,6 +6139,46 @@
     var row = event.target.closest("[data-player]");
     if (row) { openPlayer(Number(row.getAttribute("data-player"))); }
   });
+
+  (function bindSearch() {
+    var trigger = el("searchTrigger");
+    var scrim = el("searchScrim");
+    var input = el("searchInput");
+    var clear = el("searchClear");
+    var results = el("searchResults");
+    if (!trigger || !scrim || !input || !clear || !results) { return; }
+    trigger.addEventListener("click", toggleSearch);
+    scrim.addEventListener("click", function () { closeSearch(false, true); });
+    input.addEventListener("input", renderSearchResults);
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        var first = results.querySelector(".search-result");
+        if (first) { event.preventDefault(); first.click(); }
+      }
+    });
+    clear.addEventListener("click", function () {
+      input.value = "";
+      renderSearchResults();
+      try { input.focus({ preventScroll: true }); } catch (error) { try { input.focus(); } catch (ignore) { /* ignore */ } }
+    });
+    results.addEventListener("click", function (event) {
+      var item = event.target.closest("[data-search-type]");
+      if (!item) { return; }
+      var type = item.getAttribute("data-search-type");
+      var id = item.getAttribute("data-search-id");
+      closeSearch(true, false);
+      openSearchResult(type, id);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && isSearchOpen()) {
+        event.preventDefault();
+        closeSearch(false, true);
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (isSearchOpen()) { positionSearchPopover(); }
+    });
+  })();
 
   loadLang();
   applyStaticI18n();
