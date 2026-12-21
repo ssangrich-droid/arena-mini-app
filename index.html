@@ -560,6 +560,8 @@
   .vrs-chart-delta.flat { color: var(--muted); }
   .vrs-chart { display: block; width: 100%; height: auto; margin-top: 8px; }
   .vrs-chart-panel p { margin: 6px 0 0; }
+  .player-rating-chart-panel .vrs-chart-head { margin-bottom: 0; }
+  .player-rating-chart { filter: none; }
 
   .team-rating-chip {
     display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 4px 10px;
@@ -2143,7 +2145,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-127";
+  var BUILD = "2026-12-13-128";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2291,6 +2293,12 @@
       chartHintSingle: "Пока одна позиция. Измените VRS команды в редакторе — график положения в рейтинге начнёт строиться.",
       chartPointLabel: "место #",
       chartAria: "График положения в рейтинге команды ",
+      playerChartTitle: "Рейтинг на турнирах",
+      playerChartTournamentsLabel: "Турниров: ",
+      playerChartChangeLabel: "Изменение рейтинга: ",
+      playerChartHintSingle: "Пока один турнир с рейтингом. После следующих турниров график покажет изменение рейтинга.",
+      playerChartAria: "График рейтинга игрока ",
+      playerChartPointLabel: "рейтинг ",
       chartMonthsShort: ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"],
       chartMonthsFull: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
       monthsShort: ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"],
@@ -2441,6 +2449,12 @@
       chartHintSingle: "目前只有一个名次。在编辑器中修改战队 VRS 后，排名走势图将开始生成。",
       chartPointLabel: "第 #",
       chartAria: "战队排名走势图 ",
+      playerChartTitle: "赛事评分走势",
+      playerChartTournamentsLabel: "赛事数：",
+      playerChartChangeLabel: "评分变化：",
+      playerChartHintSingle: "目前只有一场已评分赛事。参加更多赛事后将显示评分变化。",
+      playerChartAria: "选手评分走势图 ",
+      playerChartPointLabel: "评分 ",
       chartMonthsShort: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
       chartMonthsFull: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
       monthsShort: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
@@ -2590,6 +2604,12 @@
       chartHintSingle: "One position so far. Change the team's VRS in the editor and the ranking history chart will start building.",
       chartPointLabel: "place #",
       chartAria: "Ranking history chart for ",
+      playerChartTitle: "Tournament rating",
+      playerChartTournamentsLabel: "Tournaments: ",
+      playerChartChangeLabel: "Rating change: ",
+      playerChartHintSingle: "One rated tournament so far. The chart will show how the rating changes after more tournaments.",
+      playerChartAria: "Rating history chart for player ",
+      playerChartPointLabel: "rating ",
       chartMonthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       chartMonthsFull: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
       monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -3651,6 +3671,146 @@
     "</section>";
   }
 
+  function playerRatingColor(value) {
+    var cls = ratingClass(value).trim();
+    if (cls === "rating-red") { return "#ff6b6b"; }
+    if (cls === "rating-green") { return "#4cd97b"; }
+    if (cls === "rating-gold") { return "#ffd166"; }
+    return "#c9d6ea";
+  }
+
+  function shortPlayerChartLabel(value, maxChars) {
+    var text = String(value == null ? "" : value).replace(/\s+/g, " ").trim();
+    if (text.length <= maxChars) { return text; }
+    return text.slice(0, Math.max(1, maxChars - 1)).replace(/\s+$/, "") + "…";
+  }
+
+  function playerRatingChartHtml(player) {
+    var source = player && Array.isArray(player.ratings) ? player.ratings : [];
+    var points = [];
+    source.forEach(function (entry) {
+      if (!entry || !isFinite(Number(entry.rating))) { return; }
+      points.push({
+        rating: Number(entry.rating),
+        tournament: String(entry.tournament || "").trim() || tt("hofTournamentFallback")
+      });
+    });
+    if (!points.length) { return ""; }
+    var values = points.map(function (point) { return point.rating; });
+    var dataMin = Math.min.apply(null, values);
+    var dataMax = Math.max.apply(null, values);
+    var minV, maxV;
+    if (dataMax - dataMin <= 1e-9) {
+      minV = Math.max(0, dataMin - 0.15);
+      maxV = dataMax + 0.15;
+    } else {
+      var extra = Math.max(0.08, (dataMax - dataMin) * 0.22);
+      minV = Math.max(0, dataMin - extra);
+      maxV = dataMax + extra;
+    }
+    var span = maxV - minV || 1;
+    var W = 320, H = 170, padL = 44, padR = 14, padT = 16, padB = 40;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var baseY = padT + plotH;
+    function xAt(index) {
+      if (points.length === 1) { return padL + plotW / 2; }
+      return padL + (plotW * index) / (points.length - 1);
+    }
+    function yAt(value) { return padT + (1 - (value - minV) / span) * plotH; }
+    var coords = points.map(function (point, index) {
+      return { x: xAt(index), y: yAt(point.rating), rating: point.rating, tournament: point.tournament };
+    });
+    var avg = playerOverallRating(player);
+    if (avg === null) { avg = values.reduce(function (sum, value) { return sum + value; }, 0) / values.length; }
+    var lineColor = playerRatingColor(avg);
+    var grid = [0, 0.5, 1].map(function (ratio) {
+      var y = padT + plotH * ratio;
+      return '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (padL + plotW) + '" y2="' + y.toFixed(1) + '" stroke="rgba(140,170,220,.14)" stroke-width="1"/>';
+    }).join("");
+    var yLabels = [padT, padT + plotH / 2, baseY].map(function (y, index) {
+      var value = index === 0 ? maxV : (index === 1 ? (minV + maxV) / 2 : minV);
+      return '<text x="' + (padL - 6) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="8.5" font-weight="700" fill="#8b9bb4">' + esc(value.toFixed(2)) + "</text>";
+    }).join("");
+    var linePath = coords.map(function (point, index) {
+      return (index ? "L" : "M") + point.x.toFixed(1) + " " + point.y.toFixed(1);
+    }).join(" ");
+    var areaPath = coords.length > 1
+      ? linePath + " L" + coords[coords.length - 1].x.toFixed(1) + " " + baseY.toFixed(1) + " L" + coords[0].x.toFixed(1) + " " + baseY.toFixed(1) + " Z"
+      : "";
+    var area = coords.length > 1 ? '<path d="' + areaPath + '" fill="url(#playerRatingAreaFill)"/>' : "";
+    var line = coords.length > 1
+      ? '<path d="' + linePath + '" fill="none" stroke="' + lineColor + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
+      : '<line x1="' + (padL + plotW / 2 - 28).toFixed(1) + '" y1="' + coords[0].y.toFixed(1) + '" x2="' + (padL + plotW / 2 + 28).toFixed(1) + '" y2="' + coords[0].y.toFixed(1) + '" stroke="' + lineColor + '" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round"/>';
+    var dots = coords.map(function (point, index) {
+      var isLast = index === coords.length - 1;
+      var tip = point.tournament + ": " + tt("playerChartPointLabel") + point.rating.toFixed(2);
+      return (isLast ? '<circle cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="8" fill="' + lineColor + '" fill-opacity=".18"/>' : "") +
+        '<circle cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="' + (isLast ? 4.4 : 3.2) + '" fill="' + (isLast ? lineColor : "#0b1424") + '" stroke="' + lineColor + '" stroke-width="1.7"><title>' + esc(tip) + "</title></circle>";
+    }).join("");
+    var valueLabels = "";
+    if (coords.length <= 6) {
+      valueLabels = coords.map(function (point) {
+        return '<text x="' + point.x.toFixed(1) + '" y="' + (point.y - 8).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#dfe3e8">' + esc(point.rating.toFixed(2)) + "</text>";
+      }).join("");
+    } else {
+      var lastPoint = coords[coords.length - 1];
+      valueLabels = '<text x="' + lastPoint.x.toFixed(1) + '" y="' + (lastPoint.y - 8).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#dfe3e8">' + esc(lastPoint.rating.toFixed(2)) + "</text>";
+    }
+    var xLabels = "";
+    var labelMax = coords.length <= 2 ? 17 : 13;
+    if (coords.length === 1) {
+      xLabels = '<text x="' + coords[0].x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#8b9bb4">' + esc(shortPlayerChartLabel(coords[0].tournament, 28)) + "</text>";
+    } else if (coords.length <= 4) {
+      xLabels = coords.map(function (point, index) {
+        var anchor = index === 0 ? "start" : (index === coords.length - 1 ? "end" : "middle");
+        return '<text x="' + point.x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="8.5" font-weight="700" fill="#8b9bb4"><title>' + esc(point.tournament) + "</title>" + esc(shortPlayerChartLabel(point.tournament, labelMax)) + "</text>";
+      }).join("");
+    } else {
+      var firstCoord = coords[0];
+      var lastCoord = coords[coords.length - 1];
+      xLabels = '<text x="' + firstCoord.x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="start" font-size="8.5" font-weight="700" fill="#8b9bb4"><title>' + esc(firstCoord.tournament) + "</title>" + esc(shortPlayerChartLabel(firstCoord.tournament, 13)) + "</text>" +
+        '<text x="' + lastCoord.x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="end" font-size="8.5" font-weight="700" fill="#8b9bb4"><title>' + esc(lastCoord.tournament) + "</title>" + esc(shortPlayerChartLabel(lastCoord.tournament, 13)) + "</text>";
+    }
+    var svg = '<svg class="vrs-chart player-rating-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(tt("playerChartAria") + (player.name || "")) + '">' +
+      "<defs>" +
+        '<linearGradient id="playerRatingAreaFill" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + lineColor + '" stop-opacity=".32"/>' +
+          '<stop offset="100%" stop-color="' + lineColor + '" stop-opacity="0"/>' +
+        "</linearGradient>" +
+      "</defs>" +
+      grid +
+      area +
+      line +
+      dots +
+      valueLabels +
+      yLabels +
+      xLabels +
+    "</svg>";
+    var firstVal = points[0].rating;
+    var lastVal = points[points.length - 1].rating;
+    var delta = lastVal - firstVal;
+    var deltaText = (delta > 0 ? "+" : "") + delta.toFixed(2);
+    var deltaClass = delta > 0.0005 ? "up" : (delta < -0.0005 ? "down" : "flat");
+    var deltaChip = points.length > 1
+      ? '<span class="vrs-chart-delta ' + deltaClass + '">' + esc(deltaText) + "</span>"
+      : "";
+    var unitText = tt("matchRatingNote") + " · " + tt("playerChartTournamentsLabel") + points.length;
+    var hint = points.length > 1
+      ? '<p class="hint">' + esc(tt("playerChartChangeLabel") + deltaText) + "</p>"
+      : '<p class="hint">' + esc(tt("playerChartHintSingle")) + "</p>";
+    return '<section class="panel vrs-chart-panel player-rating-chart-panel">' +
+      "<h2>" + esc(tt("playerChartTitle")) + "</h2>" +
+      '<div class="vrs-chart-head">' +
+        '<span class="vrs-chart-current" style="color:' + lineColor + '">' + esc(avg.toFixed(2)) + "</span>" +
+        '<span class="vrs-chart-unit">' + esc(unitText) + "</span>" +
+        deltaChip +
+      "</div>" +
+      svg +
+      hint +
+    "</section>";
+  }
+
   function teamRosterPlayers(team) {
     var raw = team && Array.isArray(team.roster) ? team.roster : [];
     var result = [];
@@ -4264,6 +4424,7 @@
       "</div>" +
       heroRight +
     "</section>";
+    var playerChartHtml = playerRatingChartHtml(player);
     var playerTeamName = teamNameForPlayer(player);
     var ratingsPanel = '<section class="panel"><h2>' + tt("tournamentRatingTitle") + '</h2>' +
       (ratings.length
@@ -4280,7 +4441,7 @@
           }).join("") + '</div>'
         : '<p class="hint">' + tt("noTournamentRatings") + "</p>") +
       "</section>";
-    box.innerHTML = playerHero + trophies + ratingsPanel;
+    box.innerHTML = playerHero + trophies + playerChartHtml + ratingsPanel;
   }
 
   function tournamentStatusLabel(status) {
