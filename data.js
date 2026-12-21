@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-21T15:22:58.209Z",
+  "updatedAt": "2026-12-21T15:25:02.773Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3205,7 +3205,14 @@ window.ARENA_DATA = {
       "avatar": "",
       "photo": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL TEST CUP",
+          "rating": 1.34,
+          "place": "1",
+          "team": "EPL"
+        }
+      ],
       "badges": [
         {
           "label": "Major winner",
