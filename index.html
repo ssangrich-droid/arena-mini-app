@@ -1842,7 +1842,12 @@
   .team-map-matches-content { padding: 6px 7px 7px; }
   .team-map-matches-head { margin-bottom: 4px; color: #8d9aa8; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
   .team-map-match-list { display: flex; flex-direction: column; gap: 4px; }
-  .team-map-match-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 6px; border: 1px solid #222d39; border-radius: 3px; background: #111923; }
+  .team-map-match-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin: 0; padding: 5px 6px; border: 1px solid #222d39; border-radius: 3px; background: #111923; color: inherit; font: inherit; text-align: left; cursor: pointer; appearance: none; -webkit-appearance: none; }
+  .team-map-match-row:hover { border-color: #4c5b6b; background: #16212c; }
+  .team-map-match-row:focus-visible { outline: 2px solid #c5a35a; outline-offset: -2px; }
+  .team-map-match-row:disabled { cursor: default; opacity: .75; }
+  .team-map-match-right { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+  .team-map-match-open { color: #8996a4; font-size: 11px; line-height: 1; }
   .team-map-match-main { min-width: 0; }
   .team-map-match-opponent { display: flex; align-items: center; gap: 6px; color: #e5e9ed; font-size: 10px; line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; }
   .team-map-match-result { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; padding: 1px 4px; border: 1px solid #344150; border-radius: 2px; color: #cbd3db; font-size: 7px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
@@ -2039,7 +2044,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-123";
+  var BUILD = "2026-12-13-124";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3675,7 +3680,7 @@
     if (key) {
       (tournaments || []).forEach(function (tournament) {
         var matches = tournament && Array.isArray(tournament.matches) ? tournament.matches : [];
-        matches.forEach(function (match) {
+        matches.forEach(function (match, matchIndex) {
           if (!match) { return; }
           var rawTeamA = String(match.teamA || match.team1 || "").trim();
           var rawTeamB = String(match.teamB || match.team2 || "").trim();
@@ -3708,6 +3713,8 @@
             }
             entry.matches.push({
               tournament: String(tournament.name || "").trim() || tt("tournamentMatchesTitle"),
+              tournamentId: String(tournament.id || "").trim(),
+              matchIndex: matchIndex,
               date: String(match.date || tournament.date || "").trim(),
               opponent: (isA ? rawTeamB : rawTeamA) || "—",
               ownScore: own,
@@ -3755,13 +3762,19 @@
           var dateText = m.date ? formatTournamentDate(m.date) : "";
           var ownClass = m.ownScore > m.oppScore ? "win" : (m.ownScore < m.oppScore ? "lose" : "");
           var oppClass = m.oppScore > m.ownScore ? "win" : (m.oppScore < m.ownScore ? "lose" : "");
-          return '<div class="team-map-match-row">' +
+          var matchOpenAttrs = m.tournamentId
+            ? ' data-map-match-open="' + esc(m.tournamentId) + '" data-map-match-index="' + Number(m.matchIndex || 0) + '"'
+            : ' disabled';
+          return '<button class="team-map-match-row" type="button"' + matchOpenAttrs + '>' +
             '<span class="team-map-match-main">' +
               '<span class="team-map-match-opponent"><span class="team-map-match-result ' + res + '">' + esc(resLabel) + '</span><span>' + esc(m.opponent || "—") + '</span></span>' +
               '<span class="team-map-match-meta"><span>' + esc(m.tournament || "") + '</span>' + (dateText ? '<span>·</span><span>' + esc(dateText) + '</span>' : '') + '</span>' +
             '</span>' +
-            '<span class="team-map-match-score"><b class="' + ownClass + '">' + m.ownScore + '</b><span class="team-map-match-colon">:</span><b class="' + oppClass + '">' + m.oppScore + '</b></span>' +
-          '</div>';
+            '<span class="team-map-match-right">' +
+              '<span class="team-map-match-score"><b class="' + ownClass + '">' + m.ownScore + '</b><span class="team-map-match-colon">:</span><b class="' + oppClass + '">' + m.oppScore + '</b></span>' +
+              '<span class="team-map-match-open" aria-hidden="true">›</span>' +
+            '</span>' +
+          '</button>';
         }).join("");
         return '<div class="team-map-stat-item">' +
           '<button class="team-map-stat-row" type="button" data-map-stat-toggle="' + index + '" aria-expanded="false" aria-controls="teamMapMatches' + index + '" aria-label="' + esc(tt("winrateMapMatchesToggleLabel") + " " + mp.name) + '">' +
@@ -5773,6 +5786,13 @@
         mapPanel.classList.toggle("is-open", mapWillOpen);
         mapPanel.setAttribute("aria-hidden", mapWillOpen ? "false" : "true");
       }
+      return;
+    }
+    var mapMatchBtn = event.target.closest("[data-map-match-open]");
+    if (mapMatchBtn) {
+      var matchTournamentId = mapMatchBtn.getAttribute("data-map-match-open");
+      var matchIndexNum = Number(mapMatchBtn.getAttribute("data-map-match-index"));
+      if (matchTournamentId && isFinite(matchIndexNum)) { openTournamentMatch(matchTournamentId, matchIndexNum); }
       return;
     }
     var trophyBtn = event.target.closest("[data-trophy-tournament]");
