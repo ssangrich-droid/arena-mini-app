@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-    "updatedAt":  "2026-12-21T10:28:44.588Z",
+    "updatedAt":  "2026-12-21T10:33:18.939Z",
     "hallOfFame":  [
 
                    ],
@@ -1902,6 +1902,35 @@ window.ARENA_DATA = {
                       "badges":  [
 
                                  ]
+                  },
+                  {
+                      "name":  "Golden Ascent",
+                      "vrs":  0,
+                      "region":  "europe",
+                      "rankHistory":  [
+
+                                      ],
+                      "regionRankHistory":  [
+
+                                            ],
+                      "avatar":  "",
+                      "jersey":  "",
+                      "roster":  [
+                                     "pl1797849198747",
+                                     "pl1797849198748",
+                                     "pl1797849198749",
+                                     "pl1797849198750",
+                                     "pl1797849198751"
+                                 ],
+                      "trophies":  [
+
+                                   ],
+                      "ratings":  [
+
+                                  ],
+                      "badges":  [
+
+                                 ]
                   }
               ],
     "tournaments":  [
@@ -3749,6 +3778,81 @@ window.ARENA_DATA = {
                     {
                         "id":  "pl1797848924275",
                         "name":  "qum1r",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797849198747",
+                        "name":  "Kie D",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797849198748",
+                        "name":  "GENADIY_BYKIN",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797849198749",
+                        "name":  "Fenzy",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797849198750",
+                        "name":  "Bastard",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797849198751",
+                        "name":  "Saychi",
                         "avatar":  "",
                         "photo":  "",
                         "trophies":  [
