@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-    "updatedAt":  "2026-12-21T01:49:26.992Z",
+    "updatedAt":  "2026-12-21T01:52:07.507Z",
     "hallOfFame":  [
 
                    ],
@@ -2338,7 +2338,7 @@ window.ARENA_DATA = {
                             "date":  "2027-03-22",
                             "status":  "upcoming",
                             "prize":  50000,
-                            "region":  "world",
+                            "region":  "europe",
                             "image":  "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973381689773i5d.jpg",
                             "places":  [
 
@@ -2350,7 +2350,7 @@ window.ARENA_DATA = {
                             "date":  "2027-04-19",
                             "status":  "upcoming",
                             "prize":  50000,
-                            "region":  "world",
+                            "region":  "europe",
                             "image":  "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341811127rnse.jpg",
                             "places":  [
 
@@ -2362,7 +2362,7 @@ window.ARENA_DATA = {
                             "date":  "2027-05-10",
                             "status":  "upcoming",
                             "prize":  50000,
-                            "region":  "world",
+                            "region":  "europe",
                             "image":  "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341816098c6od.jpg",
                             "places":  [
 
@@ -2374,7 +2374,7 @@ window.ARENA_DATA = {
                             "date":  "2027-06-18",
                             "status":  "upcoming",
                             "prize":  50000,
-                            "region":  "world",
+                            "region":  "europe",
                             "image":  "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341820883rf6m.jpg",
                             "places":  [
 
@@ -2386,7 +2386,7 @@ window.ARENA_DATA = {
                             "date":  "2027-08-07",
                             "status":  "upcoming",
                             "prize":  50000,
-                            "region":  "world",
+                            "region":  "europe",
                             "image":  "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973418310626bg9.jpg",
                             "places":  [
 
@@ -2398,7 +2398,7 @@ window.ARENA_DATA = {
                             "date":  "2027-09-23",
                             "status":  "upcoming",
                             "prize":  50000,
-                            "region":  "world",
+                            "region":  "europe",
                             "image":  "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341836124hypn.jpg",
                             "places":  [
 
@@ -2410,7 +2410,7 @@ window.ARENA_DATA = {
                             "date":  "2027-10-27",
                             "status":  "upcoming",
                             "prize":  50000,
-                            "region":  "world",
+                            "region":  "europe",
                             "image":  "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341840447nd0i.jpg",
                             "places":  [
 
@@ -2422,7 +2422,7 @@ window.ARENA_DATA = {
                             "date":  "2027-11-20",
                             "status":  "upcoming",
                             "prize":  50000,
-                            "region":  "world",
+                            "region":  "europe",
                             "image":  "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341845562iw21.jpg",
                             "places":  [
 
