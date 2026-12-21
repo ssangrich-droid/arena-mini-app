@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-    "updatedAt":  "2026-12-21T10:46:37.633Z",
+    "updatedAt":  "2026-12-21T15:16:40.548Z",
     "hallOfFame":  [
 
                    ],
@@ -3702,6 +3702,21 @@ window.ARENA_DATA = {
                                             "place":  "12-14",
                                             "team":  "NAVI"
                                         }
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797866200476",
+                        "name":  "R1nx",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
                                     ],
                         "badges":  [
 
