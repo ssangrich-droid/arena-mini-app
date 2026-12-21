@@ -465,15 +465,15 @@
   }
   .team-profile-card { border: 1px solid rgba(110, 231, 255, .14); border-radius: 14px; overflow: hidden; background: #243547; margin-bottom: 14px; box-shadow: 0 10px 26px rgba(0, 0, 0, .22); }
   .team-lineup { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; background: #142131; }
-  .team-lineup-card { position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 0; border: 0; background: linear-gradient(180deg, #213247 0%, #172638 100%); color: #fff; font-family: inherit; text-align: center; cursor: pointer; overflow: hidden; }
+  .team-lineup-card { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0; border: 0; background: linear-gradient(180deg, #213247 0%, #172638 100%); color: #fff; font-family: inherit; text-align: center; cursor: pointer; overflow: hidden; }
   .team-lineup-card:hover { background: linear-gradient(180deg, #293d55 0%, #1b2b40 100%); }
   .team-lineup-card-empty { cursor: default; }
   .team-lineup-card-empty:hover { background: linear-gradient(180deg, #213247 0%, #172638 100%); }
-  .team-lineup-photo { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: clamp(104px, 22vw, 150px); overflow: hidden; padding-top: 6px; box-sizing: border-box; }
+  .team-lineup-photo { display: flex; align-items: flex-end; justify-content: center; width: 100%; margin: 0 auto; height: clamp(104px, 22vw, 150px); overflow: hidden; padding-top: 6px; box-sizing: border-box; }
   .pl-lineup-mannequin { display: block; height: 100%; max-width: 100%; }
   .pl-lineup-mannequin svg { display: block; width: 100%; height: 100%; }
   .team-lineup-photo .pl-placeholder-silhouette { height: 86%; max-height: 86%; }
-  .team-lineup-name { display: flex; align-items: center; justify-content: center; min-height: 26px; padding: 4px 6px; background: rgba(3, 8, 15, .78); border-top: 1px solid rgba(255, 255, 255, .08); color: #fff; font-size: 10px; line-height: 1.15; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .team-lineup-name { display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; text-align: center; min-height: 26px; padding: 4px 6px; background: rgba(3, 8, 15, .78); border-top: 1px solid rgba(255, 255, 255, .08); color: #fff; font-size: 10px; line-height: 1.15; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .team-profile-body { padding: 14px 16px 14px; }
   .team-profile-head { display: flex; align-items: center; gap: 14px; }
   .team-profile-head .team-logo { width: 58px; height: 58px; border-radius: 10px; object-fit: contain; border: 1px solid rgba(255, 255, 255, .12); background: rgba(8, 15, 28, .45); }
@@ -696,10 +696,10 @@
     transition: border-color .15s ease, transform .15s ease;
   }
   .team-roster-card:hover { border-color: rgba(255, 209, 102, .55); transform: translateY(-1px); }
-  .team-roster-photo { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: clamp(70px, 18vw, 104px); overflow: hidden; }
+  .team-roster-photo { display: flex; align-items: flex-end; justify-content: center; width: 100%; margin: 0 auto; height: clamp(70px, 18vw, 104px); overflow: hidden; }
   .pl-roster-mannequin { display: block; height: 100%; max-width: 100%; }
   .pl-roster-mannequin svg { display: block; width: 100%; height: 100%; }
-  .team-roster-name { font-size: 10px; line-height: 1.15; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .team-roster-name { display: block; width: 100%; text-align: center; font-size: 10px; line-height: 1.15; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere; }
   .team-roster-sub { font-size: 7px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .team-roster-card .team-rating-chip {
     margin-left: 0; padding: 2px 4px; gap: 0; flex-direction: column;
@@ -814,6 +814,7 @@
     transform: translateY(-4px) rotate(45deg);
   }
   .team-verified-pill.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+  .player-hero-name .team-verified-wrap { margin-left: 6px; vertical-align: middle; }
   @media (max-width: 460px) {
     .team-verified-wrap { margin-left: 6px; }
     .team-verified { width: 18px; height: 18px; }
@@ -916,7 +917,7 @@
   .match-preview-player-photo .pl-photo-mannequin { height: 96%; max-height: 96%; max-width: 92%; width: auto; margin-bottom: 0; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .45)); }
   .match-preview-player-photo .pl-photo-mannequin svg { display: block; width: 100%; height: 100%; }
   .match-preview-player-photo .pl-placeholder-silhouette { height: 84%; max-height: 84%; opacity: .85; }
-  .match-preview-player-name { display: flex; align-items: center; justify-content: center; min-height: 28px; padding: 4px 4px; border-top: 1px solid rgba(255, 255, 255, .08); background: rgba(7, 14, 25, .82); color: #fff; font-size: 10px; line-height: 1.15; font-weight: 900; letter-spacing: .02em; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .match-preview-player-name { display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 28px; padding: 4px 4px; border-top: 1px solid rgba(255, 255, 255, .08); background: rgba(7, 14, 25, .82); color: #fff; font-size: 10px; line-height: 1.15; font-weight: 900; letter-spacing: .02em; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .match-preview-highlight { padding: 12px 12px 14px; background: radial-gradient(560px 180px at 50% 0%, rgba(110, 231, 255, .08), transparent 70%), linear-gradient(180deg, #223347 0%, #1a2a3c 100%); }
   .match-preview-highlight-title { text-align: center; color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   .match-preview-highlight-sub { margin-top: 2px; text-align: center; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
@@ -1698,7 +1699,7 @@
   .pl-photo-name-badge { border-radius: 3px; border-color: #5b4d31; background: #181711; color: #d2b36c; font-size: 9px; letter-spacing: .05em; }
   .pl-photo-role { color: #8592a0; }
   .player-hero { border-bottom: 1px solid #27313d; padding: 8px 4px 16px; margin-bottom: 14px; gap: 16px; align-items: flex-end; }
-  .player-hero-left { align-items: flex-start; text-align: left; }
+  .player-hero-left { align-items: center; text-align: center; }
   .player-hero-name { color: #eef1f4; font-size: 20px; font-weight: 800; letter-spacing: .05em; margin-top: 8px; }
   .player-hero-mannequin { height: clamp(170px, 38vw, 220px); }
   .player-gauge .gauge-track { stroke: #2a3542; }
@@ -2339,7 +2340,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-134";
+  var BUILD = "2026-12-13-135";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3655,36 +3656,51 @@
   }
 
   var teamVerifiedToastTimer = null;
+  var verifiedBadgeSeq = 0;
 
-  function teamVerifiedSvg() {
+  function verifiedBadgeSvg(uid) {
+    var faceId = uid + "Face";
+    var sideId = uid + "Side";
     return '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
       '<defs>' +
-        '<linearGradient id="tvGoldFace" x1="0" y1="0" x2="1" y2="1">' +
+        '<linearGradient id="' + faceId + '" x1="0" y1="0" x2="1" y2="1">' +
           '<stop offset="0" stop-color="#fff3b0"></stop>' +
           '<stop offset="0.38" stop-color="#f8ce4f"></stop>' +
           '<stop offset="0.72" stop-color="#e0a326"></stop>' +
           '<stop offset="1" stop-color="#b97712"></stop>' +
         '</linearGradient>' +
-        '<linearGradient id="tvGoldSide" x1="0" y1="0" x2="0" y2="1">' +
+        '<linearGradient id="' + sideId + '" x1="0" y1="0" x2="0" y2="1">' +
           '<stop offset="0" stop-color="#9c5e0b"></stop>' +
           '<stop offset="1" stop-color="#5b3304"></stop>' +
         '</linearGradient>' +
       '</defs>' +
-      '<path d="M5.2 16.6 12.2 23.6 26.8 7.4" fill="none" stroke="url(#tvGoldSide)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 1.9)"></path>' +
+      '<path d="M5.2 16.6 12.2 23.6 26.8 7.4" fill="none" stroke="url(#' + sideId + ')" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 1.9)"></path>' +
       '<path d="M5.2 16.6 12.2 23.6 26.8 7.4" fill="none" stroke="#a66a10" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0.55 1)"></path>' +
       '<path d="M5.2 16.6 12.2 23.6 26.8 7.4" fill="none" stroke="#c7881a" stroke-width="7.1" stroke-linecap="round" stroke-linejoin="round" transform="translate(0.25 0.5)"></path>' +
-      '<path d="M5.2 16.6 12.2 23.6 26.8 7.4" fill="none" stroke="url(#tvGoldFace)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>' +
+      '<path d="M5.2 16.6 12.2 23.6 26.8 7.4" fill="none" stroke="url(#' + faceId + ')" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>' +
       '<path d="M5.7 16.6 12.2 23 26.2 7.9" fill="none" stroke="#fff7cf" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"></path>' +
     '</svg>';
   }
 
-  function teamVerifiedBadge(team) {
-    var verified = !!team && (team.verified === true || team.verified === "true" || team.verified === 1);
-    if (!verified) { return ""; }
-    return '<span class="team-verified-wrap">' +
-      '<button type="button" class="team-verified" data-team-verified aria-label="verified team" aria-expanded="false" aria-controls="teamVerifiedPill">' + teamVerifiedSvg() + '</button>' +
-      '<span class="team-verified-pill" id="teamVerifiedPill" role="status" aria-live="polite" aria-hidden="true">verified team</span>' +
+  function verifiedBadgeHtml(verified, kind) {
+    var flag = !!verified && (verified === true || verified === "true" || verified === 1);
+    if (!flag) { return ""; }
+    var isPlayer = kind === "player";
+    var label = isPlayer ? "verified player" : "verified team";
+    var uid = "tv" + (++verifiedBadgeSeq) + "_";
+    var pillId = uid + "pill";
+    return '<span class="team-verified-wrap' + (isPlayer ? " player-verified-wrap" : "") + '">' +
+      '<button type="button" class="team-verified" data-verified-badge="' + (isPlayer ? "player" : "team") + '" aria-label="' + label + '" aria-expanded="false" aria-controls="' + pillId + '">' + verifiedBadgeSvg(uid) + '</button>' +
+      '<span class="team-verified-pill' + (isPlayer ? " player-verified-pill" : "") + '" id="' + pillId + '" role="status" aria-live="polite" aria-hidden="true">' + label + '</span>' +
     '</span>';
+  }
+
+  function teamVerifiedBadge(team) {
+    return verifiedBadgeHtml(team && team.verified, "team");
+  }
+
+  function playerVerifiedBadge(player) {
+    return verifiedBadgeHtml(player && player.verified, "player");
   }
 
   function showTeamVerifiedPill(button) {
@@ -4771,7 +4787,7 @@
     var playerHero = '<section class="player-hero" aria-label="' + esc(tt("playerProfileLabel")) + '">' +
       '<div class="player-hero-left">' +
         '<div class="player-hero-mannequin">' + photoHtml + "</div>" +
-        '<div class="player-hero-name">' + esc(player.name) + "</div>" +
+        '<div class="player-hero-name">' + esc(player.name) + playerVerifiedBadge(player) + "</div>" +
       "</div>" +
       heroRight +
     "</section>";
@@ -6891,7 +6907,7 @@
   });
 
   el("teamContent").addEventListener("click", function (event) {
-    var verifiedBtn = event.target.closest("[data-team-verified]");
+    var verifiedBtn = event.target.closest("[data-verified-badge]");
     if (verifiedBtn) {
       showTeamVerifiedPill(verifiedBtn);
       return;
@@ -6956,6 +6972,11 @@
     if (row) { openPlayer(Number(row.getAttribute("data-player"))); }
   });
   el("playerContent").addEventListener("click", function (event) {
+    var verifiedBtn = event.target.closest("[data-verified-badge]");
+    if (verifiedBtn) {
+      showTeamVerifiedPill(verifiedBtn);
+      return;
+    }
     var trophyBtn = event.target.closest("[data-trophy-tournament]");
     if (!trophyBtn) { return; }
     var trophyTournamentId = trophyBtn.getAttribute("data-trophy-tournament");
