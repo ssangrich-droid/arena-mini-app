@@ -788,6 +788,13 @@
   .team-avatar.placeholder .pl-list-mannequin { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; overflow: hidden; }
   .team-avatar.placeholder .pl-list-mannequin svg { width: 100%; height: 100%; }
   .team-name { flex: 1; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+  .team-verified {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 14px; height: 14px; margin-left: 4px; vertical-align: -2px;
+    color: #e6b84c; filter: drop-shadow(0 0 3px rgba(230, 184, 76, .32));
+  }
+  .team-verified svg { display: block; width: 100%; height: 100%; }
+  .team-profile-name .team-verified { width: 16px; height: 16px; margin-left: 6px; vertical-align: 1px; }
   .team-region-tag {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
     min-width: 26px; padding: 2px 6px; border-radius: 6px;
@@ -2085,6 +2092,18 @@
   .news-arrow { flex: none; align-self: center; color: #65788e; font-size: 20px; line-height: 1; }
   .news-empty { padding: 26px 14px; text-align: center; border: 1px dashed #344150; border-radius: 5px; background: #11171f; color: #8a97a5; font-size: 11px; line-height: 1.45; }
   .news-empty strong { display: block; margin-bottom: 4px; color: #e0e6ed; font-size: 13px; }
+  /* ===== Manual news cards ===== */
+  .news-feed { gap: 18px; }
+  .news-post { overflow: hidden; border: 1px solid #27313d; border-radius: 6px; background: #111820; box-shadow: 0 6px 18px rgba(0, 0, 0, .16); }
+  .news-post-media { background: #0b1118; }
+  .news-post-img { display: block; width: 100%; height: auto; }
+  .news-post-body { padding: 16px 16px 18px; }
+  .news-post-text { margin: 0; color: #dbe4ee; font-size: 14px; line-height: 1.62; white-space: pre-line; overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .news-feed { gap: 14px; }
+    .news-post-body { padding: 12px 12px 14px; }
+    .news-post-text { font-size: 13px; line-height: 1.55; }
+  }
   @media (max-width: 460px) {
     .news-feature-img { height: 210px; }
     .news-card-featured { min-height: 205px; }
@@ -2137,14 +2156,7 @@
       </div>
       <div class="news-kicker">EPL LEAGUE · NEWSROOM</div>
       <h1 data-i18n="newsTitle">Новости</h1>
-      <p data-i18n="newsSubtitle">Турниры, матчи, рейтинги и составы лиги — в одной ленте.</p>
-    </div>
-    <div class="news-filters" id="newsFilters" role="group" data-i18n-aria="newsFilterLabel" aria-label="Категории новостей">
-      <button class="news-chip" type="button" data-news-filter="all" aria-pressed="true" data-i18n="newsFilterAll">Все</button>
-      <button class="news-chip" type="button" data-news-filter="tournament" aria-pressed="false" data-i18n="newsFilterTournaments">Турниры</button>
-      <button class="news-chip" type="button" data-news-filter="match" aria-pressed="false" data-i18n="newsFilterMatches">Матчи</button>
-      <button class="news-chip" type="button" data-news-filter="team" aria-pressed="false" data-i18n="newsFilterTeams">Команды</button>
-      <button class="news-chip" type="button" data-news-filter="player" aria-pressed="false" data-i18n="newsFilterPlayers">Игроки</button>
+      <p data-i18n="newsSubtitle">Новости и анонсы EPL LEAGUE.</p>
     </div>
     <div class="news-feed" id="newsFeed" aria-live="polite"></div>
   </section>
@@ -2304,7 +2316,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-131";
+  var BUILD = "2026-12-13-133";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2327,7 +2339,6 @@
   var currentTournamentMatchCompareA = null;
   var currentTournamentMatchCompareB = null;
   var currentTab = "news";
-  var newsFilter = "all";
   var LANG_KEY = "epl-lang-v1";
   var currentLang = "ru";
   var LANG = {
@@ -2484,7 +2495,7 @@
       searchNothingText: "Проверьте название или попробуйте другой запрос.",
       searchNoRating: "Без рейтинга",
       newsTitle: "Новости",
-      newsSubtitle: "Турниры, матчи, рейтинги и составы лиги — в одной ленте.",
+      newsSubtitle: "Новости и анонсы EPL LEAGUE.",
       newsFilterLabel: "Категории новостей",
       newsFilterAll: "Все",
       newsFilterTournaments: "Турниры",
@@ -2492,7 +2503,7 @@
       newsFilterTeams: "Команды",
       newsFilterPlayers: "Игроки",
       newsEmptyTitle: "Новостей пока нет",
-      newsEmptyText: "Загляните позже — лента обновится автоматически.",
+      newsEmptyText: "Добавьте первую новость в редакторе.",
       newsReadMore: "Подробнее",
       newsTournamentLiveTitle: "Турнир в эфире: {name}",
       newsTournamentUpcomingTitle: "В расписании: {name}",
@@ -2670,7 +2681,7 @@
       searchNothingText: "请检查名称或尝试其他关键词。",
       searchNoRating: "暂无评分",
       newsTitle: "新闻",
-      newsSubtitle: "赛事、比赛、排名与阵容动态，一站掌握。",
+      newsSubtitle: "EPL LEAGUE 新闻与公告。",
       newsFilterLabel: "新闻分类",
       newsFilterAll: "全部",
       newsFilterTournaments: "赛事",
@@ -2678,7 +2689,7 @@
       newsFilterTeams: "战队",
       newsFilterPlayers: "选手",
       newsEmptyTitle: "暂无新闻",
-      newsEmptyText: "请稍后再来，新闻会自动更新。",
+      newsEmptyText: "请在编辑器里添加第一条新闻。",
       newsReadMore: "查看详情",
       newsTournamentLiveTitle: "赛事进行中：{name}",
       newsTournamentUpcomingTitle: "赛程预告：{name}",
@@ -2855,7 +2866,7 @@
       searchNothingText: "Check the name or try another query.",
       searchNoRating: "No rating",
       newsTitle: "News",
-      newsSubtitle: "Tournaments, matches, ratings and rosters — all in one feed.",
+      newsSubtitle: "News and announcements from EPL LEAGUE.",
       newsFilterLabel: "News categories",
       newsFilterAll: "All",
       newsFilterTournaments: "Tournaments",
@@ -2863,7 +2874,7 @@
       newsFilterTeams: "Teams",
       newsFilterPlayers: "Players",
       newsEmptyTitle: "No news yet",
-      newsEmptyText: "Check back later — the feed updates automatically.",
+      newsEmptyText: "Add the first news item in the editor.",
       newsReadMore: "Read more",
       newsTournamentLiveTitle: "Live now: {name}",
       newsTournamentUpcomingTitle: "Upcoming: {name}",
@@ -3620,6 +3631,15 @@
     });
   }
 
+  function teamVerifiedBadge(team) {
+    var verified = !!team && (team.verified === true || team.verified === "true" || team.verified === 1);
+    if (!verified) { return ""; }
+    var label = currentLang === "en" ? "Verified team" : (currentLang === "zh" ? "已认证战队" : "Проверенная команда");
+    return '<span class="team-verified" role="img" title="' + label + '" aria-label="' + label + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 12.6 9.3 17.1 19.2 7.2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    "</span>";
+  }
+
   function renderTeamRating() {
     var box = el("teamRatingList");
     if (!box) { return; }
@@ -3683,7 +3703,7 @@
           '<span class="team-rank">' + rank + "</span>" +
           deltaHtml +
           avatar +
-          '<span class="team-name">' + esc(team.name) + "</span>" +
+          '<span class="team-name">' + esc(team.name) + teamVerifiedBadge(team) + "</span>" +
           regionTag +
           '<span class="team-vrs">' + Number(team.vrs || 0) + " VRS</span>" +
         "</button>" +
@@ -4528,7 +4548,7 @@
           '<div class="team-profile-title">' +
             '<div class="team-profile-region"><span class="team-profile-region-tag">' + regionShort + '</span><span>' + esc(ownRegionName) + '</span></div>' +
             '<div class="team-profile-name-row">' +
-              '<div class="team-profile-name">' + esc(team.name) + '</div>' +
+              '<div class="team-profile-name">' + esc(team.name) + teamVerifiedBadge(team) + '</div>' +
               telegramHtml +
             '</div>' +
           '</div>' +
@@ -6634,50 +6654,33 @@
     return items;
   }
 
+  function manualNewsItems() {
+    var list = data && Array.isArray(data.news) ? data.news : [];
+    var out = [];
+    list.forEach(function (item) {
+      if (!item || typeof item !== "object") { return; }
+      var image = String(item.image || "").trim();
+      var text = String(item.text != null ? item.text : (item.description || "")).trim();
+      if (!image || !text) { return; }
+      out.push({ image: image, text: text });
+    });
+    return out;
+  }
+
   function renderNews() {
     var box = el("newsFeed");
     if (!box) { return; }
-    var chips = document.querySelectorAll("#newsFilters [data-news-filter]");
-    Array.prototype.forEach.call(chips, function (chip) {
-      chip.setAttribute("aria-pressed", chip.getAttribute("data-news-filter") === newsFilter ? "true" : "false");
-    });
-    var list = buildNewsItems().filter(function (item) {
-      return newsFilter === "all" || item.category === newsFilter;
-    });
+    var list = manualNewsItems();
     if (!list.length) {
       box.innerHTML = '<div class="news-empty"><strong>' + esc(tt("newsEmptyTitle")) + "</strong>" + esc(tt("newsEmptyText")) + "</div>";
       return;
     }
-    var first = list[0];
-    var featureImage = first.featureImage || first.image || "";
-    var featureMedia = featureImage
-      ? '<img class="news-feature-img" src="' + esc(featureImage) + '" alt="" loading="eager">'
-      : '<span class="news-feature-fallback" aria-hidden="true">' + esc(first.fallback || initials(first.title || "EPL")) + "</span>";
-    var html = '<button class="news-card news-card-featured" type="button"' + newsTargetAttrs(first) + ">" +
-      featureMedia +
-      '<span class="news-feature-shade" aria-hidden="true"></span>' +
-      '<span class="news-feature-body">' +
-        '<span class="news-row-top"><span class="news-tag news-cat-' + esc(first.category) + '">' + esc(first.tag) + '</span><span class="news-time">' + esc(first.meta) + "</span></span>" +
-        '<span class="news-feature-title">' + esc(first.title) + "</span>" +
-        '<span class="news-feature-excerpt">' + esc(first.excerpt) + "</span>" +
-        '<span class="news-more">' + esc(tt("newsReadMore")) + ' <span aria-hidden="true">→</span></span>' +
-      "</span>" +
-    "</button>";
-    html += list.slice(1).map(function (item) {
-      var thumb = item.image
-        ? '<span class="news-thumb"><img src="' + esc(item.image) + '" alt="" loading="lazy"></span>'
-        : '<span class="news-thumb news-thumb-fallback news-cat-' + esc(item.category) + '" aria-hidden="true">' + esc(item.fallback || initials(item.title || "EPL")) + "</span>";
-      return '<button class="news-card news-row" type="button"' + newsTargetAttrs(item) + ">" +
-        thumb +
-        '<span class="news-row-body">' +
-          '<span class="news-row-top"><span class="news-tag news-cat-' + esc(item.category) + '">' + esc(item.tag) + '</span><span class="news-time">' + esc(item.meta) + "</span></span>" +
-          '<span class="news-row-title">' + esc(item.title) + "</span>" +
-          '<span class="news-row-excerpt">' + esc(item.excerpt) + "</span>" +
-        "</span>" +
-        '<span class="news-arrow" aria-hidden="true">›</span>' +
-      "</button>";
+    box.innerHTML = list.map(function (item, index) {
+      return '<article class="news-post">' +
+        '<div class="news-post-media"><img class="news-post-img" src="' + esc(item.image) + '" alt="" loading="' + (index === 0 ? "eager" : "lazy") + '"></div>' +
+        '<div class="news-post-body"><p class="news-post-text">' + esc(item.text) + "</p></div>" +
+      "</article>";
     }).join("");
-    box.innerHTML = html;
   }
 
   function renderAll() {
@@ -6748,25 +6751,6 @@
   })();
 
   el("tabNews").addEventListener("click", function () { switchTab("news"); });
-  el("newsFilters").addEventListener("click", function (event) {
-    var chip = event.target.closest("[data-news-filter]");
-    if (!chip) { return; }
-    newsFilter = chip.getAttribute("data-news-filter") || "all";
-    renderNews();
-  });
-  el("newsFeed").addEventListener("click", function (event) {
-    var card = event.target.closest("[data-news-target]");
-    if (!card) { return; }
-    var target = card.getAttribute("data-news-target");
-    var id = card.getAttribute("data-news-id");
-    if (!target || !id) { return; }
-    if (target === "match") {
-      var matchIndex = Number(card.getAttribute("data-news-match-index"));
-      if (isFinite(matchIndex)) { openTournamentMatch(id, matchIndex); }
-      return;
-    }
-    openSearchResult(target, id);
-  });
   el("tabTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
   el("tabTournaments").addEventListener("click", function () { switchTab("tournaments"); });
   el("tabHallOfFame").addEventListener("click", function () { switchTab("halloffame"); });
