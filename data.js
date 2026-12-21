@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-21T18:37:12.551Z",
+  "updatedAt": "2026-12-21T19:00:14.842Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -2410,6 +2410,7 @@ window.ARENA_DATA = {
     {
       "id": "pl1797180014092",
       "name": "extaZ",
+      "verified": true,
       "avatar": "",
       "photo": "",
       "trophies": [
@@ -2424,7 +2425,9 @@ window.ARENA_DATA = {
       "ratings": [
         {
           "tournament": "EPL FAST CUP",
-          "rating": 1.32
+          "rating": 1.32,
+          "place": "",
+          "team": ""
         }
       ],
       "badges": []
@@ -2487,18 +2490,24 @@ window.ARENA_DATA = {
     {
       "id": "pl1797184628397",
       "name": "Unbroken",
+      "verified": true,
       "avatar": "",
+      "photo": "",
       "trophies": [
         {
           "title": "MVP EPL FIRST EVENT",
           "roster": "",
-          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17971850504175yrt.avif"
+          "photo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17971850504175yrt.avif",
+          "mvp": false,
+          "place": ""
         }
       ],
       "ratings": [
         {
           "tournament": "EPL FIRST EVENT",
-          "rating": 1.5
+          "rating": 1.5,
+          "place": "",
+          "team": ""
         }
       ],
       "badges": []
@@ -2506,6 +2515,7 @@ window.ARENA_DATA = {
     {
       "id": "pl1797184725733",
       "name": "Enchant",
+      "verified": true,
       "avatar": "",
       "photo": "",
       "trophies": [
@@ -2530,6 +2540,7 @@ window.ARENA_DATA = {
     {
       "id": "pl1797184810924",
       "name": "TON618",
+      "verified": true,
       "avatar": "",
       "photo": "",
       "trophies": [
@@ -2554,6 +2565,7 @@ window.ARENA_DATA = {
     {
       "id": "pl1797184854028",
       "name": "90",
+      "verified": true,
       "avatar": "",
       "photo": "",
       "trophies": [
@@ -2578,6 +2590,7 @@ window.ARENA_DATA = {
     {
       "id": "pl1797184888477",
       "name": "Chapp",
+      "verified": true,
       "avatar": "",
       "photo": "",
       "trophies": [
@@ -2626,6 +2639,7 @@ window.ARENA_DATA = {
     {
       "id": "pl1797541849352",
       "name": "Phys1c666",
+      "verified": true,
       "avatar": "",
       "photo": "",
       "trophies": [],
@@ -2653,6 +2667,7 @@ window.ARENA_DATA = {
     {
       "id": "pl1797675640390",
       "name": "godlikeme",
+      "verified": true,
       "avatar": "",
       "photo": "",
       "trophies": [],
