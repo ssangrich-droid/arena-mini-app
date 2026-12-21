@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-    "updatedAt":  "2026-12-21T01:52:07.507Z",
+    "updatedAt":  "2026-12-21T10:28:44.588Z",
     "hallOfFame":  [
 
                    ],
@@ -1069,7 +1069,14 @@ window.ARENA_DATA = {
 
                                  ],
                       "rankDelta":  -11,
-                      "regionRankDelta":  -11
+                      "regionRankDelta":  -11,
+                      "roster":  [
+                                     "pl1797848924271",
+                                     "pl1797848924272",
+                                     "pl1797848924273",
+                                     "pl1797848924274",
+                                     "pl1797848924275"
+                                 ]
                   },
                   {
                       "name":  "Aliens",
@@ -1866,6 +1873,35 @@ window.ARENA_DATA = {
                                                     "rank":  1
                                                 }
                                             ]
+                  },
+                  {
+                      "name":  "Ivy Team",
+                      "vrs":  0,
+                      "region":  "europe",
+                      "rankHistory":  [
+
+                                      ],
+                      "regionRankHistory":  [
+
+                                            ],
+                      "avatar":  "",
+                      "jersey":  "",
+                      "roster":  [
+                                     "pl1797848924266",
+                                     "pl1797848924267",
+                                     "pl1797848924268",
+                                     "pl1797848924269",
+                                     "pl1797848924270"
+                                 ],
+                      "trophies":  [
+
+                                   ],
+                      "ratings":  [
+
+                                  ],
+                      "badges":  [
+
+                                 ]
                   }
               ],
     "tournaments":  [
@@ -3563,6 +3599,156 @@ window.ARENA_DATA = {
                     {
                         "id":  "pl1797786270091",
                         "name":  "VraiAim",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797848924266",
+                        "name":  "Seledka",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797848924267",
+                        "name":  "Alexita",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797848924268",
+                        "name":  "Mortalg",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797848924269",
+                        "name":  "03v02",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797848924270",
+                        "name":  "Xyzocs",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797848924271",
+                        "name":  "dent1z",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797848924272",
+                        "name":  "wwdva",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797848924273",
+                        "name":  "w9",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797848924274",
+                        "name":  "scubin",
+                        "avatar":  "",
+                        "photo":  "",
+                        "trophies":  [
+
+                                     ],
+                        "ratings":  [
+
+                                    ],
+                        "badges":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "pl1797848924275",
+                        "name":  "qum1r",
                         "avatar":  "",
                         "photo":  "",
                         "trophies":  [
