@@ -788,13 +788,36 @@
   .team-avatar.placeholder .pl-list-mannequin { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; overflow: hidden; }
   .team-avatar.placeholder .pl-list-mannequin svg { width: 100%; height: 100%; }
   .team-name { flex: 1; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+  .team-verified-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-left: 8px; vertical-align: middle; }
   .team-verified {
     display: inline-flex; align-items: center; justify-content: center; flex: none;
-    width: 14px; height: 14px; margin-left: 4px; vertical-align: -2px;
-    color: #e6b84c; filter: drop-shadow(0 0 3px rgba(230, 184, 76, .32));
+    width: 20px; height: 20px; padding: 0; border: 0; background: transparent; cursor: pointer;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45));
+    transition: transform .16s ease, filter .16s ease;
   }
-  .team-verified svg { display: block; width: 100%; height: 100%; }
-  .team-profile-name .team-verified { width: 16px; height: 16px; margin-left: 6px; vertical-align: 1px; }
+  .team-verified:hover { transform: translateY(-1px) scale(1.04); filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .5)) drop-shadow(0 0 5px rgba(230, 184, 76, .35)); }
+  .team-verified:active { transform: translateY(1px) scale(.98); }
+  .team-verified:focus-visible { outline: 2px solid rgba(230, 184, 76, .85); outline-offset: 3px; border-radius: 4px; }
+  .team-verified svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .team-verified-pill {
+    position: absolute; right: -4px; bottom: calc(100% + 9px); z-index: 9;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 5px 10px; border: 1px solid rgba(230, 184, 76, .7); border-radius: 5px;
+    background: linear-gradient(180deg, #1d2a3a 0%, #101923 100%); color: #f4d27c;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .08);
+    font-size: 10px; line-height: 1.1; font-weight: 800; letter-spacing: .04em; text-transform: none; white-space: nowrap;
+    opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(4px) scale(.95); transform-origin: 100% 100%;
+  }
+  .team-verified-pill::after {
+    content: ""; position: absolute; right: 8px; top: 100%; width: 8px; height: 8px;
+    background: #101923; border-right: 1px solid rgba(230, 184, 76, .7); border-bottom: 1px solid rgba(230, 184, 76, .7);
+    transform: translateY(-4px) rotate(45deg);
+  }
+  .team-verified-pill.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+  @media (max-width: 460px) {
+    .team-verified-wrap { margin-left: 6px; }
+    .team-verified { width: 18px; height: 18px; }
+  }
   .team-region-tag {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
     min-width: 26px; padding: 2px 6px; border-radius: 6px;
@@ -2316,7 +2339,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-133";
+  var BUILD = "2026-12-13-134";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3631,13 +3654,65 @@
     });
   }
 
+  var teamVerifiedToastTimer = null;
+
+  function teamVerifiedSvg() {
+    return '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
+      '<defs>' +
+        '<linearGradient id="tvGoldFace" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="#fff3b0"></stop>' +
+          '<stop offset="0.38" stop-color="#f8ce4f"></stop>' +
+          '<stop offset="0.72" stop-color="#e0a326"></stop>' +
+          '<stop offset="1" stop-color="#b97712"></stop>' +
+        '</linearGradient>' +
+        '<linearGradient id="tvGoldSide" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#9c5e0b"></stop>' +
+          '<stop offset="1" stop-color="#5b3304"></stop>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<path d="M5.2 16.6 12.2 23.6 26.8 7.4" fill="none" stroke="url(#tvGoldSide)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 1.9)"></path>' +
+      '<path d="M5.2 16.6 12.2 23.6 26.8 7.4" fill="none" stroke="#a66a10" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0.55 1)"></path>' +
+      '<path d="M5.2 16.6 12.2 23.6 26.8 7.4" fill="none" stroke="#c7881a" stroke-width="7.1" stroke-linecap="round" stroke-linejoin="round" transform="translate(0.25 0.5)"></path>' +
+      '<path d="M5.2 16.6 12.2 23.6 26.8 7.4" fill="none" stroke="url(#tvGoldFace)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>' +
+      '<path d="M5.7 16.6 12.2 23 26.2 7.9" fill="none" stroke="#fff7cf" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"></path>' +
+    '</svg>';
+  }
+
   function teamVerifiedBadge(team) {
     var verified = !!team && (team.verified === true || team.verified === "true" || team.verified === 1);
     if (!verified) { return ""; }
-    var label = currentLang === "en" ? "Verified team" : (currentLang === "zh" ? "已认证战队" : "Проверенная команда");
-    return '<span class="team-verified" role="img" title="' + label + '" aria-label="' + label + '">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 12.6 9.3 17.1 19.2 7.2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
-    "</span>";
+    return '<span class="team-verified-wrap">' +
+      '<button type="button" class="team-verified" data-team-verified aria-label="verified team" aria-expanded="false" aria-controls="teamVerifiedPill">' + teamVerifiedSvg() + '</button>' +
+      '<span class="team-verified-pill" id="teamVerifiedPill" role="status" aria-live="polite" aria-hidden="true">verified team</span>' +
+    '</span>';
+  }
+
+  function showTeamVerifiedPill(button) {
+    if (!button) { return; }
+    var wrap = button.closest(".team-verified-wrap");
+    if (!wrap) { return; }
+    var pill = wrap.querySelector(".team-verified-pill");
+    if (!pill) { return; }
+    if (teamVerifiedToastTimer) {
+      clearTimeout(teamVerifiedToastTimer);
+      teamVerifiedToastTimer = null;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".team-verified-pill.show"), function (item) {
+      item.classList.remove("show");
+      item.setAttribute("aria-hidden", "true");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".team-verified[aria-expanded='true']"), function (item) {
+      item.setAttribute("aria-expanded", "false");
+    });
+    pill.classList.add("show");
+    pill.setAttribute("aria-hidden", "false");
+    button.setAttribute("aria-expanded", "true");
+    teamVerifiedToastTimer = setTimeout(function () {
+      pill.classList.remove("show");
+      pill.setAttribute("aria-hidden", "true");
+      button.setAttribute("aria-expanded", "false");
+      teamVerifiedToastTimer = null;
+    }, 7000);
   }
 
   function renderTeamRating() {
@@ -3703,7 +3778,7 @@
           '<span class="team-rank">' + rank + "</span>" +
           deltaHtml +
           avatar +
-          '<span class="team-name">' + esc(team.name) + teamVerifiedBadge(team) + "</span>" +
+          '<span class="team-name">' + esc(team.name) + "</span>" +
           regionTag +
           '<span class="team-vrs">' + Number(team.vrs || 0) + " VRS</span>" +
         "</button>" +
@@ -6816,6 +6891,11 @@
   });
 
   el("teamContent").addEventListener("click", function (event) {
+    var verifiedBtn = event.target.closest("[data-team-verified]");
+    if (verifiedBtn) {
+      showTeamVerifiedPill(verifiedBtn);
+      return;
+    }
     var winrateToggle = event.target.closest("[data-winrate-toggle]");
     if (winrateToggle) {
       var winratePanel = el("teamWinratePanel");
