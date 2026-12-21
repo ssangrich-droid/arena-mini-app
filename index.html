@@ -1818,7 +1818,12 @@
   .team-winrate-panel-summary { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-bottom: 7px; color: #8d9aa8; font-size: 9px; line-height: 1.25; }
   .team-winrate-panel-summary b { color: #e5e9ed; font-weight: 800; }
   .team-winrate-map-list { display: flex; flex-direction: column; gap: 5px; }
-  .team-map-stat-row { display: flex; align-items: center; gap: 8px; padding: 6px 7px; border: 1px solid #26313d; border-radius: 4px; background: #0f151d; }
+  .team-map-stat-item { border: 1px solid #26313d; border-radius: 4px; background: #0f151d; overflow: hidden; }
+  .team-map-stat-row { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; padding: 6px 7px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; appearance: none; -webkit-appearance: none; }
+  .team-map-stat-row:hover { background: #131c25; }
+  .team-map-stat-row:focus-visible { outline: 2px solid #c5a35a; outline-offset: -2px; }
+  .team-map-stat-chevron { display: inline-flex; align-items: center; justify-content: center; width: 12px; flex: none; color: #8996a4; font-size: 9px; line-height: 1; transition: transform .2s ease, color .2s ease; }
+  .team-map-stat-row[aria-expanded="true"] .team-map-stat-chevron { transform: rotate(180deg); color: #c5a35a; }
   .team-map-stat-thumb { width: 44px; height: 28px; flex: none; object-fit: cover; border-radius: 3px; border: 1px solid #303b48; background: #151d26; }
   .team-map-stat-thumb.placeholder { display: inline-flex; align-items: center; justify-content: center; color: #c5a35a; font-size: 8px; font-weight: 800; }
   .team-map-stat-main { flex: 1; min-width: 0; }
@@ -1831,12 +1836,33 @@
   .team-map-stat-rate.winrate-none { color: #7f8c9a; }
   .team-map-stat-meta { display: flex; flex-wrap: wrap; gap: 2px 9px; margin-top: 3px; color: #8b98a6; font-size: 8.5px; line-height: 1.2; }
   .team-map-stat-meta b { color: #cbd3db; font-weight: 700; }
+  .team-map-matches { border-top: 1px solid #26313d; background: #0b1118; }
+  .team-map-matches[hidden] { display: none !important; }
+  .team-map-matches.is-open { animation: teamWinrateSlideDown .22s ease-out; }
+  .team-map-matches-content { padding: 6px 7px 7px; }
+  .team-map-matches-head { margin-bottom: 4px; color: #8d9aa8; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .team-map-match-list { display: flex; flex-direction: column; gap: 4px; }
+  .team-map-match-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 6px; border: 1px solid #222d39; border-radius: 3px; background: #111923; }
+  .team-map-match-main { min-width: 0; }
+  .team-map-match-opponent { display: flex; align-items: center; gap: 6px; color: #e5e9ed; font-size: 10px; line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; }
+  .team-map-match-result { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; padding: 1px 4px; border: 1px solid #344150; border-radius: 2px; color: #cbd3db; font-size: 7px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+  .team-map-match-result.win { color: #7fc79a; border-color: #355442; background: #121b16; }
+  .team-map-match-result.loss { color: #df8b8b; border-color: #5e3c3c; background: #1c1416; }
+  .team-map-match-meta { display: flex; flex-wrap: wrap; gap: 2px 5px; margin-top: 2px; color: #7f8c9a; font-size: 8px; line-height: 1.2; }
+  .team-map-match-score { display: inline-flex; align-items: baseline; gap: 3px; flex: none; white-space: nowrap; font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 900; }
+  .team-map-match-score .win { color: #7fc79a; }
+  .team-map-match-score .lose { color: #df8b8b; }
+  .team-map-match-colon { color: #dfe3e8; }
   .team-winrate-empty { margin: 0; color: #8a97a5; font-size: 10px; line-height: 1.35; }
 
   @media (max-width: 460px) {
     .team-map-stat-row { padding: 5px 6px; gap: 6px; }
     .team-map-stat-thumb { width: 38px; height: 25px; }
     .team-map-stat-meta { font-size: 8px; gap: 2px 7px; }
+    .team-map-matches-content { padding: 5px 6px 6px; }
+    .team-map-match-row { gap: 6px; padding: 4px 5px; }
+    .team-map-match-opponent { font-size: 9.5px; gap: 5px; }
+    .team-map-match-score { font-size: 11px; }
   }
 </style>
 </head>
@@ -2013,7 +2039,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-122";
+  var BUILD = "2026-12-13-123";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2100,6 +2126,11 @@
       winrateMapWins: "Победы",
       winrateMapLosses: "Поражения",
       winrateMapWinrate: "Винрейт",
+      winrateMapMatchesTitle: "Матчи на карте",
+      winrateMapMatchesToggleLabel: "Показать матчи на карте",
+      winrateMapMatchWin: "Победа",
+      winrateMapMatchLoss: "Поражение",
+      winrateMapMatchDraw: "Ничья",
       teamTournamentsTitle: "Турниров в рейтинге",
       tournamentRatingTitle: "TOURNAMENT RATING",
       ratingPlaceColumn: "Место",
@@ -2233,6 +2264,11 @@
       winrateMapWins: "胜",
       winrateMapLosses: "负",
       winrateMapWinrate: "胜率",
+      winrateMapMatchesTitle: "该地图比赛",
+      winrateMapMatchesToggleLabel: "显示该地图比赛",
+      winrateMapMatchWin: "胜",
+      winrateMapMatchLoss: "负",
+      winrateMapMatchDraw: "平",
       teamTournamentsTitle: "已评分赛事",
       tournamentRatingTitle: "赛事评分",
       ratingPlaceColumn: "名次",
@@ -2365,6 +2401,11 @@
       winrateMapWins: "Wins",
       winrateMapLosses: "Losses",
       winrateMapWinrate: "Winrate",
+      winrateMapMatchesTitle: "Matches on this map",
+      winrateMapMatchesToggleLabel: "Show matches on this map",
+      winrateMapMatchWin: "Win",
+      winrateMapMatchLoss: "Loss",
+      winrateMapMatchDraw: "Draw",
       teamTournamentsTitle: "Tournaments rated",
       tournamentRatingTitle: "TOURNAMENT RATING",
       ratingPlaceColumn: "Place",
@@ -3636,8 +3677,10 @@
         var matches = tournament && Array.isArray(tournament.matches) ? tournament.matches : [];
         matches.forEach(function (match) {
           if (!match) { return; }
-          var teamA = String(match.teamA || match.team1 || "").trim().toLowerCase();
-          var teamB = String(match.teamB || match.team2 || "").trim().toLowerCase();
+          var rawTeamA = String(match.teamA || match.team1 || "").trim();
+          var rawTeamB = String(match.teamB || match.team2 || "").trim();
+          var teamA = rawTeamA.toLowerCase();
+          var teamB = rawTeamB.toLowerCase();
           var isA = teamA === key;
           var isB = teamB === key;
           if (!isA && !isB) { return; }
@@ -3651,7 +3694,7 @@
             var mapKey = mapName.toLowerCase().replace(/\s+/g, " ");
             var entry = byMap[mapKey];
             if (!entry) {
-              entry = { name: mapName, played: 0, wins: 0, losses: 0, percent: null, image: "" };
+              entry = { name: mapName, played: 0, wins: 0, losses: 0, percent: null, image: "", matches: [] };
               byMap[mapKey] = entry;
               maps.push(entry);
             }
@@ -3663,6 +3706,14 @@
             if (!entry.image) {
               entry.image = String(map.image || "").trim() || tournamentMapCatalogImage(mapName);
             }
+            entry.matches.push({
+              tournament: String(tournament.name || "").trim() || tt("tournamentMatchesTitle"),
+              date: String(match.date || tournament.date || "").trim(),
+              opponent: (isA ? rawTeamB : rawTeamA) || "—",
+              ownScore: own,
+              oppScore: opp,
+              result: own > opp ? "win" : (own < opp ? "loss" : "draw")
+            });
           });
         });
       });
@@ -3670,6 +3721,9 @@
     var totals = { played: 0, wins: 0, losses: 0, percent: null };
     maps.forEach(function (entry) {
       entry.percent = entry.played ? Math.round(entry.wins / entry.played * 100) : null;
+      entry.matches.sort(function (a, b) {
+        return String(b.date || "").localeCompare(String(a.date || ""));
+      });
       totals.played += entry.played;
       totals.wins += entry.wins;
       totals.losses += entry.losses;
@@ -3690,22 +3744,45 @@
     if (!maps.length) {
       content = '<p class="team-winrate-empty">' + esc(tt("winrateMapsEmpty")) + '</p>';
     } else {
-      var rows = maps.map(function (mp) {
+      var rows = maps.map(function (mp, index) {
         var rateClass = winrateClassForPercent(mp.percent);
         var thumb = mp.image
           ? '<img class="team-map-stat-thumb" src="' + esc(mp.image) + '" alt="">'
           : '<span class="team-map-stat-thumb placeholder" aria-hidden="true">' + esc(initials(mp.name)) + '</span>';
-        return '<div class="team-map-stat-row">' +
-          thumb +
-          '<div class="team-map-stat-main">' +
-            '<div class="team-map-stat-top">' +
-              '<span class="team-map-stat-name">' + esc(mp.name) + '</span>' +
-              '<span class="team-map-stat-rate ' + rateClass + '">' + (mp.percent === null ? "—" : mp.percent + "%") + '</span>' +
-            '</div>' +
-            '<div class="team-map-stat-meta">' +
-              '<span>' + esc(tt("winrateMapPlayed")) + ': <b>' + mp.played + '</b></span>' +
-              '<span>' + esc(tt("winrateMapWins")) + ': <b>' + mp.wins + '</b></span>' +
-              '<span>' + esc(tt("winrateMapLosses")) + ': <b>' + mp.losses + '</b></span>' +
+        var mapMatches = (Array.isArray(mp.matches) ? mp.matches : []).map(function (m) {
+          var res = m.result === "win" ? "win" : (m.result === "loss" ? "loss" : "draw");
+          var resLabel = res === "win" ? tt("winrateMapMatchWin") : (res === "loss" ? tt("winrateMapMatchLoss") : tt("winrateMapMatchDraw"));
+          var dateText = m.date ? formatTournamentDate(m.date) : "";
+          var ownClass = m.ownScore > m.oppScore ? "win" : (m.ownScore < m.oppScore ? "lose" : "");
+          var oppClass = m.oppScore > m.ownScore ? "win" : (m.oppScore < m.ownScore ? "lose" : "");
+          return '<div class="team-map-match-row">' +
+            '<span class="team-map-match-main">' +
+              '<span class="team-map-match-opponent"><span class="team-map-match-result ' + res + '">' + esc(resLabel) + '</span><span>' + esc(m.opponent || "—") + '</span></span>' +
+              '<span class="team-map-match-meta"><span>' + esc(m.tournament || "") + '</span>' + (dateText ? '<span>·</span><span>' + esc(dateText) + '</span>' : '') + '</span>' +
+            '</span>' +
+            '<span class="team-map-match-score"><b class="' + ownClass + '">' + m.ownScore + '</b><span class="team-map-match-colon">:</span><b class="' + oppClass + '">' + m.oppScore + '</b></span>' +
+          '</div>';
+        }).join("");
+        return '<div class="team-map-stat-item">' +
+          '<button class="team-map-stat-row" type="button" data-map-stat-toggle="' + index + '" aria-expanded="false" aria-controls="teamMapMatches' + index + '" aria-label="' + esc(tt("winrateMapMatchesToggleLabel") + " " + mp.name) + '">' +
+            thumb +
+            '<span class="team-map-stat-main">' +
+              '<span class="team-map-stat-top">' +
+                '<span class="team-map-stat-name">' + esc(mp.name) + '</span>' +
+                '<span class="team-map-stat-rate ' + rateClass + '">' + (mp.percent === null ? "—" : mp.percent + "%") + '</span>' +
+              '</span>' +
+              '<span class="team-map-stat-meta">' +
+                '<span>' + esc(tt("winrateMapPlayed")) + ': <b>' + mp.played + '</b></span>' +
+                '<span>' + esc(tt("winrateMapWins")) + ': <b>' + mp.wins + '</b></span>' +
+                '<span>' + esc(tt("winrateMapLosses")) + ': <b>' + mp.losses + '</b></span>' +
+              '</span>' +
+            '</span>' +
+            '<span class="team-map-stat-chevron" aria-hidden="true">▾</span>' +
+          '</button>' +
+          '<div class="team-map-matches" id="teamMapMatches' + index + '" hidden aria-hidden="true">' +
+            '<div class="team-map-matches-content">' +
+              '<div class="team-map-matches-head">' + esc(tt("winrateMapMatchesTitle")) + '</div>' +
+              '<div class="team-map-match-list">' + mapMatches + '</div>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -5682,6 +5759,19 @@
         winratePanel.hidden = !willOpen;
         winratePanel.classList.toggle("is-open", willOpen);
         winratePanel.setAttribute("aria-hidden", willOpen ? "false" : "true");
+      }
+      return;
+    }
+    var mapStatToggle = event.target.closest("[data-map-stat-toggle]");
+    if (mapStatToggle) {
+      var mapIndex = mapStatToggle.getAttribute("data-map-stat-toggle");
+      var mapPanel = document.getElementById("teamMapMatches" + mapIndex);
+      if (mapPanel) {
+        var mapWillOpen = mapStatToggle.getAttribute("aria-expanded") !== "true";
+        mapStatToggle.setAttribute("aria-expanded", mapWillOpen ? "true" : "false");
+        mapPanel.hidden = !mapWillOpen;
+        mapPanel.classList.toggle("is-open", mapWillOpen);
+        mapPanel.setAttribute("aria-hidden", mapWillOpen ? "false" : "true");
       }
       return;
     }
