@@ -28,6 +28,82 @@ USER_AGENT = (
 IMAGE_NAME_RE = re.compile(r"^tg_Eplcf_(\d+)\.(?:jpg|jpeg|png|webp)$", re.IGNORECASE)
 IMAGE_MAX_BYTES = 12 * 1024 * 1024
 
+REWRITE_OVERRIDES = {
+    839: {
+        "title": "EPL AWARDS 2026: когда подведут итоги года",
+        "text": "Итоги уходящего года в рамках EPL AWARDS 2026 подведут после завершения EPL MAJOR 2027.\n\nПредставление номинаций стартует уже завтра, а имена номинантов начнут публиковать с 27 января.",
+    },
+    837: {
+        "title": "f1cus отстранён от турниров серии EPL до 01.04.2027",
+        "text": "За нарушение пункта 5.1 игрок f1cus получил бан на турнирах серии EPL до 01.04.2027 (@EplGroupcf).",
+    },
+    836: {
+        "title": "Квалификация к EPL MAJOR 2027 выходит на финишную прямую",
+        "text": "Десятидневный отборочный этап подходит к завершению. Судьба последних трёх путёвок в основной этап EPL MAJOR 2027 решится в трёх оставшихся матчах.\n\nКто пройдёт в основной этап, а кто покинет квалификацию? Делитесь своими вариантами в комментариях.",
+    },
+    834: {
+        "title": "В EPL MAJOR 2027 вместо AMKAL выступит Eternal Fire",
+        "text": "В основном этапе предстоящего EPL MAJOR 2027 произошла замена: Eternal Fire выступит вместо AMKAL. На турнире команда представит Азиатский регион и встретится среди лучших коллективов европейского рейтинга.",
+    },
+    833: {
+        "title": "GalaxiesGG стала четвёртой командой EPL MAJOR 2027",
+        "text": "Четвёртой командой, которая пришла на EPL MAJOR 2027, стала GalaxiesGG. Harmony with nature отправляются в посев 2️⃣2️⃣.",
+    },
+    831: {
+        "title": "EPL Verified: новая система доверия на турнирах",
+        "text": "На турнирах EPL появилась новая система EPL Verified — знак доверия лиги к игрокам и командам. Отметку можно получить за активное участие в соревнованиях без нарушений, получения или взятия технических поражений и при соблюдении регламента.\n\nРешение о выдаче галочки лига принимает строго на своё усмотрение, оценивая выполнение всех перечисленных условий. Сейчас верифицированные профили есть у команд BIG и Godlike, а также у игроков Enchant, Unbroken, TON618, extaZ, 90, Chapp и phys1c666. Список будет обновлён по завершении квалификации.",
+    },
+}
+
+PARAPHRASE_REPLACEMENTS = (
+    (r"\bв настоящее время\b", "сейчас"),
+    (r"\bна данный момент\b", "сейчас"),
+    (r"\bна турнирах\b", "на соревнованиях"),
+    (r"\bв турнире\b", "в соревновании"),
+    (r"\bпримет участие\b", "выступит"),
+    (r"\bпримут участие\b", "выступят"),
+    (r"\bприняли участие\b", "выступили"),
+    (r"\bпринять участие\b", "выступить"),
+    (r"\bпринимает участие\b", "выступает"),
+    (r"\bсостоится\b", "пройдёт"),
+    (r"\bсостоятся\b", "пройдут"),
+    (r"\bсообщается\b", "уточняется"),
+    (r"\bсообщают\b", "рассказывают"),
+    (r"\bсообщает\b", "рассказывает"),
+    (r"\bвстретится\b", "сыграет"),
+    (r"\bвстретятся\b", "сыграют"),
+    (r"\bначинается\b", "стартует"),
+    (r"\bначн[её]тся\b", "стартует"),
+    (r"\bзавершится\b", "закончится"),
+    (r"\bпродолжается\b", "идёт"),
+    (r"\bматчей\b", "поединков"),
+    (r"\bматчах\b", "поединках"),
+    (r"\bматчи\b", "поединки"),
+    (r"\bматча\b", "поединка"),
+    (r"\bматч\b", "поединок"),
+    (r"\bигроков\b", "участников"),
+    (r"\bигрокам\b", "участникам"),
+    (r"\bигроками\b", "участниками"),
+    (r"\bигроки\b", "участники"),
+    (r"\bигрока\b", "участника"),
+    (r"\bигроку\b", "участнику"),
+    (r"\bигроком\b", "участником"),
+    (r"\bигроке\b", "участнике"),
+    (r"\bигрок\b", "участник"),
+)
+
+PARAPHRASE_INTROS = (
+    "Коротко о главном из нового сообщения EPL LEAGUE.",
+    "Собрали ключевые детали свежего анонса EPL LEAGUE.",
+    "Последнее объявление EPL LEAGUE — главное в одном материале.",
+)
+
+PARAPHRASE_OUTROS = (
+    "Следите за дальнейшими обновлениями лиги.",
+    "Дополнительные подробности появятся по мере развития событий.",
+    "Новая информация будет появляться в официальных сообщениях EPL LEAGUE.",
+)
+
 
 class SyncError(RuntimeError):
     pass
@@ -276,6 +352,62 @@ def now_iso():
     return now.strftime("%Y-%m-%dT%H:%M:%S.") + f"{now.microsecond // 1000:03d}Z"
 
 
+def apply_case_like(original, replacement):
+    if original.isupper() and len(original) > 1:
+        return replacement.upper()
+    if original[:1].isupper():
+        return replacement[:1].upper() + replacement[1:]
+    return replacement
+
+
+def rewrite_plain_text(value):
+    result = value
+    for pattern, replacement in PARAPHRASE_REPLACEMENTS:
+        result = re.sub(
+            pattern,
+            lambda match, repl=replacement: apply_case_like(match.group(0), repl),
+            result,
+            flags=re.IGNORECASE,
+        )
+    return result
+
+
+def split_raw_title_body(raw_text):
+    raw_text = (raw_text or "").replace("\r\n", "\n").replace("\r", "\n").strip()
+    lines = [line.strip() for line in raw_text.split("\n")]
+    non_empty = [index for index, line in enumerate(lines) if line]
+    if len(non_empty) >= 2:
+        first = non_empty[0]
+        body = "\n".join(lines[first + 1:]).strip()
+        if body:
+            return lines[first], body
+    text = " ".join(line for line in lines if line).strip()
+    if not text:
+        return "Новости EPL LEAGUE", ""
+    match = re.match(r"^([^.!?…]{8,110}[.!?…])\s+(.+)$", text, re.S)
+    if match:
+        return match.group(1).strip(), match.group(2).strip()
+    words = text.split()
+    if len(words) > 12:
+        return " ".join(words[:10]) + "…", text
+    return "Новости EPL LEAGUE", text
+
+
+def rewrite_post(num, raw_text):
+    override = REWRITE_OVERRIDES.get(num) if isinstance(num, int) else None
+    if override:
+        return override["title"], override["text"]
+    title, body = split_raw_title_body(raw_text)
+    title = rewrite_plain_text(title)
+    paragraphs = [part.strip() for part in re.split(r"\n\s*\n", body) if part.strip()]
+    transformed = [rewrite_plain_text(part) for part in paragraphs] or [rewrite_plain_text(body)]
+    index = (num if isinstance(num, int) else 0) % len(PARAPHRASE_INTROS)
+    text = "\n\n".join([PARAPHRASE_INTROS[index]] + transformed + [PARAPHRASE_OUTROS[index]]).strip()
+    if len(title) > 110:
+        title = title[:107].rstrip() + "…"
+    return title, text
+
+
 def rss_cache_path():
     configured = os.environ.get("TELEGRAM_RSS_CACHE", "").strip()
     if configured:
@@ -392,13 +524,15 @@ def main():
             failed_numbers.add(num)
             continue
         seen_numbers.add(num)
+        title, rewritten_text = rewrite_post(num, post["text"])
         selected.append(
             {
                 "id": f"tg_{CHANNEL}_{num}",
                 "postId": post["post_ref"],
                 "source": "telegram",
                 "image": f"images/{image_path.name}",
-                "text": post["text"],
+                "title": title,
+                "text": rewritten_text,
                 "url": f"https://t.me/{post['post_ref']}",
                 "publishedAt": post["published_at"],
             }
@@ -412,14 +546,20 @@ def main():
             continue
         image_name = Path(str(item.get("image") or "")).name
         image_file = IMAGES_DIR / image_name
-        text = str(item.get("text") or "").strip()
-        if not image_name or not image_file.is_file() or not text:
+        raw_text = str(item.get("text") or "").strip()
+        stored_title = str(item.get("title") or "").strip()
+        if not image_name or not image_file.is_file() or not raw_text:
             continue
+        if stored_title:
+            title, text = stored_title, raw_text
+        else:
+            title, text = rewrite_post(num, raw_text)
         entry = {
             "id": f"tg_{CHANNEL}_{num}",
             "postId": str(item.get("postId") or f"{CHANNEL}/{num}"),
             "source": "telegram",
             "image": f"images/{image_file.name}",
+            "title": title,
             "text": text,
             "url": str(item.get("url") or f"https://t.me/{CHANNEL}/{num}"),
             "publishedAt": str(item.get("publishedAt") or ""),
