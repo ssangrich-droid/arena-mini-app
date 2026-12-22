@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-22T06:17:32.293Z",
+  "updatedAt": "2026-12-22T18:43:10.504Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3443,5 +3443,51 @@ window.ARENA_DATA = {
     "vertigo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797801908223z7x8.jpg",
     "cobblestone": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17978019103219p6q.webp"
   },
-  "news": []
+  "news": [
+    {
+      "id": "tg_Eplcf_839",
+      "postId": "Eplcf/839",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_839.jpg",
+      "text": "EPL AWARDS 2026 — итоги уходящего года.\n\nИтоги года подведём по окончании EPL MAJOR 2027.\n\nПредставлять номинации мы начнем уже с завтрашнего дня. А номинанты будут становиться известны с 27 января",
+      "url": "https://t.me/Eplcf/839",
+      "publishedAt": "2026-12-22T13:28:09Z"
+    },
+    {
+      "id": "tg_Eplcf_837",
+      "postId": "Eplcf/837",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_837.jpg",
+      "text": "f1cus получает бан на турнирах серии EPL до 01.04.2027 за нарушение пункта 5.1\n\n@EplGroupcf",
+      "url": "https://t.me/Eplcf/837",
+      "publishedAt": "2026-12-22T10:16:37Z"
+    },
+    {
+      "id": "tg_Eplcf_834",
+      "postId": "Eplcf/834",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_834.jpg",
+      "text": "Eternal Fire заменит AMKAL в основном этапе предстоящего EPL MAJOR 2027.\n\nКоманда представит Азиатский регион на текущем турнире, и встретится среди лучших коллективов европейского рейтинга.\n\n❤ - желаем удачи!",
+      "url": "https://t.me/Eplcf/834",
+      "publishedAt": "2026-12-21T21:18:15Z"
+    },
+    {
+      "id": "tg_Eplcf_833",
+      "postId": "Eplcf/833",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_833.jpg",
+      "text": "GalaxiesGG — 4 команда пришедшая на EPL MAJOR 2027\n\nHarmony with nature отправляются в посев 2️⃣2️⃣",
+      "url": "https://t.me/Eplcf/833",
+      "publishedAt": "2026-12-21T19:27:45Z"
+    },
+    {
+      "id": "tg_Eplcf_831",
+      "postId": "Eplcf/831",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_831.jpg",
+      "text": "EPL Verified — новая система на турнирах.\n\nEPL Verified - система доверия лиги к игрокам и командам, которая выдается за активное участие в лиге без нарушений, получения или взятия технических поражений и соблюдения регламента.\n\nГалочка верификации выдается строго на усмотрение лиги, исходя из выполнения выше перечисленных фактов.\n\nНа данный момент верифицированные профиля имеют:\n\nКоманды: BIG, Godlike\nИгроки: Enchant, Unbroken, TON618, extaZ, 90, Chapp, phys1c666\n\nСписок обновится по завершении квалификации",
+      "url": "https://t.me/Eplcf/831",
+      "publishedAt": "2026-12-21T19:16:30Z"
+    }
+  ]
 };
