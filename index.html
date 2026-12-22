@@ -2364,7 +2364,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-137";
+  var BUILD = "2026-12-13-138";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -6818,10 +6818,21 @@
       } else if (rawText.indexOf(title) === 0) {
         body = rawText.slice(title.length).replace(/^[\s:—–-]+/, "").trim() || rawText;
       }
+      var localizedTitle = title;
+      var localizedBody = body;
+      if (currentLang === "en") {
+        var titleEn = String(item.titleEn || "").trim();
+        var textEn = String(item.textEn || "").trim();
+        if (titleEn && textEn) { localizedTitle = titleEn; localizedBody = textEn; }
+      } else if (currentLang === "zh") {
+        var titleZh = String(item.titleZh || "").trim();
+        var textZh = String(item.textZh || "").trim();
+        if (titleZh && textZh) { localizedTitle = titleZh; localizedBody = textZh; }
+      }
       out.push({
         id: String(item.id || item.postId || ("manual-news-" + index)),
-        title: title,
-        text: body,
+        title: localizedTitle,
+        text: localizedBody,
         image: image,
         url: String(item.url || "").trim(),
         publishedAt: String(item.publishedAt || "").trim(),
