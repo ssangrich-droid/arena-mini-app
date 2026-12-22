@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-22T18:43:10.504Z",
+  "updatedAt": "2026-12-22T18:50:57.192Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3461,6 +3461,15 @@ window.ARENA_DATA = {
       "text": "f1cus получает бан на турнирах серии EPL до 01.04.2027 за нарушение пункта 5.1\n\n@EplGroupcf",
       "url": "https://t.me/Eplcf/837",
       "publishedAt": "2026-12-22T10:16:37Z"
+    },
+    {
+      "id": "tg_Eplcf_836",
+      "postId": "Eplcf/836",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_836.jpg",
+      "text": "ПОСЛЕДНИЙ ЭТАП КВАЛИФИКАЦИИ\n\nВот и подходит к завершению 10ти дневная квалификация. Последние 3 матча определят последние три команды, которые попадут на EPL MAJOR 2027\n\nКто пройдет в основной этап, а кто покинет квалификацию, пишите в комментарии 👇",
+      "url": "https://t.me/Eplcf/836",
+      "publishedAt": "2026-12-21T22:11:28Z"
     },
     {
       "id": "tg_Eplcf_834",
