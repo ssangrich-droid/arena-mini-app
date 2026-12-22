@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Sync the latest photo posts from the public Telegram channel preview into data.js."""
+"""Sync the latest photo posts from the public Telegram channel RSS feed into data.js."""
 
 import html
 import json
+import os
 import re
 import sys
 import time
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -16,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data.js"
 IMAGES_DIR = ROOT / "images"
 CHANNEL = "Eplcf"
-CHANNEL_URL = f"https://t.me/s/{CHANNEL}"
+RSS_URL = os.environ.get("TELEGRAM_RSS_URL", "https://tg.i-c-a.su/rss/Eplcf")
 MAX_SYNCED_ITEMS = 10
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -30,12 +33,15 @@ class SyncError(RuntimeError):
     pass
 
 
-def http_get(url, timeout=40, retries=3, referer=None):
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-        "Accept-Language": "ru,en;q=0.9",
-    }
+def local_name(tag):
+    return str(tag).rsplit("}", 1)[-1].lower()
+
+
+def http_get(url, timeout=40, retries=3, referer=None, accept=None):
+    headers = {"User-Agent": USER_AGENT}
+    if accept:
+        headers["Accept"] = accept
+        headers["Accept-Language"] = "ru,en;q=0.9"
     if referer:
         headers["Referer"] = referer
     last_error = None
@@ -67,76 +73,107 @@ def html_fragment_to_text(fragment):
     return text
 
 
-def extract_photo_url(block):
-    for tag_match in re.finditer(
-        r'<[a-z]+[^>]*class="[^"]*tgme_widget_message_photo_wrap[^"]*"[^>]*>',
-        block,
-        re.S,
-    ):
-        tag = html.unescape(tag_match.group(0))
-        style_match = re.search(
-            r"background-image\s*:\s*url\(([^)]+)\)", tag, re.S
-        )
-        if not style_match:
+def extract_description_photo(description):
+    match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', description, re.I | re.S)
+    if not match:
+        return ""
+    url = html.unescape(match.group(1)).strip()
+    if url.startswith("//"):
+        url = "https:" + url
+    return url if url.startswith(("http://", "https://")) else ""
+
+
+def find_child_by_local_name(element, name):
+    wanted = name.lower()
+    for child in element:
+        if local_name(child.tag) == wanted:
+            return child
+    return None
+
+
+def parse_post_ref(link, guid):
+    for raw in (guid, link):
+        value = (raw or "").strip()
+        if not value:
             continue
-        url = style_match.group(1).strip().strip("'\"").strip()
-        if url.startswith("//"):
-            url = "https:" + url
-        if url.startswith("http://") or url.startswith("https://"):
-            return url
-    return ""
+        match = re.search(r"/(?:s/)?([A-Za-z0-9_]+)/(\d+)(?:[?#].*)?$", value)
+        if match and match.group(1).lower() == CHANNEL.lower():
+            number = int(match.group(2))
+            return number, f"{CHANNEL}/{number}"
+    return None, ""
 
 
-def parse_channel_html(page_html):
-    matches = list(re.finditer(r'<div[^>]*\bdata-post="([^"]+)"[^>]*>', page_html))
+def parse_date(raw_value):
+    value = (raw_value or "").strip()
+    if not value:
+        return ""
+    try:
+        parsed = parsedate_to_datetime(value)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        parsed = parsed.astimezone(timezone.utc)
+        return parsed.strftime("%Y-%m-%dT%H:%M:%SZ")
+    except Exception:  # noqa: BLE001 - preserve unexpected date strings as-is
+        return value
+
+
+def parse_channel_rss(channel):
+    items = [child for child in channel if local_name(child.tag) == "item"]
     posts = []
-    stats = {"blocks": len(matches), "with_photo": 0, "with_text": 0, "complete": 0}
-    for index, match in enumerate(matches):
-        post_ref = html.unescape(match.group(1)).strip()
-        if "/" not in post_ref:
-            continue
-        channel_part, number_part = post_ref.rsplit("/", 1)
-        if channel_part.lower() != CHANNEL.lower() or not number_part.isdigit():
-            continue
-        start = match.start()
-        end = matches[index + 1].start() if index + 1 < len(matches) else len(page_html)
-        block = page_html[start:end]
+    stats = {"items": len(items), "with_photo": 0, "with_text": 0, "complete": 0}
 
-        photo_url = extract_photo_url(block)
+    for item in items:
+        link = (find_child_by_local_name(item, "link").text or "").strip() if find_child_by_local_name(item, "link") is not None else ""
+        guid_el = find_child_by_local_name(item, "guid")
+        guid = (guid_el.text or "").strip() if guid_el is not None else ""
+        num, post_ref = parse_post_ref(link, guid)
+
+        description_el = find_child_by_local_name(item, "description")
+        description = (description_el.text or "") if description_el is not None else ""
+        text = html_fragment_to_text(description)
+
+        photo_url = ""
+        enclosure = find_child_by_local_name(item, "enclosure")
+        if enclosure is not None:
+            candidate = (enclosure.attrib.get("url") or "").strip()
+            ctype = (enclosure.attrib.get("type") or "").lower()
+            if candidate.startswith("//"):
+                candidate = "https:" + candidate
+            if candidate.startswith(("http://", "https://")) and (not ctype or ctype.startswith("image/")):
+                photo_url = candidate
+        if not photo_url:
+            for child in item:
+                if local_name(child.tag) in ("content", "thumbnail"):
+                    candidate = (child.attrib.get("url") or "").strip()
+                    ctype = (child.attrib.get("type") or "").lower()
+                    if candidate.startswith("//"):
+                        candidate = "https:" + candidate
+                    if candidate.startswith(("http://", "https://")) and (not ctype or ctype.startswith("image/")):
+                        photo_url = candidate
+                        break
+        if not photo_url:
+            photo_url = extract_description_photo(description)
+
         if photo_url:
             stats["with_photo"] += 1
-
-        text_matches = re.findall(
-            r'<div[^>]*class="[^"]*\btgme_widget_message_text\b[^"]*"[^>]*>(.*?)</div>',
-            block,
-            re.S,
-        )
-        text = ""
-        for raw_text in reversed(text_matches):
-            candidate = html_fragment_to_text(raw_text)
-            if candidate:
-                text = candidate
-                break
         if text:
             stats["with_text"] += 1
-
-        if not photo_url or not text:
+        if num is None or not photo_url or not text:
             continue
 
-        date_match = re.search(r'<time[^>]*datetime="([^"]+)"', block)
-        published_at = html.unescape(date_match.group(1)).strip() if date_match else ""
+        pub_date_el = find_child_by_local_name(item, "pubdate")
         stats["complete"] += 1
         posts.append(
             {
-                "num": int(number_part),
+                "num": num,
                 "post_ref": post_ref,
                 "text": text,
                 "photo_url": photo_url,
-                "published_at": published_at,
+                "published_at": parse_date(pub_date_el.text if pub_date_el is not None else ""),
             }
         )
 
-    posts.sort(key=lambda item: item["num"], reverse=True)
+    posts.sort(key=lambda entry: entry["num"], reverse=True)
     return posts, stats
 
 
@@ -174,9 +211,9 @@ def download_image(num, photo_url):
         return existing
     data, content_type, final_url = http_get(
         photo_url,
-        timeout=45,
+        timeout=35,
         retries=3,
-        referer=CHANNEL_URL,
+        referer=RSS_URL,
     )
     ctype = (content_type or "").lower()
     if not data or len(data) < 500 or "text/html" in ctype or data[:1] == b"<":
@@ -209,6 +246,24 @@ def synced_post_number(item):
     return None
 
 
+def is_synced_item(item):
+    if not isinstance(item, dict):
+        return False
+    source = str(item.get("source") or "").strip().lower()
+    if source == "telegram":
+        return True
+    raw_id = str(item.get("id") or "").strip()
+    if re.match(r"^tg_?Eplcf_\d+$", raw_id, re.IGNORECASE):
+        return True
+    raw_post = str(item.get("postId") or item.get("post_id") or "").strip()
+    if raw_post.lower().startswith(f"{CHANNEL.lower()}/"):
+        return True
+    image_name = Path(str(item.get("image") or "")).name
+    if IMAGE_NAME_RE.match(image_name) and not source and not raw_id and not raw_post:
+        return True
+    return False
+
+
 def load_document():
     raw = DATA_PATH.read_text(encoding="utf-8-sig")
     start = raw.index("{")
@@ -221,26 +276,86 @@ def now_iso():
     return now.strftime("%Y-%m-%dT%H:%M:%S.") + f"{now.microsecond // 1000:03d}Z"
 
 
+def rss_cache_path():
+    configured = os.environ.get("TELEGRAM_RSS_CACHE", "").strip()
+    if configured:
+        return Path(configured)
+    temp_dir = os.environ.get("TEMP") or os.environ.get("TMP") or str(ROOT)
+    return Path(temp_dir) / "gigatool" / "epl_rss_cache.xml"
+
+
+def save_rss_cache(feed_bytes):
+    cache_path = rss_cache_path()
+    try:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        temp_path = cache_path.with_suffix(cache_path.suffix + ".tmp")
+        temp_path.write_bytes(feed_bytes)
+        os.replace(temp_path, cache_path)
+    except Exception as error:  # noqa: BLE001 - cache failure must not break a live sync
+        print(f"WARN: cannot write RSS cache {cache_path}: {error}", file=sys.stderr)
+
+
+def fetch_rss_feed():
+    override = os.environ.get("TELEGRAM_RSS_FILE", "").strip()
+    if override:
+        override_path = Path(override)
+        if not override_path.is_file():
+            raise SyncError(f"TELEGRAM_RSS_FILE not found: {override_path}")
+        return override_path.read_bytes(), f"local file {override_path}", True
+
+    errors = []
+    for attempt in range(2):
+        try:
+            data, content_type, _ = http_get(
+                RSS_URL,
+                timeout=22,
+                retries=1,
+                accept="application/rss+xml,application/xml,text/xml;q=0.9,*/*;q=0.8",
+            )
+            if data:
+                return data, f"live {RSS_URL} ({content_type})", True
+            errors.append("empty response")
+        except SyncError as error:
+            errors.append(str(error))
+        if attempt == 0:
+            time.sleep(4)
+
+    cache_path = rss_cache_path()
+    if cache_path.is_file() and cache_path.stat().st_size > 0:
+        print(
+            f"WARN: live RSS unavailable ({'; '.join(errors)}); using cached RSS {cache_path}",
+            file=sys.stderr,
+        )
+        return cache_path.read_bytes(), f"cache {cache_path}", False
+    raise SyncError("; ".join(errors))
+
+
 def main():
     try:
-        page_bytes, content_type, _ = http_get(CHANNEL_URL, timeout=40, retries=3)
+        feed_bytes, source, save_to_cache = fetch_rss_feed()
     except SyncError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    page_html = page_bytes.decode("utf-8", errors="replace")
-    if "tgme_widget_message" not in page_html:
-        snippet = re.sub(r"\s+", " ", html_fragment_to_text(page_html))[:400]
-        print(
-            f"ERROR: Telegram preview did not contain messages (status content-type={content_type}, bytes={len(page_bytes)}). "
-            f"Page text: {snippet}",
-            file=sys.stderr,
-        )
+    print(f"RSS source: {source}")
+    if not feed_bytes:
+        print("ERROR: empty RSS response", file=sys.stderr)
+        return 1
+    try:
+        root = ET.fromstring(feed_bytes)
+    except ET.ParseError as error:
+        print(f"ERROR: invalid RSS XML ({error}, bytes={len(feed_bytes)}, source={source})", file=sys.stderr)
+        return 1
+    if save_to_cache:
+        save_rss_cache(feed_bytes)
+    channel = root if local_name(root.tag) == "channel" else find_child_by_local_name(root, "channel")
+    if channel is None:
+        print(f"ERROR: RSS has no channel element (root={root.tag}, source={source})", file=sys.stderr)
         return 1
 
-    posts, stats = parse_channel_html(page_html)
+    posts, stats = parse_channel_rss(channel)
     print(
-        "Telegram preview parsed: "
-        f"blocks={stats['blocks']} with_photo={stats['with_photo']} with_text={stats['with_text']} complete={stats['complete']}"
+        f"Telegram RSS parsed: items={stats['items']} with_photo={stats['with_photo']} "
+        f"with_text={stats['with_text']} complete={stats['complete']}"
     )
     if not posts:
         print("ERROR: no photo posts with text were found", file=sys.stderr)
@@ -255,10 +370,7 @@ def main():
         if not isinstance(item, dict):
             continue
         num = synced_post_number(item)
-        if num is not None and (item.get("source") == "telegram" or item.get("id") or item.get("postId") or IMAGE_NAME_RE.match(Path(str(item.get("image") or "")).name) or item.get("source") == "telegram"):
-            existing_synced[num] = item
-        elif num is not None and (item.get("source") in (None, "telegram")):
-            # Synced entries created by an older/manual editor pass can lose metadata; recognize them by image filename.
+        if num is not None and is_synced_item(item):
             existing_synced[num] = item
         else:
             manual_items.append(item)
@@ -315,7 +427,11 @@ def main():
         selected.append(entry)
         seen_numbers.add(num)
 
-    selected.sort(key=lambda item: int(str(item["postId"]).rsplit("/", 1)[-1]), reverse=True)
+    if not selected:
+        print("ERROR: no posts could be downloaded or kept", file=sys.stderr)
+        return 1
+
+    selected.sort(key=lambda entry: int(str(entry["postId"]).rsplit("/", 1)[-1]), reverse=True)
     proposed_news = manual_items + selected
 
     before_news_json = json.dumps(old_news, ensure_ascii=False, sort_keys=True)
