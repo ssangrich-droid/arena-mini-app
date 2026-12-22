@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-22T19:17:12.596Z",
+  "updatedAt": "2026-12-22T19:49:37.602Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3444,6 +3444,34 @@ window.ARENA_DATA = {
     "cobblestone": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17978019103219p6q.webp"
   },
   "news": [
+    {
+      "id": "tg_Eplcf_843",
+      "postId": "Eplcf/843",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_843.jpg",
+      "title": "PEEK — выходит на EPL MAJOR 2027",
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nHarmony with nature получают техническое поражение по пункту 15.2\n\nЖелаем удачи в основном этапе!\n\nСледите за дальнейшими обновлениями лиги.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/843",
+      "publishedAt": "2026-12-22T19:02:28Z"
+    },
+    {
+      "id": "tg_Eplcf_842",
+      "postId": "Eplcf/842",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_842.jpg",
+      "title": "Очередная цель выполнена!",
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nСпасибо всем!\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/842",
+      "publishedAt": "2026-12-22T18:27:57Z"
+    },
     {
       "id": "tg_Eplcf_839",
       "postId": "Eplcf/839",
