@@ -2117,16 +2117,35 @@
   .news-empty { padding: 26px 14px; text-align: center; border: 1px dashed #344150; border-radius: 5px; background: #11171f; color: #8a97a5; font-size: 11px; line-height: 1.45; }
   .news-empty strong { display: block; margin-bottom: 4px; color: #e0e6ed; font-size: 13px; }
   /* ===== Manual news cards ===== */
-  .news-feed { gap: 18px; }
-  .news-post { overflow: hidden; border: 1px solid #27313d; border-radius: 6px; background: #111820; box-shadow: 0 6px 18px rgba(0, 0, 0, .16); }
-  .news-post-media { background: #0b1118; }
-  .news-post-img { display: block; width: 100%; height: auto; }
-  .news-post-body { padding: 16px 16px 18px; }
-  .news-post-text { margin: 0; color: #dbe4ee; font-size: 14px; line-height: 1.62; white-space: pre-line; overflow-wrap: anywhere; }
+  .news-feed { display: flex; flex-direction: column; gap: 10px; }
+  .news-post { display: flex; align-items: stretch; gap: 12px; width: 100%; padding: 10px; overflow: hidden; border: 1px solid #27313d; border-radius: 8px; background: #111820; box-shadow: 0 4px 12px rgba(0, 0, 0, .14); cursor: pointer; text-align: left; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+  .news-post:hover, .news-post:focus-visible { border-color: #3e6a96; background: #131d28; outline: none; }
+  .news-post:active { transform: scale(.995); }
+  .news-post-media { flex: 0 0 96px; width: 96px; height: 70px; align-self: center; overflow: hidden; border-radius: 5px; background: #0b1118; }
+  .news-post-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .news-post-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .news-post-title { margin: 0; color: #eef2f6; font-size: 13px; line-height: 1.3; font-weight: 800; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .news-post-text { margin: 0; color: #8e9aa8; font-size: 11px; line-height: 1.42; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .news-post-arrow { flex: none; align-self: center; color: #617488; font-size: 18px; line-height: 1; }
+  .news-detail { overflow: hidden; border: 1px solid #27313d; border-radius: 10px; background: #111820; box-shadow: 0 6px 18px rgba(0, 0, 0, .16); }
+  .news-detail-head { padding: 18px 18px 14px; }
+  .news-detail-kicker { margin-bottom: 8px; color: #5fb4ff; font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+  .news-detail-title { margin: 0; color: #f3f6fa; font-size: 24px; line-height: 1.22; font-weight: 900; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .news-detail-date { margin-top: 8px; color: #7f8c9b; font-size: 11px; font-weight: 600; }
+  .news-detail-media { border-top: 1px solid #1e2732; border-bottom: 1px solid #1e2732; background: #0b1118; }
+  .news-detail-img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; background: #0b1118; }
+  .news-detail-body { padding: 18px 18px 22px; color: #dbe4ee; font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+  .news-detail-body p { margin: 0 0 14px; white-space: pre-line; }
+  .news-detail-body p:last-child { margin-bottom: 0; }
   @media (max-width: 640px) {
-    .news-feed { gap: 14px; }
-    .news-post-body { padding: 12px 12px 14px; }
-    .news-post-text { font-size: 13px; line-height: 1.55; }
+    .news-feed { gap: 8px; }
+    .news-post { gap: 10px; padding: 8px; }
+    .news-post-media { flex-basis: 82px; width: 82px; height: 62px; }
+    .news-post-title { font-size: 12px; }
+    .news-post-text { font-size: 10px; }
+    .news-detail-head { padding: 14px 14px 12px; }
+    .news-detail-title { font-size: 20px; }
+    .news-detail-body { padding: 14px 14px 18px; font-size: 14px; line-height: 1.62; }
   }
   @media (max-width: 460px) {
     .news-feature-img { height: 210px; }
@@ -2183,6 +2202,11 @@
       <p data-i18n="newsSubtitle">Новости и анонсы EPL LEAGUE.</p>
     </div>
     <div class="news-feed" id="newsFeed" aria-live="polite"></div>
+  </section>
+
+  <section class="screen" id="screenNewsDetail" role="region" aria-labelledby="tabNews" hidden>
+    <button class="back-btn" type="button" id="btnBackToNews" data-i18n="backNews">← Новости</button>
+    <div id="newsDetailContent"></div>
   </section>
 
   <section class="screen" id="screenTeamRating" role="tabpanel" aria-labelledby="tabTeamRating" hidden>
@@ -2340,7 +2364,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-136";
+  var BUILD = "2026-12-13-137";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2363,6 +2387,7 @@
   var currentTournamentMatchCompareA = null;
   var currentTournamentMatchCompareB = null;
   var currentTab = "news";
+  var currentNewsId = null;
   var LANG_KEY = "epl-lang-v1";
   var currentLang = "ru";
   var LANG = {
@@ -2376,6 +2401,7 @@
       tabTournaments: "Турниры",
       tabHallOfFame: "Hall of Fame",
       tabPlayers: "Игроки",
+      backNews: "← Новости",
       backTeamRating: "← TEAM RATING",
       backTournaments: "← Турниры",
       backTournamentMatch: "← Турнир",
@@ -2562,6 +2588,7 @@
       tabTournaments: "赛事",
       tabHallOfFame: "名人堂",
       tabPlayers: "选手",
+      backNews: "← 新闻",
       backTeamRating: "← 战队排名",
       backTournaments: "← 赛事",
       backTournamentMatch: "← 赛事",
@@ -2747,6 +2774,7 @@
       tabTournaments: "Tournaments",
       tabHallOfFame: "Hall of Fame",
       tabPlayers: "Players",
+      backNews: "← News",
       backTeamRating: "← TEAM RATING",
       backTournaments: "← Tournaments",
       backTournamentMatch: "← Tournament",
@@ -2980,6 +3008,7 @@
     if (currentTab === "player") { renderPlayer(); }
     if (currentTab === "tournament") { renderTournament(); }
     if (currentTab === "tournamentmatch") { renderTournamentMatch(); }
+    if (currentTab === "newsdetail") { renderNewsDetail(); }
     if (isSearchOpen()) { renderSearchResults(); }
   }
   function setLang(lang) {
@@ -6745,15 +6774,59 @@
     return items;
   }
 
+  function newsTitleFromText(text) {
+    var lines = String(text || "").split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (line) {
+        return line.length > 110 ? line.slice(0, 107).replace(/\s+\S*$/, "") + "…" : line;
+      }
+    }
+    return tt("newsTitle");
+  }
+
+  function removeFirstNewsLine(text) {
+    var lines = String(text || "").split(/\r?\n/);
+    var removed = false;
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+      if (!removed && lines[i].trim()) { removed = true; continue; }
+      out.push(lines[i]);
+    }
+    return out.join("\n").replace(/^\s+|\s+$/g, "");
+  }
+
+  function newsExcerptFromText(text) {
+    var clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (clean.length <= 150) { return clean; }
+    return clean.slice(0, 150).replace(/\s+\S*$/, "").replace(/[.,;:!?—–-]+$/, "") + "…";
+  }
+
   function manualNewsItems() {
     var list = data && Array.isArray(data.news) ? data.news : [];
     var out = [];
-    list.forEach(function (item) {
+    list.forEach(function (item, index) {
       if (!item || typeof item !== "object") { return; }
       var image = String(item.image || "").trim();
-      var text = String(item.text != null ? item.text : (item.description || "")).trim();
-      if (!image || !text) { return; }
-      out.push({ image: image, text: text });
+      var rawText = String(item.text != null ? item.text : (item.description || "")).trim();
+      if (!image || !rawText) { return; }
+      var title = String(item.title || "").trim();
+      var body = rawText;
+      if (!title) {
+        title = newsTitleFromText(rawText);
+        body = removeFirstNewsLine(rawText) || rawText;
+      } else if (rawText.indexOf(title) === 0) {
+        body = rawText.slice(title.length).replace(/^[\s:—–-]+/, "").trim() || rawText;
+      }
+      out.push({
+        id: String(item.id || item.postId || ("manual-news-" + index)),
+        title: title,
+        text: body,
+        image: image,
+        url: String(item.url || "").trim(),
+        publishedAt: String(item.publishedAt || "").trim(),
+        source: String(item.source || "").trim()
+      });
     });
     return out;
   }
@@ -6767,11 +6840,57 @@
       return;
     }
     box.innerHTML = list.map(function (item, index) {
-      return '<article class="news-post">' +
-        '<div class="news-post-media"><img class="news-post-img" src="' + esc(item.image) + '" alt="" loading="' + (index === 0 ? "eager" : "lazy") + '"></div>' +
-        '<div class="news-post-body"><p class="news-post-text">' + esc(item.text) + "</p></div>" +
+      return '<article class="news-post" role="button" tabindex="0" data-news-id="' + esc(item.id) + '">' +
+        '<div class="news-post-media"><img class="news-post-img" src="' + esc(item.image) + '" alt="" loading="' + (index < 2 ? "eager" : "lazy") + '"></div>' +
+        '<div class="news-post-body">' +
+          '<h2 class="news-post-title">' + esc(item.title) + "</h2>" +
+          '<p class="news-post-text">' + esc(newsExcerptFromText(item.text)) + "</p>" +
+        "</div>" +
+        '<span class="news-post-arrow" aria-hidden="true">→</span>' +
       "</article>";
     }).join("");
+  }
+
+  function formatNewsDate(value) {
+    if (!value) { return ""; }
+    var date = new Date(value);
+    if (isNaN(date.getTime())) { return ""; }
+    var locale = currentLang === "ru" ? "ru-RU" : (currentLang === "zh" ? "zh-CN" : "en-US");
+    try {
+      return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(date);
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function openNews(id) {
+    currentNewsId = String(id || "");
+    switchTab("newsdetail");
+  }
+
+  function renderNewsDetail() {
+    var box = el("newsDetailContent");
+    if (!box) { return; }
+    var list = manualNewsItems();
+    var item = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === String(currentNewsId || "")) { item = list[i]; break; }
+    }
+    if (!item) {
+      box.innerHTML = '<div class="news-empty"><strong>' + esc(tt("newsEmptyTitle")) + "</strong>" + esc(tt("newsEmptyText")) + "</div>";
+      return;
+    }
+    var paragraphs = String(item.text || "").split(/\n{2,}/).map(function (part) { return part.trim(); }).filter(function (part) { return !!part; });
+    var dateText = formatNewsDate(item.publishedAt);
+    box.innerHTML = '<article class="news-detail">' +
+      '<div class="news-detail-head">' +
+        '<div class="news-detail-kicker">EPL LEAGUE · NEWSROOM</div>' +
+        '<h1 class="news-detail-title">' + esc(item.title) + "</h1>" +
+        (dateText ? '<div class="news-detail-date">' + esc(dateText) + "</div>" : "") +
+      "</div>" +
+      '<div class="news-detail-media"><img class="news-detail-img" src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="eager"></div>' +
+      '<div class="news-detail-body">' + paragraphs.map(function (part) { return "<p>" + esc(part).replace(/\n/g, "<br>") + "</p>"; }).join("") + "</div>" +
+    "</article>";
   }
 
   function renderAll() {
@@ -6806,6 +6925,7 @@
   function switchTab(name) {
     currentTab = name;
     el("screenNews").hidden = name !== "news";
+    el("screenNewsDetail").hidden = name !== "newsdetail";
     el("screenTeamRating").hidden = name !== "teamrating";
     el("screenTeam").hidden = name !== "team";
     el("screenTournaments").hidden = name !== "tournaments";
@@ -6814,12 +6934,13 @@
     el("screenHallOfFame").hidden = name !== "halloffame";
     el("screenPlayers").hidden = name !== "players";
     el("screenPlayer").hidden = name !== "player";
-    el("tabNews").setAttribute("aria-selected", name === "news" ? "true" : "false");
+    el("tabNews").setAttribute("aria-selected", (name === "news" || name === "newsdetail") ? "true" : "false");
     el("tabTeamRating").setAttribute("aria-selected", (name === "teamrating" || name === "team") ? "true" : "false");
     el("tabTournaments").setAttribute("aria-selected", (name === "tournaments" || name === "tournament" || name === "tournamentmatch") ? "true" : "false");
     el("tabHallOfFame").setAttribute("aria-selected", name === "halloffame" ? "true" : "false");
     el("tabPlayers").setAttribute("aria-selected", (name === "players" || name === "player") ? "true" : "false");
     if (name === "news") { renderNews(); }
+    if (name === "newsdetail") { renderNewsDetail(); }
     if (name === "tournaments") { renderTournaments(); }
     if (name === "teamrating") { renderTeamRating(); }
     if (name === "team") { renderTeam(); }
@@ -6846,6 +6967,19 @@
   el("tabTournaments").addEventListener("click", function () { switchTab("tournaments"); });
   el("tabHallOfFame").addEventListener("click", function () { switchTab("halloffame"); });
   el("tabPlayers").addEventListener("click", function () { switchTab("players"); });
+
+  el("btnBackToNews").addEventListener("click", function () { switchTab("news"); });
+  el("newsFeed").addEventListener("click", function (event) {
+    var card = event.target.closest("[data-news-id]");
+    if (card) { openNews(card.getAttribute("data-news-id")); }
+  });
+  el("newsFeed").addEventListener("keydown", function (event) {
+    if (event.key !== "Enter" && event.key !== " ") { return; }
+    var card = event.target.closest("[data-news-id]");
+    if (!card) { return; }
+    event.preventDefault();
+    openNews(card.getAttribute("data-news-id"));
+  });
 
   el("btnBackToTournaments").addEventListener("click", function () { switchTab("tournaments"); });
   el("btnBackToTournamentMatch").addEventListener("click", function () { switchTab("tournament"); });
