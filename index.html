@@ -2201,6 +2201,7 @@
       <h1 data-i18n="newsTitle">Новости</h1>
       <p data-i18n="newsSubtitle">Новости и анонсы EPL LEAGUE.</p>
     </div>
+    <div class="rating-banner-wrap" id="ratingBannerWrap" hidden></div>
     <div class="news-feed" id="newsFeed" aria-live="polite"></div>
   </section>
 
@@ -2210,7 +2211,6 @@
   </section>
 
   <section class="screen" id="screenTeamRating" role="tabpanel" aria-labelledby="tabTeamRating" hidden>
-    <div class="rating-banner-wrap" id="ratingBannerWrap" hidden></div>
     <div class="hero">
       <h1 data-i18n="teamRatingTitle">TEAM RATING</h1>
       <p data-i18n="teamRatingSubtitle">Команды лиги по очкам VRS — у кого больше, тот выше.</p>
@@ -2364,7 +2364,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-138";
+  var BUILD = "2026-12-13-139";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3763,7 +3763,6 @@
   function renderTeamRating() {
     var box = el("teamRatingList");
     if (!box) { return; }
-    renderRatingBanner();
     applyStaticI18n();
     renderLangSwitch();
     renderRegionFilters();
@@ -6845,6 +6844,7 @@
   function renderNews() {
     var box = el("newsFeed");
     if (!box) { return; }
+    renderRatingBanner();
     var list = manualNewsItems();
     if (!list.length) {
       box.innerHTML = '<div class="news-empty"><strong>' + esc(tt("newsEmptyTitle")) + "</strong>" + esc(tt("newsEmptyText")) + "</div>";
