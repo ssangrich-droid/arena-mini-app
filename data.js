@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-21T19:00:14.842Z",
+  "updatedAt": "2026-12-22T06:17:32.293Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -1821,6 +1821,25 @@ window.ARENA_DATA = {
         "pl1797786270090",
         "pl1797786270091"
       ]
+    },
+    {
+      "name": "Golden Ascent",
+      "vrs": 0,
+      "region": "europe",
+      "telegram": "",
+      "verified": false,
+      "avatar": "",
+      "jersey": "",
+      "roster": [
+        "pl1797920252292",
+        "pl1797920252293",
+        "pl1797920252294",
+        "pl1797920252295",
+        "pl1797920252296"
+      ],
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     }
   ],
   "tournaments": [
@@ -3215,6 +3234,56 @@ window.ARENA_DATA = {
           "team": "NAVI"
         }
       ],
+      "badges": []
+    },
+    {
+      "id": "pl1797920252292",
+      "name": "Kie D",
+      "verified": false,
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797920252293",
+      "name": "GENADIY_BYKIN",
+      "verified": false,
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797920252294",
+      "name": "Fenzy",
+      "verified": false,
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797920252295",
+      "name": "Bastard",
+      "verified": false,
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl1797920252296",
+      "name": "Saychi",
+      "verified": false,
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [],
       "badges": []
     }
   ],
