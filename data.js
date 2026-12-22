@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-22T19:06:44.727Z",
+  "updatedAt": "2026-12-22T19:17:12.596Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3451,6 +3451,10 @@ window.ARENA_DATA = {
       "image": "images/tg_Eplcf_839.jpg",
       "title": "EPL AWARDS 2026: когда подведут итоги года",
       "text": "Итоги уходящего года в рамках EPL AWARDS 2026 подведут после завершения EPL MAJOR 2027.\n\nПредставление номинаций стартует уже завтра, а имена номинантов начнут публиковать с 27 января.",
+      "titleEn": "EPL AWARDS 2026: when the results of the year will be announced",
+      "textEn": "The results of the outgoing year in EPL AWARDS 2026 will be summed up after EPL MAJOR 2027 finishes.\n\nThe presentation of nominations starts tomorrow, and the nominees will begin to be announced on 27 January.",
+      "titleZh": "EPL AWARDS 2026：年度结果何时揭晓",
+      "textZh": "EPL AWARDS 2026 年度评选结果将在 EPL MAJOR 2027 结束后揭晓。\n\n提名介绍将于明天开始，获提名者名单将从 1 月 27 日起公布。",
       "url": "https://t.me/Eplcf/839",
       "publishedAt": "2026-12-22T13:28:09Z"
     },
@@ -3461,6 +3465,10 @@ window.ARENA_DATA = {
       "image": "images/tg_Eplcf_837.jpg",
       "title": "f1cus отстранён от турниров серии EPL до 01.04.2027",
       "text": "За нарушение пункта 5.1 игрок f1cus получил бан на турнирах серии EPL до 01.04.2027 (@EplGroupcf).",
+      "titleEn": "f1cus banned from EPL series tournaments until 01.04.2027",
+      "textEn": "Player f1cus has been banned from EPL series tournaments until 01.04.2027 for violating clause 5.1 (@EplGroupcf).",
+      "titleZh": "f1cus 被禁止参加 EPL 系列赛事至 2027 年 4 月 1 日",
+      "textZh": "因违反第 5.1 条规定，选手 f1cus 被禁止参加 EPL 系列赛事至 2027 年 4 月 1 日（@EplGroupcf）。",
       "url": "https://t.me/Eplcf/837",
       "publishedAt": "2026-12-22T10:16:37Z"
     },
@@ -3471,6 +3479,10 @@ window.ARENA_DATA = {
       "image": "images/tg_Eplcf_836.jpg",
       "title": "Квалификация к EPL MAJOR 2027 выходит на финишную прямую",
       "text": "Десятидневный отборочный этап подходит к завершению. Судьба последних трёх путёвок в основной этап EPL MAJOR 2027 решится в трёх оставшихся матчах.\n\nКто пройдёт в основной этап, а кто покинет квалификацию? Делитесь своими вариантами в комментариях.",
+      "titleEn": "EPL MAJOR 2027 qualifiers enter the home stretch",
+      "textEn": "The ten-day qualifying stage is nearing its end. The last three spots in the main stage of EPL MAJOR 2027 will be decided in the three remaining matches.\n\nWho will make it to the main stage, and who will leave the qualifiers? Share your predictions in the comments.",
+      "titleZh": "EPL MAJOR 2027 预选赛进入最后冲刺",
+      "textZh": "为期十天的预选赛即将结束。最后三个晋级 EPL MAJOR 2027 主赛阶段的名额将在剩余三场比赛中决出。\n\n谁将晋级主赛阶段，谁又将止步预选赛？欢迎在评论区分享你的预测。",
       "url": "https://t.me/Eplcf/836",
       "publishedAt": "2026-12-21T22:11:28Z"
     },
@@ -3481,6 +3493,10 @@ window.ARENA_DATA = {
       "image": "images/tg_Eplcf_834.jpg",
       "title": "В EPL MAJOR 2027 вместо AMKAL выступит Eternal Fire",
       "text": "В основном этапе предстоящего EPL MAJOR 2027 произошла замена: Eternal Fire выступит вместо AMKAL. На турнире команда представит Азиатский регион и встретится среди лучших коллективов европейского рейтинга.",
+      "titleEn": "Eternal Fire to replace AMKAL at EPL MAJOR 2027",
+      "textEn": "A change has been made in the main stage of the upcoming EPL MAJOR 2027: Eternal Fire will compete instead of AMKAL. At the tournament, the team will represent the Asian region and will play among the best teams in the European ranking.",
+      "titleZh": "Eternal Fire 将代替 AMKAL 出战 EPL MAJOR 2027",
+      "textZh": "即将举行的 EPL MAJOR 2027 主赛阶段参赛队伍发生变更：Eternal Fire 将代替 AMKAL 参赛。届时该队将代表亚洲赛区，与欧洲排名中的顶尖战队同场竞技。",
       "url": "https://t.me/Eplcf/834",
       "publishedAt": "2026-12-21T21:18:15Z"
     },
@@ -3491,6 +3507,10 @@ window.ARENA_DATA = {
       "image": "images/tg_Eplcf_833.jpg",
       "title": "GalaxiesGG стала четвёртой командой EPL MAJOR 2027",
       "text": "Четвёртой командой, которая пришла на EPL MAJOR 2027, стала GalaxiesGG. Harmony with nature отправляются в посев 2️⃣2️⃣.",
+      "titleEn": "GalaxiesGG becomes the fourth team to join EPL MAJOR 2027",
+      "textEn": "GalaxiesGG has become the fourth team to join EPL MAJOR 2027. Harmony with nature are placed in seed 2️⃣2️⃣.",
+      "titleZh": "GalaxiesGG 成为第四支晋级 EPL MAJOR 2027 的战队",
+      "textZh": "GalaxiesGG 成为第四支参加 EPL MAJOR 2027 的战队。Harmony with nature 进入 2️⃣2️⃣ 号种子位。",
       "url": "https://t.me/Eplcf/833",
       "publishedAt": "2026-12-21T19:27:45Z"
     },
@@ -3501,6 +3521,10 @@ window.ARENA_DATA = {
       "image": "images/tg_Eplcf_831.jpg",
       "title": "EPL Verified: новая система доверия на турнирах",
       "text": "На турнирах EPL появилась новая система EPL Verified — знак доверия лиги к игрокам и командам. Отметку можно получить за активное участие в соревнованиях без нарушений, получения или взятия технических поражений и при соблюдении регламента.\n\nРешение о выдаче галочки лига принимает строго на своё усмотрение, оценивая выполнение всех перечисленных условий. Сейчас верифицированные профили есть у команд BIG и Godlike, а также у игроков Enchant, Unbroken, TON618, extaZ, 90, Chapp и phys1c666. Список будет обновлён по завершении квалификации.",
+      "titleEn": "EPL Verified: a new trust system for tournaments",
+      "textEn": "A new EPL Verified system has appeared at EPL tournaments — a mark of the league's trust in players and teams. The badge can be earned for active participation in competitions without violations, receiving or accepting technical defeats, and for complying with the rules.\n\nThe league grants the verification check strictly at its own discretion, assessing whether all the above conditions are met. Currently, verified profiles belong to the teams BIG and Godlike, as well as the players Enchant, Unbroken, TON618, extaZ, 90, Chapp and phys1c666. The list will be updated after the qualifiers end.",
+      "titleZh": "EPL Verified：赛事全新信任体系",
+      "textZh": "EPL 赛事推出了全新的 EPL Verified 体系——代表联赛对选手和战队的信任标识。只要积极参与联赛赛事、无违规记录、未获得或接受技术性判负并遵守赛事规程，即可获得该认证标记。\n\n认证勾选标记由联赛全权决定是否发放，并将综合评估上述各项条件。目前获得认证的有战队 BIG 和 Godlike，以及选手 Enchant、Unbroken、TON618、extaZ、90、Chapp 和 phys1c666。名单将在预选赛结束后更新。",
       "url": "https://t.me/Eplcf/831",
       "publishedAt": "2026-12-21T19:16:30Z"
     }
