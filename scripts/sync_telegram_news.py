@@ -55,6 +55,45 @@ REWRITE_OVERRIDES = {
     },
 }
 
+TRANSLATION_OVERRIDES = {
+    839: {
+        "titleEn": "EPL AWARDS 2026: when the results of the year will be announced",
+        "textEn": "The results of the outgoing year in EPL AWARDS 2026 will be summed up after EPL MAJOR 2027 finishes.\n\nThe presentation of nominations starts tomorrow, and the nominees will begin to be announced on 27 January.",
+        "titleZh": "EPL AWARDS 2026：年度结果何时揭晓",
+        "textZh": "EPL AWARDS 2026 年度评选结果将在 EPL MAJOR 2027 结束后揭晓。\n\n提名介绍将于明天开始，获提名者名单将从 1 月 27 日起公布。",
+    },
+    837: {
+        "titleEn": "f1cus banned from EPL series tournaments until 01.04.2027",
+        "textEn": "Player f1cus has been banned from EPL series tournaments until 01.04.2027 for violating clause 5.1 (@EplGroupcf).",
+        "titleZh": "f1cus 被禁止参加 EPL 系列赛事至 2027 年 4 月 1 日",
+        "textZh": "因违反第 5.1 条规定，选手 f1cus 被禁止参加 EPL 系列赛事至 2027 年 4 月 1 日（@EplGroupcf）。",
+    },
+    836: {
+        "titleEn": "EPL MAJOR 2027 qualifiers enter the home stretch",
+        "textEn": "The ten-day qualifying stage is nearing its end. The last three spots in the main stage of EPL MAJOR 2027 will be decided in the three remaining matches.\n\nWho will make it to the main stage, and who will leave the qualifiers? Share your predictions in the comments.",
+        "titleZh": "EPL MAJOR 2027 预选赛进入最后冲刺",
+        "textZh": "为期十天的预选赛即将结束。最后三个晋级 EPL MAJOR 2027 主赛阶段的名额将在剩余三场比赛中决出。\n\n谁将晋级主赛阶段，谁又将止步预选赛？欢迎在评论区分享你的预测。",
+    },
+    834: {
+        "titleEn": "Eternal Fire to replace AMKAL at EPL MAJOR 2027",
+        "textEn": "A change has been made in the main stage of the upcoming EPL MAJOR 2027: Eternal Fire will compete instead of AMKAL. At the tournament, the team will represent the Asian region and will play among the best teams in the European ranking.",
+        "titleZh": "Eternal Fire 将代替 AMKAL 出战 EPL MAJOR 2027",
+        "textZh": "即将举行的 EPL MAJOR 2027 主赛阶段参赛队伍发生变更：Eternal Fire 将代替 AMKAL 参赛。届时该队将代表亚洲赛区，与欧洲排名中的顶尖战队同场竞技。",
+    },
+    833: {
+        "titleEn": "GalaxiesGG becomes the fourth team to join EPL MAJOR 2027",
+        "textEn": "GalaxiesGG has become the fourth team to join EPL MAJOR 2027. Harmony with nature are placed in seed 2️⃣2️⃣.",
+        "titleZh": "GalaxiesGG 成为第四支晋级 EPL MAJOR 2027 的战队",
+        "textZh": "GalaxiesGG 成为第四支参加 EPL MAJOR 2027 的战队。Harmony with nature 进入 2️⃣2️⃣ 号种子位。",
+    },
+    831: {
+        "titleEn": "EPL Verified: a new trust system for tournaments",
+        "textEn": "A new EPL Verified system has appeared at EPL tournaments — a mark of the league's trust in players and teams. The badge can be earned for active participation in competitions without violations, receiving or accepting technical defeats, and for complying with the rules.\n\nThe league grants the verification check strictly at its own discretion, assessing whether all the above conditions are met. Currently, verified profiles belong to the teams BIG and Godlike, as well as the players Enchant, Unbroken, TON618, extaZ, 90, Chapp and phys1c666. The list will be updated after the qualifiers end.",
+        "titleZh": "EPL Verified：赛事全新信任体系",
+        "textZh": "EPL 赛事推出了全新的 EPL Verified 体系——代表联赛对选手和战队的信任标识。只要积极参与联赛赛事、无违规记录、未获得或接受技术性判负并遵守赛事规程，即可获得该认证标记。\n\n认证勾选标记由联赛全权决定是否发放，并将综合评估上述各项条件。目前获得认证的有战队 BIG 和 Godlike，以及选手 Enchant、Unbroken、TON618、extaZ、90、Chapp 和 phys1c666。名单将在预选赛结束后更新。",
+    },
+}
+
 PARAPHRASE_REPLACEMENTS = (
     (r"\bв настоящее время\b", "сейчас"),
     (r"\bна данный момент\b", "сейчас"),
@@ -525,6 +564,7 @@ def main():
             continue
         seen_numbers.add(num)
         title, rewritten_text = rewrite_post(num, post["text"])
+        translation = TRANSLATION_OVERRIDES.get(num, {})
         selected.append(
             {
                 "id": f"tg_{CHANNEL}_{num}",
@@ -533,6 +573,10 @@ def main():
                 "image": f"images/{image_path.name}",
                 "title": title,
                 "text": rewritten_text,
+                "titleEn": translation.get("titleEn", ""),
+                "textEn": translation.get("textEn", ""),
+                "titleZh": translation.get("titleZh", ""),
+                "textZh": translation.get("textZh", ""),
                 "url": f"https://t.me/{post['post_ref']}",
                 "publishedAt": post["published_at"],
             }
@@ -554,6 +598,7 @@ def main():
             title, text = stored_title, raw_text
         else:
             title, text = rewrite_post(num, raw_text)
+        translation = TRANSLATION_OVERRIDES.get(num, {})
         entry = {
             "id": f"tg_{CHANNEL}_{num}",
             "postId": str(item.get("postId") or f"{CHANNEL}/{num}"),
@@ -561,6 +606,10 @@ def main():
             "image": f"images/{image_file.name}",
             "title": title,
             "text": text,
+            "titleEn": str(item.get("titleEn") or "").strip() or translation.get("titleEn", ""),
+            "textEn": str(item.get("textEn") or "").strip() or translation.get("textEn", ""),
+            "titleZh": str(item.get("titleZh") or "").strip() or translation.get("titleZh", ""),
+            "textZh": str(item.get("textZh") or "").strip() or translation.get("textZh", ""),
             "url": str(item.get("url") or f"https://t.me/{CHANNEL}/{num}"),
             "publishedAt": str(item.get("publishedAt") or ""),
         }
