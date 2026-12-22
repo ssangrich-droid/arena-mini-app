@@ -2340,7 +2340,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-135";
+  var BUILD = "2026-12-13-136";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3643,7 +3643,7 @@
     }
     return list.sort(function (a, b) {
       return Number(b.vrs || 0) - Number(a.vrs || 0);
-    }).slice(0, 60);
+    }).slice(0, 100);
   }
 
   function renderRegionFilters() {
@@ -4689,7 +4689,7 @@
   function renderPlayers() {
     var box = el("playersList");
     if (!box) { return; }
-    var list = playerRanking().slice(0, 50);
+    var list = playerRanking().slice(0, 150);
     box.innerHTML = list.length
       ? list.map(function (player, index) {
           var avatar = '<span class="team-avatar placeholder">' + mannequinHtml(teamJerseyForPlayer(player)).replace('pl-photo-mannequin', 'pl-list-mannequin') + "</span>";
