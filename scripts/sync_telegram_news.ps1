@@ -101,6 +101,12 @@ try {
     Write-Log ("Remote data.js loaded: sha=" + $remoteSha)
 
     # Run RSS sync locally.
+    $env:PYTHONUTF8 = "1"
+    $env:PYTHONIOENCODING = "utf-8"
+    try {
+        $OutputEncoding = $Utf8NoBom
+        [Console]::OutputEncoding = $Utf8NoBom
+    } catch { }
     $oldErrorAction = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     $rawOutput = & $python $PythonScript 2>&1
