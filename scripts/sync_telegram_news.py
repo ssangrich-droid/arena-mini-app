@@ -15,6 +15,12 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data.js"
 IMAGES_DIR = ROOT / "images"
@@ -657,7 +663,12 @@ def main():
         f"removed_files={len(removed_files)} updatedAt={doc['updatedAt']}"
     )
     for item in selected:
-        print(f" - {item['postId']} | {item['image']} | {item['text'][:80].replace(chr(10), ' ')}")
+        preview = item["text"][:80].replace("\n", " ")
+        try:
+            print(f" - {item['postId']} | {item['image']} | {preview}")
+        except UnicodeEncodeError:
+            safe_preview = preview.encode("ascii", "backslashreplace").decode("ascii")
+            print(f" - {item['postId']} | {item['image']} | {safe_preview}")
     return 0
 
 
