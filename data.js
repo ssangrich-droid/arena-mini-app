@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-23T12:44:12.869Z",
+  "updatedAt": "2026-12-23T19:27:00.897Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3445,6 +3445,48 @@ window.ARENA_DATA = {
   },
   "news": [
     {
+      "id": "tg_Eplcf_860",
+      "postId": "Eplcf/860",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_860.jpg",
+      "title": "Первый участник EPL MAJOR 2027 — Some reasons.",
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nКоманда начала свой путь с квалификации. В основной этап команда вышла со счётом 3️⃣0️⃣.\n\nВпереди команду ждет основной этап против сильнейших коллективов игры.\n\nкак думаете, смогут попасть в Play-off или их путь закончится в групповом этапе?\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/860",
+      "publishedAt": "2026-12-23T19:00:47Z"
+    },
+    {
+      "id": "tg_Eplcf_857",
+      "postId": "Eplcf/857",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_857.jpg",
+      "title": "E8 Academy — проходят на EPL MAJOR 2027",
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nУверенная победа 2:0 против F2D, и выход в основной этап со счётом 3️⃣2️⃣\n\nF2D — спасибо за ваш путь!\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/857",
+      "publishedAt": "2026-12-23T18:21:48Z"
+    },
+    {
+      "id": "tg_Eplcf_854",
+      "postId": "Eplcf/854",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_854.jpg",
+      "title": "Для кого то этот поединок будет последним на турнире, а для кого то будет означать проход в основной этап.",
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nКто станет победителем поединка?\n❤ - F2D\n🔥 - E8 Academy\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/854",
+      "publishedAt": "2026-12-23T15:50:56Z"
+    },
+    {
       "id": "tg_Eplcf_851",
       "postId": "Eplcf/851",
       "source": "telegram",
@@ -3541,48 +3583,6 @@ window.ARENA_DATA = {
       "textZh": "",
       "url": "https://t.me/Eplcf/842",
       "publishedAt": "2026-12-22T18:27:57Z"
-    },
-    {
-      "id": "tg_Eplcf_839",
-      "postId": "Eplcf/839",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_839.jpg",
-      "title": "EPL AWARDS 2026: когда подведут итоги года",
-      "text": "Итоги уходящего года в рамках EPL AWARDS 2026 подведут после завершения EPL MAJOR 2027.\n\nПредставление номинаций стартует уже завтра, а имена номинантов начнут публиковать с 27 января.",
-      "titleEn": "EPL AWARDS 2026: when the results of the year will be announced",
-      "textEn": "The results of the outgoing year in EPL AWARDS 2026 will be summed up after EPL MAJOR 2027 finishes.\n\nThe presentation of nominations starts tomorrow, and the nominees will begin to be announced on 27 January.",
-      "titleZh": "EPL AWARDS 2026：年度结果何时揭晓",
-      "textZh": "EPL AWARDS 2026 年度评选结果将在 EPL MAJOR 2027 结束后揭晓。\n\n提名介绍将于明天开始，获提名者名单将从 1 月 27 日起公布。",
-      "url": "https://t.me/Eplcf/839",
-      "publishedAt": "2026-12-22T13:28:09Z"
-    },
-    {
-      "id": "tg_Eplcf_837",
-      "postId": "Eplcf/837",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_837.jpg",
-      "title": "f1cus отстранён от турниров серии EPL до 01.04.2027",
-      "text": "За нарушение пункта 5.1 игрок f1cus получил бан на турнирах серии EPL до 01.04.2027 (@EplGroupcf).",
-      "titleEn": "f1cus banned from EPL series tournaments until 01.04.2027",
-      "textEn": "Player f1cus has been banned from EPL series tournaments until 01.04.2027 for violating clause 5.1 (@EplGroupcf).",
-      "titleZh": "f1cus 被禁止参加 EPL 系列赛事至 2027 年 4 月 1 日",
-      "textZh": "因违反第 5.1 条规定，选手 f1cus 被禁止参加 EPL 系列赛事至 2027 年 4 月 1 日（@EplGroupcf）。",
-      "url": "https://t.me/Eplcf/837",
-      "publishedAt": "2026-12-22T10:16:37Z"
-    },
-    {
-      "id": "tg_Eplcf_836",
-      "postId": "Eplcf/836",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_836.jpg",
-      "title": "Квалификация к EPL MAJOR 2027 выходит на финишную прямую",
-      "text": "Десятидневный отборочный этап подходит к завершению. Судьба последних трёх путёвок в основной этап EPL MAJOR 2027 решится в трёх оставшихся матчах.\n\nКто пройдёт в основной этап, а кто покинет квалификацию? Делитесь своими вариантами в комментариях.",
-      "titleEn": "EPL MAJOR 2027 qualifiers enter the home stretch",
-      "textEn": "The ten-day qualifying stage is nearing its end. The last three spots in the main stage of EPL MAJOR 2027 will be decided in the three remaining matches.\n\nWho will make it to the main stage, and who will leave the qualifiers? Share your predictions in the comments.",
-      "titleZh": "EPL MAJOR 2027 预选赛进入最后冲刺",
-      "textZh": "为期十天的预选赛即将结束。最后三个晋级 EPL MAJOR 2027 主赛阶段的名额将在剩余三场比赛中决出。\n\n谁将晋级主赛阶段，谁又将止步预选赛？欢迎在评论区分享你的预测。",
-      "url": "https://t.me/Eplcf/836",
-      "publishedAt": "2026-12-21T22:11:28Z"
     }
   ]
 };
