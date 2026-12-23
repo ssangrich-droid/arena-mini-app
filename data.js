@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-23T19:27:00.897Z",
+  "updatedAt": "2026-12-23T20:00:07.010Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3583,6 +3583,11 @@ window.ARENA_DATA = {
       "textZh": "",
       "url": "https://t.me/Eplcf/842",
       "publishedAt": "2026-12-22T18:27:57Z"
+    }
+  ],
+  "twitchStreams": [
+    {
+      "channel": "shadowkekw"
     }
   ]
 };
