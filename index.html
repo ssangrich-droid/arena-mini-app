@@ -1405,6 +1405,21 @@
   .brand-sub { font-size: 8.5px; letter-spacing: .17em; color: #84919f; margin-top: 2px; }
   .balance-chip { border-radius: 4px; border: 1px solid #354150; background: #151c25; color: #d2b672; box-shadow: none; }
 
+  .news-stream { margin: 0 0 14px; overflow: hidden; border: 1px solid #27313d; border-radius: 8px; background: #0b1118; }
+  .news-stream-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid #1e2732; background: #111820; }
+  .news-stream-status { display: inline-flex; align-items: center; gap: 6px; color: #5fb4ff; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .news-stream-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ff5f57; flex: none; }
+  .news-stream-channel { color: #8e9aa8; font-size: 11px; font-weight: 600; }
+  .news-stream-link { margin-left: auto; color: #5fb4ff; font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .news-stream-link:hover { text-decoration: underline; }
+  .news-stream-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .news-stream-frame iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 640px) {
+    .news-stream { margin-bottom: 10px; border-radius: 6px; }
+    .news-stream-head { padding: 8px 10px; }
+    .news-stream-channel { font-size: 10px; }
+    .news-stream-link { font-size: 10px; }
+  }
   .rating-banner-wrap { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; }
   .rating-banner-wrap[hidden] { display: none; }
   .rating-banner { display: block; width: 100%; border: 1px solid #27313d; border-radius: 6px; overflow: hidden; background: #11171f; text-decoration: none; transition: border-color .15s ease; }
@@ -2201,6 +2216,16 @@
       <h1 data-i18n="newsTitle">Новости</h1>
       <p data-i18n="newsSubtitle">Новости и анонсы EPL LEAGUE.</p>
     </div>
+    <div class="news-stream" id="newsStreamBlock">
+      <div class="news-stream-head">
+        <span class="news-stream-status" data-i18n="twitchLiveLabel">Прямой эфир</span>
+        <span class="news-stream-channel">TWITCH · m3wsu</span>
+        <a class="news-stream-link" id="twitchStreamLink" href="https://www.twitch.tv/m3wsu" target="_blank" rel="noopener noreferrer" data-i18n="twitchOpenLabel">Открыть на Twitch</a>
+      </div>
+      <div class="news-stream-frame">
+        <iframe id="twitchStreamPlayer" title="Twitch — m3wsu" src="https://player.twitch.tv/?channel=m3wsu&amp;parent=ssangrich-droid.github.io&amp;autoplay=true&amp;muted=true" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
+      </div>
+    </div>
     <div class="rating-banner-wrap" id="ratingBannerWrap" hidden></div>
     <div class="news-feed" id="newsFeed" aria-live="polite"></div>
   </section>
@@ -2364,7 +2389,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-139";
+  var BUILD = "2026-12-13-140";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2401,6 +2426,8 @@
       tabTournaments: "Турниры",
       tabHallOfFame: "Hall of Fame",
       tabPlayers: "Игроки",
+      twitchLiveLabel: "Прямой эфир",
+      twitchOpenLabel: "Открыть на Twitch",
       backNews: "← Новости",
       backTeamRating: "← TEAM RATING",
       backTournaments: "← Турниры",
@@ -2588,6 +2615,8 @@
       tabTournaments: "赛事",
       tabHallOfFame: "名人堂",
       tabPlayers: "选手",
+      twitchLiveLabel: "直播",
+      twitchOpenLabel: "在 Twitch 打开",
       backNews: "← 新闻",
       backTeamRating: "← 战队排名",
       backTournaments: "← 赛事",
@@ -2774,6 +2803,8 @@
       tabTournaments: "Tournaments",
       tabHallOfFame: "Hall of Fame",
       tabPlayers: "Players",
+      twitchLiveLabel: "Live stream",
+      twitchOpenLabel: "Open on Twitch",
       backNews: "← News",
       backTeamRating: "← TEAM RATING",
       backTournaments: "← Tournaments",
@@ -6970,6 +7001,18 @@
       var button = event.target.closest("[data-lang]");
       if (!button) { return; }
       setLang(button.getAttribute("data-lang"));
+    });
+  })();
+
+  (function bindTwitchStreamLink() {
+    var link = el("twitchStreamLink");
+    if (!link) { return; }
+    link.addEventListener("click", function (event) {
+      var tg = window.Telegram && window.Telegram.WebApp;
+      if (tg && typeof tg.openLink === "function") {
+        event.preventDefault();
+        tg.openLink(link.href);
+      }
     });
   })();
 
