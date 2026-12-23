@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-23T20:00:07.010Z",
+  "updatedAt": "2026-12-23T20:19:44.652Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3459,6 +3459,34 @@ window.ARENA_DATA = {
       "publishedAt": "2026-12-23T19:00:47Z"
     },
     {
+      "id": "tg_Eplcf_859",
+      "postId": "Eplcf/859",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_859.jpg",
+      "title": "СМОТРИМ НА ИТОГИ КВАЛИФИКАЦИИ!",
+      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\n10 Дней игр позади. Определились 8 команд которые сыграют на EPL MAJOR 2027 и 8 команд кто так и не смог дойти до основного этапа.\n\nТеперь — нас ждет 2 недельный перерыв, подготовка к основному этапу и конечно же новый год.\n\nСпасибо всем командам за участие в квалификации, спасибо участникам за игру, а так же спасибо тем, кто следит за EPL.\n\n30 реакций — начинаем знакомить вас с командами основного этапа\n\nДополнительные подробности появятся по мере развития событий.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/859",
+      "publishedAt": "2026-12-23T18:40:25Z"
+    },
+    {
+      "id": "tg_Eplcf_858",
+      "postId": "Eplcf/858",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_858.jpg",
+      "title": "WiТoo — последняя команда прошедшая на EPL MAJOR 2027 со счётом 3️⃣2️⃣",
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nУверенная победа на первой карте со счётом 13:0, после которой соперники берут тп гарантирует выход WiТoo в основном этап!\n\nСледите за дальнейшими обновлениями лиги.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/858",
+      "publishedAt": "2026-12-23T18:24:12Z"
+    },
+    {
       "id": "tg_Eplcf_857",
       "postId": "Eplcf/857",
       "source": "telegram",
@@ -3555,34 +3583,6 @@ window.ARENA_DATA = {
       "textZh": "",
       "url": "https://t.me/Eplcf/847",
       "publishedAt": "2026-12-22T20:59:42Z"
-    },
-    {
-      "id": "tg_Eplcf_843",
-      "postId": "Eplcf/843",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_843.jpg",
-      "title": "PEEK — выходит на EPL MAJOR 2027",
-      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nHarmony with nature получают техническое поражение по пункту 15.2\n\nЖелаем удачи в основном этапе!\n\nСледите за дальнейшими обновлениями лиги.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/843",
-      "publishedAt": "2026-12-22T19:02:28Z"
-    },
-    {
-      "id": "tg_Eplcf_842",
-      "postId": "Eplcf/842",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_842.jpg",
-      "title": "Очередная цель выполнена!",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nСпасибо всем!\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/842",
-      "publishedAt": "2026-12-22T18:27:57Z"
     }
   ],
   "twitchStreams": [
