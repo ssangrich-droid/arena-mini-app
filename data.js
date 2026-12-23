@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-22T19:49:37.602Z",
+  "updatedAt": "2026-12-23T12:44:12.869Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3445,6 +3445,76 @@ window.ARENA_DATA = {
   },
   "news": [
     {
+      "id": "tg_Eplcf_851",
+      "postId": "Eplcf/851",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_851.jpg",
+      "title": "Совместно с CFCase мы проведем 3 турнира с призовыми фондами 150.000с на каждый. Турниры пройдут во второй…",
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nДаты станут известны позже.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/851",
+      "publishedAt": "2026-12-23T09:14:32Z"
+    },
+    {
+      "id": "tg_Eplcf_850",
+      "postId": "Eplcf/850",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_850.jpg",
+      "title": "«Player of the year» — первая номинация на EPL Awards 2026",
+      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\nУчастник победитель и номинанты будут выбранны на основе статистики исключительно полученной на соревнованиях EPL.\n\nПопробовать угадать победителя вы можете в комментариях, ну а итоговый ответ мы узнаем 28 января.\n\nДополнительные подробности появятся по мере развития событий.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/850",
+      "publishedAt": "2026-12-22T22:42:39Z"
+    },
+    {
+      "id": "tg_Eplcf_849",
+      "postId": "Eplcf/849",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_849.jpg",
+      "title": "WiToo предпоследний участник EPL MAJOR 2027.",
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nIvy Team покидают квалификацию со счётом 2️⃣3️⃣\n\nСледите за дальнейшими обновлениями лиги.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/849",
+      "publishedAt": "2026-12-22T22:22:18Z"
+    },
+    {
+      "id": "tg_Eplcf_848",
+      "postId": "Eplcf/848",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_848.jpg",
+      "title": "Мы рады представить вам ростер команды Elevation Eighth | E8",
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\n🔥🔥🔥🔥🔥\n\n🔫🔫🔫🔫\n\n💥 Bloodrage🇷🇺 (c)\n💥 f1cus🇷🇺\n💥 groms 🇷🇺\n💥 meh🇷🇺\n💥 W1nfoxyy🇷🇺\n\n🔫🔫🔫🔫🔫🔫\n\n⭐️Brooklen 🇷🇺\n⭐️Лонрех🇷🇺\n⭐️Alpheratz77🇷🇺\n\n🔫🔫🔫🔫🔫\n\nv3dya\n\n🔫🔫🔫🔫🔫- @vedyy00\n🔫🔫🔫- 1)@whyaliveagain\n2) @qwispx\n#GOGOE8\n\n✔️ТУР.РЕЗЫ тык\n✔️ПРАК.РЕЗЫ тык\n💬 Пейдж E8\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/848",
+      "publishedAt": "2026-12-22T21:57:52Z"
+    },
+    {
+      "id": "tg_Eplcf_847",
+      "postId": "Eplcf/847",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_847.jpg",
+      "title": "В параллельном матче за выход на EPL MAJOR 2027 совсем скоро стартует последняя карта на турнире для одного…",
+      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\nЗа кем будет победа?\n\nДополнительные подробности появятся по мере развития событий.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/847",
+      "publishedAt": "2026-12-22T20:59:42Z"
+    },
+    {
       "id": "tg_Eplcf_843",
       "postId": "Eplcf/843",
       "source": "telegram",
@@ -3513,48 +3583,6 @@ window.ARENA_DATA = {
       "textZh": "为期十天的预选赛即将结束。最后三个晋级 EPL MAJOR 2027 主赛阶段的名额将在剩余三场比赛中决出。\n\n谁将晋级主赛阶段，谁又将止步预选赛？欢迎在评论区分享你的预测。",
       "url": "https://t.me/Eplcf/836",
       "publishedAt": "2026-12-21T22:11:28Z"
-    },
-    {
-      "id": "tg_Eplcf_834",
-      "postId": "Eplcf/834",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_834.jpg",
-      "title": "В EPL MAJOR 2027 вместо AMKAL выступит Eternal Fire",
-      "text": "В основном этапе предстоящего EPL MAJOR 2027 произошла замена: Eternal Fire выступит вместо AMKAL. На турнире команда представит Азиатский регион и встретится среди лучших коллективов европейского рейтинга.",
-      "titleEn": "Eternal Fire to replace AMKAL at EPL MAJOR 2027",
-      "textEn": "A change has been made in the main stage of the upcoming EPL MAJOR 2027: Eternal Fire will compete instead of AMKAL. At the tournament, the team will represent the Asian region and will play among the best teams in the European ranking.",
-      "titleZh": "Eternal Fire 将代替 AMKAL 出战 EPL MAJOR 2027",
-      "textZh": "即将举行的 EPL MAJOR 2027 主赛阶段参赛队伍发生变更：Eternal Fire 将代替 AMKAL 参赛。届时该队将代表亚洲赛区，与欧洲排名中的顶尖战队同场竞技。",
-      "url": "https://t.me/Eplcf/834",
-      "publishedAt": "2026-12-21T21:18:15Z"
-    },
-    {
-      "id": "tg_Eplcf_833",
-      "postId": "Eplcf/833",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_833.jpg",
-      "title": "GalaxiesGG стала четвёртой командой EPL MAJOR 2027",
-      "text": "Четвёртой командой, которая пришла на EPL MAJOR 2027, стала GalaxiesGG. Harmony with nature отправляются в посев 2️⃣2️⃣.",
-      "titleEn": "GalaxiesGG becomes the fourth team to join EPL MAJOR 2027",
-      "textEn": "GalaxiesGG has become the fourth team to join EPL MAJOR 2027. Harmony with nature are placed in seed 2️⃣2️⃣.",
-      "titleZh": "GalaxiesGG 成为第四支晋级 EPL MAJOR 2027 的战队",
-      "textZh": "GalaxiesGG 成为第四支参加 EPL MAJOR 2027 的战队。Harmony with nature 进入 2️⃣2️⃣ 号种子位。",
-      "url": "https://t.me/Eplcf/833",
-      "publishedAt": "2026-12-21T19:27:45Z"
-    },
-    {
-      "id": "tg_Eplcf_831",
-      "postId": "Eplcf/831",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_831.jpg",
-      "title": "EPL Verified: новая система доверия на турнирах",
-      "text": "На турнирах EPL появилась новая система EPL Verified — знак доверия лиги к игрокам и командам. Отметку можно получить за активное участие в соревнованиях без нарушений, получения или взятия технических поражений и при соблюдении регламента.\n\nРешение о выдаче галочки лига принимает строго на своё усмотрение, оценивая выполнение всех перечисленных условий. Сейчас верифицированные профили есть у команд BIG и Godlike, а также у игроков Enchant, Unbroken, TON618, extaZ, 90, Chapp и phys1c666. Список будет обновлён по завершении квалификации.",
-      "titleEn": "EPL Verified: a new trust system for tournaments",
-      "textEn": "A new EPL Verified system has appeared at EPL tournaments — a mark of the league's trust in players and teams. The badge can be earned for active participation in competitions without violations, receiving or accepting technical defeats, and for complying with the rules.\n\nThe league grants the verification check strictly at its own discretion, assessing whether all the above conditions are met. Currently, verified profiles belong to the teams BIG and Godlike, as well as the players Enchant, Unbroken, TON618, extaZ, 90, Chapp and phys1c666. The list will be updated after the qualifiers end.",
-      "titleZh": "EPL Verified：赛事全新信任体系",
-      "textZh": "EPL 赛事推出了全新的 EPL Verified 体系——代表联赛对选手和战队的信任标识。只要积极参与联赛赛事、无违规记录、未获得或接受技术性判负并遵守赛事规程，即可获得该认证标记。\n\n认证勾选标记由联赛全权决定是否发放，并将综合评估上述各项条件。目前获得认证的有战队 BIG 和 Godlike，以及选手 Enchant、Unbroken、TON618、extaZ、90、Chapp 和 phys1c666。名单将在预选赛结束后更新。",
-      "url": "https://t.me/Eplcf/831",
-      "publishedAt": "2026-12-21T19:16:30Z"
     }
   ]
 };
