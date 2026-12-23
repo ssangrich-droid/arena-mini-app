@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-23T20:19:44.652Z",
+  "updatedAt": "2026-12-23T20:26:39.187Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -413,6 +413,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 3
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 4
         }
       ],
       "region": "europe",
@@ -420,8 +424,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 3
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 4
         }
-      ]
+      ],
+      "rankDelta": -1,
+      "regionRankDelta": -1
     },
     {
       "name": "BUBAL",
@@ -430,6 +440,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 4
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 6
         }
       ],
       "region": "europe",
@@ -437,8 +451,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 4
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 6
         }
-      ]
+      ],
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "Team Spirit",
@@ -447,6 +467,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 5
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 7
         }
       ],
       "region": "europe",
@@ -454,6 +478,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 5
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 7
         }
       ],
       "avatar": "",
@@ -461,7 +489,9 @@ window.ARENA_DATA = {
       "trophies": [],
       "ratings": [],
       "badges": [],
-      "roster": []
+      "roster": [],
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "NIP",
@@ -470,6 +500,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 6
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 8
         }
       ],
       "region": "europe",
@@ -477,8 +511,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-16T12:14:23.548Z",
           "rank": 6
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 8
         }
-      ]
+      ],
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "Astralis",
@@ -491,6 +531,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 12
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 13
         }
       ],
       "region": "europe",
@@ -502,10 +546,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 12
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 13
         }
       ],
-      "rankDelta": -5,
-      "regionRankDelta": -5
+      "rankDelta": -1,
+      "regionRankDelta": -1
     },
     {
       "name": "Wakatta",
@@ -518,6 +566,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 16
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 19
         }
       ],
       "region": "europe",
@@ -529,10 +581,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 16
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 19
         }
       ],
-      "rankDelta": -1,
-      "regionRankDelta": -1
+      "rankDelta": -3,
+      "regionRankDelta": -3
     },
     {
       "name": "Resstine",
@@ -545,6 +601,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 17
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 20
         }
       ],
       "region": "europe",
@@ -556,10 +616,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 17
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 20
         }
       ],
-      "rankDelta": -1,
-      "regionRankDelta": -1
+      "rankDelta": -3,
+      "regionRankDelta": -3
     },
     {
       "name": "FURIA",
@@ -572,6 +636,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 18
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 21
         }
       ],
       "region": "europe",
@@ -583,10 +651,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 18
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 21
         }
       ],
-      "rankDelta": -1,
-      "regionRankDelta": -1
+      "rankDelta": -3,
+      "regionRankDelta": -3
     },
     {
       "name": "YTKRONIX",
@@ -599,6 +671,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 19
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 22
         }
       ],
       "region": "europe",
@@ -610,10 +686,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 19
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 22
         }
       ],
-      "rankDelta": -1,
-      "regionRankDelta": -1
+      "rankDelta": -3,
+      "regionRankDelta": -3
     },
     {
       "name": "ClientMod",
@@ -626,6 +706,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 22
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 23
         }
       ],
       "region": "europe",
@@ -637,10 +721,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 22
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 23
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -1,
+      "regionRankDelta": -1
     },
     {
       "name": "Nexus Team",
@@ -653,6 +741,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 23
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 24
         }
       ],
       "region": "europe",
@@ -664,10 +756,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 23
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 24
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -1,
+      "regionRankDelta": -1
     },
     {
       "name": "VESUS Team",
@@ -680,6 +776,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 24
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 26
         }
       ],
       "region": "europe",
@@ -691,10 +791,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 24
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 26
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "Vitality",
@@ -707,6 +811,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 25
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 27
         }
       ],
       "region": "europe",
@@ -718,10 +826,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 25
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 27
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "VANTOR",
@@ -734,6 +846,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 26
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 28
         }
       ],
       "region": "europe",
@@ -745,10 +861,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 26
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 28
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "RIP",
@@ -761,6 +881,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 27
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 29
         }
       ],
       "region": "europe",
@@ -772,10 +896,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 27
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 29
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "BIG",
@@ -788,6 +916,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 7
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 9
         }
       ],
       "region": "europe",
@@ -799,6 +931,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 7
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 9
         }
       ],
       "trophies": [
@@ -844,8 +980,8 @@ window.ARENA_DATA = {
       "avatar": "",
       "badges": [],
       "jersey": "",
-      "rankDelta": 1,
-      "regionRankDelta": 1,
+      "rankDelta": -2,
+      "regionRankDelta": -2,
       "roster": [
         "pl1797184854028",
         "pl1797184810924",
@@ -867,6 +1003,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 28
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 30
         }
       ],
       "region": "europe",
@@ -878,10 +1018,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 28
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 30
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "Nursery",
@@ -894,6 +1038,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 29
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 31
         }
       ],
       "region": "europe",
@@ -905,10 +1053,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 29
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 31
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "Athleitc",
@@ -921,6 +1073,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 30
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 32
         }
       ],
       "region": "europe",
@@ -932,10 +1088,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 30
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 32
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "FORZE",
@@ -948,6 +1108,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 31
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 33
         }
       ],
       "region": "europe",
@@ -959,10 +1123,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 31
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 33
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "Falcons",
@@ -975,6 +1143,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 32
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 34
         }
       ],
       "region": "europe",
@@ -986,10 +1158,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 32
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 34
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "Heroic",
@@ -1002,6 +1178,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 33
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 35
         }
       ],
       "region": "europe",
@@ -1013,14 +1193,18 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 33
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 35
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "NAVI",
-      "vrs": 15,
+      "vrs": 5,
       "rankHistory": [
         {
           "at": "2026-12-16T12:14:23.548Z",
@@ -1029,6 +1213,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 20
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 25
         }
       ],
       "region": "europe",
@@ -1040,6 +1228,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 20
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 25
         }
       ],
       "avatar": "",
@@ -1075,8 +1267,8 @@ window.ARENA_DATA = {
         }
       ],
       "badges": [],
-      "rankDelta": -11,
-      "regionRankDelta": -11,
+      "rankDelta": -5,
+      "regionRankDelta": -5,
       "roster": [
         "pl1797849753777nkf",
         "pl17978497537776w9",
@@ -1096,6 +1288,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 34
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 36
         }
       ],
       "region": "europe",
@@ -1107,14 +1303,18 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 34
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 36
         }
       ],
-      "rankDelta": -3,
-      "regionRankDelta": -3
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "E8",
-      "vrs": 60,
+      "vrs": 125,
       "rankHistory": [
         {
           "at": "2026-12-16T12:14:23.548Z",
@@ -1123,6 +1323,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 9
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 3
         }
       ],
       "region": "europe",
@@ -1134,14 +1338,18 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 9
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 3
         }
       ],
-      "rankDelta": 23,
-      "regionRankDelta": 23
+      "rankDelta": 6,
+      "regionRankDelta": 6
     },
     {
       "name": "GodLike",
-      "vrs": 65,
+      "vrs": 100,
       "rankHistory": [
         {
           "at": "2026-12-16T12:14:23.548Z",
@@ -1150,6 +1358,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 8
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 5
         }
       ],
       "region": "europe",
@@ -1161,6 +1373,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 8
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 5
         }
       ],
       "avatar": "",
@@ -1169,8 +1385,8 @@ window.ARENA_DATA = {
       "badges": [],
       "jersey": "",
       "telegram": "https://t.me/Godlikemeorg",
-      "rankDelta": 2,
-      "regionRankDelta": 2,
+      "rankDelta": 3,
+      "regionRankDelta": 3,
       "roster": [
         "pl1797675652406",
         "pl1797675640390",
@@ -1191,6 +1407,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 13
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 15
         }
       ],
       "region": "europe",
@@ -1202,6 +1422,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 13
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 15
         }
       ],
       "avatar": "",
@@ -1222,6 +1446,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 35
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 37
         }
       ],
       "region": "europe",
@@ -1233,6 +1461,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 35
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 37
         }
       ],
       "rankDelta": -2,
@@ -1249,6 +1481,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 36
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 38
         }
       ],
       "region": "europe",
@@ -1260,6 +1496,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 36
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 38
         }
       ],
       "rankDelta": -2,
@@ -1267,7 +1507,7 @@ window.ARENA_DATA = {
     },
     {
       "name": "HwN",
-      "vrs": 35,
+      "vrs": 65,
       "rankHistory": [
         {
           "at": "2026-12-16T12:14:23.548Z",
@@ -1276,6 +1516,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 14
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 10
         }
       ],
       "region": "europe",
@@ -1287,6 +1531,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 14
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 10
         }
       ],
       "avatar": "",
@@ -1294,8 +1542,8 @@ window.ARENA_DATA = {
       "ratings": [],
       "badges": [],
       "jersey": "",
-      "rankDelta": -2,
-      "regionRankDelta": -2,
+      "rankDelta": 4,
+      "regionRankDelta": 4,
       "roster": [
         "pl1797676020326",
         "pl1797676001974",
@@ -1306,7 +1554,7 @@ window.ARENA_DATA = {
     },
     {
       "name": "PEEK",
-      "vrs": 15,
+      "vrs": 40,
       "rankHistory": [
         {
           "at": "2026-12-16T12:14:23.548Z",
@@ -1315,6 +1563,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 21
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 14
         }
       ],
       "region": "europe",
@@ -1326,14 +1578,18 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 21
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 14
         }
       ],
       "avatar": "",
       "trophies": [],
       "ratings": [],
       "badges": [],
-      "rankDelta": -8,
-      "regionRankDelta": -8,
+      "rankDelta": 7,
+      "regionRankDelta": 7,
       "roster": [
         "pl1797717428091",
         "pl1797717428092",
@@ -1353,6 +1609,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 37
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 39
         }
       ],
       "region": "europe",
@@ -1364,6 +1624,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 37
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 39
         }
       ],
       "rankDelta": -2,
@@ -1380,6 +1644,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 38
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 40
         }
       ],
       "region": "europe",
@@ -1391,6 +1659,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 38
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 40
         }
       ],
       "rankDelta": -2,
@@ -1407,6 +1679,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 15
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 16
         }
       ],
       "region": "europe",
@@ -1418,6 +1694,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 15
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 16
         }
       ],
       "avatar": "",
@@ -1446,6 +1726,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 39
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 41
         }
       ],
       "region": "europe",
@@ -1457,6 +1741,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 39
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 41
         }
       ],
       "avatar": "",
@@ -1485,6 +1773,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 40
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 42
         }
       ],
       "region": "europe",
@@ -1496,6 +1788,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 40
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 42
         }
       ],
       "rankDelta": -2,
@@ -1519,6 +1815,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 41
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 43
         }
       ],
       "region": "europe",
@@ -1530,6 +1830,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 41
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 43
         }
       ],
       "rankDelta": -2,
@@ -1553,6 +1857,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 42
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 44
         }
       ],
       "region": "europe",
@@ -1564,6 +1872,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 42
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 44
         }
       ],
       "rankDelta": -2,
@@ -1580,6 +1892,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 43
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 45
         }
       ],
       "region": "europe",
@@ -1591,6 +1907,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 43
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 45
         }
       ],
       "rankDelta": -2,
@@ -1607,6 +1927,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 44
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 46
         }
       ],
       "region": "europe",
@@ -1618,6 +1942,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 44
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 46
         }
       ],
       "rankDelta": -2,
@@ -1634,6 +1962,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 10
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 11
         }
       ],
       "region": "europe",
@@ -1645,6 +1977,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 10
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 11
         }
       ],
       "avatar": "",
@@ -1652,8 +1988,8 @@ window.ARENA_DATA = {
       "trophies": [],
       "ratings": [],
       "badges": [],
-      "rankDelta": 33,
-      "regionRankDelta": 33,
+      "rankDelta": -1,
+      "regionRankDelta": -1,
       "roster": [
         "pl1797675841414",
         "pl1797675829526",
@@ -1673,6 +2009,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 45
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 47
         }
       ],
       "region": "europe",
@@ -1684,10 +2024,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 45
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 47
         }
       ],
-      "rankDelta": -1,
-      "regionRankDelta": -1
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "Farizon Team",
@@ -1700,6 +2044,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 46
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 48
         }
       ],
       "region": "europe",
@@ -1711,10 +2059,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 46
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 48
         }
       ],
-      "rankDelta": -1,
-      "regionRankDelta": -1
+      "rankDelta": -2,
+      "regionRankDelta": -2
     },
     {
       "name": "Bug Hunters",
@@ -1732,6 +2084,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 47
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 49
         }
       ],
       "regionRankHistory": [
@@ -1742,10 +2098,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 47
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 49
         }
       ],
-      "rankDelta": -1,
-      "regionRankDelta": -1,
+      "rankDelta": -2,
+      "regionRankDelta": -2,
       "roster": [
         "pl1797717428071",
         "pl1797717428072",
@@ -1771,6 +2131,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 11
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 12
         }
       ],
       "regionRankHistory": [
@@ -1781,10 +2145,14 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T15:02:41.558Z",
           "rank": 11
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 12
         }
       ],
-      "rankDelta": 36,
-      "regionRankDelta": 36,
+      "rankDelta": -1,
+      "regionRankDelta": -1,
       "roster": [
         "pl1797717428076",
         "pl1797717428077",
@@ -1806,6 +2174,10 @@ window.ARENA_DATA = {
         {
           "at": "2026-12-20T17:04:30.087Z",
           "rank": 48
+        },
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 50
         }
       ],
       "regionRankHistory": [
@@ -1820,7 +2192,8 @@ window.ARENA_DATA = {
         "pl1797786270089",
         "pl1797786270090",
         "pl1797786270091"
-      ]
+      ],
+      "rankDelta": -2
     },
     {
       "name": "Golden Ascent",
@@ -1837,6 +2210,70 @@ window.ARENA_DATA = {
         "pl1797920252295",
         "pl1797920252296"
       ],
+      "trophies": [],
+      "ratings": [],
+      "badges": [],
+      "rankHistory": [
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 51
+        }
+      ],
+      "rankDelta": -2,
+      "regionRankHistory": [
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 50
+        }
+      ],
+      "regionRankDelta": -2
+    },
+    {
+      "name": "GalaxiesGG",
+      "vrs": 35,
+      "rankHistory": [
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 17
+        }
+      ],
+      "region": "europe",
+      "regionRankHistory": [
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 17
+        }
+      ],
+      "telegram": "",
+      "verified": false,
+      "avatar": "",
+      "jersey": "",
+      "roster": [],
+      "trophies": [],
+      "ratings": [],
+      "badges": []
+    },
+    {
+      "name": "WiToo",
+      "vrs": 35,
+      "rankHistory": [
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 18
+        }
+      ],
+      "region": "europe",
+      "regionRankHistory": [
+        {
+          "at": "2026-12-23T20:26:39.187Z",
+          "rank": 18
+        }
+      ],
+      "telegram": "",
+      "verified": false,
+      "avatar": "",
+      "jersey": "",
+      "roster": [],
       "trophies": [],
       "ratings": [],
       "badges": []
