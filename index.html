@@ -2383,7 +2383,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-143";
+  var BUILD = "2026-12-13-144";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -5380,7 +5380,7 @@
     if (!box) { return; }
     var item = tournaments.find(function (entry) { return entry.id === currentTournamentId; });
     if (!item) { switchTab("tournaments"); return; }
-    var places = Array.isArray(item.places) ? item.places.slice(0, 8) : [];
+    var places = Array.isArray(item.places) ? item.places.slice(0, 16) : [];
     var placeCards = "";
     places.forEach(function (entry, index) {
       if (entry === null || typeof entry === "undefined") { return; }
