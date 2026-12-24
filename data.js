@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-24T13:19:14.911Z",
+  "updatedAt": "2026-12-24T14:49:23.407Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -5225,6 +5225,20 @@ window.ARENA_DATA = {
   },
   "news": [
     {
+      "id": "tg_Eplcf_867",
+      "postId": "Eplcf/867",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_867.jpg",
+      "title": "EPL MAJOR 2027 — ФИНИШНАЯ ПРЯМАЯ",
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\n16 Коллективов, 16 игровых дней, и только один победитель.\n\nВстретимся 7️⃣ января\n\nСледите за дальнейшими обновлениями лиги.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/867",
+      "publishedAt": "2026-12-24T14:36:57Z"
+    },
+    {
       "id": "tg_Eplcf_864",
       "postId": "Eplcf/864",
       "source": "telegram",
@@ -5349,20 +5363,6 @@ window.ARENA_DATA = {
       "textZh": "",
       "url": "https://t.me/Eplcf/854",
       "publishedAt": "2026-12-23T15:50:56Z"
-    },
-    {
-      "id": "tg_Eplcf_851",
-      "postId": "Eplcf/851",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_851.jpg",
-      "title": "Последнее объявление EPL LEAGUE — главное в одном материале.",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nДаты станут известны позже.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/851",
-      "publishedAt": ""
     }
   ],
   "twitchStreams": []
