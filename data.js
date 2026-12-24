@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-23T20:53:59.209Z",
+  "updatedAt": "2026-12-24T12:37:02.259Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -1032,7 +1032,16 @@ window.ARENA_DATA = {
         }
       ],
       "rankDelta": -3,
-      "regionRankDelta": -3
+      "regionRankDelta": -3,
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 0.6,
+          "place": "15-16",
+          "team": "Resstine",
+          "players": []
+        }
+      ]
     },
     {
       "name": "FURIA",
@@ -1648,6 +1657,13 @@ window.ARENA_DATA = {
           "tournament": "EPL FAST CUP",
           "rating": 0.96,
           "players": []
+        },
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1.42,
+          "place": "1-2",
+          "team": "BIG",
+          "players": []
         }
       ],
       "avatar": "",
@@ -2246,7 +2262,15 @@ window.ARENA_DATA = {
       ],
       "avatar": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1.36,
+          "place": "3-5",
+          "team": "GodLike",
+          "players": []
+        }
+      ],
       "badges": [],
       "jersey": "",
       "telegram": "https://t.me/Godlikemeorg",
@@ -2389,7 +2413,16 @@ window.ARENA_DATA = {
         }
       ],
       "rankDelta": -2,
-      "regionRankDelta": -2
+      "regionRankDelta": -2,
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATIONS",
+          "rating": 0.59,
+          "place": "15-16",
+          "team": "Lykons",
+          "players": []
+        }
+      ]
     },
     {
       "name": "AVENGER",
@@ -2432,7 +2465,16 @@ window.ARENA_DATA = {
         }
       ],
       "rankDelta": -2,
-      "regionRankDelta": -2
+      "regionRankDelta": -2,
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1.01,
+          "place": "12-14",
+          "team": "AVENGER",
+          "players": []
+        }
+      ]
     },
     {
       "name": "HwN",
@@ -2516,7 +2558,15 @@ window.ARENA_DATA = {
       ],
       "avatar": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1.26,
+          "place": "6-8",
+          "team": "HwN",
+          "players": []
+        }
+      ],
       "badges": [],
       "jersey": "",
       "rankDelta": 3,
@@ -2611,7 +2661,15 @@ window.ARENA_DATA = {
       ],
       "avatar": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1.03,
+          "place": "9-11",
+          "team": "PEEK",
+          "players": []
+        }
+      ],
       "badges": [],
       "rankDelta": 7,
       "regionRankDelta": 7,
@@ -2791,7 +2849,15 @@ window.ARENA_DATA = {
       ],
       "avatar": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1.07,
+          "place": "9-11",
+          "team": "F2D",
+          "players": []
+        }
+      ],
       "badges": [],
       "jersey": "",
       "rankDelta": -1,
@@ -2847,7 +2913,15 @@ window.ARENA_DATA = {
       "avatar": "",
       "jersey": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1.28,
+          "place": "6-8",
+          "team": "E8 academy",
+          "players": []
+        }
+      ],
       "badges": [],
       "roster": [
         "pl1797676152325",
@@ -2957,7 +3031,16 @@ window.ARENA_DATA = {
         "pl1797717428090"
       ],
       "rankDelta": -2,
-      "regionRankDelta": -2
+      "regionRankDelta": -2,
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1.03,
+          "place": "12-14",
+          "team": "Forgotten",
+          "players": []
+        }
+      ]
     },
     {
       "name": "FUT",
@@ -3163,7 +3246,15 @@ window.ARENA_DATA = {
       "avatar": "",
       "jersey": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1.33,
+          "place": "1-2",
+          "team": "Some reasons",
+          "players": []
+        }
+      ],
       "badges": [],
       "roster": [
         "pl1797675841414",
@@ -3379,7 +3470,15 @@ window.ARENA_DATA = {
       "avatar": "",
       "jersey": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1,
+          "place": "3-5",
+          "team": "Eternal Fire",
+          "players": []
+        }
+      ],
       "badges": [],
       "rankHistory": [
         {
@@ -3469,7 +3568,15 @@ window.ARENA_DATA = {
       "jersey": "",
       "roster": [],
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1.25,
+          "place": "3-5",
+          "team": "GalaxiesGG",
+          "players": []
+        }
+      ],
       "badges": []
     },
     {
@@ -3494,7 +3601,15 @@ window.ARENA_DATA = {
       "jersey": "",
       "roster": [],
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL MAJOR QUALIFICATION",
+          "rating": 1.1,
+          "place": "6-8",
+          "team": "WiToo",
+          "players": []
+        }
+      ],
       "badges": []
     }
   ],
@@ -5101,144 +5216,44 @@ window.ARENA_DATA = {
   },
   "news": [
     {
-      "id": "tg_Eplcf_860",
-      "postId": "Eplcf/860",
-      "source": "telegram",
       "image": "images/tg_Eplcf_860.jpg",
-      "title": "Первый участник EPL MAJOR 2027 — Some reasons.",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nКоманда начала свой путь с квалификации. В основной этап команда вышла со счётом 3️⃣0️⃣.\n\nВпереди команду ждет основной этап против сильнейших коллективов игры.\n\nкак думаете, смогут попасть в Play-off или их путь закончится в групповом этапе?\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/860",
-      "publishedAt": "2026-12-23T19:00:47Z"
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nКоманда начала свой путь с квалификации. В основной этап команда вышла со счётом 3️⃣0️⃣.\n\nВпереди команду ждет основной этап против сильнейших коллективов игры.\n\nкак думаете, смогут попасть в Play-off или их путь закончится в групповом этапе?\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE."
     },
     {
-      "id": "tg_Eplcf_859",
-      "postId": "Eplcf/859",
-      "source": "telegram",
       "image": "images/tg_Eplcf_859.jpg",
-      "title": "СМОТРИМ НА ИТОГИ КВАЛИФИКАЦИИ!",
-      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\n10 Дней игр позади. Определились 8 команд которые сыграют на EPL MAJOR 2027 и 8 команд кто так и не смог дойти до основного этапа.\n\nТеперь — нас ждет 2 недельный перерыв, подготовка к основному этапу и конечно же новый год.\n\nСпасибо всем командам за участие в квалификации, спасибо участникам за игру, а так же спасибо тем, кто следит за EPL.\n\n30 реакций — начинаем знакомить вас с командами основного этапа\n\nДополнительные подробности появятся по мере развития событий.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/859",
-      "publishedAt": "2026-12-23T18:40:25Z"
+      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\n10 Дней игр позади. Определились 8 команд которые сыграют на EPL MAJOR 2027 и 8 команд кто так и не смог дойти до основного этапа.\n\nТеперь — нас ждет 2 недельный перерыв, подготовка к основному этапу и конечно же новый год.\n\nСпасибо всем командам за участие в квалификации, спасибо участникам за игру, а так же спасибо тем, кто следит за EPL.\n\n30 реакций — начинаем знакомить вас с командами основного этапа\n\nДополнительные подробности появятся по мере развития событий."
     },
     {
-      "id": "tg_Eplcf_858",
-      "postId": "Eplcf/858",
-      "source": "telegram",
       "image": "images/tg_Eplcf_858.jpg",
-      "title": "WiТoo — последняя команда прошедшая на EPL MAJOR 2027 со счётом 3️⃣2️⃣",
-      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nУверенная победа на первой карте со счётом 13:0, после которой соперники берут тп гарантирует выход WiТoo в основном этап!\n\nСледите за дальнейшими обновлениями лиги.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/858",
-      "publishedAt": "2026-12-23T18:24:12Z"
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nУверенная победа на первой карте со счётом 13:0, после которой соперники берут тп гарантирует выход WiТoo в основном этап!\n\nСледите за дальнейшими обновлениями лиги."
     },
     {
-      "id": "tg_Eplcf_857",
-      "postId": "Eplcf/857",
-      "source": "telegram",
       "image": "images/tg_Eplcf_857.jpg",
-      "title": "E8 Academy — проходят на EPL MAJOR 2027",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nУверенная победа 2:0 против F2D, и выход в основной этап со счётом 3️⃣2️⃣\n\nF2D — спасибо за ваш путь!\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/857",
-      "publishedAt": "2026-12-23T18:21:48Z"
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nУверенная победа 2:0 против F2D, и выход в основной этап со счётом 3️⃣2️⃣\n\nF2D — спасибо за ваш путь!\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE."
     },
     {
-      "id": "tg_Eplcf_854",
-      "postId": "Eplcf/854",
-      "source": "telegram",
       "image": "images/tg_Eplcf_854.jpg",
-      "title": "Для кого то этот поединок будет последним на турнире, а для кого то будет означать проход в основной этап.",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nКто станет победителем поединка?\n❤ - F2D\n🔥 - E8 Academy\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/854",
-      "publishedAt": "2026-12-23T15:50:56Z"
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nКто станет победителем поединка?\n❤ - F2D\n🔥 - E8 Academy\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE."
     },
     {
-      "id": "tg_Eplcf_851",
-      "postId": "Eplcf/851",
-      "source": "telegram",
       "image": "images/tg_Eplcf_851.jpg",
-      "title": "Совместно с CFCase мы проведем 3 турнира с призовыми фондами 150.000с на каждый. Турниры пройдут во второй…",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nДаты станут известны позже.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/851",
-      "publishedAt": "2026-12-23T09:14:32Z"
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nДаты станут известны позже.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE."
     },
     {
-      "id": "tg_Eplcf_850",
-      "postId": "Eplcf/850",
-      "source": "telegram",
       "image": "images/tg_Eplcf_850.jpg",
-      "title": "«Player of the year» — первая номинация на EPL Awards 2026",
-      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\nУчастник победитель и номинанты будут выбранны на основе статистики исключительно полученной на соревнованиях EPL.\n\nПопробовать угадать победителя вы можете в комментариях, ну а итоговый ответ мы узнаем 28 января.\n\nДополнительные подробности появятся по мере развития событий.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/850",
-      "publishedAt": "2026-12-22T22:42:39Z"
+      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\nУчастник победитель и номинанты будут выбранны на основе статистики исключительно полученной на соревнованиях EPL.\n\nПопробовать угадать победителя вы можете в комментариях, ну а итоговый ответ мы узнаем 28 января.\n\nДополнительные подробности появятся по мере развития событий."
     },
     {
-      "id": "tg_Eplcf_849",
-      "postId": "Eplcf/849",
-      "source": "telegram",
       "image": "images/tg_Eplcf_849.jpg",
-      "title": "Коротко о главном из нового сообщения EPL LEAGUE.",
-      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nIvy Team покидают квалификацию со счётом 2️⃣3️⃣\n\nСледите за дальнейшими обновлениями лиги.\n\nСледите за дальнейшими обновлениями лиги.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/849",
-      "publishedAt": ""
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nIvy Team покидают квалификацию со счётом 2️⃣3️⃣\n\nСледите за дальнейшими обновлениями лиги.\n\nСледите за дальнейшими обновлениями лиги."
     },
     {
-      "id": "tg_Eplcf_848",
-      "postId": "Eplcf/848",
-      "source": "telegram",
       "image": "images/tg_Eplcf_848.jpg",
-      "title": "Последнее объявление EPL LEAGUE — главное в одном материале.",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\n🔥🔥🔥🔥🔥\n\n🔫🔫🔫🔫\n\n💥 Bloodrage🇷🇺 (c)\n💥 f1cus🇷🇺\n💥 groms 🇷🇺\n💥 meh🇷🇺\n💥 W1nfoxyy🇷🇺\n\n🔫🔫🔫🔫🔫🔫\n\n⭐️Brooklen 🇷🇺\n⭐️Лонрех🇷🇺\n⭐️Alpheratz77🇷🇺\n\n🔫🔫🔫🔫🔫\n\nv3dya\n\n🔫🔫🔫🔫🔫- @vedyy00\n🔫🔫🔫- 1)@whyaliveagain\n2) @qwispx\n#GOGOE8\n\n✔️ТУР.РЕЗЫ тык\n✔️ПРАК.РЕЗЫ тык\n💬 Пейдж E8\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/848",
-      "publishedAt": ""
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\n🔥🔥🔥🔥🔥\n\n🔫🔫🔫🔫\n\n💥 Bloodrage🇷🇺 (c)\n💥 f1cus🇷🇺\n💥 groms 🇷🇺\n💥 meh🇷🇺\n💥 W1nfoxyy🇷🇺\n\n🔫🔫🔫🔫🔫🔫\n\n⭐️Brooklen 🇷🇺\n⭐️Лонрех🇷🇺\n⭐️Alpheratz77🇷🇺\n\n🔫🔫🔫🔫🔫\n\nv3dya\n\n🔫🔫🔫🔫🔫- @vedyy00\n🔫🔫🔫- 1)@whyaliveagain\n2) @qwispx\n#GOGOE8\n\n✔️ТУР.РЕЗЫ тык\n✔️ПРАК.РЕЗЫ тык\n💬 Пейдж E8\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE."
     },
     {
-      "id": "tg_Eplcf_847",
-      "postId": "Eplcf/847",
-      "source": "telegram",
       "image": "images/tg_Eplcf_847.jpg",
-      "title": "Собрали ключевые детали свежего анонса EPL LEAGUE.",
-      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\nЗа кем будет победа?\n\nДополнительные подробности появятся по мере развития событий.\n\nДополнительные подробности появятся по мере развития событий.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/847",
-      "publishedAt": ""
+      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\nЗа кем будет победа?\n\nДополнительные подробности появятся по мере развития событий.\n\nДополнительные подробности появятся по мере развития событий."
     }
   ],
   "twitchStreams": []
