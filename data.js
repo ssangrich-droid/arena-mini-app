@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-24T12:37:02.259Z",
+  "updatedAt": "2026-12-24T12:41:48.943Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3666,9 +3666,18 @@ window.ARENA_DATA = {
       "name": "EPL MAJOR QUALIFICATIONS",
       "prize": 100000,
       "date": "2026-12-12",
-      "status": "live",
+      "status": "finished",
       "region": "world",
-      "places": [],
+      "places": [
+        "BIG",
+        "Some Reasons",
+        "GodLike",
+        "GalaxiesGG",
+        "Eternal Fire",
+        "WiToo",
+        "E8 Academy",
+        "HwN"
+      ],
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17970860962153tsp.jpg",
       "brackets": [
         "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797682762448yzcl.jpg"
