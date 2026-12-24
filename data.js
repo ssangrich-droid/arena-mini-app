@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-24T12:49:28.110Z",
+  "updatedAt": "2026-12-24T13:19:14.911Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -5225,6 +5225,20 @@ window.ARENA_DATA = {
   },
   "news": [
     {
+      "id": "tg_Eplcf_864",
+      "postId": "Eplcf/864",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_864.jpg",
+      "title": "Смотрим на рейтинг команд по итогу квалификации.",
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nКакая по вашему мнению команда, сможет показать такой же результат в основном этапе?\n\nСледите за дальнейшими обновлениями лиги.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/864",
+      "publishedAt": "2026-12-24T12:58:49Z"
+    },
+    {
       "id": "tg_Eplcf_863",
       "postId": "Eplcf/863",
       "source": "telegram",
@@ -5348,20 +5362,6 @@ window.ARENA_DATA = {
       "titleZh": "",
       "textZh": "",
       "url": "https://t.me/Eplcf/851",
-      "publishedAt": ""
-    },
-    {
-      "id": "tg_Eplcf_850",
-      "postId": "Eplcf/850",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_850.jpg",
-      "title": "Собрали ключевые детали свежего анонса EPL LEAGUE.",
-      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\nУчастник победитель и номинанты будут выбранны на основе статистики исключительно полученной на соревнованиях EPL.\n\nПопробовать угадать победителя вы можете в комментариях, ну а итоговый ответ мы узнаем 28 января.\n\nДополнительные подробности появятся по мере развития событий.\n\nДополнительные подробности появятся по мере развития событий.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/850",
       "publishedAt": ""
     }
   ],
