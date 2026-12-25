@@ -1425,10 +1425,23 @@
   }
   .rating-banner-wrap { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; }
   .rating-banner-wrap[hidden] { display: none; }
-  .rating-banner { display: block; width: 100%; border: 1px solid #27313d; border-radius: 6px; overflow: hidden; background: #11171f; text-decoration: none; transition: border-color .15s ease; }
+  .rating-banner { position: relative; display: block; width: 100%; border: 1px solid #27313d; border-radius: 6px; overflow: hidden; background: #11171f; text-decoration: none; transition: border-color .15s ease; }
   .rating-banner:hover { border-color: #6b5a37; }
   .rating-banner:focus-visible { outline: 2px solid #c5a35a; outline-offset: 2px; }
   .rating-banner-img { display: block; width: 100%; height: clamp(104px, 22vw, 210px); object-fit: cover; object-position: center; }
+  .rating-banner-timer {
+    position: absolute; right: 10px; bottom: 10px; z-index: 1;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border: 1px solid rgba(197, 163, 90, .65); border-radius: 4px;
+    background: rgba(9, 12, 16, .86); color: #f0d89e;
+    font-size: 12px; font-weight: 800; line-height: 1; letter-spacing: .03em;
+    font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+  }
+  .rating-banner-timer[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .rating-banner-timer { right: 6px; bottom: 6px; padding: 5px 8px; font-size: 10.5px; }
+  }
   .hero { position: relative; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #27313d; }
   .hero h1, .match-hero h1, .hof-hero h1 {
     background: none; -webkit-background-clip: border-box; background-clip: border-box;
@@ -2383,7 +2396,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-144";
+  var BUILD = "2026-12-13-145";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2502,6 +2515,8 @@
       prizePoolTitle: "Призовой фонд",
       tournamentDateTitle: "Дата проведения",
       finalPlacesTitle: "Итоговые места",
+      bannerTimerLeft: "До конца:",
+      bannerTimerDaysShort: "д",
       bracketsTitle: "Сетки турнира",
       tournamentMatchesTitle: "Матчи турнира",
       noTournamentMatches: "Матчи пока не добавлены.",
@@ -2691,6 +2706,8 @@
       prizePoolTitle: "奖金池",
       tournamentDateTitle: "比赛日期",
       finalPlacesTitle: "最终名次",
+      bannerTimerLeft: "倒计时：",
+      bannerTimerDaysShort: "天",
       bracketsTitle: "赛事对阵图",
       tournamentMatchesTitle: "赛事比赛",
       noTournamentMatches: "比赛暂未添加。",
@@ -2879,6 +2896,8 @@
       prizePoolTitle: "Prize pool",
       tournamentDateTitle: "Tournament date",
       finalPlacesTitle: "Final placements",
+      bannerTimerLeft: "Ends in:",
+      bannerTimerDaysShort: "d",
       bracketsTitle: "Tournament brackets",
       tournamentMatchesTitle: "Tournament matches",
       noTournamentMatches: "No matches have been added yet.",
@@ -3569,16 +3588,65 @@
     return link;
   }
 
+  var ratingBannerTimerInterval = null;
+
+  function normalizeBannerTimer(value) {
+    var raw = String(value || "").trim();
+    if (!raw) { return ""; }
+    var ms = Date.parse(raw);
+    if (!isFinite(ms)) { return ""; }
+    return new Date(ms).toISOString();
+  }
+
+  function padBannerTimerNumber(value) {
+    return value < 10 ? "0" + value : String(value);
+  }
+
+  function updateRatingBannerTimers() {
+    var nodes = document.querySelectorAll("#ratingBannerWrap [data-banner-timer-end]");
+    var now = Date.now();
+    var activeCount = 0;
+    Array.prototype.forEach.call(nodes, function (node) {
+      var endMs = Date.parse(node.getAttribute("data-banner-timer-end") || "");
+      var remaining = endMs - now;
+      if (!isFinite(endMs) || remaining <= 0) {
+        node.hidden = true;
+        return;
+      }
+      activeCount += 1;
+      var totalSeconds = Math.ceil(remaining / 1000);
+      var days = Math.floor(totalSeconds / 86400);
+      totalSeconds %= 86400;
+      var hours = Math.floor(totalSeconds / 3600);
+      var minutes = Math.floor((totalSeconds % 3600) / 60);
+      var seconds = totalSeconds % 60;
+      var text = tt("bannerTimerLeft") + " ";
+      if (days > 0) { text += days + tt("bannerTimerDaysShort") + " "; }
+      text += padBannerTimerNumber(hours) + ":" + padBannerTimerNumber(minutes) + ":" + padBannerTimerNumber(seconds);
+      node.textContent = text;
+      node.hidden = false;
+    });
+    if (!activeCount && ratingBannerTimerInterval) {
+      clearInterval(ratingBannerTimerInterval);
+      ratingBannerTimerInterval = null;
+    }
+  }
+
   function renderRatingBanner() {
     var wrap = el("ratingBannerWrap");
     if (!wrap) { return; }
+    if (ratingBannerTimerInterval) {
+      clearInterval(ratingBannerTimerInterval);
+      ratingBannerTimerInterval = null;
+    }
     var source = data && Array.isArray(data.banners) ? data.banners : (banner ? [banner] : []);
     var items = [];
     source.forEach(function (item) {
       if (!item || typeof item !== "object") { return; }
       var image = item.image ? String(item.image).trim() : "";
       var link = normalizeBannerUrl(item.url);
-      if (image && link) { items.push({ image: image, link: link }); }
+      var timerEnd = normalizeBannerTimer(item.timerEnd);
+      if (image && link) { items.push({ image: image, link: link, timerEnd: timerEnd }); }
     });
     if (!items.length) {
       wrap.hidden = true;
@@ -3588,10 +3656,20 @@
     wrap.hidden = false;
     wrap.innerHTML = items.map(function (item, index) {
       var anchorId = index === 0 ? "ratingBannerLink" : "ratingBannerLink" + (index + 1);
+      var timerHtml = item.timerEnd && Date.parse(item.timerEnd) > Date.now()
+        ? '<span class="rating-banner-timer" data-banner-timer-end="' + esc(item.timerEnd) + '"></span>'
+        : "";
       return '<a class="rating-banner" id="' + anchorId + '" data-rating-banner-index="' + index + '" href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(tt("brandName")) + '">' +
         '<img class="rating-banner-img" src="' + esc(item.image) + '" alt="' + esc(tt("brandName")) + '">' +
+        timerHtml +
       '</a>';
     }).join("");
+    if (wrap.querySelector("[data-banner-timer-end]")) {
+      updateRatingBannerTimers();
+      if (wrap.querySelector("[data-banner-timer-end]:not([hidden])")) {
+        ratingBannerTimerInterval = setInterval(updateRatingBannerTimers, 1000);
+      }
+    }
     var anchors = wrap.querySelectorAll(".rating-banner");
     Array.prototype.forEach.call(anchors, function (anchor, index) {
       anchor.addEventListener("click", function (event) {
