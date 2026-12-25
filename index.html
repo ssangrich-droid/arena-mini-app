@@ -2026,7 +2026,7 @@
 
   /* ===== HLTV-style bottom navigation ===== */
   .tabbar {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0;
     padding: 0 0 env(safe-area-inset-bottom, 0px);
     background: #111820;
@@ -2062,9 +2062,36 @@
   @media (min-width: 720px) {
     .tabbar { max-width: 860px; margin: 0 auto 14px; border: 1px solid #27313d; border-radius: 4px; overflow: hidden; }
   }
+  @media (max-width: 420px) {
+    .tab { font-size: 7.5px; letter-spacing: .025em; }
+  }
   @media (max-width: 380px) {
     .tab { font-size: 7px; letter-spacing: .015em; gap: 3px; min-height: 56px; }
     .tab svg { width: 18px; height: 18px; }
+  }
+
+  /* ===== EPL AWARDS ===== */
+  .awards-list { display: flex; flex-direction: column; gap: 10px; }
+  .award-section-card {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 14px 16px; border: 1px solid #2a3542; border-radius: 6px;
+    background: linear-gradient(160deg, #172231 0%, #101821 100%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
+  }
+  .award-section-index {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 30px; height: 30px; padding: 0 7px; border-radius: 4px;
+    border: 1px solid rgba(197, 163, 90, .55); background: rgba(197, 163, 90, .12);
+    color: #ead8aa; font-size: 11px; font-weight: 800; letter-spacing: .06em;
+    font-variant-numeric: tabular-nums;
+  }
+  .award-section-body { min-width: 0; flex: 1; }
+  .award-section-title { margin: 0; color: #eef1f4; font-size: 14px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+  .award-section-desc { margin: 6px 0 0; color: #93a0ae; font-size: 12px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+  .awards-empty { padding: 18px 14px; border: 1px dashed #344150; border-radius: 6px; background: #111923; color: #8a97a5; font-size: 12px; text-align: center; }
+  .awards-empty strong { display: block; margin-bottom: 4px; color: #dfe3e8; font-size: 14px; }
+  @media (max-width: 380px) {
+    .award-section-card { padding: 12px; gap: 10px; }
   }
 
   /* ===== News home ===== */
@@ -2296,6 +2323,14 @@
     <div class="hof-list" id="hofList"></div>
   </section>
 
+  <section class="screen" id="screenAwards" role="tabpanel" aria-labelledby="tabAwards" hidden>
+    <div class="hero">
+      <h1 data-i18n="awardsTitle">EPL AWARDS</h1>
+      <p data-i18n="awardsSubtitle">Награды и достижения EPL LEAGUE.</p>
+    </div>
+    <div class="awards-list" id="awardsList"></div>
+  </section>
+
   <section class="screen" id="screenPlayers" role="tabpanel" aria-labelledby="tabPlayers" hidden>
     <div class="hero">
       <h1 data-i18n="playersTitle">Игроки</h1>
@@ -2325,6 +2360,10 @@
   <button class="tab" type="button" id="tabHallOfFame" role="tab" aria-selected="false" aria-controls="screenHallOfFame">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.2-2.8 7.6-7 9-4.2-1.4-7-4.8-7-9V6l7-3z"/><path d="M12 8l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4L12 8z"/></svg>
     <span data-i18n="tabHallOfFame">Hall of Fame</span>
+  </button>
+  <button class="tab" type="button" id="tabAwards" role="tab" aria-selected="false" aria-controls="screenAwards">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"/></svg>
+    <span data-i18n="tabAwards">EPL AWARDS</span>
   </button>
   <button class="tab" type="button" id="tabPlayers" role="tab" aria-selected="false" aria-controls="screenPlayers">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
@@ -2396,7 +2435,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-146";
+  var BUILD = "2026-12-13-147";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2432,6 +2471,11 @@
       tabTeamRating: "TEAM RATING",
       tabTournaments: "Турниры",
       tabHallOfFame: "Hall of Fame",
+      tabAwards: "EPL AWARDS",
+      awardsTitle: "EPL AWARDS",
+      awardsSubtitle: "Награды и достижения EPL LEAGUE.",
+      awardsEmptyTitle: "Подразделов пока нет",
+      awardsEmptyText: "Добавьте разделы в редакторе.",
       tabPlayers: "Игроки",
       twitchLiveLabel: "Прямой эфир",
       twitchOpenLabel: "Открыть на Twitch",
@@ -2623,6 +2667,11 @@
       tabTeamRating: "战队排名",
       tabTournaments: "赛事",
       tabHallOfFame: "名人堂",
+      tabAwards: "EPL AWARDS",
+      awardsTitle: "EPL AWARDS",
+      awardsSubtitle: "EPL LEAGUE 的奖项与荣誉。",
+      awardsEmptyTitle: "暂无奖项分区",
+      awardsEmptyText: "请在编辑器中添加分区。",
       tabPlayers: "选手",
       twitchLiveLabel: "直播",
       twitchOpenLabel: "在 Twitch 打开",
@@ -2813,6 +2862,11 @@
       tabTeamRating: "TEAM RATING",
       tabTournaments: "Tournaments",
       tabHallOfFame: "Hall of Fame",
+      tabAwards: "EPL AWARDS",
+      awardsTitle: "EPL AWARDS",
+      awardsSubtitle: "Awards and achievements of EPL LEAGUE.",
+      awardsEmptyTitle: "No award sections yet",
+      awardsEmptyText: "Add sections in the editor.",
       tabPlayers: "Players",
       twitchLiveLabel: "Live stream",
       twitchOpenLabel: "Open on Twitch",
@@ -3047,6 +3101,7 @@
     renderTeamRating();
     renderTournaments();
     renderHallOfFame();
+    renderAwards();
     renderPlayers();
     if (currentTab === "team") { renderTeam(); }
     if (currentTab === "player") { renderPlayer(); }
@@ -6423,6 +6478,38 @@
     }).join("");
   }
 
+  function renderAwards() {
+    var box = el("awardsList");
+    if (!box) { return; }
+    var raw = data && Array.isArray(data.awardsSections) ? data.awardsSections : [];
+    var sections = [];
+    raw.forEach(function (item) {
+      if (typeof item === "string") {
+        var stringTitle = item.trim();
+        if (stringTitle) { sections.push({ title: stringTitle, description: "" }); }
+        return;
+      }
+      if (!item || typeof item !== "object") { return; }
+      var title = String(item.title || item.name || "").trim();
+      var description = String(item.description || item.text || "").trim();
+      if (title) { sections.push({ title: title, description: description }); }
+    });
+    if (!sections.length) {
+      box.innerHTML = '<div class="awards-empty"><strong>' + esc(tt("awardsEmptyTitle")) + '</strong><span>' + esc(tt("awardsEmptyText")) + '</span></div>';
+      return;
+    }
+    box.innerHTML = sections.map(function (section, index) {
+      var number = index + 1 < 10 ? "0" + (index + 1) : String(index + 1);
+      return '<article class="award-section-card">' +
+        '<span class="award-section-index">' + number + '</span>' +
+        '<div class="award-section-body">' +
+          '<h2 class="award-section-title">' + esc(section.title) + '</h2>' +
+          (section.description ? '<p class="award-section-desc">' + esc(section.description) + '</p>' : "") +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
   function normalizeSearchText(value) {
     return String(value == null ? "" : value).toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
   }
@@ -7075,6 +7162,7 @@
     renderTournaments();
     renderTeamRating();
     renderHallOfFame();
+    renderAwards();
     renderPlayers();
   }
 
@@ -7107,12 +7195,14 @@
     el("screenTournament").hidden = name !== "tournament";
     el("screenTournamentMatch").hidden = name !== "tournamentmatch";
     el("screenHallOfFame").hidden = name !== "halloffame";
+    el("screenAwards").hidden = name !== "awards";
     el("screenPlayers").hidden = name !== "players";
     el("screenPlayer").hidden = name !== "player";
     el("tabNews").setAttribute("aria-selected", (name === "news" || name === "newsdetail") ? "true" : "false");
     el("tabTeamRating").setAttribute("aria-selected", (name === "teamrating" || name === "team") ? "true" : "false");
     el("tabTournaments").setAttribute("aria-selected", (name === "tournaments" || name === "tournament" || name === "tournamentmatch") ? "true" : "false");
     el("tabHallOfFame").setAttribute("aria-selected", name === "halloffame" ? "true" : "false");
+    el("tabAwards").setAttribute("aria-selected", name === "awards" ? "true" : "false");
     el("tabPlayers").setAttribute("aria-selected", (name === "players" || name === "player") ? "true" : "false");
     if (name === "news") { renderNews(); }
     if (name === "newsdetail") { renderNewsDetail(); }
@@ -7120,6 +7210,7 @@
     if (name === "teamrating") { renderTeamRating(); }
     if (name === "team") { renderTeam(); }
     if (name === "halloffame") { renderHallOfFame(); }
+    if (name === "awards") { renderAwards(); }
     if (name === "players") { renderPlayers(); }
     if (name === "player") { renderPlayer(); }
     if (name === "tournament") { renderTournament(); }
@@ -7141,6 +7232,7 @@
   el("tabTeamRating").addEventListener("click", function () { switchTab("teamrating"); });
   el("tabTournaments").addEventListener("click", function () { switchTab("tournaments"); });
   el("tabHallOfFame").addEventListener("click", function () { switchTab("halloffame"); });
+  el("tabAwards").addEventListener("click", function () { switchTab("awards"); });
   el("tabPlayers").addEventListener("click", function () { switchTab("players"); });
 
   el("btnBackToNews").addEventListener("click", function () { switchTab("news"); });
