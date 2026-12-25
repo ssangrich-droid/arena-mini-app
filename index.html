@@ -2071,16 +2071,20 @@
   }
 
   /* ===== EPL AWARDS ===== */
-  .awards-list { display: flex; flex-direction: column; gap: 12px; }
+  .awards-list { display: flex; flex-direction: column; gap: 10px; }
   .award-year-card {
-    display: flex; flex-direction: column; gap: 12px;
-    padding: 14px; border: 1px solid rgba(197, 163, 90, .35); border-radius: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; padding: 16px; border: 1px solid rgba(197, 163, 90, .35); border-radius: 8px;
     background: linear-gradient(170deg, #131e2c 0%, #0d141d 100%);
     box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
+    color: #f3e4be; font: inherit; text-align: left; cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, transform .15s ease;
   }
-  .award-year-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(197, 163, 90, .22); }
-  .award-year-badge { flex: none; font-size: 9px; font-weight: 800; letter-spacing: .12em; color: #c5a35a; text-transform: uppercase; }
-  .award-year-title { margin: 0; color: #f3e4be; font-size: 22px; font-weight: 800; line-height: 1.1; letter-spacing: .02em; overflow-wrap: anywhere; }
+  .award-year-card:hover { border-color: rgba(197, 163, 90, .75); background: linear-gradient(170deg, #1a2839 0%, #101923 100%); }
+  .award-year-card:active { transform: translateY(1px); }
+  .award-year-card:focus-visible { outline: 2px solid #c5a35a; outline-offset: 2px; }
+  .award-year-title { margin: 0; color: #f3e4be; font-size: clamp(16px, 3.2vw, 20px); font-weight: 800; line-height: 1.2; letter-spacing: .03em; overflow-wrap: anywhere; }
+  .award-year-arrow { flex: none; color: #c5a35a; font-size: 20px; font-weight: 800; line-height: 1; }
   .award-year-sections { display: flex; flex-direction: column; gap: 8px; }
   .award-year-empty { padding: 12px; border: 1px dashed #344150; border-radius: 5px; color: #8a97a5; font-size: 12px; text-align: center; background: rgba(17, 25, 35, .5); }
   .award-section-card {
@@ -2342,6 +2346,11 @@
     <div class="awards-list" id="awardsList"></div>
   </section>
 
+  <section class="screen" id="screenAwardsYear" role="region" aria-labelledby="tabAwards" hidden>
+    <button class="back-btn" type="button" id="btnBackToAwards" data-i18n="backAwards">← EPL AWARDS</button>
+    <div id="awardYearContent"></div>
+  </section>
+
   <section class="screen" id="screenPlayers" role="tabpanel" aria-labelledby="tabPlayers" hidden>
     <div class="hero">
       <h1 data-i18n="playersTitle">Игроки</h1>
@@ -2446,7 +2455,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-148";
+  var BUILD = "2026-12-13-149";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2486,7 +2495,7 @@
       awardsTitle: "EPL AWARDS",
       awardsSubtitle: "Награды и достижения EPL LEAGUE.",
       awardsEmptyTitle: "Разделы пока не добавлены",
-      awardsEmptyText: "Добавьте годы и разделы номинаций в редакторе.",
+      awardsEmptyText: "Добавьте годы в редакторе.",
       awardsYearLabel: "Год",
       awardsYearEmpty: "Разделы номинаций не добавлены.",
       awardsNoYear: "Без года",
@@ -2494,6 +2503,7 @@
       twitchLiveLabel: "Прямой эфир",
       twitchOpenLabel: "Открыть на Twitch",
       backNews: "← Новости",
+      backAwards: "← EPL AWARDS",
       backTeamRating: "← TEAM RATING",
       backTournaments: "← Турниры",
       backTournamentMatch: "← Турнир",
@@ -2685,7 +2695,7 @@
       awardsTitle: "EPL AWARDS",
       awardsSubtitle: "EPL LEAGUE 的奖项与荣誉。",
       awardsEmptyTitle: "暂无奖项分区",
-      awardsEmptyText: "请在编辑器中添加年份和提名分区。",
+      awardsEmptyText: "请在编辑器中添加年份。",
       awardsYearLabel: "年份",
       awardsYearEmpty: "暂未添加提名分区。",
       awardsNoYear: "未指定年份",
@@ -2693,6 +2703,7 @@
       twitchLiveLabel: "直播",
       twitchOpenLabel: "在 Twitch 打开",
       backNews: "← 新闻",
+      backAwards: "← EPL AWARDS",
       backTeamRating: "← 战队排名",
       backTournaments: "← 赛事",
       backTournamentMatch: "← 赛事",
@@ -2883,7 +2894,7 @@
       awardsTitle: "EPL AWARDS",
       awardsSubtitle: "Awards and achievements of EPL LEAGUE.",
       awardsEmptyTitle: "No award sections yet",
-      awardsEmptyText: "Add years and nomination sections in the editor.",
+      awardsEmptyText: "Add years in the editor.",
       awardsYearLabel: "Year",
       awardsYearEmpty: "No nomination sections added yet.",
       awardsNoYear: "No year",
@@ -2891,6 +2902,7 @@
       twitchLiveLabel: "Live stream",
       twitchOpenLabel: "Open on Twitch",
       backNews: "← News",
+      backAwards: "← EPL AWARDS",
       backTeamRating: "← TEAM RATING",
       backTournaments: "← Tournaments",
       backTournamentMatch: "← Tournament",
@@ -3123,6 +3135,7 @@
     renderHallOfFame();
     renderAwards();
     renderPlayers();
+    if (currentTab === "awardsyear") { renderAwardYear(); }
     if (currentTab === "team") { renderTeam(); }
     if (currentTab === "player") { renderPlayer(); }
     if (currentTab === "tournament") { renderTournament(); }
@@ -3143,6 +3156,7 @@
   var matchOrigin = "league";
   var currentCaseId = null;
   var currentTournamentId = null;
+  var currentAwardYearIndex = 0;
   var teamRegion = "world";
   var currentTeamIndex = null;
   var expandedTeamIndex = null;
@@ -6531,9 +6545,7 @@
     }).join("");
   }
 
-  function renderAwards() {
-    var box = el("awardsList");
-    if (!box) { return; }
+  function getAwardYears() {
     var years = [];
     var rawYears = data && Array.isArray(data.awardsYears) ? data.awardsYears : [];
     rawYears.forEach(function (item) {
@@ -6547,22 +6559,50 @@
       var legacyRaw = data && Array.isArray(data.awardsSections) ? data.awardsSections : [];
       var legacySections = normalizeAwardChildSections(legacyRaw);
       if (legacySections.length) {
-        box.innerHTML = awardSectionsHtml(legacySections);
-        return;
+        years.push({ year: "", sections: legacySections });
       }
+    }
+    return years;
+  }
+
+  function awardYearDisplayTitle(year) {
+    return year ? "EPL AWARDS (" + year + ")" : "EPL AWARDS";
+  }
+
+  function renderAwards() {
+    var box = el("awardsList");
+    if (!box) { return; }
+    var years = getAwardYears();
+    if (!years.length) {
       box.innerHTML = '<div class="awards-empty"><strong>' + esc(tt("awardsEmptyTitle")) + '</strong><span>' + esc(tt("awardsEmptyText")) + '</span></div>';
       return;
     }
-    box.innerHTML = years.map(function (year) {
-      var yearTitle = year.year || tt("awardsNoYear");
-      return '<section class="award-year-card">' +
-        '<div class="award-year-head">' +
-          '<span class="award-year-badge">' + esc(tt("awardsYearLabel")) + '</span>' +
-          '<h2 class="award-year-title">' + esc(yearTitle) + '</h2>' +
-        '</div>' +
-        '<div class="award-year-sections">' + awardSectionsHtml(year.sections) + '</div>' +
-      '</section>';
+    box.innerHTML = years.map(function (year, index) {
+      var title = awardYearDisplayTitle(year.year);
+      return '<button class="award-year-card" type="button" data-award-year-open="' + index + '" aria-label="' + esc(title) + '">' +
+        '<span class="award-year-title">' + esc(title) + '</span>' +
+        '<span class="award-year-arrow" aria-hidden="true">→</span>' +
+      '</button>';
     }).join("");
+  }
+
+  function renderAwardYear() {
+    var box = el("awardYearContent");
+    if (!box) { return; }
+    var years = getAwardYears();
+    var year = years[currentAwardYearIndex];
+    if (!year) { switchTab("awards"); return; }
+    box.innerHTML = '<div class="hero">' +
+        '<h1>' + esc(awardYearDisplayTitle(year.year)) + '</h1>' +
+      '</div>' +
+      '<div class="award-year-sections">' + awardSectionsHtml(year.sections) + '</div>';
+  }
+
+  function openAwardYear(index) {
+    var years = getAwardYears();
+    if (!years[index]) { return; }
+    currentAwardYearIndex = index;
+    switchTab("awardsyear");
   }
 
   function normalizeSearchText(value) {
@@ -7251,13 +7291,14 @@
     el("screenTournamentMatch").hidden = name !== "tournamentmatch";
     el("screenHallOfFame").hidden = name !== "halloffame";
     el("screenAwards").hidden = name !== "awards";
+    el("screenAwardsYear").hidden = name !== "awardsyear";
     el("screenPlayers").hidden = name !== "players";
     el("screenPlayer").hidden = name !== "player";
     el("tabNews").setAttribute("aria-selected", (name === "news" || name === "newsdetail") ? "true" : "false");
     el("tabTeamRating").setAttribute("aria-selected", (name === "teamrating" || name === "team") ? "true" : "false");
     el("tabTournaments").setAttribute("aria-selected", (name === "tournaments" || name === "tournament" || name === "tournamentmatch") ? "true" : "false");
     el("tabHallOfFame").setAttribute("aria-selected", name === "halloffame" ? "true" : "false");
-    el("tabAwards").setAttribute("aria-selected", name === "awards" ? "true" : "false");
+    el("tabAwards").setAttribute("aria-selected", (name === "awards" || name === "awardsyear") ? "true" : "false");
     el("tabPlayers").setAttribute("aria-selected", (name === "players" || name === "player") ? "true" : "false");
     if (name === "news") { renderNews(); }
     if (name === "newsdetail") { renderNewsDetail(); }
@@ -7266,6 +7307,7 @@
     if (name === "team") { renderTeam(); }
     if (name === "halloffame") { renderHallOfFame(); }
     if (name === "awards") { renderAwards(); }
+    if (name === "awardsyear") { renderAwardYear(); }
     if (name === "players") { renderPlayers(); }
     if (name === "player") { renderPlayer(); }
     if (name === "tournament") { renderTournament(); }
@@ -7289,6 +7331,12 @@
   el("tabHallOfFame").addEventListener("click", function () { switchTab("halloffame"); });
   el("tabAwards").addEventListener("click", function () { switchTab("awards"); });
   el("tabPlayers").addEventListener("click", function () { switchTab("players"); });
+  el("btnBackToAwards").addEventListener("click", function () { switchTab("awards"); });
+  el("awardsList").addEventListener("click", function (event) {
+    var card = event.target.closest("[data-award-year-open]");
+    if (!card) { return; }
+    openAwardYear(Number(card.getAttribute("data-award-year-open")));
+  });
 
   el("btnBackToNews").addEventListener("click", function () { switchTab("news"); });
   el("newsFeed").addEventListener("click", function (event) {
