@@ -2071,7 +2071,18 @@
   }
 
   /* ===== EPL AWARDS ===== */
-  .awards-list { display: flex; flex-direction: column; gap: 10px; }
+  .awards-list { display: flex; flex-direction: column; gap: 12px; }
+  .award-year-card {
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 14px; border: 1px solid rgba(197, 163, 90, .35); border-radius: 8px;
+    background: linear-gradient(170deg, #131e2c 0%, #0d141d 100%);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
+  }
+  .award-year-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(197, 163, 90, .22); }
+  .award-year-badge { flex: none; font-size: 9px; font-weight: 800; letter-spacing: .12em; color: #c5a35a; text-transform: uppercase; }
+  .award-year-title { margin: 0; color: #f3e4be; font-size: 22px; font-weight: 800; line-height: 1.1; letter-spacing: .02em; overflow-wrap: anywhere; }
+  .award-year-sections { display: flex; flex-direction: column; gap: 8px; }
+  .award-year-empty { padding: 12px; border: 1px dashed #344150; border-radius: 5px; color: #8a97a5; font-size: 12px; text-align: center; background: rgba(17, 25, 35, .5); }
   .award-section-card {
     display: flex; gap: 12px; align-items: flex-start;
     padding: 14px 16px; border: 1px solid #2a3542; border-radius: 6px;
@@ -2435,7 +2446,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-147";
+  var BUILD = "2026-12-13-148";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2474,8 +2485,11 @@
       tabAwards: "EPL AWARDS",
       awardsTitle: "EPL AWARDS",
       awardsSubtitle: "Награды и достижения EPL LEAGUE.",
-      awardsEmptyTitle: "Подразделов пока нет",
-      awardsEmptyText: "Добавьте разделы в редакторе.",
+      awardsEmptyTitle: "Разделы пока не добавлены",
+      awardsEmptyText: "Добавьте годы и разделы номинаций в редакторе.",
+      awardsYearLabel: "Год",
+      awardsYearEmpty: "Разделы номинаций не добавлены.",
+      awardsNoYear: "Без года",
       tabPlayers: "Игроки",
       twitchLiveLabel: "Прямой эфир",
       twitchOpenLabel: "Открыть на Twitch",
@@ -2671,7 +2685,10 @@
       awardsTitle: "EPL AWARDS",
       awardsSubtitle: "EPL LEAGUE 的奖项与荣誉。",
       awardsEmptyTitle: "暂无奖项分区",
-      awardsEmptyText: "请在编辑器中添加分区。",
+      awardsEmptyText: "请在编辑器中添加年份和提名分区。",
+      awardsYearLabel: "年份",
+      awardsYearEmpty: "暂未添加提名分区。",
+      awardsNoYear: "未指定年份",
       tabPlayers: "选手",
       twitchLiveLabel: "直播",
       twitchOpenLabel: "在 Twitch 打开",
@@ -2866,7 +2883,10 @@
       awardsTitle: "EPL AWARDS",
       awardsSubtitle: "Awards and achievements of EPL LEAGUE.",
       awardsEmptyTitle: "No award sections yet",
-      awardsEmptyText: "Add sections in the editor.",
+      awardsEmptyText: "Add years and nomination sections in the editor.",
+      awardsYearLabel: "Year",
+      awardsYearEmpty: "No nomination sections added yet.",
+      awardsNoYear: "No year",
       tabPlayers: "Players",
       twitchLiveLabel: "Live stream",
       twitchOpenLabel: "Open on Twitch",
@@ -6478,35 +6498,70 @@
     }).join("");
   }
 
-  function renderAwards() {
-    var box = el("awardsList");
-    if (!box) { return; }
-    var raw = data && Array.isArray(data.awardsSections) ? data.awardsSections : [];
-    var sections = [];
-    raw.forEach(function (item) {
+  function normalizeAwardChildSections(raw) {
+    var list = Array.isArray(raw) ? raw : [];
+    var out = [];
+    list.forEach(function (item) {
       if (typeof item === "string") {
         var stringTitle = item.trim();
-        if (stringTitle) { sections.push({ title: stringTitle, description: "" }); }
+        if (stringTitle) { out.push({ title: stringTitle, description: "" }); }
         return;
       }
       if (!item || typeof item !== "object") { return; }
       var title = String(item.title || item.name || "").trim();
       var description = String(item.description || item.text || "").trim();
-      if (title) { sections.push({ title: title, description: description }); }
+      if (title) { out.push({ title: title, description: description }); }
     });
+    return out;
+  }
+
+  function awardSectionsHtml(sections) {
     if (!sections.length) {
-      box.innerHTML = '<div class="awards-empty"><strong>' + esc(tt("awardsEmptyTitle")) + '</strong><span>' + esc(tt("awardsEmptyText")) + '</span></div>';
-      return;
+      return '<div class="award-year-empty">' + esc(tt("awardsYearEmpty")) + '</div>';
     }
-    box.innerHTML = sections.map(function (section, index) {
+    return sections.map(function (section, index) {
       var number = index + 1 < 10 ? "0" + (index + 1) : String(index + 1);
       return '<article class="award-section-card">' +
         '<span class="award-section-index">' + number + '</span>' +
         '<div class="award-section-body">' +
-          '<h2 class="award-section-title">' + esc(section.title) + '</h2>' +
+          '<h3 class="award-section-title">' + esc(section.title) + '</h3>' +
           (section.description ? '<p class="award-section-desc">' + esc(section.description) + '</p>' : "") +
         '</div>' +
       '</article>';
+    }).join("");
+  }
+
+  function renderAwards() {
+    var box = el("awardsList");
+    if (!box) { return; }
+    var years = [];
+    var rawYears = data && Array.isArray(data.awardsYears) ? data.awardsYears : [];
+    rawYears.forEach(function (item) {
+      if (!item || typeof item !== "object") { return; }
+      var year = String(item.year != null ? item.year : (item.title || item.name || "")).trim();
+      var sections = normalizeAwardChildSections(Array.isArray(item.sections) ? item.sections : item.nominations);
+      if (!year && !sections.length) { return; }
+      years.push({ year: year, sections: sections });
+    });
+    if (!years.length) {
+      var legacyRaw = data && Array.isArray(data.awardsSections) ? data.awardsSections : [];
+      var legacySections = normalizeAwardChildSections(legacyRaw);
+      if (legacySections.length) {
+        box.innerHTML = awardSectionsHtml(legacySections);
+        return;
+      }
+      box.innerHTML = '<div class="awards-empty"><strong>' + esc(tt("awardsEmptyTitle")) + '</strong><span>' + esc(tt("awardsEmptyText")) + '</span></div>';
+      return;
+    }
+    box.innerHTML = years.map(function (year) {
+      var yearTitle = year.year || tt("awardsNoYear");
+      return '<section class="award-year-card">' +
+        '<div class="award-year-head">' +
+          '<span class="award-year-badge">' + esc(tt("awardsYearLabel")) + '</span>' +
+          '<h2 class="award-year-title">' + esc(yearTitle) + '</h2>' +
+        '</div>' +
+        '<div class="award-year-sections">' + awardSectionsHtml(year.sections) + '</div>' +
+      '</section>';
     }).join("");
   }
 
