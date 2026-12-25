@@ -1,8 +1,8 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-25T23:14:18.920Z",
+  "updatedAt": "2026-12-25T23:21:00.908Z",
   "hallOfFame": [],
   "banner": {
-    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798240458926x46l.jpg",
+    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798240860915nrg4.jpg",
     "url": "https://t.me/EPLcf",
     "timerEnd": "2027-01-30T10:30:00.000Z"
   },
@@ -5185,7 +5185,7 @@ window.ARENA_DATA = {
   ],
   "banners": [
     {
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798240458926x46l.jpg",
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798240860915nrg4.jpg",
       "url": "https://t.me/EPLcf",
       "timerEnd": "2027-01-30T10:30:00.000Z"
     },
