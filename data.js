@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-28T23:24:20.545Z",
+  "updatedAt": "2026-12-28T23:28:39.272Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798240860915nrg4.jpg",
@@ -3929,6 +3929,15 @@ window.ARENA_DATA = {
       "region": "asia",
       "places": [],
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596408670ypth.jpg"
+    },
+    {
+      "id": "tmy7wrpe6tg",
+      "name": "EPL MAJOR 2027",
+      "prize": 100000,
+      "date": "2027-01-07",
+      "status": "upcoming",
+      "region": "world",
+      "places": []
     }
   ],
   "banner2": {
