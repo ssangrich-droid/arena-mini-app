@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-28T08:29:18.052Z",
+  "updatedAt": "2026-12-28T23:24:20.545Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798240860915nrg4.jpg",
@@ -3889,61 +3889,6 @@ window.ARENA_DATA = {
       ]
     },
     {
-      "id": "tmxomy7vjip",
-      "name": "EPL MASTERS 2027",
-      "prize": 100000,
-      "date": "2027-02-18",
-      "status": "upcoming",
-      "region": "europe",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797338164108o93m.jpg",
-      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797338166920mddd.jpg"
-    },
-    {
-      "id": "tmxomz9mnei",
-      "name": "EPL StarSeries 2027",
-      "prize": 100000,
-      "date": "2027-03-15",
-      "status": "upcoming",
-      "region": "europe",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973381689773i5d.jpg",
-      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797338171316wcal.jpg"
-    },
-    {
-      "id": "tmxoqocr3vu",
-      "name": "EPL SPRING 2027",
-      "prize": 100000,
-      "date": "2027-04-12",
-      "status": "upcoming",
-      "region": "europe",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341811127rnse.jpg",
-      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341813778uysf.jpg"
-    },
-    {
-      "id": "tmxoqp7b25d",
-      "name": "EPL PRIVATE S1 2027",
-      "prize": 100000,
-      "date": "2027-05-20",
-      "status": "upcoming",
-      "region": "europe",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341816098c6od.jpg",
-      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973418185822zce.jpg"
-    },
-    {
-      "id": "tmxoqqrenmg",
-      "name": "EPL PLAYGROUND 2027",
-      "prize": 100000,
-      "date": "2027-06-10",
-      "status": "upcoming",
-      "region": "europe",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341820883rf6m.jpg",
-      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341823500y78o.jpg"
-    },
-    {
       "id": "tmxoqrzlyy5",
       "name": "EPL MAJOR 2027",
       "prize": 500000,
@@ -3953,46 +3898,6 @@ window.ARENA_DATA = {
       "places": [],
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341826060o3q9.jpg",
       "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973418288227h5c.jpg"
-    },
-    {
-      "id": "tmxoqsx5qj4",
-      "name": "EPL RIVALS 2027",
-      "prize": 100000,
-      "date": "2027-08-20",
-      "status": "upcoming",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973418310626bg9.jpg",
-      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341833740uokb.jpg"
-    },
-    {
-      "id": "tmxoqu0tawe",
-      "name": "EPL ADVANCED 2027",
-      "prize": 100000,
-      "date": "2027-09-15",
-      "status": "upcoming",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341836124hypn.jpg",
-      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t179734183833475s9.jpg"
-    },
-    {
-      "id": "tmxoqv4avxf",
-      "name": "EPL PRIVATE S2 2027",
-      "prize": 100000,
-      "date": "2027-10-15",
-      "status": "upcoming",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341840447nd0i.jpg",
-      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341843069jsfd.jpg"
-    },
-    {
-      "id": "tmxoqvsbq7c",
-      "name": "EPL RANKED 2027",
-      "prize": 100000,
-      "date": "2027-11-10",
-      "status": "upcoming",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341845562iw21.jpg",
-      "banner": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341848175m3nz.jpg"
     },
     {
       "id": "tmxoqwfwo2c",
@@ -4009,21 +3914,11 @@ window.ARENA_DATA = {
       "id": "tmxsyd108yo",
       "name": "EPL FIRST CHINA EVENT",
       "prize": 50000,
-      "date": "2027-01-02",
+      "date": "2027-02-02",
       "status": "upcoming",
       "region": "asia",
       "places": [],
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596400481th3g.jpg"
-    },
-    {
-      "id": "tmxsydkt6f6",
-      "name": "EPL GLOBAL 2027",
-      "prize": 50000,
-      "date": "2027-02-05",
-      "status": "upcoming",
-      "region": "asia",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596404736rjon.jpg"
     },
     {
       "id": "tmxsye0r67l",
@@ -4034,106 +3929,6 @@ window.ARENA_DATA = {
       "region": "asia",
       "places": [],
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596408670ypth.jpg"
-    },
-    {
-      "id": "tmxsygf7qhr",
-      "name": "EPL CLOSED CUP 2027",
-      "prize": 50000,
-      "date": "2027-05-03",
-      "status": "upcoming",
-      "region": "asia",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596412941zt5q.jpg"
-    },
-    {
-      "id": "tmxsygt0uun",
-      "name": "EPL GRAND",
-      "prize": 50000,
-      "date": "2027-06-01",
-      "status": "upcoming",
-      "region": "asia",
-      "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596420249nc3i.jpg"
-    },
-    {
-      "id": "tmseason2027s1",
-      "name": "EPL LEAGUE SEASON 1",
-      "date": "2027-03-22",
-      "status": "upcoming",
-      "prize": 50000,
-      "region": "europe",
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973381689773i5d.jpg",
-      "places": []
-    },
-    {
-      "id": "tmseason2027s2",
-      "name": "EPL LEAGUE SEASON 2",
-      "date": "2027-04-19",
-      "status": "upcoming",
-      "prize": 50000,
-      "region": "europe",
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341811127rnse.jpg",
-      "places": []
-    },
-    {
-      "id": "tmseason2027s3",
-      "name": "EPL LEAGUE SEASON 3",
-      "date": "2027-05-10",
-      "status": "upcoming",
-      "prize": 50000,
-      "region": "europe",
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341816098c6od.jpg",
-      "places": []
-    },
-    {
-      "id": "tmseason2027s4",
-      "name": "EPL LEAGUE SEASON 4",
-      "date": "2027-06-18",
-      "status": "upcoming",
-      "prize": 50000,
-      "region": "europe",
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341820883rf6m.jpg",
-      "places": []
-    },
-    {
-      "id": "tmseason2027s5",
-      "name": "EPL LEAGUE SEASON 5",
-      "date": "2027-08-07",
-      "status": "upcoming",
-      "prize": 50000,
-      "region": "europe",
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17973418310626bg9.jpg",
-      "places": []
-    },
-    {
-      "id": "tmseason2027s6",
-      "name": "EPL LEAGUE SEASON 6",
-      "date": "2027-09-23",
-      "status": "upcoming",
-      "prize": 50000,
-      "region": "europe",
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341836124hypn.jpg",
-      "places": []
-    },
-    {
-      "id": "tmseason2027s7",
-      "name": "EPL LEAGUE SEASON 7",
-      "date": "2027-10-27",
-      "status": "upcoming",
-      "prize": 50000,
-      "region": "europe",
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341840447nd0i.jpg",
-      "places": []
-    },
-    {
-      "id": "tmseason2027s8",
-      "name": "EPL LEAGUE SEASON 8",
-      "date": "2027-11-20",
-      "status": "upcoming",
-      "prize": 50000,
-      "region": "europe",
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797341845562iw21.jpg",
-      "places": []
     }
   ],
   "banner2": {
@@ -5230,144 +5025,44 @@ window.ARENA_DATA = {
   },
   "news": [
     {
-      "id": "tg_Eplcf_891",
-      "postId": "Eplcf/891",
-      "source": "telegram",
       "image": "images/tg_Eplcf_891.jpg",
-      "title": "*️⃣ Здесь не прощают ошибок. Здесь не бывает случайных побед.",
-      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nТысячи часов тренировок, миллионы разбитых надежд и только один трофей, который навсегда впишет твое имя в историю.\n\nЭто момент, когда пульс бьется в такт шагам на карте, а каждый клатч решает судьбу целого сезона.\n\n🏆 EPL MAJOR 2027 — COMING SOON\n\nСледите за дальнейшими обновлениями лиги.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/891",
-      "publishedAt": "2026-12-28T07:45:12Z"
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nТысячи часов тренировок, миллионы разбитых надежд и только один трофей, который навсегда впишет твое имя в историю.\n\nЭто момент, когда пульс бьется в такт шагам на карте, а каждый клатч решает судьбу целого сезона.\n\n🏆 EPL MAJOR 2027 — COMING SOON\n\nСледите за дальнейшими обновлениями лиги."
     },
     {
-      "id": "tg_Eplcf_867",
-      "postId": "Eplcf/867",
-      "source": "telegram",
       "image": "images/tg_Eplcf_867.jpg",
-      "title": "EPL MAJOR 2027 — ФИНИШНАЯ ПРЯМАЯ",
-      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\n16 Коллективов, 16 игровых дней, и только один победитель.\n\nВстретимся 7️⃣ января\n\nСледите за дальнейшими обновлениями лиги.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/867",
-      "publishedAt": "2026-12-24T16:19:47Z"
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\n16 Коллективов, 16 игровых дней, и только один победитель.\n\nВстретимся 7️⃣ января\n\nСледите за дальнейшими обновлениями лиги."
     },
     {
-      "id": "tg_Eplcf_864",
-      "postId": "Eplcf/864",
-      "source": "telegram",
       "image": "images/tg_Eplcf_864.jpg",
-      "title": "Коротко о главном из нового сообщения EPL LEAGUE.",
-      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nКакая по вашему мнению команда, сможет показать такой же результат в основном этапе?\n\nСледите за дальнейшими обновлениями лиги.\n\nСледите за дальнейшими обновлениями лиги.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/864",
-      "publishedAt": ""
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nКакая по вашему мнению команда, сможет показать такой же результат в основном этапе?\n\nСледите за дальнейшими обновлениями лиги.\n\nСледите за дальнейшими обновлениями лиги."
     },
     {
-      "id": "tg_Eplcf_863",
-      "postId": "Eplcf/863",
-      "source": "telegram",
       "image": "images/tg_Eplcf_863.jpg",
-      "title": "Последнее объявление EPL LEAGUE — главное в одном материале.",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nВ этом году на соревнованиях серии EPL много команд которые смогли показать перфоманс, поэтому предсказать победителя будет трудно.\n\nА кто по вашему мнению заслуживает победы а этой номинации?\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/863",
-      "publishedAt": ""
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nВ этом году на соревнованиях серии EPL много команд которые смогли показать перфоманс, поэтому предсказать победителя будет трудно.\n\nА кто по вашему мнению заслуживает победы а этой номинации?\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE."
     },
     {
-      "id": "tg_Eplcf_862",
-      "postId": "Eplcf/862",
-      "source": "telegram",
       "image": "images/tg_Eplcf_862.jpg",
-      "title": "Собрали ключевые детали свежего анонса EPL LEAGUE.",
-      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\nТак же учли ваши комментарии, и почистили рейтинг.\n\nКого рады видеть в десятке лучших команд больше? 👀\n\nДополнительные подробности появятся по мере развития событий.\n\nДополнительные подробности появятся по мере развития событий.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/862",
-      "publishedAt": ""
+      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\nТак же учли ваши комментарии, и почистили рейтинг.\n\nКого рады видеть в десятке лучших команд больше? 👀\n\nДополнительные подробности появятся по мере развития событий.\n\nДополнительные подробности появятся по мере развития событий."
     },
     {
-      "id": "tg_Eplcf_861",
-      "postId": "Eplcf/861",
-      "source": "telegram",
       "image": "images/tg_Eplcf_861.jpg",
-      "title": "Коротко о главном из нового сообщения EPL LEAGUE.",
-      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nКоманда так же начала свой путь в квалификации, и смогла пройти в основной этап со счётом 3️⃣1️⃣\n\nПуть команды в квалификации:\nGodlike 13:0 ELITE EMPIRE\nGodlike 7:13 F2D\nGodlike 13:0 E8 academy\nGodlike 2:0 F2D\n\nСмогут ли попасть в Play-off?\n❤ - Да!\n🔥 - не пройдут\n\nСледите за дальнейшими обновлениями лиги.\n\nСледите за дальнейшими обновлениями лиги.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/861",
-      "publishedAt": ""
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nКоманда так же начала свой путь в квалификации, и смогла пройти в основной этап со счётом 3️⃣1️⃣\n\nПуть команды в квалификации:\nGodlike 13:0 ELITE EMPIRE\nGodlike 7:13 F2D\nGodlike 13:0 E8 academy\nGodlike 2:0 F2D\n\nСмогут ли попасть в Play-off?\n❤ - Да!\n🔥 - не пройдут\n\nСледите за дальнейшими обновлениями лиги.\n\nСледите за дальнейшими обновлениями лиги."
     },
     {
-      "id": "tg_Eplcf_860",
-      "postId": "Eplcf/860",
-      "source": "telegram",
       "image": "images/tg_Eplcf_860.jpg",
-      "title": "Последнее объявление EPL LEAGUE — главное в одном материале.",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nКоманда начала свой путь с квалификации. В основной этап команда вышла со счётом 3️⃣0️⃣.\n\nВпереди команду ждет основной этап против сильнейших коллективов игры.\n\nкак думаете, смогут попасть в Play-off или их путь закончится в групповом этапе?\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/860",
-      "publishedAt": ""
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nКоманда начала свой путь с квалификации. В основной этап команда вышла со счётом 3️⃣0️⃣.\n\nВпереди команду ждет основной этап против сильнейших коллективов игры.\n\nкак думаете, смогут попасть в Play-off или их путь закончится в групповом этапе?\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE."
     },
     {
-      "id": "tg_Eplcf_859",
-      "postId": "Eplcf/859",
-      "source": "telegram",
       "image": "images/tg_Eplcf_859.jpg",
-      "title": "Собрали ключевые детали свежего анонса EPL LEAGUE.",
-      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\n10 Дней игр позади. Определились 8 команд которые сыграют на EPL MAJOR 2027 и 8 команд кто так и не смог дойти до основного этапа.\n\nТеперь — нас ждет 2 недельный перерыв, подготовка к основному этапу и конечно же новый год.\n\nСпасибо всем командам за участие в квалификации, спасибо участникам за игру, а так же спасибо тем, кто следит за EPL.\n\n30 реакций — начинаем знакомить вас с командами основного этапа\n\nДополнительные подробности появятся по мере развития событий.\n\nДополнительные подробности появятся по мере развития событий.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/859",
-      "publishedAt": ""
+      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\n10 Дней игр позади. Определились 8 команд которые сыграют на EPL MAJOR 2027 и 8 команд кто так и не смог дойти до основного этапа.\n\nТеперь — нас ждет 2 недельный перерыв, подготовка к основному этапу и конечно же новый год.\n\nСпасибо всем командам за участие в квалификации, спасибо участникам за игру, а так же спасибо тем, кто следит за EPL.\n\n30 реакций — начинаем знакомить вас с командами основного этапа\n\nДополнительные подробности появятся по мере развития событий.\n\nДополнительные подробности появятся по мере развития событий."
     },
     {
-      "id": "tg_Eplcf_858",
-      "postId": "Eplcf/858",
-      "source": "telegram",
       "image": "images/tg_Eplcf_858.jpg",
-      "title": "Коротко о главном из нового сообщения EPL LEAGUE.",
-      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nУверенная победа на первой карте со счётом 13:0, после которой соперники берут тп гарантирует выход WiТoo в основном этап!\n\nСледите за дальнейшими обновлениями лиги.\n\nСледите за дальнейшими обновлениями лиги.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/858",
-      "publishedAt": ""
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nУверенная победа на первой карте со счётом 13:0, после которой соперники берут тп гарантирует выход WiТoo в основном этап!\n\nСледите за дальнейшими обновлениями лиги.\n\nСледите за дальнейшими обновлениями лиги."
     },
     {
-      "id": "tg_Eplcf_857",
-      "postId": "Eplcf/857",
-      "source": "telegram",
       "image": "images/tg_Eplcf_857.jpg",
-      "title": "Последнее объявление EPL LEAGUE — главное в одном материале.",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nУверенная победа 2:0 против F2D, и выход в основной этап со счётом 3️⃣2️⃣\n\nF2D — спасибо за ваш путь!\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/857",
-      "publishedAt": ""
+      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nУверенная победа 2:0 против F2D, и выход в основной этап со счётом 3️⃣2️⃣\n\nF2D — спасибо за ваш путь!\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE."
     }
   ],
   "twitchStreams": [],
