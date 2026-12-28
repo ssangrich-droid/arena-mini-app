@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-26T09:22:37.826Z",
+  "updatedAt": "2026-12-28T08:29:18.052Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798240860915nrg4.jpg",
@@ -5230,6 +5230,20 @@ window.ARENA_DATA = {
   },
   "news": [
     {
+      "id": "tg_Eplcf_891",
+      "postId": "Eplcf/891",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_891.jpg",
+      "title": "*️⃣ Здесь не прощают ошибок. Здесь не бывает случайных побед.",
+      "text": "Коротко о главном из нового сообщения EPL LEAGUE.\n\nТысячи часов тренировок, миллионы разбитых надежд и только один трофей, который навсегда впишет твое имя в историю.\n\nЭто момент, когда пульс бьется в такт шагам на карте, а каждый клатч решает судьбу целого сезона.\n\n🏆 EPL MAJOR 2027 — COMING SOON\n\nСледите за дальнейшими обновлениями лиги.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/891",
+      "publishedAt": "2026-12-28T07:45:12Z"
+    },
+    {
       "id": "tg_Eplcf_867",
       "postId": "Eplcf/867",
       "source": "telegram",
@@ -5353,20 +5367,6 @@ window.ARENA_DATA = {
       "titleZh": "",
       "textZh": "",
       "url": "https://t.me/Eplcf/857",
-      "publishedAt": ""
-    },
-    {
-      "id": "tg_Eplcf_854",
-      "postId": "Eplcf/854",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_854.jpg",
-      "title": "Последнее объявление EPL LEAGUE — главное в одном материале.",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nКто станет победителем поединка?\n❤ - F2D\n🔥 - E8 Academy\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/854",
       "publishedAt": ""
     }
   ],
