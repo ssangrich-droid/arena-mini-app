@@ -2455,7 +2455,7 @@
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2026-12-13-149";
+  var BUILD = "2026-12-13-150";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -2662,9 +2662,9 @@
       newsTournamentLiveTitle: "Турнир в эфире: {name}",
       newsTournamentUpcomingTitle: "В расписании: {name}",
       newsTournamentFinishedTitle: "Итоги: {name}",
-      newsTournamentPrize: "Призовой фонд — {prize} EPL · {region}",
-      newsTournamentFinishedInfo: "Победитель — {winner}. Призовой фонд — {prize} EPL.",
-      newsTournamentFinishedInfoEmpty: "Турнир завершён. Призовой фонд — {prize} EPL.",
+      newsTournamentPrize: "Призовой фонд — {prize} · {region}",
+      newsTournamentFinishedInfo: "Победитель — {winner}. Призовой фонд — {prize}.",
+      newsTournamentFinishedInfoEmpty: "Турнир завершён. Призовой фонд — {prize}.",
       newsMatchResultTitle: "{winner} обыгрывает {loser} — {scoreA}:{scoreB}",
       newsMatchDrawTitle: "{teamA} и {teamB} сыграли вничью — {scoreA}:{scoreB}",
       newsMatchResultText: "Матч турнира {tournament}. Открыть страницу встречи и статистику карт.",
@@ -2862,9 +2862,9 @@
       newsTournamentLiveTitle: "赛事进行中：{name}",
       newsTournamentUpcomingTitle: "赛程预告：{name}",
       newsTournamentFinishedTitle: "赛事回顾：{name}",
-      newsTournamentPrize: "奖金池：{prize} EPL · {region}",
-      newsTournamentFinishedInfo: "冠军：{winner}。奖金池：{prize} EPL。",
-      newsTournamentFinishedInfoEmpty: "赛事已结束。奖金池：{prize} EPL。",
+      newsTournamentPrize: "奖金池：{prize} · {region}",
+      newsTournamentFinishedInfo: "冠军：{winner}。奖金池：{prize}。",
+      newsTournamentFinishedInfoEmpty: "赛事已结束。奖金池：{prize}。",
       newsMatchResultTitle: "{winner} 以 {scoreA}:{scoreB} 战胜 {loser}",
       newsMatchDrawTitle: "{teamA} 与 {teamB} 战平 — {scoreA}:{scoreB}",
       newsMatchResultText: "赛事 {tournament} 的比赛。打开比赛页面查看地图数据。",
@@ -3061,9 +3061,9 @@
       newsTournamentLiveTitle: "Live now: {name}",
       newsTournamentUpcomingTitle: "Upcoming: {name}",
       newsTournamentFinishedTitle: "Results: {name}",
-      newsTournamentPrize: "Prize pool — {prize} EPL · {region}",
-      newsTournamentFinishedInfo: "Winner — {winner}. Prize pool — {prize} EPL.",
-      newsTournamentFinishedInfoEmpty: "The tournament is finished. Prize pool — {prize} EPL.",
+      newsTournamentPrize: "Prize pool — {prize} · {region}",
+      newsTournamentFinishedInfo: "Winner — {winner}. Prize pool — {prize}.",
+      newsTournamentFinishedInfoEmpty: "The tournament is finished. Prize pool — {prize}.",
       newsMatchResultTitle: "{winner} defeats {loser} — {scoreA}:{scoreB}",
       newsMatchDrawTitle: "{teamA} and {teamB} draw — {scoreA}:{scoreB}",
       newsMatchResultText: "Match at {tournament}. Open the match page and map stats.",
@@ -3169,6 +3169,10 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   };
+  function formatRub(value) {
+    var amount = Math.round(Number(value) || 0);
+    return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+  }
 
   function toast(message) {
     var node = el("toast");
@@ -5612,7 +5616,7 @@
           '<span class="match-date">' + tournamentRegionTagHtml(item) + "</span>" +
         "</div>" +
         '<div class="tournament-hero-info">' +
-          '<div class="tournament-hero-info-item tournament-hero-prize"><span class="tournament-hero-label">' + tt("prizePoolTitle") + '</span><b>' + Number(item.prize || 0) + " EPL</b></div>" +
+          '<div class="tournament-hero-info-item tournament-hero-prize"><span class="tournament-hero-label">' + tt("prizePoolTitle") + '</span><b>' + esc(formatRub(item.prize)) + "</b></div>" +
           '<div class="tournament-hero-info-item tournament-hero-date"><span class="tournament-hero-label">' + tt("tournamentDateTitle") + '</span><b>' + esc(formatTournamentDate(item.date)) + "</b></div>" +
         "</div>" +
       "</div>" +
@@ -6815,7 +6819,7 @@
     }
     function tournamentExcerpt(t) {
       var region = teamRegionLabel(tournamentRegionValue(t));
-      return newsTemplate("newsTournamentPrize", { prize: Number(t.prize || 0), region: region });
+      return newsTemplate("newsTournamentPrize", { prize: formatRub(t.prize), region: region });
     }
     var sortedTournaments = tournaments.slice().sort(function (a, b) {
       return String((a && a.date) || "").localeCompare(String((b && b.date) || ""));
@@ -6858,8 +6862,8 @@
     }).slice(0, 2).forEach(function (t, index) {
       var winner = Array.isArray(t.places) && t.places.length ? newsPlaceName(t.places[0]) : "";
       var excerpt = winner
-        ? newsTemplate("newsTournamentFinishedInfo", { winner: winner, prize: Number(t.prize || 0) })
-        : newsTemplate("newsTournamentFinishedInfoEmpty", { prize: Number(t.prize || 0) });
+        ? newsTemplate("newsTournamentFinishedInfo", { winner: winner, prize: formatRub(t.prize) })
+        : newsTemplate("newsTournamentFinishedInfoEmpty", { prize: formatRub(t.prize) });
       add({
         category: "tournament",
         tag: tt("newsFilterTournaments"),
