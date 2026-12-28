@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-28T23:28:39.272Z",
+  "updatedAt": "2026-12-28T23:43:02.496Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798240860915nrg4.jpg",
@@ -3913,7 +3913,7 @@ window.ARENA_DATA = {
     {
       "id": "tmxsyd108yo",
       "name": "EPL FIRST CHINA EVENT",
-      "prize": 50000,
+      "prize": 5000,
       "date": "2027-02-02",
       "status": "upcoming",
       "region": "asia",
@@ -3923,7 +3923,7 @@ window.ARENA_DATA = {
     {
       "id": "tmxsye0r67l",
       "name": "EPL CHINA 2027",
-      "prize": 50000,
+      "prize": 5000,
       "date": "2027-04-10",
       "status": "upcoming",
       "region": "asia",
