@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2026-12-28T23:51:54.178Z",
+  "updatedAt": "2026-12-29T11:58:21.061Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798240860915nrg4.jpg",
@@ -5034,6 +5034,20 @@ window.ARENA_DATA = {
   },
   "news": [
     {
+      "id": "tg_Eplcf_898",
+      "postId": "Eplcf/898",
+      "source": "telegram",
+      "image": "images/tg_Eplcf_898.jpg",
+      "title": "🏆 EPL MAJOR 2027 — OPENING CEREMONY",
+      "text": "Собрали ключевые детали свежего анонса EPL LEAGUE.\n\n⚡️Play-off этап стартует с открытия EPL MAJOR. Мы подготовили промо-ролик, приуроченный к этому турниру, что бы ваш просмотр стал интереснее — а турнир незабываемый.\n\nСледите за дальнейшими обновлениями.(видео не является частью промо-ролика)\n\nДополнительные подробности появятся по мере развития событий.",
+      "titleEn": "",
+      "textEn": "",
+      "titleZh": "",
+      "textZh": "",
+      "url": "https://t.me/Eplcf/898",
+      "publishedAt": "2026-12-28T18:38:20Z"
+    },
+    {
       "id": "tg_Eplcf_891",
       "postId": "Eplcf/891",
       "source": "telegram",
@@ -5157,20 +5171,6 @@ window.ARENA_DATA = {
       "titleZh": "",
       "textZh": "",
       "url": "https://t.me/Eplcf/858",
-      "publishedAt": ""
-    },
-    {
-      "id": "tg_Eplcf_857",
-      "postId": "Eplcf/857",
-      "source": "telegram",
-      "image": "images/tg_Eplcf_857.jpg",
-      "title": "Последнее объявление EPL LEAGUE — главное в одном материале.",
-      "text": "Последнее объявление EPL LEAGUE — главное в одном материале.\n\nУверенная победа 2:0 против F2D, и выход в основной этап со счётом 3️⃣2️⃣\n\nF2D — спасибо за ваш путь!\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.\n\nНовая информация будет появляться в официальных сообщениях EPL LEAGUE.",
-      "titleEn": "",
-      "textEn": "",
-      "titleZh": "",
-      "textZh": "",
-      "url": "https://t.me/Eplcf/857",
       "publishedAt": ""
     }
   ],
