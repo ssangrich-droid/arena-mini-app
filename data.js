@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2027-01-01T19:13:46.262Z",
+  "updatedAt": "2027-01-01T19:20:16.591Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -4545,7 +4545,71 @@ window.ARENA_DATA = {
       "status": "live",
       "region": "asia",
       "places": [],
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596400481th3g.jpg"
+      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596400481th3g.jpg",
+      "matches": [
+        {
+          "id": "tm1798831204676vpc",
+          "teamA": "PLD",
+          "teamB": "XL",
+          "scoreA": 1,
+          "scoreB": 0,
+          "stars": 1,
+          "format": "bo1",
+          "maps": [
+            {
+              "name": "Dust2",
+              "scoreA": 13,
+              "scoreB": 10,
+              "pickedBy": "Decider",
+              "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797801904002ff4x.webp",
+              "playersA": [
+                {
+                  "name": "W4vrFn",
+                  "rating": 1.05
+                },
+                {
+                  "name": "北",
+                  "rating": 1.95
+                },
+                {
+                  "name": "L1Jyn",
+                  "rating": 1.73
+                },
+                {
+                  "name": "003",
+                  "rating": 1.43
+                },
+                {
+                  "name": "ferking",
+                  "rating": 0.56
+                }
+              ],
+              "playersB": [
+                {
+                  "name": "QCDMH",
+                  "rating": 1.21
+                },
+                {
+                  "name": "Jpeak",
+                  "rating": 0.89
+                },
+                {
+                  "name": "GOD",
+                  "rating": 0.61
+                },
+                {
+                  "name": "Kipfin",
+                  "rating": 0.9
+                },
+                {
+                  "name": "lnk",
+                  "rating": 0.3
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tmxsye0r67l",
@@ -5548,7 +5612,14 @@ window.ARENA_DATA = {
       "avatar": "",
       "photo": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 1.21,
+          "team": "XL",
+          "source": "matchStats"
+        }
+      ],
       "badges": []
     },
     {
@@ -5557,7 +5628,14 @@ window.ARENA_DATA = {
       "avatar": "",
       "photo": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 0.89,
+          "team": "XL",
+          "source": "matchStats"
+        }
+      ],
       "badges": []
     },
     {
@@ -5575,7 +5653,14 @@ window.ARENA_DATA = {
       "avatar": "",
       "photo": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 0.61,
+          "team": "XL",
+          "source": "matchStats"
+        }
+      ],
       "badges": []
     },
     {
@@ -5584,7 +5669,14 @@ window.ARENA_DATA = {
       "avatar": "",
       "photo": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 0.9,
+          "team": "XL",
+          "source": "matchStats"
+        }
+      ],
       "badges": []
     },
     {
@@ -5638,7 +5730,14 @@ window.ARENA_DATA = {
       "avatar": "",
       "photo": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 1.05,
+          "team": "PLD",
+          "source": "matchStats"
+        }
+      ],
       "badges": []
     },
     {
@@ -5647,7 +5746,14 @@ window.ARENA_DATA = {
       "avatar": "",
       "photo": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 1.95,
+          "team": "PLD",
+          "source": "matchStats"
+        }
+      ],
       "badges": []
     },
     {
@@ -5656,7 +5762,14 @@ window.ARENA_DATA = {
       "avatar": "",
       "photo": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 1.73,
+          "team": "PLD",
+          "source": "matchStats"
+        }
+      ],
       "badges": []
     },
     {
@@ -5665,7 +5778,14 @@ window.ARENA_DATA = {
       "avatar": "",
       "photo": "",
       "trophies": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 1.43,
+          "team": "PLD",
+          "source": "matchStats"
+        }
+      ],
       "badges": []
     },
     {
@@ -6350,6 +6470,38 @@ window.ARENA_DATA = {
       "photo": "",
       "trophies": [],
       "ratings": [],
+      "badges": []
+    },
+    {
+      "id": "pl179883120467944o",
+      "name": "ferking",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 0.56,
+          "team": "PLD",
+          "source": "matchStats"
+        }
+      ],
+      "badges": []
+    },
+    {
+      "id": "pl1798831204679t8h",
+      "name": "lnk",
+      "avatar": "",
+      "photo": "",
+      "trophies": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 0.3,
+          "team": "XL",
+          "source": "matchStats"
+        }
+      ],
       "badges": []
     }
   ],
