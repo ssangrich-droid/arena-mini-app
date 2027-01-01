@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2027-01-01T19:52:19.579Z",
+  "updatedAt": "2027-01-01T19:57:26.450Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -6552,5 +6552,5 @@ window.ARENA_DATA = {
     }
   ],
   "twitchStreams": [],
-  "brandLogo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798833139582wpbe.jpg"
+  "brandLogo": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798833446451hsya.jpg"
 };
