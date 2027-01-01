@@ -1,10 +1,10 @@
 window.ARENA_DATA = {
-  "updatedAt": "2027-01-01T19:12:44.622Z",
+  "updatedAt": "2027-01-01T19:13:46.262Z",
   "hallOfFame": [],
   "banner": {
-    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798240860915nrg4.jpg",
+    "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
     "url": "https://t.me/EPLcf",
-    "timerEnd": "2026-12-30T17:30:00.000Z"
+    "text": "Официальный канал EPL LEAGUE, подписывайся и следи за турнирами!"
   },
   "promos": [
     {
@@ -4542,7 +4542,7 @@ window.ARENA_DATA = {
       "name": "EPL FIRST CHINA EVENT",
       "prize": 5000,
       "date": "2027-02-02",
-      "status": "upcoming",
+      "status": "live",
       "region": "asia",
       "places": [],
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797596400481th3g.jpg"
@@ -6470,11 +6470,6 @@ window.ARENA_DATA = {
     }
   ],
   "banners": [
-    {
-      "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798240860915nrg4.jpg",
-      "url": "https://t.me/EPLcf",
-      "timerEnd": "2026-12-30T17:30:00.000Z"
-    },
     {
       "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
       "url": "https://t.me/EPLcf",
