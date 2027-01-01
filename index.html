@@ -3229,7 +3229,46 @@ body{
   letter-spacing:.08em;
   text-align:center;
 }
+/* Swiss stage: 5 rounds with record groups and qualification/elimination panels */
+.swiss-stage-board{margin:0 -2px;}
+.swiss-scroll{overflow-x:auto;overflow-y:hidden;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(229,121,45,.45) transparent;}
+.swiss-scroll::-webkit-scrollbar{height:5px;}
+.swiss-scroll::-webkit-scrollbar-thumb{background:rgba(229,121,45,.45);border-radius:3px;}
+.swiss-inner{position:relative;display:inline-block;min-width:100%;padding:2px 8px 12px 2px;box-sizing:border-box;}
+.swiss-rounds{position:relative;z-index:1;display:flex;align-items:flex-start;gap:46px;width:max-content;padding:2px 4px 2px 0;}
+.swiss-round{display:flex;flex-direction:column;flex:none;width:312px;}
+.swiss-round-title{min-height:14px;margin:0 0 10px 2px;color:#a7a097;font-family:var(--font-display,"Bahnschrift","Arial Narrow",Arial,sans-serif)!important;font-size:10px;font-weight:700;line-height:1;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;}
+.swiss-groups{display:flex;flex-direction:column;gap:14px;}
+.swiss-group{border:1px solid #3c3732;border-radius:4px;overflow:hidden;background:#232120;box-sizing:border-box;}
+.swiss-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;padding:0 11px;background:#2d2a27;border-bottom:1px solid #39342f;color:#f0ede7;box-sizing:border-box;}
+.swiss-group-title{font-family:var(--font-display,"Bahnschrift","Arial Narrow",Arial,sans-serif)!important;font-size:15px;font-weight:800;line-height:1;letter-spacing:.03em;color:#f3f0ea;}
+.swiss-group-format{font-family:var(--font-display,"Bahnschrift","Arial Narrow",Arial,sans-serif)!important;font-size:9px;font-weight:700;line-height:1;letter-spacing:.08em;color:#b9b1a7;text-transform:uppercase;}
+.swiss-group-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;box-sizing:border-box;}
+.swiss-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;min-height:29px;width:100%;padding:3px 5px;margin:0;border:1px solid #37322d;border-radius:3px;background:#1b1918;color:#f0ede7;font-family:inherit;cursor:pointer;box-sizing:border-box;text-align:left;}
+.swiss-match:hover,.swiss-match:focus-visible{border-color:#e5792d;outline:none;}
+.swiss-match-team{display:flex;align-items:center;gap:4px;min-width:0;}
+.swiss-match-team.is-b{justify-content:flex-end;}
+.swiss-match .bracket-team-logo{width:19px;height:19px;font-size:7px;border-radius:2px;flex:none;}
+.swiss-match-name{min-width:0;max-width:56px;color:#cfc9c0;font-size:9px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.swiss-match-team.is-winner .swiss-match-name{color:#fff;}
+.swiss-match-score{flex:none;color:#e6e1d8;font-family:var(--font-display,"Bahnschrift","Arial Narrow",Arial,sans-serif)!important;font-size:12px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.swiss-match-score.is-win{color:#ff8a3d;}
+.swiss-group.is-qualified{border-color:#3d7a60;background:#1c312b;}
+.swiss-group.is-qualified .swiss-group-head{background:#203c33;border-bottom-color:#3d7a60;color:#c9f3df;}
+.swiss-group.is-qualified .swiss-status-text{color:#8de6ba;}
+.swiss-group.is-eliminated{border-color:#7d3c44;background:#2a1b1e;}
+.swiss-group.is-eliminated .swiss-group-head{background:#3a2226;border-bottom-color:#7d3c44;color:#ffd3d6;}
+.swiss-group.is-eliminated .swiss-status-text{color:#ff939a;}
+.swiss-status-text{font-family:var(--font-display,"Bahnschrift","Arial Narrow",Arial,sans-serif)!important;font-size:9px;font-weight:800;line-height:1;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;}
+.swiss-status-body{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:44px;padding:8px 10px;box-sizing:border-box;}
+.swiss-status-body .bracket-team-logo{width:25px;height:25px;font-size:8px;}
+.swiss-status-empty{font-size:10px;color:#9c958c;}
+.swiss-connectors{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible;}
+.swiss-connectors path.swiss-arrow{fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
 @media (max-width:640px){
+  .swiss-rounds{gap:34px;}
+  .swiss-round{width:286px;}
+  .swiss-group-body{gap:4px;padding:6px;}
   .bracket-rounds{gap:42px;}
   .bracket-card{width:212px;}
   .bracket-team-name{font-size:13px;}
@@ -3448,7 +3487,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-01-159";
+  var BUILD = "2027-01-02-160";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -6552,21 +6591,7 @@ body{
         });
         out.push({ id: String(variant.id || ("bv" + variantIndex)), format: variant.format, title: title, kind: "playoff", rounds: rounds });
       } else {
-        var swissRounds = [];
-        columns.forEach(function (column) {
-          var ids = Array.isArray(column && column.matchIds) ? column.matchIds : [];
-          var entries = [];
-          ids.forEach(function (id) {
-            var key = String(id || "").trim();
-            if (key && lookup[key]) { entries.push(lookup[key]); }
-          });
-          if (entries.length) {
-            swissRounds.push({ label: String((column && column.label) || "Swiss"), entries: entries });
-          }
-        });
-        if (swissRounds.length) {
-          out.push({ id: String(variant.id || ("bv" + variantIndex)), format: variant.format, title: title, kind: "swiss", rounds: swissRounds });
-        }
+        out.push({ id: String(variant.id || ("bv" + variantIndex)), format: variant.format, title: title, kind: "swiss", raw: variant });
       }
     });
     return out;
@@ -6576,6 +6601,149 @@ body{
     var rounds = tournamentStructuredBracketRounds(item);
     if (!rounds.length) { return null; }
     return { id: "legacy", format: "legacy", title: "", kind: "playoff", rounds: rounds };
+  }
+
+  var SWISS_ROUND_LAYOUT = [
+    { title: "Раунд 1", groups: [{ label: "0:0", kind: "matches", format: "BO1" }] },
+    { title: "Раунд 2", groups: [{ label: "1:0", kind: "matches", format: "BO1" }, { label: "0:1", kind: "matches", format: "BO1" }] },
+    { title: "Раунд 3", groups: [{ label: "2:0", kind: "matches", format: "BO1" }, { label: "1:1", kind: "matches", format: "BO1" }, { label: "0:2", kind: "matches", format: "BO1" }] },
+    { title: "Раунд 4", groups: [{ label: "3:0", kind: "qualified" }, { label: "2:1", kind: "matches", format: "BO1" }, { label: "1:2", kind: "matches", format: "BO1" }, { label: "0:3", kind: "eliminated" }] },
+    { title: "Раунд 5", groups: [{ label: "3:1", kind: "qualified" }, { label: "3:2", kind: "qualified" }, { label: "2:2", kind: "matches", format: "BO1" }, { label: "1:3", kind: "eliminated" }, { label: "2:3", kind: "eliminated" }] }
+  ];
+  var SWISS_GROUP_TRANSITIONS = {
+    "0:0": ["1:0", "0:1"],
+    "1:0": ["2:0", "1:1"],
+    "0:1": ["1:1", "0:2"],
+    "2:0": ["3:0", "2:1"],
+    "1:1": ["2:1", "1:2"],
+    "0:2": ["1:2", "0:3"],
+    "2:1": ["3:1", "2:2"],
+    "1:2": ["2:2", "1:3"],
+    "2:2": ["3:2", "2:3"]
+  };
+
+  function swissResolveRounds(variant, lookup) {
+    var rawRounds = Array.isArray(variant && variant.swissRounds) ? variant.swissRounds : null;
+    if (!rawRounds) {
+      var colByLabel = {};
+      var cols = Array.isArray(variant && variant.columns) ? variant.columns : [];
+      cols.forEach(function (column) {
+        if (column && column.label) {
+          colByLabel[String(column.label).trim().toLowerCase()] = Array.isArray(column.matchIds) ? column.matchIds : [];
+        }
+      });
+      rawRounds = SWISS_ROUND_LAYOUT.map(function (layoutRound) {
+        return {
+          title: layoutRound.title,
+          groups: layoutRound.groups.map(function (layoutGroup) {
+            return {
+              label: layoutGroup.label,
+              kind: layoutGroup.kind,
+              format: layoutGroup.format,
+              matchIds: colByLabel[layoutGroup.label.toLowerCase()] || [],
+              teams: []
+            };
+          })
+        };
+      });
+    }
+    var rounds = [];
+    rawRounds.forEach(function (round, roundIndex) {
+      if (!round || typeof round !== "object") { return; }
+      var groups = [];
+      (Array.isArray(round.groups) ? round.groups : []).forEach(function (group) {
+        if (!group || typeof group !== "object") { return; }
+        var kind = group.kind === "qualified" || group.kind === "eliminated" ? group.kind : "matches";
+        var label = String(group.label || "").trim();
+        if (!label) { return; }
+        if (kind === "matches") {
+          var entries = [];
+          var ids = Array.isArray(group.matchIds) ? group.matchIds : [];
+          ids.forEach(function (id) {
+            var key = String(id || "").trim();
+            if (key && lookup[key]) { entries.push(lookup[key]); }
+          });
+          if (entries.length) {
+            groups.push({ label: label, kind: "matches", format: String(group.format || "BO1"), entries: entries });
+          }
+        } else {
+          var teamList = Array.isArray(group.teams) ? group.teams.map(function (t) { return String(t || "").trim(); }).filter(Boolean) : [];
+          if (teamList.length) {
+            groups.push({ label: label, kind: kind, teams: teamList });
+          }
+        }
+      });
+      if (groups.length) {
+        rounds.push({ title: String(round.title || ("Раунд " + (roundIndex + 1))), groups: groups });
+      }
+    });
+    return rounds;
+  }
+
+  function swissMatchHtml(entry) {
+    var match = entry.match || {};
+    var idx = entry.index;
+    var teamA = String(match.teamA || match.team1 || "").trim() || "TBD";
+    var teamB = String(match.teamB || match.team2 || "").trim() || "TBD";
+    var hasA = match.scoreA !== null && typeof match.scoreA !== "undefined" && String(match.scoreA).trim() !== "" && isFinite(Number(match.scoreA));
+    var hasB = match.scoreB !== null && typeof match.scoreB !== "undefined" && String(match.scoreB).trim() !== "" && isFinite(Number(match.scoreB));
+    var scoreA = hasA ? Number(match.scoreA) : null;
+    var scoreB = hasB ? Number(match.scoreB) : null;
+    var aWins = hasA && hasB && scoreA > scoreB;
+    var bWins = hasA && hasB && scoreB > scoreA;
+    var scoreText = hasA && hasB ? (scoreA + " : " + scoreB) : "– : –";
+    function side(name, logo, isWinner, isB) {
+      return '<span class="swiss-match-team' + (isWinner ? " is-winner" : "") + (isB ? " is-b" : "") + '">' +
+        bracketTeamLogoHtml(name, logo) +
+        '<span class="swiss-match-name">' + esc(name) + '</span>' +
+      '</span>';
+    }
+    return '<button class="swiss-match" type="button" data-tournament-match="' + idx + '" aria-label="' + esc(teamA + " — " + teamB) + '">' +
+      side(teamA, match.logoA, aWins, false) +
+      '<span class="swiss-match-score' + ((aWins || bWins) ? " is-win" : "") + '">' + esc(scoreText) + '</span>' +
+      side(teamB, match.logoB, bWins, true) +
+    '</button>';
+  }
+
+  function swissGroupPanelHtml(group) {
+    var isQual = group.kind === "qualified";
+    var isElim = group.kind === "eliminated";
+    var cls = "swiss-group" + (isQual ? " is-qualified" : "") + (isElim ? " is-eliminated" : "");
+    var head = '<div class="swiss-group-head"><span class="swiss-group-title">' + esc(group.label) + '</span>';
+    if (group.kind === "matches") {
+      head += '<span class="swiss-group-format">' + esc(String(group.format || "BO1").toUpperCase()) + '</span>';
+    } else {
+      head += '<span class="swiss-status-text">' + (isQual ? "✓ В ПЛЕЙ-ОФФ" : "✕ ВЫБЫЛИ") + '</span>';
+    }
+    head += '</div>';
+    var body = "";
+    if (group.kind === "matches") {
+      body = '<div class="swiss-group-body">' + group.entries.map(swissMatchHtml).join("") + '</div>';
+    } else {
+      body = '<div class="swiss-status-body">' +
+        group.teams.map(function (teamName) { return bracketTeamLogoHtml(teamName, ""); }).join("") +
+      '</div>';
+    }
+    return '<div class="' + cls + '" data-swiss-group="' + esc(group.label) + '" data-swiss-kind="' + group.kind + '">' + head + body + '</div>';
+  }
+
+  function swissStageBoardHtml(variant, item) {
+    var lookup = bracketMatchLookup(item);
+    var rounds = swissResolveRounds(variant, lookup);
+    if (!rounds.length) { return ""; }
+    var roundsHtml = rounds.map(function (round, roundIndex) {
+      var groupsHtml = round.groups.map(swissGroupPanelHtml).join("");
+      return '<div class="swiss-round" data-swiss-round="' + roundIndex + '">' +
+        '<div class="swiss-round-title">' + esc(round.title) + '</div>' +
+        '<div class="swiss-groups">' + groupsHtml + '</div>' +
+      '</div>';
+    }).join("");
+    return '<div class="tournament-bracket-board swiss-stage-board" data-bracket-kind="swiss">' +
+      '<div class="swiss-scroll"><div class="swiss-inner">' +
+        '<div class="swiss-rounds">' + roundsHtml + '</div>' +
+        '<svg class="swiss-connectors" aria-hidden="true"></svg>' +
+      '</div></div>' +
+    '</div>';
   }
 
   function tournamentBracketPanelHtml(item) {
@@ -6588,41 +6756,42 @@ body{
     var cardHeight = 96;
     var baseGap = 18;
     var blocksHtml = variants.map(function (variant) {
+      if (variant.kind === "swiss") {
+        var swissHtml = swissStageBoardHtml(variant.raw, item);
+        if (!swissHtml) { return ""; }
+        var swissHead = variant.title
+          ? '<div class="bracket-variant-head"><span class="bracket-variant-title">' + esc(variant.title) + '</span><span class="bracket-variant-tag">Swiss stage</span></div>'
+          : "";
+        return '<div class="bracket-variant" data-bracket-variant="' + esc(variant.id) + '">' + swissHead + swissHtml + '</div>';
+      }
       var roundsHtml = variant.rounds.map(function (round, roundIndex) {
-        var gap = variant.kind === "swiss"
-          ? 14
-          : Math.max(12, Math.round((cardHeight + baseGap) * Math.pow(2, roundIndex) - cardHeight));
+        var gap = Math.max(12, Math.round((cardHeight + baseGap) * Math.pow(2, roundIndex) - cardHeight));
         var cardsHtml = round.entries.map(function (entry) {
           return bracketCardHtml(entry ? entry.match : null, entry ? entry.index : null, item, "bo3");
         }).join("");
-        var seedAttr = variant.kind === "swiss" ? ' data-bracket-seed="1"' : "";
-        return '<div class="bracket-round" data-bracket-round="' + roundIndex + '"' + seedAttr + '>' +
+        return '<div class="bracket-round" data-bracket-round="' + roundIndex + '">' +
           '<div class="bracket-round-title">' + esc(round.label) + '</div>' +
           '<div class="bracket-round-cards" style="gap:' + gap + 'px;">' + cardsHtml + '</div>' +
         '</div>';
       }).join("");
       var headHtml = variant.title
         ? '<div class="bracket-variant-head"><span class="bracket-variant-title">' + esc(variant.title) + '</span>' +
-            (variant.kind === "swiss"
-              ? '<span class="bracket-variant-tag">Swiss stage</span>'
-              : '<span class="bracket-variant-tag">' + (variant.format === "playoff16" ? "16 команд" : "8 команд") + '</span>') +
+            '<span class="bracket-variant-tag">' + (variant.format === "playoff16" ? "16 команд" : "8 команд") + '</span>' +
           '</div>'
         : "";
-      var boardKind = variant.kind === "swiss" ? "swiss" : "playoff";
-      var svgHtml = boardKind === "playoff" ? '<svg class="bracket-connectors" aria-hidden="true"></svg>' : "";
       return '<div class="bracket-variant" data-bracket-variant="' + esc(variant.id) + '">' +
         headHtml +
-        '<div class="tournament-bracket-board" data-bracket-kind="' + boardKind + '">' +
+        '<div class="tournament-bracket-board" data-bracket-kind="playoff">' +
           '<div class="bracket-scroll">' +
             '<div class="bracket-inner">' +
               '<div class="bracket-rounds">' + roundsHtml + '</div>' +
-              svgHtml +
+              '<svg class="bracket-connectors" aria-hidden="true"></svg>' +
             '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
     }).join("");
-    return '<section class="panel"><h2>' + tt("bracketsTitle") + '</h2>' + blocksHtml + '</section>';
+    return blocksHtml ? '<section class="panel"><h2>' + tt("bracketsTitle") + '</h2>' + blocksHtml + '</section>' : "";
   }
 
   function drawBracketBoardConnectors(board) {
@@ -6663,10 +6832,68 @@ body{
     svg.innerHTML = paths.map(function (d) { return '<path d="' + d + '"></path>'; }).join("");
   }
 
+  function drawSwissBoardConnectors(board) {
+    if (!board) { return; }
+    var inner = board.querySelector(".swiss-inner");
+    var svg = board.querySelector(".swiss-connectors");
+    if (!inner || !svg) { return; }
+    var groupMap = {};
+    var groupNodes = board.querySelectorAll("[data-swiss-group]");
+    for (var g = 0; g < groupNodes.length; g++) {
+      var key = String(groupNodes[g].getAttribute("data-swiss-group") || "").trim().toLowerCase();
+      if (key && !groupMap[key]) { groupMap[key] = groupNodes[g]; }
+    }
+    var innerRect = inner.getBoundingClientRect();
+    if (innerRect.width < 10 || innerRect.height < 10) { svg.innerHTML = ""; return; }
+    var width = Math.max(1, Math.ceil(inner.scrollWidth || innerRect.width));
+    var height = Math.max(1, Math.ceil(inner.scrollHeight || innerRect.height));
+    svg.setAttribute("width", String(width));
+    svg.setAttribute("height", String(height));
+    svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+    var markerPrefix = "swissArrow" + Math.random().toString(36).slice(2, 7);
+    var colors = { green: "#63d69b", orange: "#e5792d", red: "#e3646c" };
+    var defs = "<defs>" + Object.keys(colors).map(function (name) {
+      return '<marker id="' + markerPrefix + name + '" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+        '<path d="M0 0 L10 5 L0 10 z" fill="' + colors[name] + '"></path></marker>';
+    }).join("") + "</defs>";
+    var paths = [];
+    Object.keys(SWISS_GROUP_TRANSITIONS).forEach(function (sourceLabel) {
+      var source = groupMap[sourceLabel.toLowerCase()];
+      if (!source) { return; }
+      var sourceRoundEl = source.closest(".swiss-round");
+      var sourceRoundIndex = sourceRoundEl ? Number(sourceRoundEl.getAttribute("data-swiss-round")) : -1;
+      SWISS_GROUP_TRANSITIONS[sourceLabel].forEach(function (targetLabel) {
+        var target = groupMap[targetLabel.toLowerCase()];
+        if (!target) { return; }
+        var targetRoundEl = target.closest(".swiss-round");
+        var targetRoundIndex = targetRoundEl ? Number(targetRoundEl.getAttribute("data-swiss-round")) : -1;
+        if (!(targetRoundIndex > sourceRoundIndex)) { return; }
+        var a = source.getBoundingClientRect();
+        var b = target.getBoundingClientRect();
+        var x1 = a.right - innerRect.left;
+        var y1 = a.top + a.height / 2 - innerRect.top;
+        var x2 = b.left - innerRect.left;
+        var y2 = b.top + b.height / 2 - innerRect.top;
+        if (x2 <= x1) { return; }
+        var bend = Math.min(22, Math.max(10, (x2 - x1) * 0.35));
+        var d = "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " H" + (x1 + bend).toFixed(1) +
+          " L" + (x2 - 5).toFixed(1) + " " + y2.toFixed(1) + " H" + x2.toFixed(1);
+        var kind = target.getAttribute("data-swiss-kind");
+        var colorKey = kind === "qualified" ? "green" : (kind === "eliminated" ? "red" : "orange");
+        paths.push('<path class="swiss-arrow" d="' + d + '" stroke="' + colors[colorKey] + '" marker-end="url(#' + markerPrefix + colorKey + ')"></path>');
+      });
+    });
+    svg.innerHTML = defs + paths.join("");
+  }
+
   function drawBracketConnectors() {
     var boards = document.querySelectorAll("#tournamentContent .tournament-bracket-board[data-bracket-kind='playoff']");
     for (var i = 0; i < boards.length; i++) {
       drawBracketBoardConnectors(boards[i]);
+    }
+    var swissBoards = document.querySelectorAll("#tournamentContent .swiss-stage-board");
+    for (var j = 0; j < swissBoards.length; j++) {
+      drawSwissBoardConnectors(swissBoards[j]);
     }
   }
 
