@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2027-01-01T23:31:04.473Z",
+  "updatedAt": "2027-01-01T23:46:16.939Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -4670,6 +4670,188 @@ window.ARENA_DATA = {
           "format": "bo3",
           "round": "2:2"
         }
+      ],
+      "bracketVariants": [
+        {
+          "id": "bvmydmv4fplu9",
+          "format": "swiss",
+          "title": "Swiss stage",
+          "columns": [],
+          "swissRounds": [
+            {
+              "title": "Раунд 1",
+              "groups": [
+                {
+                  "label": "0:0",
+                  "kind": "matches",
+                  "format": "BO1",
+                  "matchIds": [
+                    "tm1797711286471772",
+                    "tm1797711332226fwy",
+                    "tm17977113635774ph",
+                    "tm17977114455471zr",
+                    "tm1797711466411gk2",
+                    "tm1797711500163trz",
+                    "tm1797711520445y2a",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Раунд 2",
+              "groups": [
+                {
+                  "label": "1:0",
+                  "kind": "matches",
+                  "format": "BO1",
+                  "matchIds": [
+                    "tm1797711538070mwj",
+                    "tm1797711555820ecm",
+                    "tm1797711574830y3n",
+                    "tm1797711594174snq"
+                  ]
+                },
+                {
+                  "label": "0:1",
+                  "kind": "matches",
+                  "format": "BO1",
+                  "matchIds": [
+                    "tm17977116223347cj",
+                    "tm1797711634487yjn",
+                    "tm1797711668024c7g",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Раунд 3",
+              "groups": [
+                {
+                  "label": "2:0",
+                  "kind": "matches",
+                  "format": "BO1",
+                  "matchIds": [
+                    "tm1797711691647y18",
+                    "tm17977117056893ji"
+                  ]
+                },
+                {
+                  "label": "1:1",
+                  "kind": "matches",
+                  "format": "BO1",
+                  "matchIds": [
+                    "tm17977117210576gk",
+                    "tm1797711739953668",
+                    "tm1798845781852yzi",
+                    "tm17977117671078in"
+                  ]
+                },
+                {
+                  "label": "0:2",
+                  "kind": "matches",
+                  "format": "BO1",
+                  "matchIds": [
+                    "tm1798845887259yn4",
+                    "tm17988458552281ow"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Раунд 4",
+              "groups": [
+                {
+                  "label": "3:0",
+                  "kind": "qualified",
+                  "teams": [
+                    "BIG",
+                    "Some reasons"
+                  ]
+                },
+                {
+                  "label": "2:1",
+                  "kind": "matches",
+                  "format": "BO1",
+                  "matchIds": [
+                    "tm1798845964052gqr",
+                    "tm1798845989212weq",
+                    "tm1798846032116udu"
+                  ]
+                },
+                {
+                  "label": "1:2",
+                  "kind": "matches",
+                  "format": "BO1",
+                  "matchIds": [
+                    "tm1798846059884lfz",
+                    "tm179884613427673x",
+                    ""
+                  ]
+                },
+                {
+                  "label": "0:3",
+                  "kind": "eliminated",
+                  "teams": [
+                    "Lykons",
+                    "Resstine"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Раунд 5",
+              "groups": [
+                {
+                  "label": "3:1",
+                  "kind": "qualified",
+                  "teams": [
+                    "GodLike",
+                    "Eternal Fire",
+                    "GalaxiesGG"
+                  ]
+                },
+                {
+                  "label": "3:2",
+                  "kind": "qualified",
+                  "teams": [
+                    "E8 Academy",
+                    "WiToo",
+                    "HwN"
+                  ]
+                },
+                {
+                  "label": "2:2",
+                  "kind": "matches",
+                  "format": "BO1",
+                  "matchIds": [
+                    "tm1798846255684nu5",
+                    "tm17988461532604bw",
+                    "tm179884623082891d"
+                  ]
+                },
+                {
+                  "label": "1:3",
+                  "kind": "eliminated",
+                  "teams": [
+                    "AVENGER",
+                    "Forgotten",
+                    "NAVI"
+                  ]
+                },
+                {
+                  "label": "2:3",
+                  "kind": "eliminated",
+                  "teams": [
+                    "F2D",
+                    "AMKAL.PEEK"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -4712,6 +4894,7 @@ window.ARENA_DATA = {
           "scoreB": 0,
           "stars": 1,
           "format": "bo1",
+          "round": "1/8",
           "maps": [
             {
               "name": "Dust2",
@@ -5774,7 +5957,8 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 1.21,
           "team": "XL",
-          "place": "8-16"
+          "place": "8-16",
+          "source": "matchStats"
         }
       ],
       "badges": []
@@ -5790,7 +5974,8 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.89,
           "team": "XL",
-          "place": "8-16"
+          "place": "8-16",
+          "source": "matchStats"
         }
       ],
       "badges": []
@@ -5815,7 +6000,8 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.61,
           "team": "XL",
-          "place": "8-16"
+          "place": "8-16",
+          "source": "matchStats"
         }
       ],
       "badges": []
@@ -5831,7 +6017,8 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.9,
           "team": "XL",
-          "place": "8-16"
+          "place": "8-16",
+          "source": "matchStats"
         }
       ],
       "badges": []
@@ -6656,7 +6843,8 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.3,
           "team": "XL",
-          "place": "8-16"
+          "place": "8-16",
+          "source": "matchStats"
         }
       ],
       "badges": []
