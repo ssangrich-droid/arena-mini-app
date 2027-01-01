@@ -3230,7 +3230,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-01-152";
+  var BUILD = "2027-01-01-153";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -5820,7 +5820,7 @@ body{
   function renderPlayers() {
     var box = el("playersList");
     if (!box) { return; }
-    var list = playerRanking().slice(0, 150);
+    var list = playerRanking();
     box.innerHTML = list.length
       ? list.map(function (player, index) {
           var avatar = '<span class="team-avatar placeholder"><img src="images/mannequin-purple.png" alt="" loading="lazy" decoding="async"></span>';
