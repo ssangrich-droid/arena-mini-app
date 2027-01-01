@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2027-01-01T19:20:16.591Z",
+  "updatedAt": "2027-01-01T19:31:02.927Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -3673,7 +3673,36 @@ window.ARENA_DATA = {
         "pl1797849753777323",
         "pl1797849753777324"
       ],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 0.78,
+          "place": "8-16",
+          "team": "XL",
+          "players": [
+            {
+              "name": "QCDMH",
+              "rating": 1.21
+            },
+            {
+              "name": "Kipfin",
+              "rating": 0.9
+            },
+            {
+              "name": "Jpeak",
+              "rating": 0.89
+            },
+            {
+              "name": "GOD",
+              "rating": 0.61
+            },
+            {
+              "name": "lnk",
+              "rating": 0.3
+            }
+          ]
+        }
+      ],
       "badges": [],
       "rankDelta": 0,
       "regionRankDelta": 0
@@ -5617,7 +5646,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 1.21,
           "team": "XL",
-          "source": "matchStats"
+          "place": "8-16"
         }
       ],
       "badges": []
@@ -5633,7 +5662,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.89,
           "team": "XL",
-          "source": "matchStats"
+          "place": "8-16"
         }
       ],
       "badges": []
@@ -5658,7 +5687,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.61,
           "team": "XL",
-          "source": "matchStats"
+          "place": "8-16"
         }
       ],
       "badges": []
@@ -5674,7 +5703,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.9,
           "team": "XL",
-          "source": "matchStats"
+          "place": "8-16"
         }
       ],
       "badges": []
@@ -6499,7 +6528,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.3,
           "team": "XL",
-          "source": "matchStats"
+          "place": "8-16"
         }
       ],
       "badges": []
