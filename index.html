@@ -3277,6 +3277,41 @@ body{
   .bracket-team{padding:0 10px 0 8px;gap:7px;}
   .bracket-team-logo{width:25px;height:25px;font-size:8px;}
 }
+/* Phone adaptation: rounds stack vertically, no horizontal scroll */
+@media (max-width:720px){
+  .bracket-scroll,.swiss-scroll{overflow-x:visible;overflow-y:visible;padding-bottom:0;scrollbar-width:none;}
+  .bracket-scroll::-webkit-scrollbar,.swiss-scroll::-webkit-scrollbar{display:none;}
+  .bracket-inner,.swiss-inner{display:block;width:100%;min-width:0;padding:0 0 2px 0;}
+  .bracket-rounds,.swiss-rounds{
+    flex-direction:column;
+    align-items:stretch;
+    gap:18px;
+    width:100%;
+    padding:0;
+  }
+  .bracket-round,.swiss-round{width:100%;flex:none;}
+  .bracket-round-cards{gap:10px !important;}
+  .bracket-card{width:100%;}
+  .bracket-connectors,.swiss-connectors{display:none !important;}
+  .bracket-round-title,.swiss-round-title{
+    margin:2px 0 7px 2px;
+    padding-bottom:6px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .swiss-round-title{font-size:11px;color:#f0ede7;}
+  .swiss-groups{gap:12px;}
+  .swiss-group-body{padding:8px;gap:6px;}
+  .swiss-match{padding:4px 6px;min-height:33px;}
+  .swiss-match-name{max-width:78px;font-size:10px;}
+  .swiss-match-score{font-size:13px;}
+  .swiss-status-body{min-height:46px;padding:9px 11px;}
+  .swiss-status-body .bracket-team-logo{width:28px;height:28px;font-size:9px;}
+  .bracket-variant + .bracket-variant{margin-top:16px;padding-top:14px;}
+}
+@media (max-width:380px){
+  .swiss-group-body{grid-template-columns:1fr;}
+  .swiss-match-name{max-width:96px;}
+}
 </style>
 <!-- CARBON_THEME -->
 </head>
@@ -3487,7 +3522,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-02-160";
+  var BUILD = "2027-01-02-161";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
