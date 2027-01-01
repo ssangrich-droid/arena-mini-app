@@ -2988,6 +2988,200 @@ body{
   background: transparent !important;
 }
 </style>
+<style id="carbon-theme-bracket-cards">
+.tournament-bracket-board{
+  margin:0 -2px;
+}
+.bracket-scroll{
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding-bottom:4px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,122,45,.45) transparent;
+}
+.bracket-scroll::-webkit-scrollbar{height:5px;}
+.bracket-scroll::-webkit-scrollbar-thumb{background:rgba(255,122,45,.45);border-radius:3px;}
+.bracket-inner{
+  position:relative;
+  display:inline-block;
+  min-width:100%;
+  padding:2px 6px 10px 2px;
+  box-sizing:border-box;
+}
+.bracket-rounds{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  gap:56px;
+  width:max-content;
+  padding:2px 4px 2px 0;
+}
+.bracket-round{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  flex:none;
+}
+.bracket-round-title{
+  min-height:14px;
+  margin:0 0 8px 2px;
+  color:#a7a097;
+  font-family:var(--font-display, "Bahnschrift", "Arial Narrow", Arial, sans-serif) !important;
+  font-size:10px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.bracket-round-cards{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.bracket-card{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  width:238px;
+  height:96px;
+  min-height:96px;
+  padding:0;
+  margin:0;
+  border:1px solid #3c3732;
+  border-radius:4px;
+  overflow:hidden;
+  background:#272422;
+  color:#f0ede7;
+  text-align:left;
+  cursor:pointer;
+  font-family:inherit;
+  box-sizing:border-box;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.bracket-card:hover,
+.bracket-card:focus-visible{
+  border-color:#e5792d;
+  outline:none;
+  box-shadow:0 0 0 1px rgba(229,121,45,.28);
+}
+.bracket-card.is-live{
+  border-color:#e5792d;
+  box-shadow:0 0 0 1px rgba(229,121,45,.22);
+}
+.bracket-card-head{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  height:24px;
+  min-height:24px;
+  padding:0 12px;
+  background:#2d2a27;
+  border-bottom:1px solid #39342f;
+  color:#b9b1a7;
+  font-family:var(--font-display, "Bahnschrift", "Arial Narrow", Arial, sans-serif) !important;
+  font-size:10px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.bracket-card-dot{
+  color:#766d64;
+}
+.bracket-team{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex:1 1 0;
+  min-height:0;
+  padding:0 12px 0 10px;
+  background:#272422;
+  box-sizing:border-box;
+}
+.bracket-team.is-winner{
+  background:#573a23;
+}
+.bracket-team-logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:27px;
+  height:27px;
+  flex:none;
+  border-radius:3px;
+  overflow:hidden;
+  background:#f4f1eb;
+  color:#171513;
+  font-family:var(--font-display, "Bahnschrift", "Arial Narrow", Arial, sans-serif) !important;
+  font-size:9px;
+  font-weight:800;
+  line-height:1;
+  letter-spacing:.02em;
+}
+.bracket-team-logo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.bracket-team-name{
+  flex:1;
+  min-width:0;
+  color:#f2efe9;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.bracket-team-score{
+  flex:none;
+  min-width:16px;
+  text-align:right;
+  color:#e6e1d8;
+  font-family:var(--font-display, "Bahnschrift", "Arial Narrow", Arial, sans-serif) !important;
+  font-size:18px;
+  font-weight:800;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.bracket-team.is-winner .bracket-team-name{color:#fff;}
+.bracket-team.is-winner .bracket-team-score{color:#ff8a3d;}
+.bracket-team.is-tbd .bracket-team-name{color:#9c958c;}
+.bracket-team.is-tbd .bracket-team-score{color:#7f7870;}
+.bracket-connectors{
+  position:absolute;
+  left:0;
+  top:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:visible;
+}
+.bracket-connectors path{
+  fill:none;
+  stroke:#e5792d;
+  stroke-width:1.4;
+  stroke-linecap:square;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+@media (max-width:640px){
+  .bracket-rounds{gap:42px;}
+  .bracket-card{width:212px;}
+  .bracket-team-name{font-size:13px;}
+  .bracket-team-score{font-size:17px;}
+  .bracket-card-head{padding:0 10px;font-size:9px;}
+  .bracket-team{padding:0 10px 0 8px;gap:7px;}
+  .bracket-team-logo{width:25px;height:25px;font-size:8px;}
+}
+</style>
 <!-- CARBON_THEME -->
 </head>
 <body>
@@ -3197,7 +3391,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-01-157";
+  var BUILD = "2027-01-01-158";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -6161,6 +6355,170 @@ body{
     return '<span class="tournament-match-logo placeholder" aria-hidden="true">' + esc(initials(name || "?")) + '</span>';
   }
 
+  function bracketFormatDate(value) {
+    var raw = String(value || "").trim();
+    if (!raw) { return ""; }
+    var iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (iso) {
+      var date = new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+      var months = ["ЯНВ.", "ФЕВ.", "МАР.", "АПР.", "МАЯ", "ИЮН.", "ИЮЛ.", "АВГ.", "СЕН.", "ОКТ.", "НОЯ.", "ДЕК."];
+      if (!isNaN(date.getTime())) { return date.getDate() + " " + months[date.getMonth()]; }
+    }
+    return raw.toUpperCase();
+  }
+
+  function bracketTeamLogoHtml(name, customLogo) {
+    var logo = String(customLogo || "").trim();
+    if (!logo && name) {
+      var key = String(name).trim().toLowerCase();
+      for (var i = 0; i < teams.length; i++) {
+        var team = teams[i];
+        if (team && String(team.name || "").trim().toLowerCase() === key && team.avatar) {
+          logo = String(team.avatar);
+          break;
+        }
+      }
+    }
+    if (logo) {
+      return '<span class="bracket-team-logo"><img src="' + esc(logo) + '" alt=""></span>';
+    }
+    return '<span class="bracket-team-logo">' + esc(initials(name || "?")) + '</span>';
+  }
+
+  function bracketTeamRowHtml(name, logo, score, isWinner, hasScore) {
+    var clean = String(name || "").trim();
+    var isTbd = !clean;
+    var cls = "bracket-team" + (isWinner ? " is-winner" : "") + (isTbd ? " is-tbd" : "");
+    return '<span class="' + cls + '">' +
+      bracketTeamLogoHtml(clean, logo) +
+      '<span class="bracket-team-name">' + esc(clean || "TBD") + '</span>' +
+      '<span class="bracket-team-score">' + esc(hasScore ? String(score) : "–") + '</span>' +
+    '</span>';
+  }
+
+  function bracketCardHtml(match, idx, item) {
+    var teamA = String(match.teamA || match.team1 || "").trim();
+    var teamB = String(match.teamB || match.team2 || "").trim();
+    var hasA = match.scoreA !== null && typeof match.scoreA !== "undefined" && String(match.scoreA).trim() !== "" && isFinite(Number(match.scoreA));
+    var hasB = match.scoreB !== null && typeof match.scoreB !== "undefined" && String(match.scoreB).trim() !== "" && isFinite(Number(match.scoreB));
+    var scoreA = hasA ? Number(match.scoreA) : null;
+    var scoreB = hasB ? Number(match.scoreB) : null;
+    var aWins = hasA && hasB && scoreA > scoreB;
+    var bWins = hasA && hasB && scoreB > scoreA;
+    var dateLabel = bracketFormatDate(match.date) || bracketFormatDate(item && item.date);
+    var format = String(match.format || match.bo || "bo3").trim().toUpperCase();
+    var isLive = match.live === true || match.featured === true || String(match.status || "").toLowerCase() === "live";
+    var headHtml = (dateLabel ? '<span>' + esc(dateLabel) + '</span><span class="bracket-card-dot">•</span>' : "") +
+      '<span>' + esc(format) + '</span>';
+    return '<button class="bracket-card' + (isLive ? " is-live" : "") + '" type="button" data-tournament-match="' + idx + '" aria-label="' + esc((teamA || "TBD") + " — " + (teamB || "TBD")) + '">' +
+      '<span class="bracket-card-head">' + headHtml + '</span>' +
+      bracketTeamRowHtml(teamA, match.logoA, scoreA, aWins, hasA) +
+      bracketTeamRowHtml(teamB, match.logoB, scoreB, bWins, hasB) +
+    '</button>';
+  }
+
+  function tournamentStructuredBracketRounds(item) {
+    var rawMatches = Array.isArray(item.matches) ? item.matches : [];
+    var order = [];
+    var groups = {};
+    rawMatches.forEach(function (match, idx) {
+      if (!match) { return; }
+      var round = String(match.round || match.bracketRound || "").trim();
+      if (!round) { return; }
+      var key = round.toLowerCase();
+      if (!Object.prototype.hasOwnProperty.call(groups, key)) {
+        groups[key] = { label: round, entries: [] };
+        order.push(groups[key]);
+      }
+      groups[key].entries.push({ match: match, index: idx });
+    });
+    return order;
+  }
+
+  function tournamentBracketPanelHtml(item) {
+    var rounds = tournamentStructuredBracketRounds(item);
+    if (!rounds.length) { return ""; }
+    var cardHeight = 96;
+    var baseGap = 18;
+    var roundsHtml = rounds.map(function (round, roundIndex) {
+      var gap = Math.max(12, Math.round((cardHeight + baseGap) * Math.pow(2, roundIndex) - cardHeight));
+      var cardsHtml = round.entries.map(function (entry) {
+        return bracketCardHtml(entry.match, entry.index, item);
+      }).join("");
+      return '<div class="bracket-round" data-bracket-round="' + roundIndex + '">' +
+        '<div class="bracket-round-title">' + esc(round.label) + '</div>' +
+        '<div class="bracket-round-cards" style="gap:' + gap + 'px;">' + cardsHtml + '</div>' +
+      '</div>';
+    }).join("");
+    return '<section class="panel"><h2>' + tt("bracketsTitle") + '</h2>' +
+      '<div class="tournament-bracket-board">' +
+        '<div class="bracket-scroll">' +
+          '<div class="bracket-inner">' +
+            '<div class="bracket-rounds">' + roundsHtml + '</div>' +
+            '<svg class="bracket-connectors" aria-hidden="true"></svg>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function drawBracketConnectors() {
+    var boards = document.querySelectorAll("#tournamentContent .tournament-bracket-board");
+    if (!boards.length) { return; }
+    var board = boards[0];
+    var inner = board.querySelector(".bracket-inner");
+    var svg = board.querySelector(".bracket-connectors");
+    var rounds = [].slice.call(board.querySelectorAll(".bracket-round"));
+    if (!inner || !svg || rounds.length < 2) {
+      if (svg) { svg.innerHTML = ""; }
+      return;
+    }
+    var innerRect = inner.getBoundingClientRect();
+    if (innerRect.width < 10 || innerRect.height < 10) { return; }
+    var width = Math.max(1, Math.ceil(inner.scrollWidth || innerRect.width));
+    var height = Math.max(1, Math.ceil(inner.scrollHeight || innerRect.height));
+    svg.setAttribute("width", String(width));
+    svg.setAttribute("height", String(height));
+    svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+    var paths = [];
+    for (var r = 0; r < rounds.length - 1; r++) {
+      var current = [].slice.call(rounds[r].querySelectorAll(".bracket-card"));
+      var next = [].slice.call(rounds[r + 1].querySelectorAll(".bracket-card"));
+      if (!next.length) { continue; }
+      for (var i = 0; i < current.length; i++) {
+        var target = next[Math.floor(i / 2)];
+        if (!target) { continue; }
+        var a = current[i].getBoundingClientRect();
+        var b = target.getBoundingClientRect();
+        var x1 = a.right - innerRect.left;
+        var y1 = a.top + a.height / 2 - innerRect.top;
+        var x2 = b.left - innerRect.left;
+        var y2 = b.top + b.height / 2 - innerRect.top;
+        if (x2 <= x1) { continue; }
+        var midX = x1 + (x2 - x1) / 2;
+        paths.push("M" + x1.toFixed(1) + " " + y1.toFixed(1) + " H" + midX.toFixed(1) + " V" + y2.toFixed(1) + " H" + x2.toFixed(1));
+      }
+    }
+    svg.innerHTML = paths.map(function (d) { return '<path d="' + d + '"></path>'; }).join("");
+  }
+
+  var bracketResizeBound = false;
+  function scheduleBracketConnectors() {
+    if (!bracketResizeBound && typeof window !== "undefined") {
+      bracketResizeBound = true;
+      var resizeTimer = null;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(drawBracketConnectors, 120);
+      });
+    }
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(function () { drawBracketConnectors(); });
+    }
+    setTimeout(drawBracketConnectors, 80);
+    setTimeout(drawBracketConnectors, 280);
+  }
+
   function tournamentMatchesPanelHtml(item) {
     var rawMatches = Array.isArray(item.matches) ? item.matches : [];
     var matchList = rawMatches.map(function (match, idx) {
@@ -6585,12 +6943,13 @@ body{
     var bracketImages = (Array.isArray(item.brackets) ? item.brackets : []).filter(function (src) {
       return typeof src === "string" && src.trim();
     });
-    var bracketsHtml = bracketImages.length
+    var structuredBracketHtml = tournamentBracketPanelHtml(item);
+    var bracketsHtml = structuredBracketHtml || (bracketImages.length
       ? '<section class="panel"><h2>' + tt("bracketsTitle") + '</h2>' +
           '<div class="tournament-brackets">' + bracketImages.map(function (src) {
             return '<button class="tournament-bracket-item" type="button" data-bracket-src="' + esc(src) + '"><img class="tournament-bracket-img" src="' + esc(src) + '" alt="' + esc(item.name || "") + '"></button>';
           }).join("") + '</div></section>'
-      : "";
+      : "");
     var matchesHtml = tournamentMatchesPanelHtml(item);
     box.innerHTML =
       '<div class="match-hero tournament-hero"><h1>' + esc(item.name) + "</h1>" +
@@ -6607,6 +6966,7 @@ body{
       bracketsHtml +
       matchesHtml +
       '<section class="panel"><h2>' + tt("finalPlacesTitle") + '</h2>' + placesHtml + "</section>";
+    scheduleBracketConnectors();
   }
 
   function openBracketLightbox(src) {
