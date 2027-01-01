@@ -2974,6 +2974,36 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .carbon-verified svg{display:block;width:100%;height:100%;}
 .carbon-team-row .carbon-verified{width:14px;height:14px;}
 </style>
+<style id="carbon-theme-perf">
+body{
+  background-attachment:scroll !important;
+  -webkit-overflow-scrolling:touch;
+}
+.app-bar,.tabbar,.search-popover,.search-scrim,.bracket-lightbox,.lightbox,.news-stream-frame{
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+.app-bar{background:rgba(35,38,37,.97) !important;}
+.tabbar{background:rgba(31,34,33,.98) !important;}
+.team-rating-item,#playersList .team-row{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 58px;
+}
+@media (min-width:900px){
+  .team-rating-item{contain-intrinsic-size:auto 74px;}
+}
+#playersList .team-row .team-avatar img{
+  width:100% !important;
+  height:100% !important;
+  padding:2px;
+  object-fit:contain !important;
+}
+.team-rating-item.open .carbon-roster-slide{will-change:max-height,opacity;}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+  .team-rating-item .carbon-roster-slide{transition:none !important;}
+}
+</style>
 <!-- CARBON_THEME -->
 </head>
 <body>
@@ -3200,7 +3230,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-01-151";
+  var BUILD = "2027-01-01-152";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3905,6 +3935,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   var teamRegion = "world";
   var currentTeamIndex = null;
   var expandedTeamIndex = null;
+  var carbonTabReady = { news: false, teamrating: false, tournaments: false, halloffame: false, awards: false, players: false };
   var currentPlayerIndex = null;
   var spinning = false;
 
@@ -4819,6 +4850,21 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     return { form: form, wins: wins, losses: results.length - wins, total: results.length };
   }
 
+  function carbonRosterSlideInnerHtml(team, index) {
+    var roster = teamRosterPlayers(team);
+    var rosterRows = roster.length
+      ? '<div class="team-slide-grid">' + roster.map(function (player) { return teamRosterCardHtml(player, team); }).join("") + "</div>"
+      : '<div class="team-slide-grid">' + placeholderRosterCardsHtml(5) + "</div>";
+    return '<div class="team-roster-slide-inner">' +
+      '<div class="team-slide-head"><span>' + esc(tt("rosterTitle")) + '</span><span>' + roster.length + ' ' + esc(tt("rosterPlayersWord")) + '</span></div>' +
+      rosterRows +
+      '<div class="team-slide-actions">' +
+        '<button class="team-slide-link" type="button" data-team-open="' + index + '">' + esc(tt("teamProfileLink")) + '</button>' +
+        '<button class="team-slide-link" type="button" data-team-close="' + index + '">' + esc(tt("hideRoster")) + '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
   function renderTeamRating() {
     var box = el("teamRatingList");
     if (!box) { return; }
@@ -4863,21 +4909,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
             return '<span class="carbon-wl ' + (result === "W" ? "w" : "l") + '">' + result + "</span>";
           }).join("") + "</span>"
         : '<span class="team-form team-form-empty" aria-hidden="true">—</span>';
-      var roster = teamRosterPlayers(team);
-      var rosterRows = roster.length
-        ? '<div class="team-slide-grid">' + roster.map(function (player) { return teamRosterCardHtml(player, team); }).join("") + "</div>"
-        : '<div class="team-slide-grid">' + placeholderRosterCardsHtml(5) + "</div>";
-      var slideHtml = '<div class="team-roster-slide carbon-roster-slide">' +
-        '<div class="team-roster-slide-inner">' +
-          '<div class="team-slide-head"><span>' + esc(tt("rosterTitle")) + '</span><span>' + roster.length + ' ' + esc(tt("rosterPlayersWord")) + '</span></div>' +
-          rosterRows +
-          '<div class="team-slide-actions">' +
-            '<button class="team-slide-link" type="button" data-team-open="' + index + '">' + esc(tt("teamProfileLink")) + '</button>' +
-            '<button class="team-slide-link" type="button" data-team-close="' + index + '">' + esc(tt("hideRoster")) + '</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
       var isOpen = expandedTeamIndex === index;
+      var slideHtml = '<div class="team-roster-slide carbon-roster-slide">' + (isOpen ? carbonRosterSlideInnerHtml(team, index) : '') + '</div>';
       parts.push('<div class="team-rating-item' + (isOpen ? " open" : "") + '" data-team-index="' + index + '">' +
         '<button class="team-row carbon-team-row" type="button" data-team="' + index + '" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
           '<span class="carbon-rank-box"><span class="team-rank' + rankTone + '">' + rankText + '</span>' + deltaHtml + '</span>' +
@@ -4907,7 +4940,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
         if (otherRow) { otherRow.setAttribute("aria-expanded", "false"); }
       }
     });
-    if (willOpen) { wrap.classList.add("open"); } else { wrap.classList.remove("open"); }
+    if (willOpen) {
+      wrap.classList.add("open");
+      var rosterSlide = wrap.querySelector(".carbon-roster-slide");
+      if (rosterSlide && !rosterSlide.firstChild) {
+        var rosterTeam = teamRanking()[indexNum];
+        if (rosterTeam) { rosterSlide.innerHTML = carbonRosterSlideInnerHtml(rosterTeam, indexNum); }
+      }
+    } else { wrap.classList.remove("open"); }
     var row = wrap.querySelector(".team-row");
     if (row) { row.setAttribute("aria-expanded", willOpen ? "true" : "false"); }
     expandedTeamIndex = willOpen ? indexNum : null;
@@ -5783,7 +5823,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     var list = playerRanking().slice(0, 150);
     box.innerHTML = list.length
       ? list.map(function (player, index) {
-          var avatar = '<span class="team-avatar placeholder">' + mannequinHtml(teamJerseyForPlayer(player)).replace('pl-photo-mannequin', 'pl-list-mannequin') + "</span>";
+          var avatar = '<span class="team-avatar placeholder"><img src="images/mannequin-purple.png" alt="" loading="lazy" decoding="async"></span>';
           var overall = playerOverallRating(player);
           var chip = overall === null
             ? ""
@@ -8184,15 +8224,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
     el("tabHallOfFame").setAttribute("aria-selected", name === "halloffame" ? "true" : "false");
     el("tabAwards").setAttribute("aria-selected", (name === "awards" || name === "awardsyear") ? "true" : "false");
     el("tabPlayers").setAttribute("aria-selected", (name === "players" || name === "player") ? "true" : "false");
-    if (name === "news") { renderNews(); }
+    if (name === "news" && !carbonTabReady.news) { carbonTabReady.news = true; renderNews(); }
     if (name === "newsdetail") { renderNewsDetail(); }
-    if (name === "tournaments") { renderTournaments(); }
-    if (name === "teamrating") { renderTeamRating(); }
+    if (name === "tournaments" && !carbonTabReady.tournaments) { carbonTabReady.tournaments = true; renderTournaments(); }
+    if (name === "teamrating" && !carbonTabReady.teamrating) { carbonTabReady.teamrating = true; renderTeamRating(); }
     if (name === "team") { renderTeam(); }
-    if (name === "halloffame") { renderHallOfFame(); }
-    if (name === "awards") { renderAwards(); }
+    if (name === "halloffame" && !carbonTabReady.halloffame) { carbonTabReady.halloffame = true; renderHallOfFame(); }
+    if (name === "awards" && !carbonTabReady.awards) { carbonTabReady.awards = true; renderAwards(); }
     if (name === "awardsyear") { renderAwardYear(); }
-    if (name === "players") { renderPlayers(); }
+    if (name === "players" && !carbonTabReady.players) { carbonTabReady.players = true; renderPlayers(); }
     if (name === "player") { renderPlayer(); }
     if (name === "tournament") { renderTournament(); }
     if (name === "tournamentmatch") { renderTournamentMatch(); }
@@ -8416,6 +8456,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   renderLangSwitch();
 
   (function makeSnow() {
+    return;
     var layer = el("snow");
     if (!layer) { return; }
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
@@ -8435,6 +8476,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   })();
 
   (function makeHeaderGarland() {
+    return;
     var layer = el("garlandHeader");
     if (!layer) { return; }
     var colors = ["#ffd88a", "#8fe6ff", "#ff8fa3", "#a9ffd6", "#d6c4ff"];
@@ -8450,6 +8492,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   })();
 
   (function makeTabGarlands() {
+    return;
     var colors = ["#ffd88a", "#8fe6ff", "#ff8fa3", "#a9ffd6", "#d6c4ff"];
     document.querySelectorAll(".tab").forEach(function (tab, tabIndex) {
       var strip = document.createElement("span");
@@ -8478,6 +8521,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   })();
 
   renderAll();
+  carbonTabReady.news = carbonTabReady.teamrating = carbonTabReady.tournaments = carbonTabReady.halloffame = carbonTabReady.awards = carbonTabReady.players = true;
 })();
 </script>
 </body>
