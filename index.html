@@ -2981,6 +2981,13 @@ body{
   .team-rating-item .carbon-roster-slide{transition:none !important;}
 }
 </style>
+<style id="carbon-theme-logo-bg">
+.team-avatar:not(.placeholder),
+.team-logo:not(.placeholder),
+.match-preview-team-logo:not(.placeholder){
+  background: transparent !important;
+}
+</style>
 <!-- CARBON_THEME -->
 </head>
 <body>
@@ -3190,7 +3197,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-01-156";
+  var BUILD = "2027-01-01-157";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
