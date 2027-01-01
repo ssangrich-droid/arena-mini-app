@@ -2940,6 +2940,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   .match-overall-name,.match-map-player-name{font-size:9px !important;}
 }
 </style>
+<style id="carbon-theme-brand-logo">
+.brand-mark.has-logo{
+  background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;
+  padding:0 !important;overflow:visible !important;color:transparent !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+}
+.brand-mark.has-logo .brand-logo-img{
+  display:block !important;width:100% !important;height:100% !important;max-width:100% !important;max-height:100% !important;
+  object-fit:contain !important;object-position:center !important;border-radius:0 !important;background:transparent !important;
+}
+</style>
 <style id="carbon-theme-perf">
 body{
   background-attachment:scroll !important;
@@ -3179,7 +3190,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-01-155";
+  var BUILD = "2027-01-01-156";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -8126,8 +8137,22 @@ body{
     "</article>";
   }
 
+  function applyBrandLogo() {
+    var mark = document.querySelector(".app-bar .brand-mark");
+    if (!mark) { return; }
+    var logo = data && typeof data.brandLogo === "string" ? data.brandLogo.trim() : "";
+    if (!logo) {
+      mark.classList.remove("has-logo");
+      mark.innerHTML = "EPL";
+      return;
+    }
+    mark.classList.add("has-logo");
+    mark.innerHTML = '<img class="brand-logo-img" src="' + esc(logo) + '" alt="">';
+  }
+
   function renderAll() {
     applyStaticI18n();
+    applyBrandLogo();
     renderLangSwitch();
     renderNews();
     renderTournaments();
