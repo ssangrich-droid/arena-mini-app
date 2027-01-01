@@ -3172,6 +3172,63 @@ body{
   stroke-linejoin:round;
   vector-effect:non-scaling-stroke;
 }
+.bracket-variant + .bracket-variant{
+  margin-top:18px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+.bracket-variant-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:0 0 10px 2px;
+}
+.bracket-variant-title{
+  color:#f0ede7;
+  font-family:var(--font-display, "Bahnschrift", "Arial Narrow", Arial, sans-serif) !important;
+  font-size:16px;
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.bracket-variant-tag{
+  display:inline-flex;
+  align-items:center;
+  min-height:18px;
+  padding:2px 6px;
+  border:1px solid rgba(229,121,45,.42);
+  border-radius:2px;
+  color:#ff9a5c;
+  font-family:var(--font-display, "Bahnschrift", "Arial Narrow", Arial, sans-serif) !important;
+  font-size:9px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.bracket-card.is-tbd-slot{
+  cursor:default;
+  opacity:.78;
+}
+.bracket-card.is-tbd-slot:hover{
+  border-color:#3c3732;
+  box-shadow:none;
+}
+.bracket-round[data-bracket-seed="1"] .bracket-round-title{
+  min-height:0;
+  margin:0 0 8px 0;
+  padding:5px 8px;
+  border:1px solid #39342f;
+  border-radius:3px;
+  background:#2d2a27;
+  color:#f0ede7;
+  font-size:11px;
+  letter-spacing:.08em;
+  text-align:center;
+}
 @media (max-width:640px){
   .bracket-rounds{gap:42px;}
   .bracket-card{width:212px;}
@@ -3391,7 +3448,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-01-158";
+  var BUILD = "2027-01-01-159";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -6396,7 +6453,14 @@ body{
     '</span>';
   }
 
-  function bracketCardHtml(match, idx, item) {
+  function bracketCardHtml(match, idx, item, defaultFormat) {
+    if (!match || typeof match !== "object") {
+      return '<div class="bracket-card is-tbd-slot" role="presentation">' +
+        '<span class="bracket-card-head"><span>' + esc(String(defaultFormat || "bo3").toUpperCase()) + '</span></span>' +
+        bracketTeamRowHtml("", "", null, false, false) +
+        bracketTeamRowHtml("", "", null, false, false) +
+      '</div>';
+    }
     var teamA = String(match.teamA || match.team1 || "").trim();
     var teamB = String(match.teamB || match.team2 || "").trim();
     var hasA = match.scoreA !== null && typeof match.scoreA !== "undefined" && String(match.scoreA).trim() !== "" && isFinite(Number(match.scoreA));
@@ -6435,37 +6499,134 @@ body{
     return order;
   }
 
-  function tournamentBracketPanelHtml(item) {
-    var rounds = tournamentStructuredBracketRounds(item);
-    if (!rounds.length) { return ""; }
-    var cardHeight = 96;
-    var baseGap = 18;
-    var roundsHtml = rounds.map(function (round, roundIndex) {
-      var gap = Math.max(12, Math.round((cardHeight + baseGap) * Math.pow(2, roundIndex) - cardHeight));
-      var cardsHtml = round.entries.map(function (entry) {
-        return bracketCardHtml(entry.match, entry.index, item);
-      }).join("");
-      return '<div class="bracket-round" data-bracket-round="' + roundIndex + '">' +
-        '<div class="bracket-round-title">' + esc(round.label) + '</div>' +
-        '<div class="bracket-round-cards" style="gap:' + gap + 'px;">' + cardsHtml + '</div>' +
-      '</div>';
-    }).join("");
-    return '<section class="panel"><h2>' + tt("bracketsTitle") + '</h2>' +
-      '<div class="tournament-bracket-board">' +
-        '<div class="bracket-scroll">' +
-          '<div class="bracket-inner">' +
-            '<div class="bracket-rounds">' + roundsHtml + '</div>' +
-            '<svg class="bracket-connectors" aria-hidden="true"></svg>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-    '</section>';
+  function bracketFormatMeta(format) {
+    if (format === "playoff8") {
+      return { title: "Play-off 8 команд", kind: "playoff", rounds: [
+        { label: "1/4 финала", slots: 4 },
+        { label: "Полуфинал", slots: 2 },
+        { label: "Финал", slots: 1 }
+      ] };
+    }
+    if (format === "playoff16") {
+      return { title: "Play-off 16 команд", kind: "playoff", rounds: [
+        { label: "1/8 финала", slots: 8 },
+        { label: "1/4 финала", slots: 4 },
+        { label: "Полуфинал", slots: 2 },
+        { label: "Финал", slots: 1 }
+      ] };
+    }
+    if (format === "swiss") {
+      return { title: "Swiss stage", kind: "swiss", rounds: [] };
+    }
+    return null;
   }
 
-  function drawBracketConnectors() {
-    var boards = document.querySelectorAll("#tournamentContent .tournament-bracket-board");
-    if (!boards.length) { return; }
-    var board = boards[0];
+  function bracketMatchLookup(item) {
+    var lookup = {};
+    var matches = Array.isArray(item && item.matches) ? item.matches : [];
+    matches.forEach(function (match, index) {
+      if (match && match.id) { lookup[String(match.id)] = { match: match, index: index }; }
+    });
+    return lookup;
+  }
+
+  function bracketResolveVariants(item) {
+    var out = [];
+    var variants = Array.isArray(item && item.bracketVariants) ? item.bracketVariants : [];
+    var lookup = bracketMatchLookup(item);
+    variants.forEach(function (variant, variantIndex) {
+      if (!variant || !bracketFormatMeta(variant.format)) { return; }
+      var meta = bracketFormatMeta(variant.format);
+      var title = String(variant.title || "").trim() || meta.title;
+      var columns = Array.isArray(variant.columns) ? variant.columns : [];
+      if (meta.kind === "playoff") {
+        var rounds = meta.rounds.map(function (roundMeta, roundIndex) {
+          var column = columns[roundIndex] || {};
+          var ids = Array.isArray(column.matchIds) ? column.matchIds : [];
+          var entries = [];
+          for (var slot = 0; slot < roundMeta.slots; slot++) {
+            var id = String(ids[slot] || "").trim();
+            entries.push(id && lookup[id] ? lookup[id] : null);
+          }
+          return { label: roundMeta.label, entries: entries };
+        });
+        out.push({ id: String(variant.id || ("bv" + variantIndex)), format: variant.format, title: title, kind: "playoff", rounds: rounds });
+      } else {
+        var swissRounds = [];
+        columns.forEach(function (column) {
+          var ids = Array.isArray(column && column.matchIds) ? column.matchIds : [];
+          var entries = [];
+          ids.forEach(function (id) {
+            var key = String(id || "").trim();
+            if (key && lookup[key]) { entries.push(lookup[key]); }
+          });
+          if (entries.length) {
+            swissRounds.push({ label: String((column && column.label) || "Swiss"), entries: entries });
+          }
+        });
+        if (swissRounds.length) {
+          out.push({ id: String(variant.id || ("bv" + variantIndex)), format: variant.format, title: title, kind: "swiss", rounds: swissRounds });
+        }
+      }
+    });
+    return out;
+  }
+
+  function bracketLegacyVariant(item) {
+    var rounds = tournamentStructuredBracketRounds(item);
+    if (!rounds.length) { return null; }
+    return { id: "legacy", format: "legacy", title: "", kind: "playoff", rounds: rounds };
+  }
+
+  function tournamentBracketPanelHtml(item) {
+    var variants = bracketResolveVariants(item);
+    if (!variants.length) {
+      var legacy = bracketLegacyVariant(item);
+      if (legacy) { variants = [legacy]; }
+    }
+    if (!variants.length) { return ""; }
+    var cardHeight = 96;
+    var baseGap = 18;
+    var blocksHtml = variants.map(function (variant) {
+      var roundsHtml = variant.rounds.map(function (round, roundIndex) {
+        var gap = variant.kind === "swiss"
+          ? 14
+          : Math.max(12, Math.round((cardHeight + baseGap) * Math.pow(2, roundIndex) - cardHeight));
+        var cardsHtml = round.entries.map(function (entry) {
+          return bracketCardHtml(entry ? entry.match : null, entry ? entry.index : null, item, "bo3");
+        }).join("");
+        var seedAttr = variant.kind === "swiss" ? ' data-bracket-seed="1"' : "";
+        return '<div class="bracket-round" data-bracket-round="' + roundIndex + '"' + seedAttr + '>' +
+          '<div class="bracket-round-title">' + esc(round.label) + '</div>' +
+          '<div class="bracket-round-cards" style="gap:' + gap + 'px;">' + cardsHtml + '</div>' +
+        '</div>';
+      }).join("");
+      var headHtml = variant.title
+        ? '<div class="bracket-variant-head"><span class="bracket-variant-title">' + esc(variant.title) + '</span>' +
+            (variant.kind === "swiss"
+              ? '<span class="bracket-variant-tag">Swiss stage</span>'
+              : '<span class="bracket-variant-tag">' + (variant.format === "playoff16" ? "16 команд" : "8 команд") + '</span>') +
+          '</div>'
+        : "";
+      var boardKind = variant.kind === "swiss" ? "swiss" : "playoff";
+      var svgHtml = boardKind === "playoff" ? '<svg class="bracket-connectors" aria-hidden="true"></svg>' : "";
+      return '<div class="bracket-variant" data-bracket-variant="' + esc(variant.id) + '">' +
+        headHtml +
+        '<div class="tournament-bracket-board" data-bracket-kind="' + boardKind + '">' +
+          '<div class="bracket-scroll">' +
+            '<div class="bracket-inner">' +
+              '<div class="bracket-rounds">' + roundsHtml + '</div>' +
+              svgHtml +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    return '<section class="panel"><h2>' + tt("bracketsTitle") + '</h2>' + blocksHtml + '</section>';
+  }
+
+  function drawBracketBoardConnectors(board) {
+    if (!board) { return; }
     var inner = board.querySelector(".bracket-inner");
     var svg = board.querySelector(".bracket-connectors");
     var rounds = [].slice.call(board.querySelectorAll(".bracket-round"));
@@ -6500,6 +6661,13 @@ body{
       }
     }
     svg.innerHTML = paths.map(function (d) { return '<path d="' + d + '"></path>'; }).join("");
+  }
+
+  function drawBracketConnectors() {
+    var boards = document.querySelectorAll("#tournamentContent .tournament-bracket-board[data-bracket-kind='playoff']");
+    for (var i = 0; i < boards.length; i++) {
+      drawBracketBoardConnectors(boards[i]);
+    }
   }
 
   var bracketResizeBound = false;
