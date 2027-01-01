@@ -2898,6 +2898,48 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .carbon-verified svg{display:block;width:100%;height:100%;}
 .carbon-team-row .carbon-verified{width:14px;height:14px;}
 </style>
+<style id="carbon-theme-match-stats">
+.match-summary-grid{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) !important;gap:8px !important;margin-bottom:9px !important;align-items:stretch !important;}
+.match-summary-grid .match-result-board{margin-bottom:0 !important;display:flex !important;flex-direction:column !important;min-width:0 !important;}
+.match-summary-grid .match-result-board-row{flex:1 !important;}
+.match-overall-board{border:1px solid var(--line) !important;border-left:2px solid var(--accent) !important;border-radius:4px !important;overflow:hidden !important;background:var(--carbon-panel) !important;display:flex !important;flex-direction:column !important;min-width:0 !important;}
+.match-overall-board-label{padding:7px 10px !important;text-align:center !important;background:#252827 !important;border-bottom:1px solid var(--line) !important;color:var(--accent) !important;font-family:var(--font-ui) !important;font-size:9px !important;font-weight:650 !important;letter-spacing:.1em !important;text-transform:uppercase !important;}
+.match-overall-body{padding:8px 9px !important;flex:1 !important;display:flex !important;flex-direction:column !important;justify-content:center !important;min-width:0 !important;}
+.match-overall-grid{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:8px !important;}
+.match-overall-team{min-width:0 !important;}
+.match-overall-team-head{margin:0 0 4px !important;padding-bottom:4px !important;border-bottom:1px solid var(--line) !important;color:var(--text) !important;font-family:var(--font-display) !important;font-stretch:85% !important;font-size:12px !important;font-weight:700 !important;letter-spacing:.04em !important;text-transform:uppercase !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}
+.match-overall-player{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:5px !important;padding:3px 0 !important;border-top:1px solid rgba(255,255,255,.07) !important;font-size:10px !important;line-height:1.2 !important;}
+.match-overall-player:first-of-type{border-top:0 !important;}
+.match-overall-name{min-width:0 !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;color:var(--text) !important;font-weight:650 !important;}
+.match-overall-rating{flex:none !important;font-family:ui-monospace,Consolas,monospace !important;font-size:11px !important;font-weight:800 !important;}
+.match-overall-count{margin-left:3px !important;color:var(--muted) !important;font-family:var(--font-ui) !important;font-size:8px !important;font-weight:600 !important;}
+.match-overall-empty{padding:4px 0 !important;color:var(--muted) !important;font-size:10px !important;line-height:1.45 !important;text-align:center !important;}
+.match-map-players{margin-top:6px !important;padding-top:6px !important;border-top:1px solid var(--line) !important;display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:8px !important;}
+.match-map-players-col{min-width:0 !important;}
+.match-map-players-head{margin:0 0 3px !important;color:var(--muted) !important;font-family:var(--font-display) !important;font-stretch:85% !important;font-size:10px !important;font-weight:700 !important;letter-spacing:.05em !important;text-transform:uppercase !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}
+.match-map-player{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:5px !important;padding:3px 0 !important;border-top:1px solid rgba(255,255,255,.07) !important;font-size:10px !important;line-height:1.25 !important;}
+.match-map-player:first-of-type{border-top:0 !important;}
+.match-map-player-name{min-width:0 !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;color:var(--text) !important;}
+.match-map-player-rating{flex:none !important;font-family:ui-monospace,Consolas,monospace !important;font-size:10.5px !important;font-weight:800 !important;}
+.match-map-player-empty{padding:2px 0 !important;color:var(--muted) !important;font-size:9px !important;}
+.match-map-player-rating.rating-red,.match-overall-rating.rating-red{color:#ff8b8b !important;}
+.match-map-player-rating.rating-default,.match-overall-rating.rating-default{color:#d5d9d4 !important;}
+.match-map-player-rating.rating-green,.match-overall-rating.rating-green{color:#8fd3a4 !important;}
+.match-map-player-rating.rating-gold,.match-overall-rating.rating-gold{color:var(--accent) !important;}
+@media (max-width:640px){
+  .match-summary-grid{grid-template-columns:1fr !important;gap:6px !important;}
+  .match-overall-grid{gap:6px !important;}
+  .match-overall-body{padding:7px 7px !important;}
+  .match-overall-team-head{font-size:11px !important;}
+  .match-overall-player,.match-map-player{font-size:9.5px !important;}
+  .match-overall-rating,.match-map-player-rating{font-size:10px !important;}
+}
+@media (max-width:380px){
+  .match-summary-grid .match-result-score{font-size:34px !important;}
+  .match-map-players,.match-overall-grid{gap:5px !important;}
+  .match-overall-name,.match-map-player-name{font-size:9px !important;}
+}
+</style>
 <style id="carbon-theme-perf">
 body{
   background-attachment:scroll !important;
@@ -3137,7 +3179,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-01-154";
+  var BUILD = "2027-01-01-155";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -3264,6 +3306,8 @@ body{
       matchPreviewStatus: "Матч ещё не сыгран",
       matchPlayedStatus: "Матч сыгран",
       matchFinalScore: "Итоговый счёт встречи",
+      matchOverallStatsTitle: "Общая статистика за матч",
+      matchOverallStatsEmpty: "Статистика игроков на картах пока не добавлена.",
       matchMapsTitle: "Статистика карт",
       matchMapsEmpty: "Счёт по картам пока не добавлен — заполните карты в редакторе.",
       mapPickedBy: "Выбрана:",
@@ -3455,6 +3499,8 @@ body{
       matchPreviewStatus: "比赛尚未进行",
       matchPlayedStatus: "比赛已结束",
       matchFinalScore: "比赛总比分",
+      matchOverallStatsTitle: "全场比赛数据",
+      matchOverallStatsEmpty: "暂未添加地图选手数据。",
       matchMapsTitle: "地图比分",
       matchMapsEmpty: "暂未添加地图比分——请在编辑器中填写。",
       mapPickedBy: "选择方",
@@ -3645,6 +3691,8 @@ body{
       matchPreviewStatus: "Match not played yet",
       matchPlayedStatus: "Match played",
       matchFinalScore: "Match result",
+      matchOverallStatsTitle: "Match overall stats",
+      matchOverallStatsEmpty: "No player stats have been added for the maps yet.",
       matchMapsTitle: "Map scores",
       matchMapsEmpty: "Map scores have not been added yet — fill in the maps in the editor.",
       mapPickedBy: "Picked by",
@@ -6172,6 +6220,118 @@ body{
     return "";
   }
 
+  function normalizeMatchMapPlayers(raw) {
+    var list = Array.isArray(raw) ? raw : [];
+    var out = [];
+    list.forEach(function (item) {
+      if (!item || typeof item !== "object") { return; }
+      var name = String(item.name || item.nick || "").trim();
+      if (!name) { return; }
+      var rating = Number(item.rating);
+      if (!isFinite(rating)) { return; }
+      out.push({ name: name, rating: rating });
+    });
+    return out;
+  }
+
+  function matchPlayersSortedByRating(players) {
+    return (Array.isArray(players) ? players : []).slice().sort(function (a, b) {
+      if (b.rating !== a.rating) { return b.rating - a.rating; }
+      return String(a.name || "").localeCompare(String(b.name || ""), "ru");
+    });
+  }
+
+  function matchOverallPlayerStats(maps) {
+    var sides = { a: Object.create(null), b: Object.create(null) };
+    (Array.isArray(maps) ? maps : []).forEach(function (map) {
+      if (!map) { return; }
+      [["a", map.playersA], ["b", map.playersB]].forEach(function (pair) {
+        var bucket = sides[pair[0]];
+        (Array.isArray(pair[1]) ? pair[1] : []).forEach(function (player) {
+          if (!player || !String(player.name || "").trim()) { return; }
+          var rating = Number(player.rating);
+          if (!isFinite(rating)) { return; }
+          var name = String(player.name).trim();
+          var key = name.toLowerCase();
+          if (!bucket[key]) { bucket[key] = { name: name, sum: 0, count: 0 }; }
+          bucket[key].sum += rating;
+          bucket[key].count += 1;
+        });
+      });
+    });
+    function finalize(bucket) {
+      return Object.keys(bucket).map(function (key) {
+        var item = bucket[key];
+        return { name: item.name, rating: item.sum / item.count, maps: item.count };
+      }).sort(function (a, b) {
+        if (b.rating !== a.rating) { return b.rating - a.rating; }
+        return String(a.name || "").localeCompare(String(b.name || ""), "ru");
+      });
+    }
+    var teamA = finalize(sides.a);
+    var teamB = finalize(sides.b);
+    return { a: teamA, b: teamB, total: teamA.length + teamB.length };
+  }
+
+  function matchPlayerRowsHtml(players) {
+    var sorted = matchPlayersSortedByRating(players);
+    if (!sorted.length) { return '<div class="match-map-player-empty">—</div>'; }
+    return sorted.map(function (player) {
+      return '<div class="match-map-player">' +
+        '<span class="match-map-player-name">' + esc(player.name) + '</span>' +
+        '<span class="match-map-player-rating' + ratingClass(player.rating) + '">' + player.rating.toFixed(2) + '</span>' +
+      '</div>';
+    }).join("");
+  }
+
+  function matchMapPlayersHtml(map, teamAName, teamBName) {
+    var playersA = map && Array.isArray(map.playersA) ? map.playersA : [];
+    var playersB = map && Array.isArray(map.playersB) ? map.playersB : [];
+    if (!playersA.length && !playersB.length) { return ""; }
+    return '<div class="match-map-players">' +
+      '<div class="match-map-players-col">' +
+        '<div class="match-map-players-head">' + esc(teamAName || "—") + '</div>' +
+        matchPlayerRowsHtml(playersA) +
+      '</div>' +
+      '<div class="match-map-players-col">' +
+        '<div class="match-map-players-head">' + esc(teamBName || "—") + '</div>' +
+        matchPlayerRowsHtml(playersB) +
+      '</div>' +
+    '</div>';
+  }
+
+  function matchOverallTeamColumnHtml(teamName, players) {
+    var rows = (Array.isArray(players) ? players : []).map(function (player) {
+      var countHtml = player.maps > 1 ? '<span class="match-overall-count">×' + player.maps + '</span>' : "";
+      return '<div class="match-overall-player">' +
+        '<span class="match-overall-name">' + esc(player.name) + '</span>' +
+        '<span class="match-overall-rating' + ratingClass(player.rating) + '">' + player.rating.toFixed(2) + countHtml + '</span>' +
+      '</div>';
+    }).join("");
+    if (!rows) { rows = '<div class="match-overall-empty">—</div>'; }
+    return '<div class="match-overall-team">' +
+      '<div class="match-overall-team-head">' + esc(teamName || "—") + '</div>' +
+      rows +
+    '</div>';
+  }
+
+  function matchOverallStatsBoardHtml(maps, teamAName, teamBName) {
+    var overall = matchOverallPlayerStats(maps);
+    var body;
+    if (!overall.total) {
+      body = '<div class="match-overall-empty">' + esc(tt("matchOverallStatsEmpty")) + '</div>';
+    } else {
+      body = '<div class="match-overall-grid">' +
+        matchOverallTeamColumnHtml(teamAName, overall.a) +
+        matchOverallTeamColumnHtml(teamBName, overall.b) +
+      '</div>';
+    }
+    return '<section class="match-overall-board" aria-label="' + esc(tt("matchOverallStatsTitle")) + '">' +
+      '<div class="match-overall-board-label">' + esc(tt("matchOverallStatsTitle")) + '</div>' +
+      '<div class="match-overall-body">' + body + '</div>' +
+    '</section>';
+  }
+
   function tournamentMatchMaps(match) {
     var raw = match && Array.isArray(match.maps) ? match.maps : [];
     var maps = [];
@@ -6192,7 +6352,9 @@ body{
         scoreA: scoreA,
         scoreB: scoreB,
         half1: half1A !== null && half1B !== null ? { a: half1A, b: half1B } : null,
-        half2: half2A !== null && half2B !== null ? { a: half2A, b: half2B } : null
+        half2: half2A !== null && half2B !== null ? { a: half2A, b: half2B } : null,
+        playersA: normalizeMatchMapPlayers(item.playersA),
+        playersB: normalizeMatchMapPlayers(item.playersB)
       });
     });
     return maps;
@@ -6245,6 +6407,7 @@ body{
         '<b class="match-map-half-a">' + map.half2.a + '</b> <span class="match-map-half-colon">:</span> <b class="match-map-half-b">' + map.half2.b + '</b></span>');
     }
     var mapImageHtml = map.image ? '<img class="match-map-bg" src="' + esc(map.image) + '" alt="">' : "";
+    var playerStatsHtml = matchMapPlayersHtml(map, teamAName, teamBName);
     return '<article class="match-map-card" data-match-map-index="' + index + '">' +
       '<div class="match-map-header' + (map.image ? " has-image" : "") + '">' +
         mapImageHtml +
@@ -6268,6 +6431,7 @@ body{
           '</div>' +
         '</div>' +
         (halves.length ? '<div class="match-map-halves">' + halves.join("") + '</div>' : "") +
+        (playerStatsHtml ? playerStatsHtml : "") +
       '</div>' +
     '</article>';
   }
@@ -6319,14 +6483,18 @@ body{
     var emptyNote = (!rosterA.length || !rosterB.length)
       ? '<p class="match-preview-note">' + esc(tt("matchRosterEmptyHint")) + '</p>'
       : "";
-    var resultBoard = played
-      ? matchResultBoardHtml(teamAName, teamBName, match, teamAInfo, teamBInfo, scoreA, scoreB)
+    var matchMaps = played ? tournamentMatchMaps(match) : [];
+    var summaryRow = played
+      ? '<div class="match-summary-grid">' +
+          matchResultBoardHtml(teamAName, teamBName, match, teamAInfo, teamBInfo, scoreA, scoreB) +
+          matchOverallStatsBoardHtml(matchMaps, teamAName, teamBName) +
+        '</div>'
       : "";
     var mapsSection = played
-      ? matchMapsSectionHtml(tournamentMatchMaps(match), match, teamAName, teamBName, teamAInfo, teamBInfo)
+      ? matchMapsSectionHtml(matchMaps, match, teamAName, teamBName, teamAInfo, teamBInfo)
       : "";
     box.innerHTML = played
-      ? resultBoard + mapsSection
+      ? summaryRow + mapsSection
       : '<div class="match-preview-card">' +
           '<div class="match-preview-top">' +
             '<span class="match-preview-event">' + esc(tournament.name || tt("tournamentMatchesTitle")) + '</span>' +
