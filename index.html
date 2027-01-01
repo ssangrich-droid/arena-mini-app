@@ -3312,6 +3312,44 @@ body{
   .swiss-group-body{grid-template-columns:1fr;}
   .swiss-match-name{max-width:96px;}
 }
+/* Swiss stage on phone: keep the full 5-round diagram, scaled to fit width */
+@media (max-width:720px){
+  .swiss-stage-board .swiss-scroll{
+    overflow:hidden !important;
+    position:relative;
+    padding-bottom:0 !important;
+  }
+  .swiss-stage-board .swiss-inner{
+    display:block;
+    width:max-content;
+    min-width:0;
+    padding:2px 8px 12px 2px;
+    transform-origin:top left;
+  }
+  .swiss-stage-board .swiss-rounds{
+    flex-direction:row;
+    align-items:flex-start;
+    gap:46px;
+    width:max-content;
+    padding:2px 4px 2px 0;
+  }
+  .swiss-stage-board .swiss-round{width:312px;flex:none;}
+  .swiss-stage-board .swiss-connectors{display:block !important;}
+  .swiss-stage-board .swiss-round-title{
+    margin:0 0 10px 2px;
+    padding-bottom:0;
+    border-bottom:0;
+    color:#a7a097;
+    font-size:10px;
+  }
+  .swiss-stage-board .swiss-groups{gap:14px;}
+  .swiss-stage-board .swiss-group-body{padding:8px;gap:6px;}
+  .swiss-stage-board .swiss-match{padding:3px 5px;min-height:29px;}
+  .swiss-stage-board .swiss-match-name{max-width:56px;font-size:9px;}
+  .swiss-stage-board .swiss-match-score{font-size:12px;}
+  .swiss-stage-board .swiss-status-body{min-height:44px;padding:8px 10px;}
+  .swiss-stage-board .swiss-status-body .bracket-team-logo{width:25px;height:25px;font-size:8px;}
+}
 </style>
 <!-- CARBON_THEME -->
 </head>
@@ -3522,7 +3560,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-02-161";
+  var BUILD = "2027-01-02-162";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -6932,6 +6970,43 @@ body{
     }
   }
 
+  function applySwissMobileScale() {
+    var boards = document.querySelectorAll("#tournamentContent .swiss-stage-board");
+    var isMobile = typeof window !== "undefined" && typeof window.matchMedia === "function" &&
+      window.matchMedia("(max-width: 720px)").matches;
+    for (var i = 0; i < boards.length; i++) {
+      var board = boards[i];
+      var scroll = board.querySelector(".swiss-scroll");
+      var inner = board.querySelector(".swiss-inner");
+      if (!scroll || !inner) { continue; }
+      if (!isMobile) {
+        inner.style.transform = "";
+        scroll.style.height = "";
+        continue;
+      }
+      var available = scroll.clientWidth;
+      var naturalWidth = inner.scrollWidth;
+      var naturalHeight = inner.scrollHeight;
+      if (available < 20 || naturalWidth < 20 || naturalHeight < 20) { continue; }
+      var scale = Math.min(1, available / naturalWidth);
+      inner.style.transformOrigin = "top left";
+      inner.style.transform = "scale(" + scale + ")";
+      scroll.style.height = Math.ceil(naturalHeight * scale) + "px";
+    }
+  }
+
+  function refreshBracketLayout() {
+    var inners = document.querySelectorAll("#tournamentContent .swiss-stage-board .swiss-inner");
+    for (var i = 0; i < inners.length; i++) {
+      inners[i].style.transform = "";
+      inners[i].style.transformOrigin = "top left";
+      var scroll = inners[i].closest(".swiss-scroll");
+      if (scroll) { scroll.style.height = ""; }
+    }
+    drawBracketConnectors();
+    applySwissMobileScale();
+  }
+
   var bracketResizeBound = false;
   function scheduleBracketConnectors() {
     if (!bracketResizeBound && typeof window !== "undefined") {
@@ -6939,14 +7014,14 @@ body{
       var resizeTimer = null;
       window.addEventListener("resize", function () {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(drawBracketConnectors, 120);
+        resizeTimer = setTimeout(refreshBracketLayout, 120);
       });
     }
     if (typeof requestAnimationFrame === "function") {
-      requestAnimationFrame(function () { drawBracketConnectors(); });
+      requestAnimationFrame(function () { refreshBracketLayout(); });
     }
-    setTimeout(drawBracketConnectors, 80);
-    setTimeout(drawBracketConnectors, 280);
+    setTimeout(refreshBracketLayout, 80);
+    setTimeout(refreshBracketLayout, 280);
   }
 
   function tournamentMatchesPanelHtml(item) {
