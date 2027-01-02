@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2027-01-02T11:58:50.766Z",
+  "updatedAt": "2027-01-02T12:04:54.375Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -4002,7 +4002,36 @@ window.ARENA_DATA = {
         "pl1797849753777358",
         "pl1797849753777359"
       ],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 0.82,
+          "place": "9-16",
+          "team": "TJB",
+          "players": [
+            {
+              "name": "Ord1nary",
+              "rating": 0.99
+            },
+            {
+              "name": "Xiaot",
+              "rating": 0.96
+            },
+            {
+              "name": "V1rc",
+              "rating": 0.78
+            },
+            {
+              "name": "EDo1ng",
+              "rating": 0.76
+            },
+            {
+              "name": "MianHuai",
+              "rating": 0.61
+            }
+          ]
+        }
+      ],
       "badges": [],
       "rankDelta": 0,
       "regionRankDelta": 0
@@ -4134,7 +4163,36 @@ window.ARENA_DATA = {
         "pl1797849753777378",
         "pl1797849753777379"
       ],
-      "ratings": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 1.12,
+          "place": "9-16",
+          "team": "SNT",
+          "players": [
+            {
+              "name": "-Email",
+              "rating": 1.82
+            },
+            {
+              "name": "Esccanor",
+              "rating": 1.42
+            },
+            {
+              "name": "-zmjjtt",
+              "rating": 0.93
+            },
+            {
+              "name": "Kurumiqwq",
+              "rating": 0.79
+            },
+            {
+              "name": "Divisor",
+              "rating": 0.64
+            }
+          ]
+        }
+      ],
       "badges": [],
       "rankDelta": 0,
       "regionRankDelta": 0
@@ -4949,7 +5007,7 @@ window.ARENA_DATA = {
       "id": "tmxsyd108yo",
       "name": "EPL FIRST CHINA EVENT",
       "prize": 5000,
-      "date": "2027-02-02",
+      "date": "2027-01-02",
       "status": "live",
       "region": "asia",
       "places": [],
@@ -6640,7 +6698,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.76,
           "team": "TJB",
-          "source": "matchStats"
+          "place": "9-16"
         }
       ],
       "badges": []
@@ -6656,7 +6714,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.78,
           "team": "TJB",
-          "source": "matchStats"
+          "place": "9-16"
         }
       ],
       "badges": []
@@ -6681,7 +6739,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.99,
           "team": "TJB",
-          "source": "matchStats"
+          "place": "9-16"
         }
       ],
       "badges": []
@@ -6697,7 +6755,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.96,
           "team": "TJB",
-          "source": "matchStats"
+          "place": "9-16"
         }
       ],
       "badges": []
@@ -6848,7 +6906,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.64,
           "team": "SNT",
-          "source": "matchStats"
+          "place": "9-16"
         }
       ],
       "badges": []
@@ -6864,7 +6922,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.79,
           "team": "SNT",
-          "source": "matchStats"
+          "place": "9-16"
         }
       ],
       "badges": []
@@ -6880,7 +6938,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 1.82,
           "team": "SNT",
-          "source": "matchStats"
+          "place": "9-16"
         }
       ],
       "badges": []
@@ -6896,7 +6954,7 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.93,
           "team": "SNT",
-          "source": "matchStats"
+          "place": "9-16"
         }
       ],
       "badges": []
@@ -7300,7 +7358,22 @@ window.ARENA_DATA = {
           "tournament": "EPL FIRST CHINA EVENT",
           "rating": 0.61,
           "team": "TJB",
-          "source": "matchStats"
+          "place": "9-16"
+        }
+      ],
+      "badges": []
+    },
+    {
+      "id": "pl1798891486426w9l",
+      "name": "Esccanor",
+      "avatar": "",
+      "trophies": [],
+      "ratings": [
+        {
+          "tournament": "EPL FIRST CHINA EVENT",
+          "rating": 1.42,
+          "place": "9-16",
+          "team": "SNT"
         }
       ],
       "badges": []
