@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2027-01-02T00:22:09.031Z",
+  "updatedAt": "2027-01-02T00:40:28.780Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -861,7 +861,7 @@ window.ARENA_DATA = {
       "regionRankDelta": -1,
       "telegram": "",
       "verified": true,
-      "avatar": "",
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17988504287846im5.png",
       "jersey": "",
       "roster": [],
       "trophies": [],
@@ -1124,7 +1124,15 @@ window.ARENA_DATA = {
         }
       ],
       "rankDelta": -3,
-      "regionRankDelta": -3
+      "regionRankDelta": -3,
+      "telegram": "",
+      "verified": false,
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798850431352eptq.png",
+      "jersey": "",
+      "roster": [],
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     },
     {
       "name": "YTKRONIX",
@@ -1459,7 +1467,15 @@ window.ARENA_DATA = {
         }
       ],
       "rankDelta": -2,
-      "regionRankDelta": -2
+      "regionRankDelta": -2,
+      "telegram": "",
+      "verified": false,
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798850433348pc52.png",
+      "jersey": "",
+      "roster": [],
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     },
     {
       "name": "VANTOR",
@@ -1545,7 +1561,15 @@ window.ARENA_DATA = {
         }
       ],
       "rankDelta": -2,
-      "regionRankDelta": -2
+      "regionRankDelta": -2,
+      "telegram": "",
+      "verified": false,
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798850435246q3zc.png",
+      "jersey": "",
+      "roster": [],
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     },
     {
       "name": "BIG",
@@ -1894,7 +1918,15 @@ window.ARENA_DATA = {
         }
       ],
       "rankDelta": -2,
-      "regionRankDelta": -2
+      "regionRankDelta": -2,
+      "telegram": "",
+      "verified": false,
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798850437418l32u.png",
+      "jersey": "",
+      "roster": [],
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     },
     {
       "name": "Heroic",
@@ -2019,7 +2051,7 @@ window.ARENA_DATA = {
           "rank": 19
         }
       ],
-      "avatar": "",
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17988504396424rrl.png",
       "trophies": [],
       "ratings": [
         {
@@ -2060,7 +2092,10 @@ window.ARENA_DATA = {
         "pl1797849753777qg5",
         "pl1797849753777314",
         "pl1797849753777ycv"
-      ]
+      ],
+      "telegram": "",
+      "verified": false,
+      "jersey": ""
     },
     {
       "name": "Aliens",
@@ -2260,7 +2295,7 @@ window.ARENA_DATA = {
           "rank": 2
         }
       ],
-      "avatar": "",
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17988504416489zg9.png",
       "trophies": [],
       "ratings": [
         {
@@ -2422,7 +2457,14 @@ window.ARENA_DATA = {
           "team": "Lykons",
           "players": []
         }
-      ]
+      ],
+      "telegram": "",
+      "verified": false,
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17988504434481ae0.png",
+      "jersey": "",
+      "roster": [],
+      "trophies": [],
+      "badges": []
     },
     {
       "name": "AVENGER",
@@ -2474,7 +2516,14 @@ window.ARENA_DATA = {
           "team": "AVENGER",
           "players": []
         }
-      ]
+      ],
+      "telegram": "",
+      "verified": false,
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798850445670eh79.png",
+      "jersey": "",
+      "roster": [],
+      "trophies": [],
+      "badges": []
     },
     {
       "name": "HwN",
@@ -2556,7 +2605,7 @@ window.ARENA_DATA = {
           "rank": 5
         }
       ],
-      "avatar": "",
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798850447562i8b3.png",
       "trophies": [],
       "ratings": [
         {
@@ -2577,7 +2626,9 @@ window.ARENA_DATA = {
         "pl1797675983758",
         "pl1797675967687",
         "pl1797675935358"
-      ]
+      ],
+      "telegram": "",
+      "verified": false
     },
     {
       "name": "PEEK",
@@ -2659,7 +2710,7 @@ window.ARENA_DATA = {
           "rank": 8
         }
       ],
-      "avatar": "",
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798850449704p7qk.png",
       "trophies": [],
       "ratings": [
         {
@@ -2679,7 +2730,10 @@ window.ARENA_DATA = {
         "pl1797717428093",
         "pl1797717428094",
         "pl1797717428095"
-      ]
+      ],
+      "telegram": "",
+      "verified": false,
+      "jersey": ""
     },
     {
       "name": "VILYFILY",
@@ -2847,7 +2901,7 @@ window.ARENA_DATA = {
           "rank": 10
         }
       ],
-      "avatar": "",
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798850451539wbx5.png",
       "trophies": [],
       "ratings": [
         {
@@ -2868,10 +2922,12 @@ window.ARENA_DATA = {
         "pl1797676302062",
         "pl1797676290966",
         "pl1797676273437"
-      ]
+      ],
+      "telegram": "",
+      "verified": false
     },
     {
-      "name": "E8 academy",
+      "name": "CyberGo",
       "vrs": 0,
       "rankHistory": [
         {
@@ -2910,7 +2966,7 @@ window.ARENA_DATA = {
           "rank": 40
         }
       ],
-      "avatar": "",
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17988504533561olh.png",
       "jersey": "",
       "trophies": [],
       "ratings": [
@@ -2931,7 +2987,9 @@ window.ARENA_DATA = {
         "pl1797676092029"
       ],
       "rankDelta": -2,
-      "regionRankDelta": -2
+      "regionRankDelta": -2,
+      "telegram": "",
+      "verified": false
     },
     {
       "name": "ELITE EMPIRE",
@@ -2981,7 +3039,14 @@ window.ARENA_DATA = {
         "pl1797717428085"
       ],
       "rankDelta": -2,
-      "regionRankDelta": -2
+      "regionRankDelta": -2,
+      "telegram": "",
+      "verified": false,
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798850455142tpne.png",
+      "jersey": "",
+      "trophies": [],
+      "ratings": [],
+      "badges": []
     },
     {
       "name": "Forgotten",
@@ -3243,7 +3308,7 @@ window.ARENA_DATA = {
           "rank": 6
         }
       ],
-      "avatar": "",
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t17988504580320hu9.png",
       "jersey": "",
       "trophies": [],
       "ratings": [
@@ -3264,7 +3329,9 @@ window.ARENA_DATA = {
         "pl1797675782974"
       ],
       "rankDelta": -1,
-      "regionRankDelta": -1
+      "regionRankDelta": -1,
+      "telegram": "",
+      "verified": false
     },
     {
       "name": "VANTOR academy",
@@ -3599,7 +3666,7 @@ window.ARENA_DATA = {
       ],
       "telegram": "",
       "verified": false,
-      "avatar": "",
+      "avatar": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1798850459818e5x9.png",
       "jersey": "",
       "roster": [],
       "trophies": [],
