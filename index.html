@@ -3230,6 +3230,15 @@ body{
   border-color:#3c3732;
   box-shadow:none;
 }
+.bracket-card.is-auto-slot{
+  cursor:default;
+}
+.bracket-card.is-auto-slot:hover,
+.bracket-card.is-auto-slot:focus-visible{
+  border-color:#3b3530;
+  box-shadow:none;
+  outline:none;
+}
 .bracket-round[data-bracket-seed="1"] .bracket-round-title{
   min-height:0;
   margin:0 0 8px 0;
@@ -3701,7 +3710,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-02-165";
+  var BUILD = "2027-01-02-166";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -6725,9 +6734,19 @@ body{
     var dateLabel = bracketFormatDate(match.date) || bracketFormatDate(item && item.date);
     var format = String(match.format || match.bo || "bo3").trim().toUpperCase();
     var isLive = match.live === true || match.featured === true || String(match.status || "").toLowerCase() === "live";
+    var isAutoVirtual = match.__virtual === true || idx === null || typeof idx === "undefined" || !isFinite(Number(idx));
     var headHtml = (dateLabel ? '<span>' + esc(dateLabel) + '</span><span class="bracket-card-dot">•</span>' : "") +
       '<span>' + esc(format) + '</span>';
-    return '<button class="bracket-card' + (isLive ? " is-live" : "") + '" type="button" data-tournament-match="' + idx + '" aria-label="' + esc((teamA || "TBD") + " — " + (teamB || "TBD")) + '">' +
+    var cardClass = "bracket-card" + (isAutoVirtual ? " is-auto-slot" : "") + (isLive ? " is-live" : "");
+    var cardLabel = esc((teamA || "TBD") + " — " + (teamB || "TBD"));
+    if (isAutoVirtual) {
+      return '<div class="' + cardClass + '" role="presentation" aria-label="' + cardLabel + '">' +
+        '<span class="bracket-card-head">' + headHtml + '</span>' +
+        bracketTeamRowHtml(teamA, match.logoA, scoreA, aWins, hasA) +
+        bracketTeamRowHtml(teamB, match.logoB, scoreB, bWins, hasB) +
+      '</div>';
+    }
+    return '<button class="' + cardClass + '" type="button" data-tournament-match="' + idx + '" aria-label="' + cardLabel + '">' +
       '<span class="bracket-card-head">' + headHtml + '</span>' +
       bracketTeamRowHtml(teamA, match.logoA, scoreA, aWins, hasA) +
       bracketTeamRowHtml(teamB, match.logoB, scoreB, bWins, hasB) +
@@ -6826,6 +6845,82 @@ body{
     return lookup;
   }
 
+  function bracketWinnerOfEntry(entry) {
+    if (!entry || !entry.match || typeof entry.match !== "object") { return null; }
+    var match = entry.match;
+    var hasA = match.scoreA !== null && typeof match.scoreA !== "undefined" && String(match.scoreA).trim() !== "" && isFinite(Number(match.scoreA));
+    var hasB = match.scoreB !== null && typeof match.scoreB !== "undefined" && String(match.scoreB).trim() !== "" && isFinite(Number(match.scoreB));
+    if (!hasA || !hasB) { return null; }
+    var scoreA = Number(match.scoreA);
+    var scoreB = Number(match.scoreB);
+    if (!isFinite(scoreA) || !isFinite(scoreB) || scoreA === scoreB) { return null; }
+    var winnerName, winnerLogo;
+    if (scoreA > scoreB) {
+      winnerName = String(match.teamA || match.team1 || "").trim();
+      winnerLogo = String(match.logoA || "").trim();
+    } else {
+      winnerName = String(match.teamB || match.team2 || "").trim();
+      winnerLogo = String(match.logoB || "").trim();
+    }
+    return winnerName ? { name: winnerName, logo: winnerLogo } : null;
+  }
+
+  function bracketIsPlaceholderTeam(value) {
+    var text = String(value || "").trim().toLowerCase();
+    if (!text) { return true; }
+    return text === "tbd" || text === "—" || text === "-" || text === "?" || text === "n/a" ||
+      /^победитель(\s|$)/i.test(text) || /^winner(\s|$)/i.test(text);
+  }
+
+  function bracketAutoAdvancePlayoffRounds(rounds) {
+    if (!Array.isArray(rounds) || rounds.length < 2) { return rounds; }
+    for (var r = 1; r < rounds.length; r++) {
+      var prevRounds = rounds[r - 1];
+      var current = rounds[r];
+      var prevEntries = prevRounds && Array.isArray(prevRounds.entries) ? prevRounds.entries : [];
+      var currentEntries = current && Array.isArray(current.entries) ? current.entries : [];
+      for (var slot = 0; slot < currentEntries.length; slot++) {
+        var winnerTop = bracketWinnerOfEntry(prevEntries[slot * 2]);
+        var winnerBottom = bracketWinnerOfEntry(prevEntries[slot * 2 + 1]);
+        if (!winnerTop && !winnerBottom) { continue; }
+        var existing = currentEntries[slot];
+        if (existing && existing.match && typeof existing.match === "object") {
+          var match = existing.match;
+          var teamA = String(match.teamA || match.team1 || "").trim();
+          var teamB = String(match.teamB || match.team2 || "").trim();
+          var fillA = winnerTop && bracketIsPlaceholderTeam(teamA);
+          var fillB = winnerBottom && bracketIsPlaceholderTeam(teamB);
+          if (!fillA && !fillB) { continue; }
+          var patched = {};
+          for (var key in match) {
+            if (Object.prototype.hasOwnProperty.call(match, key)) { patched[key] = match[key]; }
+          }
+          if (fillA) { patched.teamA = winnerTop.name; patched.logoA = winnerTop.logo || match.logoA || ""; }
+          if (fillB) { patched.teamB = winnerBottom.name; patched.logoB = winnerBottom.logo || match.logoB || ""; }
+          patched.__autoFilled = true;
+          currentEntries[slot] = { match: patched, index: existing.index, autoFilled: true };
+          continue;
+        }
+        currentEntries[slot] = {
+          match: {
+            __virtual: true,
+            teamA: winnerTop ? winnerTop.name : "",
+            teamB: winnerBottom ? winnerBottom.name : "",
+            logoA: winnerTop ? winnerTop.logo : "",
+            logoB: winnerBottom ? winnerBottom.logo : "",
+            scoreA: null,
+            scoreB: null,
+            format: "bo3"
+          },
+          index: null,
+          auto: true
+        };
+      }
+      if (current && Array.isArray(current.entries)) { current.entries = currentEntries; }
+    }
+    return rounds;
+  }
+
   function bracketResolveVariants(item) {
     var out = [];
     var variants = Array.isArray(item && item.bracketVariants) ? item.bracketVariants : [];
@@ -6846,6 +6941,7 @@ body{
           }
           return { label: roundMeta.label, entries: entries };
         });
+        bracketAutoAdvancePlayoffRounds(rounds);
         out.push({ id: String(variant.id || ("bv" + variantIndex)), format: variant.format, title: title, kind: "playoff", teamCount: meta.teamCount, rounds: rounds });
       } else {
         out.push({ id: String(variant.id || ("bv" + variantIndex)), format: variant.format, title: title, kind: "swiss", raw: variant });
@@ -6857,6 +6953,7 @@ body{
   function bracketLegacyVariant(item) {
     var rounds = tournamentStructuredBracketRounds(item);
     if (!rounds.length) { return null; }
+    bracketAutoAdvancePlayoffRounds(rounds);
     return { id: "legacy", format: "legacy", title: "", kind: "playoff", rounds: rounds };
   }
 
