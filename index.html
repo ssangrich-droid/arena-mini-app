@@ -3244,15 +3244,12 @@ body{
 .swiss-group-title{font-family:var(--font-display,"Bahnschrift","Arial Narrow",Arial,sans-serif)!important;font-size:15px;font-weight:800;line-height:1;letter-spacing:.03em;color:#f3f0ea;}
 .swiss-group-format{font-family:var(--font-display,"Bahnschrift","Arial Narrow",Arial,sans-serif)!important;font-size:9px;font-weight:700;line-height:1;letter-spacing:.08em;color:#b9b1a7;text-transform:uppercase;}
 .swiss-group-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;box-sizing:border-box;}
-.swiss-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;min-height:29px;width:100%;padding:3px 5px;margin:0;border:1px solid #37322d;border-radius:3px;background:#1b1918;color:#f0ede7;font-family:inherit;cursor:pointer;box-sizing:border-box;text-align:left;}
+.swiss-match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:34px;width:100%;padding:4px 8px;margin:0;border:1px solid #37322d;border-radius:3px;background:#1b1918;color:#f0ede7;font-family:inherit;cursor:pointer;box-sizing:border-box;text-align:center;}
 .swiss-match:hover,.swiss-match:focus-visible{border-color:#e5792d;outline:none;}
-.swiss-match-team{display:flex;align-items:center;gap:4px;min-width:0;}
-.swiss-match-team.is-b{justify-content:flex-end;}
-.swiss-match .bracket-team-logo{width:19px;height:19px;font-size:7px;border-radius:2px;flex:none;}
-.swiss-match-name{min-width:0;max-width:56px;color:#cfc9c0;font-size:9px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.swiss-match-team.is-winner .swiss-match-name{color:#fff;}
-.swiss-match-score{flex:none;color:#e6e1d8;font-family:var(--font-display,"Bahnschrift","Arial Narrow",Arial,sans-serif)!important;font-size:12px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;}
-.swiss-match-score.is-win{color:#ff8a3d;}
+.swiss-match-side{display:flex;align-items:center;justify-content:center;min-width:0;}
+.swiss-match .bracket-team-logo{width:22px;height:22px;font-size:8px;border-radius:3px;flex:none;background:#242220;border:1px solid #3a3530;color:#f0ede7;}
+.swiss-match-side.is-winner .bracket-team-logo{border-color:#e5792d;box-shadow:0 0 0 1px rgba(229,121,45,.35);}
+.swiss-match-vs{color:#9a938a;font-family:var(--font-display,"Bahnschrift","Arial Narrow",Arial,sans-serif)!important;font-size:9px;font-weight:800;line-height:1;letter-spacing:.04em;text-transform:uppercase;}
 .swiss-group.is-qualified{border-color:#3d7a60;background:#1c312b;}
 .swiss-group.is-qualified .swiss-group-head{background:#203c33;border-bottom-color:#3d7a60;color:#c9f3df;}
 .swiss-group.is-qualified .swiss-status-text{color:#8de6ba;}
@@ -3355,72 +3352,54 @@ body{
   .swiss-stage-board .swiss-group-format,
   .swiss-stage-board .swiss-status-text{display:none;}
   .swiss-stage-board .swiss-group-body{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:2px;
+    grid-template-columns:1fr;
+    gap:3px;
     padding:4px 3px;
   }
   .swiss-stage-board .swiss-match{
-    min-height:21px;
-    padding:2px 1px;
-    gap:1px;
-    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    min-height:24px;
+    padding:2px;
+    gap:2px;
+    grid-template-columns:1fr auto 1fr;
     border-radius:2px;
   }
-  .swiss-stage-board .swiss-match-name{display:none;}
-  .swiss-stage-board .swiss-match-team{justify-content:center;gap:0;}
-  .swiss-stage-board .swiss-match-team.is-b{justify-content:center;}
   .swiss-stage-board .swiss-match .bracket-team-logo{
-    width:11px;
-    height:11px;
+    width:14px;
+    height:14px;
     font-size:5px;
     border-radius:2px;
     background:#242220;
     border:1px solid #3a3530;
     color:#f0ede7;
   }
-  .swiss-stage-board .swiss-match-score{font-size:0;line-height:1;}
-  .swiss-stage-board .swiss-match-score::after{
-    content:"VS";
-    display:block;
-    color:#948c83;
-    font-family:var(--font-display,"Bahnschrift","Arial Narrow",Arial,sans-serif)!important;
-    font-size:5px;
-    font-weight:800;
-    letter-spacing:.02em;
-    line-height:1;
+  .swiss-stage-board .swiss-match-side.is-winner .bracket-team-logo{
+    box-shadow:none;
   }
+  .swiss-stage-board .swiss-match-vs{font-size:6px;color:#948c83;line-height:1;}
   .swiss-stage-board .swiss-status-body{
     min-height:28px;
-    padding:5px 4px;
+    padding:5px 3px;
     gap:4px;
     justify-content:center;
   }
   .swiss-stage-board .swiss-status-body .bracket-team-logo{
     width:15px;
     height:15px;
-    font-size:6px;
+    font-size:5.5px;
     background:#242220;
     border:1px solid #3a3530;
     color:#f0ede7;
   }
-  .swiss-stage-board .swiss-round[data-swiss-round="4"] .swiss-groups{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:6px;
-  }
-  .swiss-stage-board .swiss-round[data-swiss-round="4"] .swiss-group[data-swiss-kind="matches"]{
-    grid-column:1 / -1;
-  }
-  .swiss-stage-board .swiss-round[data-swiss-round="4"] .swiss-status-body .bracket-team-logo{
-    width:14px;
-    height:14px;
-  }
 }
-@media (max-width:420px){
+@media (max-width:480px){
   .swiss-stage-board .swiss-round{width:68px;}
   .swiss-stage-board .swiss-rounds{gap:7px;}
-  .swiss-stage-board .swiss-match .bracket-team-logo{width:10px;height:10px;font-size:4.5px;}
-  .swiss-stage-board .swiss-status-body .bracket-team-logo{width:13px;height:13px;}
+}
+@media (max-width:400px){
+  .swiss-stage-board .swiss-round{width:64px;}
+  .swiss-stage-board .swiss-rounds{gap:6px;}
+  .swiss-stage-board .swiss-match .bracket-team-logo{width:13px;height:13px;font-size:4.5px;}
+  .swiss-stage-board .swiss-status-body{padding:5px 3px;gap:3px;}
 }
 </style>
 <!-- CARBON_THEME -->
@@ -3632,7 +3611,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-02-163";
+  var BUILD = "2027-01-02-164";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -6836,17 +6815,11 @@ body{
     var scoreB = hasB ? Number(match.scoreB) : null;
     var aWins = hasA && hasB && scoreA > scoreB;
     var bWins = hasA && hasB && scoreB > scoreA;
-    var scoreText = hasA && hasB ? (scoreA + " : " + scoreB) : "– : –";
-    function side(name, logo, isWinner, isB) {
-      return '<span class="swiss-match-team' + (isWinner ? " is-winner" : "") + (isB ? " is-b" : "") + '">' +
-        bracketTeamLogoHtml(name, logo) +
-        '<span class="swiss-match-name">' + esc(name) + '</span>' +
-      '</span>';
-    }
-    return '<button class="swiss-match" type="button" data-tournament-match="' + idx + '" aria-label="' + esc(teamA + " — " + teamB) + '">' +
-      side(teamA, match.logoA, aWins, false) +
-      '<span class="swiss-match-score' + ((aWins || bWins) ? " is-win" : "") + '">' + esc(scoreText) + '</span>' +
-      side(teamB, match.logoB, bWins, true) +
+    var label = teamA + " — " + teamB;
+    return '<button class="swiss-match" type="button" data-tournament-match="' + idx + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
+      '<span class="swiss-match-side' + (aWins ? " is-winner" : "") + '">' + bracketTeamLogoHtml(teamA, match.logoA) + '</span>' +
+      '<span class="swiss-match-vs">VS</span>' +
+      '<span class="swiss-match-side' + (bWins ? " is-winner" : "") + '">' + bracketTeamLogoHtml(teamB, match.logoB) + '</span>' +
     '</button>';
   }
 
