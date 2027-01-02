@@ -3014,7 +3014,7 @@ body{
   z-index:1;
   display:flex;
   align-items:center;
-  gap:56px;
+  gap:40px;
   width:max-content;
   padding:2px 4px 2px 0;
 }
@@ -3046,15 +3046,15 @@ body{
   z-index:2;
   display:flex;
   flex-direction:column;
-  width:238px;
-  height:96px;
-  min-height:96px;
+  width:220px;
+  height:88px;
+  min-height:88px;
   padding:0;
   margin:0;
-  border:1px solid #3c3732;
+  border:1px solid #3b3530;
   border-radius:4px;
   overflow:hidden;
-  background:#272422;
+  background:#262321;
   color:#f0ede7;
   text-align:left;
   cursor:pointer;
@@ -3075,18 +3075,18 @@ body{
 .bracket-card-head{
   display:flex;
   align-items:center;
-  gap:6px;
-  height:24px;
-  min-height:24px;
-  padding:0 12px;
+  gap:5px;
+  height:22px;
+  min-height:22px;
+  padding:0 10px;
   background:#2d2a27;
   border-bottom:1px solid #39342f;
   color:#b9b1a7;
   font-family:var(--font-display, "Bahnschrift", "Arial Narrow", Arial, sans-serif) !important;
-  font-size:10px;
+  font-size:9px;
   font-weight:700;
   line-height:1;
-  letter-spacing:.09em;
+  letter-spacing:.08em;
   text-transform:uppercase;
   white-space:nowrap;
 }
@@ -3096,29 +3096,29 @@ body{
 .bracket-team{
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:7px;
   flex:1 1 0;
   min-height:0;
-  padding:0 12px 0 10px;
-  background:#272422;
+  padding:0 10px 0 9px;
+  background:#262321;
   box-sizing:border-box;
 }
 .bracket-team.is-winner{
-  background:#573a23;
+  background:#53361f;
 }
 .bracket-team-logo{
   display:flex;
   align-items:center;
   justify-content:center;
-  width:27px;
-  height:27px;
+  width:24px;
+  height:24px;
   flex:none;
   border-radius:3px;
   overflow:hidden;
   background:#f4f1eb;
   color:#171513;
   font-family:var(--font-display, "Bahnschrift", "Arial Narrow", Arial, sans-serif) !important;
-  font-size:9px;
+  font-size:8px;
   font-weight:800;
   line-height:1;
   letter-spacing:.02em;
@@ -3133,7 +3133,7 @@ body{
   flex:1;
   min-width:0;
   color:#f2efe9;
-  font-size:14px;
+  font-size:13px;
   font-weight:700;
   line-height:1.1;
   letter-spacing:.01em;
@@ -3143,11 +3143,11 @@ body{
 }
 .bracket-team-score{
   flex:none;
-  min-width:16px;
+  min-width:14px;
   text-align:right;
   color:#e6e1d8;
   font-family:var(--font-display, "Bahnschrift", "Arial Narrow", Arial, sans-serif) !important;
-  font-size:18px;
+  font-size:17px;
   font-weight:800;
   line-height:1;
   font-variant-numeric:tabular-nums;
@@ -3167,11 +3167,24 @@ body{
 .bracket-connectors path{
   fill:none;
   stroke:#e5792d;
-  stroke-width:1.4;
+  stroke-width:1.3;
   stroke-linecap:square;
   stroke-linejoin:round;
   vector-effect:non-scaling-stroke;
 }
+.tournament-bracket-board[data-bracket-kind="playoff"] .bracket-round-title{display:none;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-card{width:212px;height:72px;min-height:72px;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-card-head{height:20px;min-height:20px;padding:0 9px;font-size:8.5px;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-team{padding:0 9px 0 8px;gap:6px;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-team-logo{width:20px;height:20px;font-size:7px;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-team-name{font-size:12px;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-team-score{font-size:15px;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-card{width:200px;height:58px;min-height:58px;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-card-head{height:18px;min-height:18px;padding:0 8px;font-size:7.5px;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-team{padding:0 8px 0 6px;gap:5px;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-team-logo{width:16px;height:16px;font-size:6px;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-team-name{font-size:10.5px;}
+.tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-team-score{font-size:13px;}
 .bracket-variant + .bracket-variant{
   margin-top:18px;
   padding-top:16px;
@@ -3401,6 +3414,83 @@ body{
   .swiss-stage-board .swiss-match .bracket-team-logo{width:13px;height:13px;font-size:4.5px;}
   .swiss-stage-board .swiss-status-body{padding:5px 3px;gap:3px;}
 }
+/* Playoff stage on phone: reference-style bracket, adaptive by team count */
+@media (max-width:720px){
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-scroll{
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    padding-bottom:6px !important;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(229,121,45,.45) transparent;
+  }
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-scroll::-webkit-scrollbar{height:5px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-scroll::-webkit-scrollbar-thumb{background:rgba(229,121,45,.45);border-radius:3px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-inner{
+    display:block !important;
+    width:max-content !important;
+    min-width:0 !important;
+    padding:2px 4px 8px 2px !important;
+  }
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-rounds{
+    flex-direction:row !important;
+    align-items:center !important;
+    gap:14px !important;
+    width:max-content !important;
+    padding:0 !important;
+  }
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-round{width:auto !important;flex:none !important;}
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-connectors{display:block !important;}
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-round-title{display:none !important;}
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-card{
+    width:104px;
+    height:60px;
+    min-height:60px;
+    border-radius:3px;
+  }
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-card-head{
+    height:16px;
+    min-height:16px;
+    padding:0 6px;
+    gap:4px;
+    font-size:7px;
+    letter-spacing:.06em;
+  }
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-team{padding:0 6px 0 5px;gap:5px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-team-logo{width:16px;height:16px;font-size:6px;border-radius:2px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-team-name{font-size:10px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-team-score{font-size:13px;min-width:10px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"] .bracket-team.is-winner{background:#53361f;}
+
+  /* 2/4/8 teams: fit the whole bracket into phone width */
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="2"] .bracket-inner,
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="4"] .bracket-inner,
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="8"] .bracket-inner{width:100% !important;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="2"] .bracket-rounds,
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="4"] .bracket-rounds,
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="8"] .bracket-rounds{width:100% !important;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="4"] .bracket-round,
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="8"] .bracket-round{flex:1 1 0 !important;min-width:0 !important;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="4"] .bracket-card,
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="8"] .bracket-card{width:100% !important;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="2"] .bracket-rounds{justify-content:center;gap:0 !important;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="2"] .bracket-round{flex:0 1 280px;width:280px !important;max-width:100%;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="2"] .bracket-card{width:100% !important;}
+
+  /* 16/32 teams: compact cards and horizontal scroll */
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-inner,
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-inner{width:max-content !important;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-card{width:104px;height:54px;min-height:54px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-card-head{height:15px;min-height:15px;font-size:6.5px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-team-logo{width:14px;height:14px;font-size:5px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-team-name{font-size:9px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="16"] .bracket-team-score{font-size:12px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-card{width:96px;height:44px;min-height:44px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-card-head{height:13px;min-height:13px;font-size:6px;padding:0 5px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-team{padding:0 5px 0 4px;gap:4px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-team-logo{width:12px;height:12px;font-size:4.5px;border-radius:2px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-team-name{font-size:8px;}
+  .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-team-score{font-size:11px;min-width:8px;}
+}
 </style>
 <!-- CARBON_THEME -->
 </head>
@@ -3611,7 +3701,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-02-164";
+  var BUILD = "2027-01-02-165";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -6611,7 +6701,7 @@ body{
     var cls = "bracket-team" + (isWinner ? " is-winner" : "") + (isTbd ? " is-tbd" : "");
     return '<span class="' + cls + '">' +
       bracketTeamLogoHtml(clean, logo) +
-      '<span class="bracket-team-name">' + esc(clean || "TBD") + '</span>' +
+      '<span class="bracket-team-name" title="' + esc(clean || "TBD") + '">' + esc(clean || "TBD") + '</span>' +
       '<span class="bracket-team-score">' + esc(hasScore ? String(score) : "–") + '</span>' +
     '</span>';
   }
@@ -6662,26 +6752,69 @@ body{
     return order;
   }
 
-  function bracketFormatMeta(format) {
-    if (format === "playoff8") {
-      return { title: "Play-off 8 команд", kind: "playoff", rounds: [
-        { label: "1/4 финала", slots: 4 },
-        { label: "Полуфинал", slots: 2 },
-        { label: "Финал", slots: 1 }
-      ] };
+  function playoffTeamWord(teamCount) {
+    var n = Math.abs(Number(teamCount) || 0);
+    var mod100 = n % 100;
+    var mod10 = n % 10;
+    if (mod100 > 10 && mod100 < 20) { return "команд"; }
+    if (mod10 === 1) { return "команда"; }
+    if (mod10 >= 2 && mod10 <= 4) { return "команды"; }
+    return "команд";
+  }
+
+  function playoffRoundsForTeams(teamCount) {
+    var teams = Math.max(2, Math.round(Number(teamCount) || 2));
+    var power = 1;
+    while (power < teams) { power *= 2; }
+    teams = power;
+    var totalRounds = Math.round(Math.log(teams) / Math.LN2);
+    var rounds = [];
+    for (var r = 0; r < totalRounds; r++) {
+      var left = totalRounds - r;
+      var label;
+      if (left === 1) { label = "Финал"; }
+      else if (left === 2) { label = "Полуфинал"; }
+      else if (left === 3) { label = "1/4 финала"; }
+      else if (left === 4) { label = "1/8 финала"; }
+      else { label = "1/" + Math.pow(2, left - 1) + " финала"; }
+      rounds.push({ label: label, slots: Math.floor(teams / Math.pow(2, r + 1)) });
     }
-    if (format === "playoff16") {
-      return { title: "Play-off 16 команд", kind: "playoff", rounds: [
-        { label: "1/8 финала", slots: 8 },
-        { label: "1/4 финала", slots: 4 },
-        { label: "Полуфинал", slots: 2 },
-        { label: "Финал", slots: 1 }
-      ] };
+    return { teams: teams, rounds: rounds };
+  }
+
+  function bracketFormatMeta(format) {
+    var match = /^playoff(\d+)$/i.exec(String(format || ""));
+    if (match) {
+      var info = playoffRoundsForTeams(Number(match[1]));
+      return {
+        title: "Play-off " + info.teams + " " + playoffTeamWord(info.teams),
+        kind: "playoff",
+        teamCount: info.teams,
+        rounds: info.rounds
+      };
     }
     if (format === "swiss") {
       return { title: "Swiss stage", kind: "swiss", rounds: [] };
     }
     return null;
+  }
+
+  function playoffRoundGap(cardHeight, baseGap, roundIndex) {
+    return Math.max(2, Math.round((cardHeight + baseGap) * Math.pow(2, roundIndex) - cardHeight));
+  }
+
+  function playoffMetrics(teamCount) {
+    var mobile = typeof window !== "undefined" && typeof window.matchMedia === "function" &&
+      window.matchMedia("(max-width: 720px)").matches;
+    var count = Number(teamCount) || 8;
+    if (!mobile) {
+      if (count <= 8) { return { cardHeight: 88, baseGap: 14 }; }
+      if (count <= 16) { return { cardHeight: 72, baseGap: 8 }; }
+      return { cardHeight: 58, baseGap: 5 };
+    }
+    if (count <= 8) { return { cardHeight: 60, baseGap: 8 }; }
+    if (count <= 16) { return { cardHeight: 54, baseGap: 5 }; }
+    return { cardHeight: 44, baseGap: 3 };
   }
 
   function bracketMatchLookup(item) {
@@ -6713,7 +6846,7 @@ body{
           }
           return { label: roundMeta.label, entries: entries };
         });
-        out.push({ id: String(variant.id || ("bv" + variantIndex)), format: variant.format, title: title, kind: "playoff", rounds: rounds });
+        out.push({ id: String(variant.id || ("bv" + variantIndex)), format: variant.format, title: title, kind: "playoff", teamCount: meta.teamCount, rounds: rounds });
       } else {
         out.push({ id: String(variant.id || ("bv" + variantIndex)), format: variant.format, title: title, kind: "swiss", raw: variant });
       }
@@ -6871,8 +7004,6 @@ body{
       if (legacy) { variants = [legacy]; }
     }
     if (!variants.length) { return ""; }
-    var cardHeight = 96;
-    var baseGap = 18;
     var blocksHtml = variants.map(function (variant) {
       if (variant.kind === "swiss") {
         var swissHtml = swissStageBoardHtml(variant.raw, item);
@@ -6882,24 +7013,26 @@ body{
           : "";
         return '<div class="bracket-variant" data-bracket-variant="' + esc(variant.id) + '">' + swissHead + swissHtml + '</div>';
       }
+      var teamCount = Number(variant.teamCount) || 8;
+      var metrics = playoffMetrics(teamCount);
       var roundsHtml = variant.rounds.map(function (round, roundIndex) {
-        var gap = Math.max(12, Math.round((cardHeight + baseGap) * Math.pow(2, roundIndex) - cardHeight));
+        var gap = playoffRoundGap(metrics.cardHeight, metrics.baseGap, roundIndex);
         var cardsHtml = round.entries.map(function (entry) {
           return bracketCardHtml(entry ? entry.match : null, entry ? entry.index : null, item, "bo3");
         }).join("");
         return '<div class="bracket-round" data-bracket-round="' + roundIndex + '">' +
           '<div class="bracket-round-title">' + esc(round.label) + '</div>' +
-          '<div class="bracket-round-cards" style="gap:' + gap + 'px;">' + cardsHtml + '</div>' +
+          '<div class="bracket-round-cards" style="gap:' + gap + 'px !important;">' + cardsHtml + '</div>' +
         '</div>';
       }).join("");
       var headHtml = variant.title
         ? '<div class="bracket-variant-head"><span class="bracket-variant-title">' + esc(variant.title) + '</span>' +
-            '<span class="bracket-variant-tag">' + (variant.format === "playoff16" ? "16 команд" : "8 команд") + '</span>' +
+            '<span class="bracket-variant-tag">' + esc(teamCount + " " + playoffTeamWord(teamCount)) + '</span>' +
           '</div>'
         : "";
       return '<div class="bracket-variant" data-bracket-variant="' + esc(variant.id) + '">' +
         headHtml +
-        '<div class="tournament-bracket-board" data-bracket-kind="playoff">' +
+        '<div class="tournament-bracket-board" data-bracket-kind="playoff" data-playoff-size="' + teamCount + '">' +
           '<div class="bracket-scroll">' +
             '<div class="bracket-inner">' +
               '<div class="bracket-rounds">' + roundsHtml + '</div>' +
@@ -7042,6 +7175,22 @@ body{
     }
   }
 
+  function updatePlayoffRoundGaps() {
+    var boards = document.querySelectorAll("#tournamentContent .tournament-bracket-board[data-bracket-kind='playoff']");
+    for (var i = 0; i < boards.length; i++) {
+      var board = boards[i];
+      var teamCount = Number(board.getAttribute("data-playoff-size")) || 8;
+      var metrics = playoffMetrics(teamCount);
+      var roundNodes = board.querySelectorAll(".bracket-round");
+      for (var r = 0; r < roundNodes.length; r++) {
+        var cardsBox = roundNodes[r].querySelector(".bracket-round-cards");
+        if (cardsBox) {
+          cardsBox.style.setProperty("gap", playoffRoundGap(metrics.cardHeight, metrics.baseGap, r) + "px", "important");
+        }
+      }
+    }
+  }
+
   function refreshBracketLayout() {
     var inners = document.querySelectorAll("#tournamentContent .swiss-stage-board .swiss-inner");
     for (var i = 0; i < inners.length; i++) {
@@ -7050,6 +7199,7 @@ body{
       var scroll = inners[i].closest(".swiss-scroll");
       if (scroll) { scroll.style.height = ""; }
     }
+    updatePlayoffRoundGaps();
     drawBracketConnectors();
     applySwissMobileScale();
   }
