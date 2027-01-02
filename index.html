@@ -3500,6 +3500,22 @@ body{
   .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-team-name{font-size:8px;}
   .tournament-bracket-board[data-bracket-kind="playoff"][data-playoff-size="32"] .bracket-team-score{font-size:11px;min-width:8px;}
 }
+/* Bracket team logos: same background treatment as Team Rating page */
+.bracket-team-logo{
+  background:#242827 !important;
+  border:1px solid var(--line) !important;
+  color:var(--text) !important;
+  box-sizing:border-box;
+}
+.bracket-team-logo.has-image{
+  background:transparent !important;
+}
+.bracket-team-logo.has-image img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
 </style>
 <!-- CARBON_THEME -->
 </head>
@@ -3710,7 +3726,7 @@ body{
   var specialSelections = {};
   var tournamentFilter = "all";
 
-  var BUILD = "2027-01-02-166";
+  var BUILD = "2027-01-02-167";
   (function checkBuild() {
     try {
       fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
@@ -6699,7 +6715,7 @@ body{
       }
     }
     if (logo) {
-      return '<span class="bracket-team-logo"><img src="' + esc(logo) + '" alt=""></span>';
+      return '<span class="bracket-team-logo has-image"><img src="' + esc(logo) + '" alt=""></span>';
     }
     return '<span class="bracket-team-logo">' + esc(initials(name || "?")) + '</span>';
   }
