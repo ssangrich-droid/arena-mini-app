@@ -1,5 +1,5 @@
 window.ARENA_DATA = {
-  "updatedAt": "2027-01-02T00:43:11.535Z",
+  "updatedAt": "2027-01-02T00:47:19.340Z",
   "hallOfFame": [],
   "banner": {
     "image": "https://raw.githubusercontent.com/ssangrich-droid/arena-mini-app/main/images/t1797795386907xbn8.jpg",
@@ -5014,6 +5014,113 @@ window.ARENA_DATA = {
                   "name": "lnk",
                   "rating": 0.3
                 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tm1798850682285bdo",
+          "teamA": "CNNB",
+          "teamB": "TS",
+          "scoreA": null,
+          "scoreB": null,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1798850700173efa",
+          "teamA": "Fulze",
+          "teamB": "TJB",
+          "scoreA": null,
+          "scoreB": null,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1798850721925nkk",
+          "teamA": "PV",
+          "teamB": "AF",
+          "scoreA": null,
+          "scoreB": null,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1798850743389sfj",
+          "teamA": "AE",
+          "teamB": "EP",
+          "scoreA": null,
+          "scoreB": null,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1798850758477bfx",
+          "teamA": "SNT",
+          "teamB": "TOP",
+          "scoreA": null,
+          "scoreB": null,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm1798850791349f0e",
+          "teamA": "DH",
+          "teamB": "RJK",
+          "scoreA": null,
+          "scoreB": null,
+          "stars": 1,
+          "format": "bo1"
+        },
+        {
+          "id": "tm17988508042776q7",
+          "teamA": "TVV",
+          "teamB": "TL",
+          "scoreA": null,
+          "scoreB": null,
+          "stars": 1,
+          "format": "bo1"
+        }
+      ],
+      "bracketVariants": [
+        {
+          "id": "bvmydp7t4z5lx",
+          "format": "playoff16",
+          "title": "Play-off 16 команд",
+          "columns": [
+            {
+              "label": "1/8 финала",
+              "matchIds": [
+                "tm1798831204676vpc",
+                "tm1798850682285bdo",
+                "tm1798850700173efa",
+                "tm1798850721925nkk",
+                "tm1798850743389sfj",
+                "tm1798850758477bfx",
+                "tm1798850791349f0e",
+                "tm17988508042776q7"
+              ]
+            },
+            {
+              "label": "1/4 финала",
+              "matchIds": [
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "label": "Полуфинал",
+              "matchIds": [
+                "",
+                ""
+              ]
+            },
+            {
+              "label": "Финал",
+              "matchIds": [
+                ""
               ]
             }
           ]
